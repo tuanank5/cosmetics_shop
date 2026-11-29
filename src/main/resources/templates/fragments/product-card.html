@@ -12,9 +12,11 @@
      : (${sapXepTrangChu == 'priceAsc' or sapXepTrangChu == 'priceDesc'}
        ? @{/products/{slug}(slug=${the.duongDan},from=${navOrigin},sort=${sapXepTrangChu})}
        : @{/products/{slug}(slug=${the.duongDan},from=${navOrigin})})">
-    <div class="store-card-media" th:with="coAnh=${!#strings.isEmpty(#strings.trim(thumbnail))}">
-        <img th:if="${coAnh}" data-catalog-image th:src="@{${thumbnail}}" alt="" width="400" height="500"
+    <div class="store-card-media" th:with="coAnh=${!#strings.isEmpty(#strings.trim(thumbnail))}, anhMinhHoa=${thumbnail != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(thumbnail)}"
+         th:classappend="${anhMinhHoa ? 'ai-illustration' : ''}">
+        <img th:if="${coAnh}" data-catalog-image th:src="@{${thumbnail}}" alt="" width="400" th:height="${anhMinhHoa ? 400 : 500}"
              th:loading="${uuTienAnh ? 'eager' : 'lazy'}" decoding="async">
+        <span class="image-illustration-badge" th:if="${anhMinhHoa}">Ảnh minh họa</span>
         <span class="store-card-fallback" data-catalog-placeholder th:hidden="${coAnh}">
             <span class="store-card-monogram" aria-hidden="true"><img th:src="@{/img/brand/beautyshop-mark.svg}" alt="" width="120" height="160" loading="lazy" decoding="async"></span>
             <span class="store-card-missing">Chưa có ảnh sản phẩm</span>

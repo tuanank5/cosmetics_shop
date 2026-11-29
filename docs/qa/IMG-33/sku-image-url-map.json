@@ -1,0 +1,226 @@
+﻿[
+    {
+        "sku":  "DEMO-001",
+        "url":  "/product-images/DEMO-001/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-002",
+        "url":  "/product-images/DEMO-002/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-003",
+        "url":  "/product-images/DEMO-003/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-004",
+        "url":  "/product-images/DEMO-004/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-005",
+        "url":  "/product-images/DEMO-005/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-006",
+        "url":  "/product-images/DEMO-006/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-007",
+        "url":  "/product-images/DEMO-007/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-008",
+        "url":  "/product-images/DEMO-008/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-009",
+        "url":  "/product-images/DEMO-009/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-010",
+        "url":  "/product-images/DEMO-010/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-011",
+        "url":  "/product-images/DEMO-011/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-012",
+        "url":  "/product-images/DEMO-012/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-013",
+        "url":  "/product-images/DEMO-013/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-014",
+        "url":  "/product-images/DEMO-014/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-015",
+        "url":  "/product-images/DEMO-015/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-016",
+        "url":  "/product-images/DEMO-016/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-017",
+        "url":  "/product-images/DEMO-017/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-018",
+        "url":  "/product-images/DEMO-018/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-019",
+        "url":  "/product-images/DEMO-019/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-020",
+        "url":  "/product-images/DEMO-020/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-021",
+        "url":  "/product-images/DEMO-021/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-022",
+        "url":  "/product-images/DEMO-022/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-023",
+        "url":  "/product-images/DEMO-023/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-024",
+        "url":  "/product-images/DEMO-024/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-025",
+        "url":  "/product-images/DEMO-025/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-026",
+        "url":  "/product-images/DEMO-026/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-027",
+        "url":  "/product-images/DEMO-027/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-028",
+        "url":  "/product-images/DEMO-028/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-029",
+        "url":  "/product-images/DEMO-029/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-030",
+        "url":  "/product-images/DEMO-030/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-031",
+        "url":  "/product-images/DEMO-031/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    },
+    {
+        "sku":  "DEMO-026-B",
+        "url":  "/product-images/DEMO-026-B/main.png",
+        "contentType":  "image/png",
+        "status":  "AI_ILLUSTRATION",
+        "fileExists":  true
+    }
+]

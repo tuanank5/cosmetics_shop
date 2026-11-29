@@ -1,0 +1,265 @@
+﻿{
+    "total":  32,
+    "uniqueSku":  32,
+    "uniqueSha256":  32,
+    "allSquare":  true,
+    "contactSheet":  "assets-raw/products/contact-sheet.png",
+    "assets":  [
+                   {
+                       "sku":  "DEMO-001",
+                       "path":  "assets-raw/products/DEMO-001/main.png",
+                       "sha256":  "adf349648333407c88afed497ea2eba5a4b6dd95cd0efb78cefad9ead12c7a7d",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1736665
+                   },
+                   {
+                       "sku":  "DEMO-002",
+                       "path":  "assets-raw/products/DEMO-002/main.png",
+                       "sha256":  "5d8549436ea5b064917d28f98feff219f8eb9f6102cc8ce6488f831ff02c0e35",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1579882
+                   },
+                   {
+                       "sku":  "DEMO-003",
+                       "path":  "assets-raw/products/DEMO-003/main.png",
+                       "sha256":  "582edc60bca9c07e00ea045232f5185416a9ba971500914d4450283d300656fa",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1585149
+                   },
+                   {
+                       "sku":  "DEMO-004",
+                       "path":  "assets-raw/products/DEMO-004/main.png",
+                       "sha256":  "24c4cbab33af29c6f668829384640db5e53015709fe12b2c5f6259fd50158bee",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1558981
+                   },
+                   {
+                       "sku":  "DEMO-005",
+                       "path":  "assets-raw/products/DEMO-005/main.png",
+                       "sha256":  "b5994c5dfa59f5cf4d386bde7321df2fb064a9c668d691ce8c2512a15902c420",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1689028
+                   },
+                   {
+                       "sku":  "DEMO-006",
+                       "path":  "assets-raw/products/DEMO-006/main.png",
+                       "sha256":  "e8c895f96abacc81c5a63883e2adc08125dcaed558c2637cd2607f318f76a6ab",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1471958
+                   },
+                   {
+                       "sku":  "DEMO-007",
+                       "path":  "assets-raw/products/DEMO-007/main.png",
+                       "sha256":  "a48b1219024a74e58dff4583e232594e21c3181fa32a83d779d9f97dcbf18071",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1627902
+                   },
+                   {
+                       "sku":  "DEMO-008",
+                       "path":  "assets-raw/products/DEMO-008/main.png",
+                       "sha256":  "4359e358ac4f2b3b96cb39f1c9ecdb5ee19bc4fd9d3ccfa6e19187d6268bc1b9",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1634012
+                   },
+                   {
+                       "sku":  "DEMO-009",
+                       "path":  "assets-raw/products/DEMO-009/main.png",
+                       "sha256":  "47c887ade6a61ab41a1faf36357421798f94f8c866b81f04c26902c64d9d6997",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1718822
+                   },
+                   {
+                       "sku":  "DEMO-010",
+                       "path":  "assets-raw/products/DEMO-010/main.png",
+                       "sha256":  "7b11da6a49cee350cec5cbb283d904c764a025866d0bf7c0e39d38d0e2b5edf0",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1933838
+                   },
+                   {
+                       "sku":  "DEMO-011",
+                       "path":  "assets-raw/products/DEMO-011/main.png",
+                       "sha256":  "fac3afc43f64030acddbe507e59405f13a6db879758cf09b78ba08ad5bf51005",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1540002
+                   },
+                   {
+                       "sku":  "DEMO-012",
+                       "path":  "assets-raw/products/DEMO-012/main.png",
+                       "sha256":  "52ad69f8ee9e609de357aa40397954f5325589506d17c8338302fc9b45544382",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1619977
+                   },
+                   {
+                       "sku":  "DEMO-013",
+                       "path":  "assets-raw/products/DEMO-013/main.png",
+                       "sha256":  "335a88e221a077f2631a5fdeb0670f23fe28e00236a8894ae89f44db1400979b",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1844650
+                   },
+                   {
+                       "sku":  "DEMO-014",
+                       "path":  "assets-raw/products/DEMO-014/main.png",
+                       "sha256":  "31332bc077837ccb6f081dba4983c6e0b2eb5fdc2122a53721c2a513628ddc90",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1642769
+                   },
+                   {
+                       "sku":  "DEMO-015",
+                       "path":  "assets-raw/products/DEMO-015/main.png",
+                       "sha256":  "bb3937b508f99df962efbc91e9047066d03545d1289110138cba1a73eff8f077",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1572586
+                   },
+                   {
+                       "sku":  "DEMO-016",
+                       "path":  "assets-raw/products/DEMO-016/main.png",
+                       "sha256":  "7c4b1cada932f0b856b849c190a152cbcba38e034567d8da92c4c1e359f20340",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1657592
+                   },
+                   {
+                       "sku":  "DEMO-017",
+                       "path":  "assets-raw/products/DEMO-017/main.png",
+                       "sha256":  "a9f6c28c1893de23acddc8d0786937467c917d2328a4b44e52c09be58b829b62",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1647676
+                   },
+                   {
+                       "sku":  "DEMO-018",
+                       "path":  "assets-raw/products/DEMO-018/main.png",
+                       "sha256":  "f2c6a0c77d2fd0d87fab1a87df3549321caf176fb1dfaf0c40927a0702b0b99a",
+                       "width":  1312,
+                       "height":  1312,
+                       "bytes":  1664842
+                   },
+                   {
+                       "sku":  "DEMO-019",
+                       "path":  "assets-raw/products/DEMO-019/main.png",
+                       "sha256":  "f9fe4758e29c79f95eef0d4ac868d6e720a8706cd01a5c95e96f376c3a10eea0",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1706205
+                   },
+                   {
+                       "sku":  "DEMO-020",
+                       "path":  "assets-raw/products/DEMO-020/main.png",
+                       "sha256":  "e03909cfcbe4a67113121894ee66340ae5b8c1a913c2298b1dc197152cb6a01f",
+                       "width":  1312,
+                       "height":  1312,
+                       "bytes":  1605607
+                   },
+                   {
+                       "sku":  "DEMO-021",
+                       "path":  "assets-raw/products/DEMO-021/main.png",
+                       "sha256":  "ec352d551e8a91af625885778d944650f667002af9d5e66076ae5aebd2c027ef",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1772382
+                   },
+                   {
+                       "sku":  "DEMO-022",
+                       "path":  "assets-raw/products/DEMO-022/main.png",
+                       "sha256":  "4a0999dc93c65a1315d0d5783a3d4014f33c3507837fdc2d07041dadab027868",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1164954
+                   },
+                   {
+                       "sku":  "DEMO-023",
+                       "path":  "assets-raw/products/DEMO-023/main.png",
+                       "sha256":  "bd242f3e67cac7e2710f79244c33b025af8737f88bfb63d234994bb6132b51cc",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1379364
+                   },
+                   {
+                       "sku":  "DEMO-024",
+                       "path":  "assets-raw/products/DEMO-024/main.png",
+                       "sha256":  "fe4039b1ca2e4377faf90f740fa962e5b3cbf9f5d507e20fa3c74cb2f631170c",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1565679
+                   },
+                   {
+                       "sku":  "DEMO-025",
+                       "path":  "assets-raw/products/DEMO-025/main.png",
+                       "sha256":  "dcc266dcc862af0535ac7046e893be7465c7b71c8b573f0f7af4e49d9d11d045",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1530089
+                   },
+                   {
+                       "sku":  "DEMO-026",
+                       "path":  "assets-raw/products/DEMO-026/main.png",
+                       "sha256":  "c76099dfa2dadf1acafc4867c676c8fa36aee7e667ae5acb713a85ba4bffd71f",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1471528
+                   },
+                   {
+                       "sku":  "DEMO-027",
+                       "path":  "assets-raw/products/DEMO-027/main.png",
+                       "sha256":  "6be69828005e8a4b0b424bbc97985c3d0b7191f35fa4437f7917ae6bd800c200",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1520952
+                   },
+                   {
+                       "sku":  "DEMO-028",
+                       "path":  "assets-raw/products/DEMO-028/main.png",
+                       "sha256":  "7fb4e520c99b8a60811c2832ace7f69e3334f30e73b265a0e57b391e2eeae0da",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1255546
+                   },
+                   {
+                       "sku":  "DEMO-029",
+                       "path":  "assets-raw/products/DEMO-029/main.png",
+                       "sha256":  "55a85cb8b39a67513429a3589efa10f29d3089c47e5e637cab120250c31c362d",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1526738
+                   },
+                   {
+                       "sku":  "DEMO-030",
+                       "path":  "assets-raw/products/DEMO-030/main.png",
+                       "sha256":  "e1c47fef4b117798dc69cce9a6475fa91f7a282183b86784cafdedde20551f7f",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1659672
+                   },
+                   {
+                       "sku":  "DEMO-031",
+                       "path":  "assets-raw/products/DEMO-031/main.png",
+                       "sha256":  "51aaa0b29ce7b85e85ff1d92830f332fa720be17ff837a4a4ede8abd2bb592c9",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1677663
+                   },
+                   {
+                       "sku":  "DEMO-026-B",
+                       "path":  "assets-raw/products/DEMO-026-B/main.png",
+                       "sha256":  "df7a165db33419cfc62ae6c3932926f7570745ed4e4c1863db3fa5f4a9f9f7fe",
+                       "width":  1254,
+                       "height":  1254,
+                       "bytes":  1214166
+                   }
+               ]
+}

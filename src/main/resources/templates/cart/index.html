@@ -36,6 +36,7 @@
                             <span class="cart-monogram">B</span>
                         </object>
                         <span th:if="${muc.urlHinhAnh == null}" class="cart-monogram">B</span>
+                        <span class="image-illustration-badge" th:if="${muc.urlHinhAnh != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(muc.urlHinhAnh)}">Ảnh minh họa</span>
                     </div>
                     <div class="cart-identity">
                         <p class="eyebrow" th:unless="${#strings.isEmpty(muc.tenThuongHieu)}" th:text="${muc.tenThuongHieu}"></p>
