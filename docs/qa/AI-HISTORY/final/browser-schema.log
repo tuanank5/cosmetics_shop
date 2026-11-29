@@ -1,0 +1,7 @@
+[AI-HISTORY Schema] PASS standalone 6.0.8, Flyway V1-V11, Hibernate validate
+[AI-HISTORY WebKit] PASS offline
+[AI-HISTORY WebKit] PASS online
+[AI-OPS WebKit] PASS disabled
+[AI-OPS WebKit] PASS enabled
+[AUTH WebKit] PASS (embedded in OAuth2Callback_MariaDb_Test)
+[ACCOUNT WebKit] PASS (embedded in OAuth2Callback_MariaDb_Test)

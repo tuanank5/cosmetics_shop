@@ -9,6 +9,12 @@ import com.beautyshop.ai.AiMetrics.Refusal;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import java.io.Serializable;
+import java.time.Instant;
+import java.util.Optional;
+import java.util.UUID;
+import com.beautyshop.service.LichSuTuVan_Service;
+import com.beautyshop.security.PhienNguoiDung;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
@@ -24,10 +30,24 @@ class TuVan_Controller {
     private final TuVan_Service tuVanService;
     private CuaSo toanUngDung = new CuaSo(0, 0);
 
-    TuVan_Controller(TuVan_Service tuVanService) { this.tuVanService = tuVanService; }
+    private final Optional<LichSuTuVan_Service> lichSu;
+    TuVan_Controller(TuVan_Service tuVanService, Optional<LichSuTuVan_Service> lichSu) {
+        this.tuVanService = tuVanService;
+        this.lichSu = lichSu;
+    }
+    private boolean composer(PhienNguoiDung user, String id, HttpSession session, Model model) {
+        if (lichSu.isEmpty() || !lichSu.get().customer(user)) return false;
+        model.addAttribute("historyCustomer",true);
+        if (id==null || !id.matches("[a-f0-9]{24}")) return false;
+        model.addAttribute("historyId",id);
+        model.addAttribute("historyKey",KhoaLichSu.issue(session,user.getMaNguoiDung(),"send/"+id,UUID.randomUUID().toString()));
+        return true;
+    }
 
     @GetMapping
-    String chat(CsrfToken csrf, Model model) {
+    String chat(CsrfToken csrf, Model model, @AuthenticationPrincipal PhienNguoiDung user,
+                @RequestParam(required=false) String cuoc, HttpSession session) {
+        composer(user,cuoc,session,model);
         // The composer is rendered after the transcript. Resolve CSRF before the view can flush.
         csrf.getToken();
         model.addAttribute("form", new TuVan_Form());
@@ -36,13 +56,22 @@ class TuVan_Controller {
 
     @PostMapping
     String hoi(@Valid @ModelAttribute("form") TuVan_Form form, BindingResult errors,
-               HttpSession session, HttpServletRequest request, HttpServletResponse response, Model model) {
+               HttpSession session, HttpServletRequest request, HttpServletResponse response, Model model, @AuthenticationPrincipal PhienNguoiDung user,
+               @RequestParam(required=false) String cuoc, @RequestParam(required=false) String khoa) {
+        Instant asked = Instant.now();
+        boolean save = composer(user,cuoc,session,model);
         if (!errors.hasErrors()) {
             if (choPhep(session)) {
                 var traLoi = tuVanService.hoi(form.getCauHoi().strip());
                 model.addAttribute("traLoi", traLoi);
                 if (!traLoi.tuChoi()) {
                     model.addAttribute("cauHoiHienThi", form.getCauHoi());
+                    if (save) {
+                        String key=KhoaLichSu.read(session,user.getMaNguoiDung(),"send/"+cuoc,khoa);
+                        String notice=key==null ? "Biểu mẫu đã hết hiệu lực. Lượt này chưa lưu."
+                            : lichSu.orElseThrow().save(user,cuoc,UUID.fromString(key),form.getCauHoi().strip(),asked,traLoi);
+                        model.addAttribute("historyNotice",notice);
+                    }
                 } else {
                     request.setAttribute(ChatMetrics_Config.REFUSED, Refusal.CONTENT);
                 }

@@ -37,5 +37,11 @@
         <p th:text="|Yêu cầu bị từ chối: biểu mẫu ${m.invalid} · nội dung ${m.sensitive} · quyền/CSRF ${m.denied} · giới hạn tần suất ${m.rows[0].rateLimited}|"></p>
         <p th:text="|Tác vụ AI: hết worker ${m.busy} · quá hạn chờ ${m.deadline} · lỗi ${m.workerErrors}|"></p>
     </section>
+    <section class="card" th:if="${historyStats != null}">
+        <h2>Dọn lịch sử tư vấn</h2>
+        <p th:if="${historyStats.completedScan == null}">Chưa có lượt quét hoàn tất.</p>
+        <p th:if="${historyStats.completedScan != null}" th:text="|Lượt quét ${historyStats.completedScan} · Còn đến hạn: ${historyStats.backlog} · Chờ lâu nhất: ${historyStats.oldestSeconds} giây|"></p>
+        <p th:text="|Số lần dọn gặp lỗi: ${historyStats.errors}|"></p>
+    </section>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>

@@ -32,6 +32,15 @@
                 </div>
             </header>
 
+            <div th:if="${historyCustomer}">
+                <a th:href="@{/account/chat-history}">Lịch sử tư vấn của tôi</a>
+                <form th:unless="${historyId}" method="post" th:action="@{/account/chat-history}">
+                    <button class="btn btn--secondary">Tạo cuộc mới để lưu</button>
+                </form>
+                <p th:if="${historyId}"><a th:href="@{/account/chat-history/{id}(id=${historyId})}">Xem cuộc đang lưu</a></p>
+                <p class="hint">Chỉ câu hỏi gửi trong cuộc đã tạo mới được lưu. Mỗi tin có thời hạn 90 ngày.</p>
+            </div>
+
             <div class="chat-transcript" role="region" aria-label="Hội thoại" tabindex="0">
                 <div class="chat-message-row" th:if="${traLoi == null}">
                     <img class="chat-avatar" th:src="@{/img/brand/beautyshop-mark.svg}" width="42" height="42" alt="">
@@ -73,6 +82,9 @@
                 </ul>
             </div>
             <form method="post" th:action="@{/chat}" th:object="${form}" class="chat-composer" id="chat-composer" data-chat-form>
+                <input th:if="${historyId}" type="hidden" name="cuoc" th:value="${historyId}">
+                <input th:if="${historyKey}" type="hidden" name="khoa" th:value="${historyKey}">
+                <p th:if="${historyNotice}" role="status" th:text="${historyNotice}"></p>
                 <div class="alert alert--error" role="alert" th:if="${#fields.hasGlobalErrors()}">
                     <p th:each="loi : ${#fields.globalErrors()}" th:text="${loi}"></p>
                 </div>
