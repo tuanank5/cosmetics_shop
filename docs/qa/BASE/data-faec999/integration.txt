@@ -1,0 +1,76 @@
+﻿[WARNING] Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.017 s -- in com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.beautyshop.config.LienHeCuaHangTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.99 s -- in com.beautyshop.controller.admin.AdminCatalogSecurityTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.571 s -- in com.beautyshop.controller.admin.AdminDanhGiaPagesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.048 s -- in com.beautyshop.controller.admin.AdminDashboardPagesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in com.beautyshop.controller.AnhTaiLenAdviceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.383 s -- in com.beautyshop.controller.BootstrapPagesTest
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.513 s -- in com.beautyshop.controller.CheckoutPagesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.524 s -- in com.beautyshop.controller.DanhGiaPagesTest
+[INFO] Tests run: 65, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.194 s -- in com.beautyshop.controller.GiaoDienPagesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.591 s -- in com.beautyshop.controller.GioHangPagesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.beautyshop.controller.MomoHttpContractTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.185 s -- in com.beautyshop.controller.TrangChuPagesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.523 s -- in com.beautyshop.controller.TuVan_ControllerTest
+2026-11-28T02:10:27.464+07:00  INFO 18864 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `auth_02_test`, now at version v7 (execution time 00:00.084s)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.552 s -- in com.beautyshop.integration.AdminOrderList_MariaDb_Test
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.228 s -- in com.beautyshop.integration.BienTheSanPham_MariaDb_Test
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.623 s -- in com.beautyshop.integration.CatalogDonHang_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.337 s -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.510 s -- in com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test
+[DTO-01] customer-security selects=3 fields=[nguoi_dung=3, nguoi_dung=3, danh_tinh_oauth=1] html=0b43f6b8ffbd28187d430a090e074fa6db011d2a6d85df4a5a48ee203105715e
+[DTO-01] admin-security selects=3 fields=[nguoi_dung=3, nguoi_dung=6, danh_tinh_oauth=1] html=3874284a980f035221703b40034d328672b52636175c00e7f2406ba0c9927f85
+[DTO-01] address-1 selects=2 fields=[dia_chi_nguoi_dung=5] html=775edea3f3524eefdc12be85d536d396cca227f71592b726ba5903d42149fb8e
+[DTO-01] checkout-1 selects=2 fields=[dia_chi_nguoi_dung=5] html=944311c818d7bc9ae9a8c15b2490d371d94457a0dfe8aa7b6851ac9c897b2a70
+[DTO-01] catalog-1 selects=4 fields=[san_pham=8] html=19c85a5e33993628e0413a0ceefb18a0b9ad272dc5245c6c87eb00860f592a75
+[DTO-01] pdp-1 selects=2 fields=[san_pham=19, bien_the_san_pham=11] html=6710c6fed6284be0c9402c03d41944543982c5a6de172e750238b0507c40fc7c
+[DTO-01] sku-admin-1 selects=3 fields=[san_pham=11, bien_the_san_pham=11] html=cd6eacf113c63f94c0d6e999685e945ce39a6c38bba0b7036f536a193018526c
+[DTO-01] address-7 selects=2 fields=[dia_chi_nguoi_dung=5] html=9f6f0c734b0437c968f2c6b3a5cc992e453df4c9940077b0dd9847a6a39c032e
+[DTO-01] checkout-7 selects=2 fields=[dia_chi_nguoi_dung=5] html=34850307ccf187acc502fa556e593545603822c1d86d16c874682aeadee18ce9
+[DTO-01] catalog-7 selects=4 fields=[san_pham=8] html=9b4744e01b9f95e3799619b619af88862d3e2a30188bdd3d03222ef59661b1a5
+[DTO-01] pdp-7 selects=2 fields=[san_pham=19, bien_the_san_pham=11] html=9b2490910eaba10f8c7e68a7d71e33ad1871cfe56d1c24e704bc704edf42b809
+[DTO-01] sku-admin-7 selects=3 fields=[san_pham=11, bien_the_san_pham=11] html=28b8014c5599a293e1e9b7f824d427bfd5a0f0098503e35ffdf6aa8dd0efc666
+[DTO-01] catalog-16 selects=5 fields=[san_pham=8, san_pham=1] html=baa666f29b9813a48f54d54c98cd516ee799d99fd377f2a9a1b614c7aca5ecb1
+[DTO-01] catalog-edit-options selects=4 fields=[danh_muc=4, thuong_hieu=4] html=69f53e945242a3a0fc7704cdb803b3c1cd7877552060c34da805a432af25e94a
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.977 s -- in com.beautyshop.integration.DocView_MariaDb_Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.710 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.beautyshop.integration.GoiYPhoBienDemoReport_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.731 s -- in com.beautyshop.integration.GoiYSanPham_MariaDb_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.996 s -- in com.beautyshop.integration.HttpLoi_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.128 s -- in com.beautyshop.integration.Momo_MariaDb_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.503 s -- in com.beautyshop.integration.MongoTat_MariaDb_Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.456 s -- in com.beautyshop.integration.OAuth2Callback_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 s -- in com.beautyshop.integration.PhieuGiamGia_MariaDb_Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.518 s -- in com.beautyshop.integration.SauMua_MongoDanhGia_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.beautyshop.integration.ThongKe_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.787 s -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.653 s -- in com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test
+2026-11-28T02:11:08.460+07:00  INFO 18864 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `auth_02_v5`, now at version v5 (execution time 00:00.057s)
+2026-11-28T02:11:08.538+07:00  INFO 18864 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema `auth_02_v5`, now at version v7 (execution time 00:00.031s)
+2026-11-28T02:11:08.735+07:00  INFO 18864 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema `auth_02_v6`, now at version v6 (execution time 00:00.068s)
+2026-11-28T02:11:08.775+07:00  INFO 18864 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `auth_02_v6`, now at version v7 (execution time 00:00.012s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.526 s -- in com.beautyshop.integration.XacThucMigration_MariaDb_Test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.607 s -- in com.beautyshop.integration.XacThuc_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.beautyshop.inventory.InventoryRulesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.beautyshop.order.OrderStatePolicyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.259 s -- in com.beautyshop.payment.MomoReconciliationJobTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.beautyshop.payment.MomoSignatureTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.beautyshop.recommendation.DiemPhoBienPolicyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.647 s -- in com.beautyshop.repository.CuaHangNoiBatRepositoryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in com.beautyshop.repository.CuaHangTimKiemThanhPhanTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in com.beautyshop.repository.GioHangRepositoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.672 s -- in com.beautyshop.repository.MongoDanhGiaStoreNghiTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.524 s -- in com.beautyshop.repository.MongoDanhGia_Store_Test
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.beautyshop.repository.ReviewBsonCompatibilityTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.847 s -- in com.beautyshop.security.LoginRedirectTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.beautyshop.security.OAuth2BaselineTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.beautyshop.service.AdminServiceMethodSecurityTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.705 s -- in com.beautyshop.service.CheckoutIntegrityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.292 s -- in com.beautyshop.service.GoiYPhoBienServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.296 s -- in com.beautyshop.service.SauMuaDanhGiaServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.325 s -- in com.beautyshop.service.ThongKeServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.beautyshop.service.TrangChuServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.beautyshop.shipping.ShippingFeePolicyTest
+[INFO] Tests run: 337, Failures: 0, Errors: 0, Skipped: 5
+[INFO] BUILD SUCCESS

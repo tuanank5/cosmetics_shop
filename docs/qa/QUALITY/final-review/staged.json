@@ -1,0 +1,37 @@
+{
+  "branch": "qa/quality",
+  "base": "0ed547b5d4c18eab46fb3a194fbbdd327c37d827",
+  "tree": "9f973ff3a902967e3f349ffae25fc0b33d98ff6b",
+  "remote": "https://github.com/tuanank5/cosmetics_shop.git",
+  "staged_files": [
+    "docs/03-roadmap-and-team.md",
+    "docs/qa/QUALITY/before.txt",
+    "docs/qa/QUALITY/final-review/browser.txt",
+    "docs/qa/QUALITY/final-review/integration.txt",
+    "docs/qa/QUALITY/final-review/package.txt",
+    "docs/qa/QUALITY/final-review/review.md",
+    "docs/qa/QUALITY/final-review/run-mariadb.ps1",
+    "docs/qa/QUALITY/final-review/test.txt",
+    "docs/qa/QUALITY/order-detail.cjs",
+    "docs/qa/QUALITY/retest-test.txt",
+    "docs/qa/QUALITY/run-order-detail.ps1",
+    "docs/qa/QUALITY/verification/browser.txt",
+    "docs/qa/QUALITY/verification/integration.txt",
+    "docs/qa/QUALITY/verification/package.txt",
+    "docs/qa/QUALITY/verification/source.json",
+    "docs/qa/QUALITY/verification/test.txt",
+    "docs/reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md",
+    "docs/reviews/QUALITY-ket-qua.md",
+    "src/main/java/com/beautyshop/service/DonHang_Service.java",
+    "src/test/java/com/beautyshop/service/CheckoutIntegrityTest.java"
+  ],
+  "cached_diff_check": "PASS",
+  "scan": "PASS: complete index blobs, key blocks, provider tokens, JWT, credential URLs, literal secret assignments, bearer tokens. Fixture secrets generated at runtime.",
+  "excluded": [
+    "Root AUTH, BASE and other WP documentation or progress hunks",
+    "BIZ-UX backup, screenshots, archives, docs/report, report evidence, customer docs and UI references",
+    "Older duplicate QUALITY test.txt, package.txt, integration.txt",
+    "target build output, caches, database fixtures, raw logs and other local files",
+    "Local handover receipt and commands containing final tree ID"
+  ]
+}

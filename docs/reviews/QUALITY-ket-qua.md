@@ -1,6 +1,6 @@
 # QUALITY · Rà soát các module ổn định
 
-**IN_PROGRESS · 28/11/2026.** Owner giao phần độc lập sau BASE và AUTH. Revision gốc trên main là `0ed547b5d4c18eab46fb3a194fbbdd327c37d827`. Bản được kiểm là revision này cộng hai tệp Java trong manifest. Tại thời điểm tiếp nhận, cả hai tệp, test đối chứng và dòng IN_PROGRESS đã có trong working tree. Tài liệu AUTH, BASE, báo cáo đồ án, ảnh, patch và bằng chứng untracked là công việc sẵn có. [Manifest SHA-256](../qa/QUALITY/verification/source.json)
+**DONE · Nghiệm thu trên main ngày 28/11/2026.** Owner giao phần độc lập sau BASE và AUTH. Revision gốc trên main là `0ed547b5d4c18eab46fb3a194fbbdd327c37d827`. Bản được kiểm là revision này cộng hai tệp Java trong manifest. Tại thời điểm tiếp nhận, cả hai tệp, test đối chứng và dòng IN_PROGRESS đã có trong working tree. Tài liệu AUTH, BASE, báo cáo đồ án, ảnh, patch và bằng chứng untracked là công việc sẵn có. [Manifest SHA-256](../qa/QUALITY/verification/source.json)
 
 ### Finding đã kiểm chứng
 
@@ -28,9 +28,15 @@ Suite tích hợp dùng `mvn -Dtest=… test` với 14 lớp liệt kê trong lo
 
 Checkout mới chạy mvn test đạt 236/324, 88 skip theo điều kiện fixture, 0 fail/error. mvn -DskipTests package thành công. WebKit chạy JAR profile dev trên MariaDB mới, với đơn MoMo mock đã trả tiền được seed để kiểm giao diện. Chủ đơn nhận HTTP 200 và thấy mã đơn, Customer khác nhận 404, Admin nhận 200 và thấy PAID cùng nút CONFIRMED. [Maven test](../qa/QUALITY/verification/test.txt) · [Package](../qa/QUALITY/verification/package.txt) · [WebKit](../qa/QUALITY/verification/browser.txt) · [Fixture](../qa/QUALITY/run-order-detail.ps1)
 
-Điều kiện nghiệm thu còn lại là review diff và finding, CI gắn đúng SHA ứng viên và owner nghiệm thu cùng revision. AUTH-LIVE vẫn BLOCKED_EXTERNAL. Tổng tiến độ vẫn 2/19 DONE.
+Tại checkpoint trước merge, điều kiện nghiệm thu còn lại là review diff và finding, CI gắn đúng SHA ứng viên và owner nghiệm thu cùng revision. AUTH-LIVE vẫn BLOCKED_EXTERNAL. Tổng tiến độ khi đó là 2/19 DONE.
 
 
 ## QUALITY-FINAL · 28/11/2026
 
-Đã đối chiếu từng hunk với parent `0ed547b` và hash hai tệp nguồn. Clone `target/qa-quality` trên nhánh `qa/quality` có index riêng. Review ghi nhận thứ tự khóa khi IPN và POST Admin cùng xử lý một đơn, giới hạn của snapshot GET và nguyên nhân sáu lỗi bytecode cũ. QUALITY đang IN_PROGRESS, chờ PR, CI và owner nghiệm thu. [Review cuối](../qa/QUALITY/final-review/review.md)
+Đã đối chiếu từng hunk với parent `0ed547b` và hash hai tệp nguồn. Clone `target/qa-quality` trên nhánh `qa/quality` có index riêng. Review ghi nhận thứ tự khóa khi IPN và POST Admin cùng xử lý một đơn, giới hạn của snapshot GET và nguyên nhân sáu lỗi bytecode cũ. Tại QUALITY-FINAL, trạng thái là IN_PROGRESS, chờ PR, CI và owner nghiệm thu. [Review cuối](../qa/QUALITY/final-review/review.md)
+
+## QUALITY-SYNC · Nghiệm thu
+
+[PR #8](https://github.com/tuanank5/cosmetics_shop/pull/8) tích hợp `efcd5d5e2b0d9a9a89f369d72926278eb63c43f8` vào main tại `e33e4e3e72e23852b8dcc60623da822acd32cae7`. HEAD và ref local origin/main khớp. Tree của ứng viên và merge cùng là `9f973ff3a902967e3f349ffae25fc0b33d98ff6b`, đúng biên nhận 20 file đã review, kiểm whitespace và quét secret. Log đi cùng tree ghi 236 PASS/88 SKIP, MariaDB 94/94, WebKit 3/3 và package PASS. Owner xác nhận CI sau merge PASS trên revision này trong yêu cầu QUALITY-SYNC. Phiên đồng bộ không đọc được run ID trực tiếp từ GitHub.
+
+Đối chiếu stash theo tên `QUALITY local files before sync` (object `4c304d8e4d2e5a7a0003c22053f657883a7745bf`) cho thấy 17/20 blob trùng main; ba blob khác là roadmap, sổ tiến độ và báo cáo này. Đã giữ các mốc BASE/AUTH, phụ thuộc và thông tin biên nhận còn giá trị. Tiến độ sau nghiệm thu là 3/19 DONE.

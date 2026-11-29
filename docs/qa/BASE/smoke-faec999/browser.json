@@ -1,0 +1,57 @@
+{
+  "engine": "WebKit",
+  "version": "26.6",
+  "profile": "dev",
+  "jarSha256": "C50B45A5613ACE6E8FF8D0F30B31BA81DE9359EF6ED749C8858A2928C615F834",
+  "checks": [
+    "catalog → PDP → guest cart → login → customer checkout quote",
+    {
+      "width": 390,
+      "javaScriptEnabled": true,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    },
+    {
+      "width": 390,
+      "javaScriptEnabled": false,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    },
+    {
+      "width": 768,
+      "javaScriptEnabled": true,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    },
+    {
+      "width": 768,
+      "javaScriptEnabled": false,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    },
+    {
+      "width": 1366,
+      "javaScriptEnabled": true,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    },
+    {
+      "width": 1366,
+      "javaScriptEnabled": false,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    },
+    {
+      "width": 1920,
+      "javaScriptEnabled": true,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    },
+    {
+      "width": 1920,
+      "javaScriptEnabled": false,
+      "faq": "PASS",
+      "rejectedHtml": "PASS"
+    }
+  ]
+}

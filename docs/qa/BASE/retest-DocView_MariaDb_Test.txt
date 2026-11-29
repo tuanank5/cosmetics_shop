@@ -1,0 +1,5 @@
+﻿2026-11-28T01:52:15.269+07:00  INFO 4068 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `base_docview`, now at version v7 (execution time 00:00.088s)
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 20.82 s <<< FAILURE! -- in com.beautyshop.integration.DocView_MariaDb_Test
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project beautyshop: There are test failures.

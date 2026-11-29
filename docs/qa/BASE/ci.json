@@ -1,0 +1,21 @@
+{
+  "id": 46043230263,
+  "head_sha": "3ea897b4fe9905d4007d0ead38278f38e8bf806b",
+  "head_branch": "main",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "path": ".github/workflows/ci.yml",
+  "created_at": "2026-11-27T17:36:56Z",
+  "updated_at": "2026-11-27T17:37:44Z",
+  "html_url": "https://github.com/tuanank5/cosmetics_shop/actions/runs/46043230263",
+  "remote_main": "3ea897b4fe9905d4007d0ead38278f38e8bf806b",
+  "job": {
+    "id": 140655948647,
+    "name": "build",
+    "checkout": "success",
+    "setup_java": "success",
+    "mvn -B test": "success",
+    "mvn -B -DskipTests package": "success"
+  }
+}

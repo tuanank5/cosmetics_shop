@@ -1,0 +1,20 @@
+﻿2026-11-28T02:09:27.614+07:00  INFO 21872 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `auth_02_test`, now at version v7 (execution time 00:00.131s)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.57 s -- in com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test
+[DTO-01] customer-security selects=3 fields=[nguoi_dung=3, nguoi_dung=3, danh_tinh_oauth=1] html=0b43f6b8ffbd28187d430a090e074fa6db011d2a6d85df4a5a48ee203105715e
+[DTO-01] admin-security selects=3 fields=[nguoi_dung=3, nguoi_dung=6, danh_tinh_oauth=1] html=5fa34469efea0174229d4e406c9e5b7f34c7c45e5b4efc4328e34c9a8b437590
+[DTO-01] address-1 selects=2 fields=[dia_chi_nguoi_dung=5] html=924e78c78f2fbe90913261ea9bce887691e7cf5e628f67488e109c32d19e5b9e
+[DTO-01] checkout-1 selects=2 fields=[dia_chi_nguoi_dung=5] html=a9a39b6a564da3da71df22076ac43a15f95f95ad38625017aa2bdf031e37970f
+[DTO-01] catalog-1 selects=4 fields=[san_pham=8] html=42c9a74946472941df0629ebd38baf9f457b59cc69c6676a6fd95bb991fe2826
+[DTO-01] pdp-1 selects=2 fields=[san_pham=19, bien_the_san_pham=11] html=866b6aad051e7c7c9a7d1f40f1f879fa2d7abedf5365cfddff916912c785c5a2
+[DTO-01] sku-admin-1 selects=3 fields=[san_pham=11, bien_the_san_pham=11] html=7c940799976371a3aabf036046cced254576ef770ddcf41c2a3a104c2a384a83
+[DTO-01] address-7 selects=2 fields=[dia_chi_nguoi_dung=5] html=f291d1a90203749c82d5c882b653506a9ac551151848e3a044f35f5850e77280
+[DTO-01] checkout-7 selects=2 fields=[dia_chi_nguoi_dung=5] html=98f67a01d149f5bb33f0751c91a981ea6a939f8a7f247bafefab83dd38d5c275
+[DTO-01] catalog-7 selects=4 fields=[san_pham=8] html=bd605410047793d5bdacbb93d6e3ba25f3e0b801ed6876b158a80b542ad1449d
+[DTO-01] pdp-7 selects=2 fields=[san_pham=19, bien_the_san_pham=11] html=e4593ac90b73091c8db2379485461e7f75a2a83925092cfe02dd0c08ec2e7b23
+[DTO-01] sku-admin-7 selects=3 fields=[san_pham=11, bien_the_san_pham=11] html=f0bc36cc6f7d7eda448ed6fb636a97596ffb87699f7b6974af5b9d46374f3197
+[DTO-01] catalog-16 selects=5 fields=[san_pham=8, san_pham=1] html=d76187786e3de7fdf9f43c5dced42ebe0f531f8dd4e611285a6e3492ca3401d0
+[DTO-01] catalog-edit-options selects=4 fields=[danh_muc=4, thuong_hieu=4] html=78ac4ff6d9b3b7b5cfa1ab9b56d1ee7210690bc554f971df794c4c1d6617cee1
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.764 s -- in com.beautyshop.integration.DocView_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.406 s -- in com.beautyshop.integration.ThongKe_MariaDb_Test
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

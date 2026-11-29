@@ -1,0 +1,48 @@
+{
+    "task":  "AUTH-03",
+    "date":  "2026-11-26",
+    "mavenTest":  {
+                      "result":  "PASS",
+                      "total":  305,
+                      "passed":  243,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  62
+                  },
+    "mariaDbAuth":  {
+                        "result":  "PASS",
+                        "total":  21,
+                        "passed":  21,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+    "mariaDbAuthClasses":  [
+                               "OAuth2Callback_MariaDb_Test",
+                               "XacThucDaPhuongThuc_MariaDb_Test",
+                               "XacThucMigration_MariaDb_Test",
+                               "XacThuc_MariaDb_Test"
+                           ],
+    "mavenPackage":  "PASS",
+    "localhostEvidence":  [
+                              "GET register HTTP 200",
+                              "POST register HTTP 200",
+                              "POST displays reported config-email error=True",
+                              "POST elapsed_ms=376",
+                              "Google link present=True",
+                              "GitHub link present=True",
+                              "google HTTP 302, host=accounts.google.com, callback_local=True, state_present=True, nonce_present=True",
+                              "github HTTP 302, host=github.com, callback_local=True, state_present=True, nonce_present=False",
+                              "localhost:8080 OTP response HTTP=200 redis=True smtp=False legacy=False",
+                              "/login?oauth2Error=email HTTP=200 expected_message=True",
+                              "/login?oauth2Error=account HTTP=200 expected_message=True",
+                              "/login?oauth2Error HTTP=200 expected_message=True",
+                              "Default Redis TCP: SocketException ConnectionRefused"
+                          ],
+    "externalEndToEnd":  {
+                             "googleConsent":  "SKIPPED",
+                             "githubConsent":  "SKIPPED",
+                             "gmailDelivery":  "SKIPPED",
+                             "redisLiveOtpExpiryAndAttempts":  "SKIPPED"
+                         }
+}

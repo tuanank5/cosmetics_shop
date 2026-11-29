@@ -1,0 +1,206 @@
+{
+  "base": "e33e4e3e72e23852b8dcc60623da822acd32cae7",
+  "branch": "qa/perf",
+  "tree": "bec468760f6bb296a49447241f6cf52ce8ccab75",
+  "file_count": 49,
+  "cached_diff_check": "PASS",
+  "scan": "PASS; entire staged UTF-8 blobs: private keys, common provider tokens, JWTs, bearer tokens, credential URLs, literal password/key assignments, session IDs and BCrypt hash values; runtime fixture password generated outside index.",
+  "files": [
+    {
+      "path": "docs/qa/PERF/baseline/build.json",
+      "blob": "058123ca3e5faed2ddf5549612b520bf6996b4cf"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/cart-webkit.json",
+      "blob": "fcd03f4ece127064456574699c203c872f23b9b0"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/diagnostics.json",
+      "blob": "df515d37cc72c60f0f670b534e314a18907cb5e6"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/edge.json",
+      "blob": "ad7433d4024c887e87901a95eff35d817139362f"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/gc.txt",
+      "blob": "ea3fac13e0d32d195af40488280618aa9c5a6895"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/latency.json",
+      "blob": "d67ca90794a44158ea26cfbebfdce13f6f2f280c"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/plans.json",
+      "blob": "a02feed784f5820e1163a17a4a769b6cf3c35dec"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/resources.json",
+      "blob": "bfeee7b13e42173dc5e8985f03422c936ce163de"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/summary.json",
+      "blob": "69fc7596e7d44b4cae770735470eadcc78ac329c"
+    },
+    {
+      "path": "docs/qa/PERF/baseline/webkit.json",
+      "blob": "66540a6d7ef9edd872122fd907f06f3ffd3c75c5"
+    },
+    {
+      "path": "docs/qa/PERF/browser.cjs",
+      "blob": "4c149504c293d7abb3dd8436e1cde51717882ab0"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/build.json",
+      "blob": "0d796f44a1e071acab7efd2208cfb9fd4ca119e4"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/cart-webkit.json",
+      "blob": "fcd03f4ece127064456574699c203c872f23b9b0"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/diagnostics.json",
+      "blob": "fdaa38d4054ffb92497ffa1159a02593d88dbeb2"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/edge.json",
+      "blob": "77f5d055ac40c8dcc3a2bca0a00cda582e61bec2"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/gc.txt",
+      "blob": "cefbcc56d206cef6d723b74cb00e2e612f2e5f98"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/integration.txt",
+      "blob": "d44072819a2dee1bbf3a493e4c0aa1c38063f028"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/latency.json",
+      "blob": "a472c3c1a2a52419c7e6efee48f1262df8fb6a64"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/package.txt",
+      "blob": "53c39175ff1310deb3fb5fcb14606777e1e482de"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/plans.json",
+      "blob": "a92c7ef6f0a21054875921c2dde31f026d4b7a32"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/resources.json",
+      "blob": "6d87c65e1f07439db5fd3081439a1fccdde4bcbb"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/source.json",
+      "blob": "a00c2857856de10afde8adc31bd9eaaebefaa757"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/summary.json",
+      "blob": "ff496ec7a9935532a112e3d9df4c05426638c09a"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/test.txt",
+      "blob": "36aabd218899341c4003f6e167a886544c884049"
+    },
+    {
+      "path": "docs/qa/PERF/candidate/webkit.json",
+      "blob": "9ac4450e745921039bc817f02b06cbde42e5a620"
+    },
+    {
+      "path": "docs/qa/PERF/cart-webkit.cjs",
+      "blob": "8bf4478fb77a18e9ddd79356979097738192d2c8"
+    },
+    {
+      "path": "docs/qa/PERF/compare.py",
+      "blob": "1edaafa637bac384c449f2de05a946eacc266bca"
+    },
+    {
+      "path": "docs/qa/PERF/diagnostics.py",
+      "blob": "d85b16c9211f82c56813243fc7fe48ddead327c6"
+    },
+    {
+      "path": "docs/qa/PERF/final-review/badge.cjs",
+      "blob": "4ecdfe119cb9d4ae2059dac5b63b63388222ba9b"
+    },
+    {
+      "path": "docs/qa/PERF/final-review/badge.json",
+      "blob": "87658796081a9936f602560663edb0438e6c9153"
+    },
+    {
+      "path": "docs/qa/PERF/final-review/cart-webkit.json",
+      "blob": "fcd03f4ece127064456574699c203c872f23b9b0"
+    },
+    {
+      "path": "docs/qa/PERF/final-review/integration.txt",
+      "blob": "2e3e45ffae846584829e9c6a13570349b63892ea"
+    },
+    {
+      "path": "docs/qa/PERF/final-review/package.txt",
+      "blob": "53c39175ff1310deb3fb5fcb14606777e1e482de"
+    },
+    {
+      "path": "docs/qa/PERF/final-review/review.md",
+      "blob": "0c302283e73087e5f1e1f31471af41e5819aa8a5"
+    },
+    {
+      "path": "docs/qa/PERF/final-review/test.txt",
+      "blob": "79fbf0110e795081d59b5bbba074097746134442"
+    },
+    {
+      "path": "docs/qa/PERF/fixture.sql",
+      "blob": "1f603f636c71742ca2095118299a03afb1c72969"
+    },
+    {
+      "path": "docs/qa/PERF/http_bench.py",
+      "blob": "a9e821713f737c6046257f0c235b1ccc449c5dda"
+    },
+    {
+      "path": "docs/qa/PERF/images.py",
+      "blob": "06cc79636779ca130c3b434b1d799f72889ffc13"
+    },
+    {
+      "path": "docs/qa/PERF/integration.txt",
+      "blob": "491abe8a215b2f1e65399dd1e46be4a4d407557f"
+    },
+    {
+      "path": "docs/qa/PERF/package.txt",
+      "blob": "53c39175ff1310deb3fb5fcb14606777e1e482de"
+    },
+    {
+      "path": "docs/qa/PERF/protocol.md",
+      "blob": "5f5d27a377c61ec15d0874621db1cbf80fa46697"
+    },
+    {
+      "path": "docs/qa/PERF/run.ps1",
+      "blob": "91b5b2b960cdf66c2000a9071f3f64f160eb212e"
+    },
+    {
+      "path": "docs/qa/PERF/test.txt",
+      "blob": "e97d1626fc31c9f3dfd67e3a29b7307fbe875340"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md",
+      "blob": "04f750c0a9513eed24f4e59591d3669e8c6f6495"
+    },
+    {
+      "path": "docs/reviews/PERF-ket-qua.md",
+      "blob": "b47860f0933242d66bcb0fd68305c422cbc20291"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/controller/Checkout_Controller.java",
+      "blob": "2d807f03127a692bcf39d3581584a45b19e53280"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/controller/GiaoDien_Advice.java",
+      "blob": "e47f72aff5a1abe286c54738f71c3f0cd5acb12a"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
+      "blob": "8a1a26036daabd60e732bc9299755831e7b06f22"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/controller/CheckoutPagesTest.java",
+      "blob": "2c038926e8d096b83713f8de91b7058499a871b1"
+    }
+  ]
+}

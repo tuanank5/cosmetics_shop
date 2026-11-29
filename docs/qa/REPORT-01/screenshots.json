@@ -1,0 +1,58 @@
+﻿[
+    {
+        "screen":  "home",
+        "path":  "/",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    },
+    {
+        "screen":  "catalog",
+        "path":  "/products",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    },
+    {
+        "screen":  "login",
+        "path":  "/login",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    },
+    {
+        "screen":  "register",
+        "path":  "/register",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    },
+    {
+        "screen":  "forgot",
+        "path":  "/forgot-password",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    },
+    {
+        "screen":  "cart",
+        "path":  "/cart",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    },
+    {
+        "screen":  "chat",
+        "path":  "/chat",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    },
+    {
+        "screen":  "skin",
+        "path":  "/tu-van-da",
+        "http":  200,
+        "image":  true,
+        "exit":  0
+    }
+]

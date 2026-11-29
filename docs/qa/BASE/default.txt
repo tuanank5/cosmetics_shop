@@ -1,0 +1,2 @@
+﻿[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project beautyshop: Could not resolve dependencies for project com.beautyshop:beautyshop:jar:0.0.1-SNAPSHOT

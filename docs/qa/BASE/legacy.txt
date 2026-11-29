@@ -1,0 +1,13 @@
+﻿01:53:13.557 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 6 migrations to schema `beautyshop_demo_setup_v1`, now at version v7 (execution time 00:00.046s)
+01:53:13.958 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema `beautyshop_demo_setup_v2`, now at version v2 (execution time 00:00.106s)
+01:53:14.111 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 5 migrations to schema `beautyshop_demo_setup_v2`, now at version v7 (execution time 00:00.047s)
+01:53:14.447 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema `beautyshop_demo_setup_v3`, now at version v3 (execution time 00:00.059s)
+01:53:14.545 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 4 migrations to schema `beautyshop_demo_setup_v3`, now at version v7 (execution time 00:00.032s)
+01:53:14.899 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 4 migrations to schema `beautyshop_demo_setup_v4`, now at version v4 (execution time 00:00.070s)
+01:53:14.980 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema `beautyshop_demo_setup_v4`, now at version v7 (execution time 00:00.027s)
+01:53:15.327 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 5 migrations to schema `beautyshop_demo_setup_v5`, now at version v5 (execution time 00:00.066s)
+01:53:15.407 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema `beautyshop_demo_setup_v5`, now at version v7 (execution time 00:00.028s)
+01:53:15.697 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 6 migrations to schema `beautyshop_demo_setup_v6`, now at version v6 (execution time 00:00.072s)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.930 s -- in com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

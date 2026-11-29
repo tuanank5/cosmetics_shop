@@ -1,0 +1,293 @@
+{
+  "parent": "4fa226210c95a4539ccb4279a2a78df54af7577f",
+  "tree": "d78755f2dec54ed0d30093e7c17742cafe446c3e",
+  "branch": "qa/audit",
+  "count": 54,
+  "scan": {
+    "changedBlobs": 54,
+    "findings": 0,
+    "rules": [
+      "private key",
+      "provider token",
+      "auth header",
+      "embedded credentials",
+      "literal secret",
+      "JWT",
+      "email other than fixture",
+      "gateway payload",
+      "real session"
+    ]
+  },
+  "files": [
+    {
+      "path": "docs/03-roadmap-and-team.md",
+      "blob": "7edf8cbf76882a811296e32a7579a197673dfcb6",
+      "sha256": "e456c7e1f6d57e9ce440c82101bbd1cf8718ae59c20fd6307a8d6e590fc7a00f"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "blob": "d67617c5c80aa95f8a0d23ee328fbf86ad8dca48",
+      "sha256": "90f5c703c9507c7253c407665e60d964310e477989b27c2ffe5ce6974e7fef38"
+    },
+    {
+      "path": "docs/qa/AUDIT/browser.cjs",
+      "blob": "3c06e3ed38b4dd8ecbbaf77e09553f544f1711ba",
+      "sha256": "f1e585f5db18d6f6f86cdee8b437d60ab52f5990da46e54f47d070b5fb309778"
+    },
+    {
+      "path": "docs/qa/AUDIT/cases.json",
+      "blob": "70f14eb3c41995570cffc704d7c851fcccdde155",
+      "sha256": "ab28fff95ca6100216150f51e690c2df306d687ab822003455b9490fe42c2b50"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/default-gate.cjs",
+      "blob": "792517c9a1bd8caf8aa1fcb4feb9284ff262172e",
+      "sha256": "879266f0594af083a357dcd4e1a70df45c70697f36d62504cdbb288e29575c88"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/default-gate.txt",
+      "blob": "aaa4629f9c3ac24e6e3f59782739648d97c5064e",
+      "sha256": "fd3468544699b6afb7b3edb48a4d3899ff5e48265af020b74d5ec5721c899d2a"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/integration-before-fixture-fix.txt",
+      "blob": "14567502f1567927890155e3d01467890e01bb94",
+      "sha256": "91ddfb9f39e4195ae4ac1d6b60b1b1614302683ef5b798d98dd6367977ab9642"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/integration.txt",
+      "blob": "29e47f33609b620c24a3652953769cf128c88fb5",
+      "sha256": "3b47ef22d0726e77da8dee25184dca8c6788bdc2aeb1e75734a93400cb45b635"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/migration.txt",
+      "blob": "348caa2782cb5a5b86c9998172117072f7181fb7",
+      "sha256": "802a87c15b3191a2854776a3333d4f66b8ef770b37af429f092fb7bafa2f551b"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/package.txt",
+      "blob": "53c39175ff1310deb3fb5fcb14606777e1e482de",
+      "sha256": "7ca7baa9556b65075f15f41bb2d576b6dabb5a0cb4f58a2f0e708318343aa796"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/red.txt",
+      "blob": "3eadad9db779b03375dbefd50f44bdcf55cd02a3",
+      "sha256": "af1964dd4b1f5d4926ab8fcdb135496a22b351c4e82a9b392453f98daf1d5f52"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/review.md",
+      "blob": "ad45ba87644dde36fda8c9a2ec93bc59c848238b",
+      "sha256": "c4e00a4eefa9c753ff29d3dec0731e62b6e2e88b1be70936f120972339dda9b1"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/run-default-gate.ps1",
+      "blob": "f095b112d7680868f19515642966f7941ac6782e",
+      "sha256": "4ee7c58edad8e0f05ea48d62090c413b3d76aae90dde9b4cf2812733093ca94d"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/skip.json",
+      "blob": "ba4baecdf2e024e6825b3576533d7f4d4ad1a5b8",
+      "sha256": "c1f0eea7f6bec121f3afe25a853a7b0aad1481b4c45a56015e698f7a229c1e17"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/source.json",
+      "blob": "74f041c229f015ae0709828314f83e6f15246f53",
+      "sha256": "201895b0598273f1b9e987f0572b1ca23afb422e9ce0474e87faccb43f2fccc9"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/test.txt",
+      "blob": "d98f016393f9d756a3e4f0023b348cbc01ae5e0c",
+      "sha256": "626c65f9cccc4ef4fbaf409c5289ab706a6bacf823f137ccb198a52591a72b6b"
+    },
+    {
+      "path": "docs/qa/AUDIT/final-review/webkit.txt",
+      "blob": "8d7c812bf658f14af42f9101173431fb15b2e140",
+      "sha256": "a7d492ab3055fecdcbfadbe27cca98fe21b6327853a797253ffa36872ffe88dd"
+    },
+    {
+      "path": "docs/qa/AUDIT/integration-first.txt",
+      "blob": "cdccc353a3cffebe9d8a74ad91d8ed192c9d9a7f",
+      "sha256": "8437986a208fc3368484227c19fa69a978ed396bdd9fbace7a27efe535952f03"
+    },
+    {
+      "path": "docs/qa/AUDIT/integration-second.txt",
+      "blob": "9c0d286d2ce3ec8b8e8b37b17baf5603cbb17519",
+      "sha256": "f840c03c51846e34ff0dcb215ed8722cdd06334a48fb36611c6c42f25b5ff1f0"
+    },
+    {
+      "path": "docs/qa/AUDIT/integration.txt",
+      "blob": "e79423c46344faaf071b8ec1fb6514b45e4d8cf3",
+      "sha256": "6abe231b89c70bed6c312931dadd5bea5bf0e04d0eb5d44261cf94e6b9ed2b2c"
+    },
+    {
+      "path": "docs/qa/AUDIT/package.txt",
+      "blob": "53c39175ff1310deb3fb5fcb14606777e1e482de",
+      "sha256": "7ca7baa9556b65075f15f41bb2d576b6dabb5a0cb4f58a2f0e708318343aa796"
+    },
+    {
+      "path": "docs/qa/AUDIT/run-browser.ps1",
+      "blob": "6cea82b1192089f7bedf1f8dc45b4a120a8da031",
+      "sha256": "d07f3928ff76e9411b7c3f6be3b0f97d0ccf59115dd49ed947683bf1ca31d0c6"
+    },
+    {
+      "path": "docs/qa/AUDIT/run-mariadb.ps1",
+      "blob": "685e2cab20cae8d82e6e250bf7d50524fe8a04b6",
+      "sha256": "878beb3580df9c3ac897f2fbeecc7a907065781f02d4f1722dab42b04848b368"
+    },
+    {
+      "path": "docs/qa/AUDIT/source.json",
+      "blob": "f46e6ecc92f46ca45fa40e49d0fcc03074dfa98f",
+      "sha256": "8f07af2b5d45cc2aeddc71fbc292024a6a6dd7e3a0b678f585fde4b3126b5914"
+    },
+    {
+      "path": "docs/qa/AUDIT/test.txt",
+      "blob": "87010bbd78bb99ee88d275cc1cc0557980246f02",
+      "sha256": "eb0e2631eab0d16fcaefa85385aff8f12d96e83365efbd0f14d00b494451e35a"
+    },
+    {
+      "path": "docs/qa/AUDIT/webkit.txt",
+      "blob": "8d7c812bf658f14af42f9101173431fb15b2e140",
+      "sha256": "a7d492ab3055fecdcbfadbe27cca98fe21b6327853a797253ffa36872ffe88dd"
+    },
+    {
+      "path": "docs/reviews/AUDIT-ket-qua.md",
+      "blob": "8b1cfda8c4bbf83e8399b50bc69f7fb6dc17f97c",
+      "sha256": "0b761dbec28608041e47e34b325d52c3ffb75230281f6621955537704ee8fc60"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP_CHANGE_IMPACT_ANALYSIS.md",
+      "blob": "ae58e7a9ad6324b0112216f051d92b89eea8975c",
+      "sha256": "3962c3731b01298e74c6c3bbb8435d0dcca7c7b99ff7572979ebdfe367f8edc6"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md",
+      "blob": "00798728ec9ab70a76a1d7c4fc4ce2401bc69185",
+      "sha256": "96fa08ab567c5f53513890b0834b5ba79855576006740179944f4e4557511a41"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/controller/admin/NhatKyQuanTri_Controller.java",
+      "blob": "aa309c1fc78e6389669cc6819b9c29166d4e3b0a",
+      "sha256": "03197f4df960ec77ffc00b9a1bec0146fd2cd8ceded32240f922f262142454c6"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/controller/admin/VanHanhNhatKy_Controller.java",
+      "blob": "b3952c936cfc9fe656421e8b24b657d0a85de1fb",
+      "sha256": "afdfac473d23cf9416befdd66161fae6345a4a2133c2289f17be0b23728ab489"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java",
+      "blob": "180f7d84dccfbe5ead2ada5cef0f9eff745c9799",
+      "sha256": "7b2e4fe0fb3daff2040e024b021cf14c5cf7993ce433a31af65825d0096ab657"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/repository/TraCuuNhatKy_Repository.java",
+      "blob": "b102ee5dd4f1ff6f657d46d05444e34f80ca0c47",
+      "sha256": "34b6d33bf76c425ee01abe19275acefe563704b7d4eece962069d6fa00f16de8"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/BienTheSanPham_Service.java",
+      "blob": "9bd95dec127070c6338724880b0f8c3d366ead0b",
+      "sha256": "47ef825944b19e7eeac4d20eb4d6edc8c69bb4c3f0332287ec8910ced3c66d80"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/DanhMucSanPhamThuongHieu_Service.java",
+      "blob": "f860e747a1205b9aad3ee7362590730aec207805",
+      "sha256": "2d6f72e4bdb33224a1b024924842d5d44dd27d494434ab4629685dfa74548704"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/DonHang_Service.java",
+      "blob": "c56963b6f179b6b170f78cd98d9815956ec89c5b",
+      "sha256": "19dfe631e9827a6dd862976dd6c96df58881cbfaa8c53307c0c65ea281067210"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/DonNhatKy_Service.java",
+      "blob": "cd9bc9696076ce37ccc69205627641525b6d0930",
+      "sha256": "c83adce07b7d595397e6d6547518f9b91c3aa5f266c102e067dafa5ebeab3797"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java",
+      "blob": "aff2c65332c93a92af43de3cc772a2dbbe4ee6da",
+      "sha256": "52c4f0c9ba17a5d141b666f11be05a0e71e759847e5826b1b958c23f8801be9c"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/SuKienQuanTri_Service.java",
+      "blob": "3ebc95fa1c169699197343f04edac8ca3b9df3d1",
+      "sha256": "9021c1554a236104732978100357e1993f60cbe43770372d4b468919dc7ff714"
+    },
+    {
+      "path": "src/main/resources/db/migration/V8__nhat_ky_nghiep_vu.sql",
+      "blob": "4a5a5c494d35ade997ccdf48e966986e8c1f764d",
+      "sha256": "53c2c31fbc1f37e053a71df953efea30906f27ad99cbe063398e1e7d3c4270bd"
+    },
+    {
+      "path": "src/main/resources/templates/admin/audit/detail.html",
+      "blob": "9fc80686d6aa354b4fedda8610eccbaa838d66ee",
+      "sha256": "a3ea29d8d80ebb13b6334293dad50ea567bfc1c75e06db72ba2020911ea27623"
+    },
+    {
+      "path": "src/main/resources/templates/admin/audit/list.html",
+      "blob": "e42af15ea7688e808fa25e1c0be61bbe4a7d8a32",
+      "sha256": "6fd6c71f9d446bb38545177edf02965b00f6c13e1eb580ff26f928963e1f60c7"
+    },
+    {
+      "path": "src/main/resources/templates/fragments/admin-nav.html",
+      "blob": "2b9e3fb38d17dedb055471f1b16361b18b6f06db",
+      "sha256": "c0d7bcd2e98c456d877b52b58ca133be40dca461f846005102ed06b234dbcb8c"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/AdminOrderList_MariaDb_Test.java",
+      "blob": "143d369bc63025139f80badab328e1a07f9eea37",
+      "sha256": "169ecd6343c7e33667a68d1994bf66291798e5b96cc1ced030291d51de208a45"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/Audit_MariaDb_Test.java",
+      "blob": "cd2f5235ddd7873b0a19edd86ab23fae197f8be3",
+      "sha256": "e7d9192cada8bcef89e786d8278d61fc6247006db5be8083d9544ece7327357a"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/BienTheSanPham_MariaDb_Test.java",
+      "blob": "c9fe419c0a4cbb579dbb0edb4ef94d8d6bb67b15",
+      "sha256": "25a321f1d99f76c40064098012d605e8110480d297cb3eefa4475a43e67cfad8"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/CatalogDonHang_MariaDb_Test.java",
+      "blob": "41e47a991c3f1b8d060a57b8d4987b657f62d2b0",
+      "sha256": "445911b504e8131f67b20cbeb68a0f3611f7b32cdebf3c5c164ab8b3d5c69ab2"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/DanhMucSanPhamThuongHieu_MariaDb_Test.java",
+      "blob": "68b11ccc518be34a2c7917c807f59e8c4c095aaf",
+      "sha256": "e295f30287bd1ad852b2cb76dd4be1d1a0be3b989354f98f25ba306afcd061c2"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java",
+      "blob": "029e7a8c833be04c23b3b6e06a059e605271a110",
+      "sha256": "a15a6f618740d4b86ca49a493dfa293594dc6c8f2b5a8aa72b8167a95ae917f7"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/QuanTriFixture.java",
+      "blob": "b1baf271ebc6a93e716f55f53220d9cf3192111f",
+      "sha256": "13cb9ba4a385f5f2b11967f3ced21fb5fd94b788243db74c89a3c74ba6e3e409"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/XacThucMigration_MariaDb_Test.java",
+      "blob": "5396a6ffe5dec4c636ea0d406dfa0ba7ec5c2c88",
+      "sha256": "5bb8108b3ee626860788cad73b70702254e57efc1175b0eb09b4e602e82e7164"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/repository/ThuTuNhatKyTest.java",
+      "blob": "5958c830ae8a5f677e468ee01a93dd5a0fb5f45b",
+      "sha256": "df0f2de916389ecf2920d234db2c3abc4cf194d857a7e4aeabc6e642f85a0d5d"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/service/CheckoutIntegrityTest.java",
+      "blob": "352720a67839a4dd9a035e17f08a0dd0c3ce0f03",
+      "sha256": "cd96a4ad321693229ebb53a037165c67b63d43b2fa2941c4e22b093c529758e4"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/service/SnapshotAuditTest.java",
+      "blob": "3d923b7166308a3d412199f655e26e92041f4f0f",
+      "sha256": "22ec1080ae553c8d6889991cf660d59c56740d3761e74a25ee8dd091fae94117"
+    }
+  ]
+}

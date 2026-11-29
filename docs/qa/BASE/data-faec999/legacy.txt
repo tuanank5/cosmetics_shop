@@ -1,0 +1,16 @@
+﻿02:11:33.885 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `beautyshop_demo_setup_v1`, now at version v1 (execution time 00:00.044s)
+02:11:34.017 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 6 migrations to schema `beautyshop_demo_setup_v1`, now at version v7 (execution time 00:00.030s)
+02:11:34.314 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema `beautyshop_demo_setup_v2`, now at version v2 (execution time 00:00.059s)
+02:11:34.425 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 5 migrations to schema `beautyshop_demo_setup_v2`, now at version v7 (execution time 00:00.032s)
+02:11:34.653 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema `beautyshop_demo_setup_v3`, now at version v3 (execution time 00:00.046s)
+02:11:34.744 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 4 migrations to schema `beautyshop_demo_setup_v3`, now at version v7 (execution time 00:00.030s)
+02:11:35.004 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 4 migrations to schema `beautyshop_demo_setup_v4`, now at version v4 (execution time 00:00.049s)
+02:11:35.072 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema `beautyshop_demo_setup_v4`, now at version v7 (execution time 00:00.019s)
+02:11:35.318 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 5 migrations to schema `beautyshop_demo_setup_v5`, now at version v5 (execution time 00:00.049s)
+02:11:35.373 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema `beautyshop_demo_setup_v5`, now at version v7 (execution time 00:00.018s)
+02:11:35.592 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 6 migrations to schema `beautyshop_demo_setup_v6`, now at version v6 (execution time 00:00.055s)
+02:11:35.640 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `beautyshop_demo_setup_v6`, now at version v7 (execution time 00:00.013s)
+02:11:35.811 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `beautyshop_demo_setup_drift`, now at version v1 (execution time 00:00.038s)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.821 s -- in com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

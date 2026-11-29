@@ -1,0 +1,143 @@
+{
+  "branch": "qa/payment",
+  "parent": "98d2fa3da4e10ae030f99c3e9a5899de17e2cf28",
+  "tree": "f390fbe1fa14e934d92abc969ae5f675d1abb559",
+  "filesChanged": 24,
+  "cachedDiffCheck": "PASS",
+  "stagedTextBlobScan": {
+    "inspected": 24,
+    "findings": 0,
+    "patterns": [
+      "private-key",
+      "provider-token",
+      "authorization",
+      "credential-url",
+      "literal-credential",
+      "jwt",
+      "mail",
+      "gateway-payload"
+    ]
+  },
+  "files": [
+    {
+      "path": "docs/qa/PAYMENT/final-review/default-case.json",
+      "gitBlob": "04be631641b482a16915aa7f42de29ffcc6730e9",
+      "sha256": "8596cfbd00838906bfe685068e79d08d94cb49681fdb82354f268d9759e989df"
+    },
+    {
+      "path": "docs/qa/PAYMENT/final-review/fixture-case.json",
+      "gitBlob": "b3dd2a53a384e2c7c6e6311527211c3d53692653",
+      "sha256": "0faddea9e7cb5b439d1b59fb190de9a34df6b29732319286811636057a85e079"
+    },
+    {
+      "path": "docs/qa/PAYMENT/final-review/integration.txt",
+      "gitBlob": "50ee4a32545d99d4b7eb558f241f70d65a1b43b5",
+      "sha256": "abb9cdbd5bdac84569ef3d908f9160884c97828e7741073f2c5d96a9f4bbbb61"
+    },
+    {
+      "path": "docs/qa/PAYMENT/final-review/package.txt",
+      "gitBlob": "53c39175ff1310deb3fb5fcb14606777e1e482de",
+      "sha256": "7ca7baa9556b65075f15f41bb2d576b6dabb5a0cb4f58a2f0e708318343aa796"
+    },
+    {
+      "path": "docs/qa/PAYMENT/final-review/review.md",
+      "gitBlob": "0aea304cb6bc5667f4ae24874ea6219c4a2fe604",
+      "sha256": "e31da695341fff1d1e177f42b16349cdfc31ab6abaf1ea64a44c7c4dd685facf"
+    },
+    {
+      "path": "docs/qa/PAYMENT/final-review/test.txt",
+      "gitBlob": "11aeb9da2426d4365c050510709115c25a01b7ec",
+      "sha256": "d9074150d23b692a8ac528689115fc3c5fb637dd19d9fc9a9d2181414ab1477f"
+    },
+    {
+      "path": "docs/qa/PAYMENT/final-review/webkit.txt",
+      "gitBlob": "72906cf4ce015c058ec25fc797b0122338fae1f1",
+      "sha256": "cfac4fa765f92f9759695b0d19afae741da8f094fb8793ce88f7857d7be11ded"
+    },
+    {
+      "path": "docs/qa/PAYMENT/integration.txt",
+      "gitBlob": "86e28bb1636831adb73aef7a2c798cb12da2193d",
+      "sha256": "461b0d9a937b4514d29ad81cc9557ff86c56bcffc6c2e2a27c13a7d744cba9c4"
+    },
+    {
+      "path": "docs/qa/PAYMENT/order-detail.cjs",
+      "gitBlob": "32acc62d1387b67abf03ef2fffcd4bdc88817a69",
+      "sha256": "315d65384c9de99e180b297a8a57890a31094cf513158f64dc0a85dc44d0348a"
+    },
+    {
+      "path": "docs/qa/PAYMENT/package.txt",
+      "gitBlob": "53c39175ff1310deb3fb5fcb14606777e1e482de",
+      "sha256": "7ca7baa9556b65075f15f41bb2d576b6dabb5a0cb4f58a2f0e708318343aa796"
+    },
+    {
+      "path": "docs/qa/PAYMENT/run-order-detail.ps1",
+      "gitBlob": "4c19f88da2e54d484a360031ea2267944c3e835d",
+      "sha256": "3ae31db814f041a51238a5cdf132be1566f1dbfc3fdd27d1fbb16e58c85d1662"
+    },
+    {
+      "path": "docs/qa/PAYMENT/source.json",
+      "gitBlob": "37bcffc91a3b02dfedc8cffab4241eae55adfa01",
+      "sha256": "e2830974cf2a53223f8e239a7f03710d37d92dc4ec8d3e52233d184accd76bdc"
+    },
+    {
+      "path": "docs/qa/PAYMENT/test.txt",
+      "gitBlob": "da19d1e16f53c2c2cee481526f1a6983bdac9337",
+      "sha256": "0588fbe5a1da523fc906eafb7f76b4c157cd00eb196b05bd9312be11f9312adf"
+    },
+    {
+      "path": "docs/qa/PAYMENT/webkit.txt",
+      "gitBlob": "72906cf4ce015c058ec25fc797b0122338fae1f1",
+      "sha256": "cfac4fa765f92f9759695b0d19afae741da8f094fb8793ce88f7857d7be11ded"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md",
+      "gitBlob": "2500b55cc3ac8fa187c712e62a95cd50c0d51276",
+      "sha256": "d78a54961887eecfdbe4cc012db2d99b0c31af26a13004285ec31e0ffb6bca67"
+    },
+    {
+      "path": "docs/reviews/PAYMENT-ket-qua.md",
+      "gitBlob": "5b5d9900c5307fbdda1f248e02c83ffaa7d7d0d2",
+      "sha256": "8bd929828c5a4ebc88c3061d966f0eb04677dd13adc10e7a27b23f1b7688cd41"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/dto/LanThanhToan_Dto.java",
+      "gitBlob": "59e83c68ffc16edd5a7fb7e5700dde9c8ae478c3",
+      "sha256": "9eb54c3b35a3a2f039738d0fcdc7fd1074da0b80b0900287704d0d688ee0bab4"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/repository/ThanhToanMomo_Repository.java",
+      "gitBlob": "00a17145f9aaa69870e26d8ae28c9c7a5e02fe62",
+      "sha256": "70df9fd7ee5c6b29411d2f6c537a7a83a55f6ad3b155e6a4bd78aea957c946ab"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/DonHang_Service.java",
+      "gitBlob": "94faeaf8eb799575d8c6d51fbecb8aed20b52fda",
+      "sha256": "c43a1869be0fd46edc404013b942c7b1cda89084985ab418952aefd1bffad6ea"
+    },
+    {
+      "path": "src/main/resources/templates/fragments/lich-su-thanh-toan.html",
+      "gitBlob": "0b234a6d9f6d306f71a550bc986288466963236b",
+      "sha256": "cd081af58aa1033bbdc1b9fb2b2c8ce4a3194f0eba00b30aaf6e1993541a28cd"
+    },
+    {
+      "path": "src/main/resources/templates/order/customer-detail.html",
+      "gitBlob": "56ab81736698ffc042e1b14721f0baed467d8d64",
+      "sha256": "53f1eea63151eb2bc8ab705b6494790168ac8a56fceb88f1ee556ae1db44c4ca"
+    },
+    {
+      "path": "src/main/resources/templates/order/detail.html",
+      "gitBlob": "1433ae4c9c02cef0a5e2df8de3f8ab9b10cb28b9",
+      "sha256": "3077d2e54d226ba8b3cf420c88d814f77951202e51aea2bd8c12d59e054930d0"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/dto/LanThanhToanTest.java",
+      "gitBlob": "4cfbdd8df3e3ed52bc073c272a686eb027cb5f26",
+      "sha256": "867db73cc0ebebab3e3fcaa42a7140613ebf072e819862722b18812c595def98"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/Momo_MariaDb_Test.java",
+      "gitBlob": "9e77cdc986958c43c3125bc60e60ac57e4a3a319",
+      "sha256": "e0a0ef51342c4178ff5bc6a99b2cc1663dc6a00fa1dd984525fd4823ce10cd59"
+    }
+  ]
+}

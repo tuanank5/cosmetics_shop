@@ -1,6 +1,6 @@
 # AUTH · Mật khẩu và liên kết danh tính · 28/11/2026
 
-**IN_PROGRESS · AUTH-FINAL đạt review và regression local.** Nhánh local `qa/auth` trong clone riêng xuất phát từ `f390c3adb9ff2180638a425225007e871d41b6f0`. SHA này là BASE đã nghiệm thu. Bản AUTH hiện nằm ở index, chưa có SHA commit riêng. Gate còn lại là CI và owner nghiệm thu đúng commit. [Phạm vi staged](../qa/AUTH/final-review/scope.txt) · [Manifest mã đã chạy](../qa/AUTH/final-review/source.json)
+**DONE · 28/11/2026.** Owner chốt AUTH sau khi PR #7 từ `qa/auth` tại `30d2370e91f157aad7cfdee6367620e120e7ce92` được merge vào main. HEAD và origin/main cùng ở `0ed547b5d4c18eab46fb3a194fbbdd327c37d827`. Cả 38 file tích hợp tạo đúng tree đã review `c6bcdf55c9fc8c11af316eec95b9a7b58876cf33`. Maven CI thành công ở cả ba lượt. [PR #7](https://github.com/tuanank5/cosmetics_shop/pull/7) · [CI push QA](https://github.com/tuanank5/cosmetics_shop/actions/runs/46110300150) · [CI PR](https://github.com/tuanank5/cosmetics_shop/actions/runs/46110310647) · [CI sau merge](https://github.com/tuanank5/cosmetics_shop/actions/runs/46110439984)
 
 ## Security review cuối
 
@@ -24,30 +24,7 @@
 
 Từ 82 lên 87 có đúng năm phương thức mới dưới điều kiện `P01_MARIADB_TEST`. Một ca kiểm WebKit hai tab. Bốn ca ở lớp xác thực đa phương thức kiểm hai Customer tranh cùng identity, đổi mật khẩu trùng rồi nhập lại, cấp link thay thế/hết hạn, và từ chối reset qua Admin cho OAuth-only. Lượt mặc định thiếu biến này nên JUnit đánh dấu SKIP ở cấp lớp. Phương thức liên kết nay có hai tham số Google/GitHub vẫn tính một mục khi lớp bị bỏ qua, hai lượt khi fixture bật. Lượt cuối bổ sung một ca gỡ đồng thời nên thành 88 SKIP và một unit test state nên có 234 PASS. Không có ca cũ mất khỏi danh sách SKIP khi đối chiếu theo tên phương thức. Cả sáu ca bổ sung theo điều kiện đều PASS với fixture. Hai suite chồng lặp ở unit test mật khẩu. [Đối chiếu lý do SKIP](../qa/AUTH/final-review/skips.json) · [Maven](../qa/AUTH/final-review/test.txt) · [40 ca](../qa/AUTH/final-review/cases.json)
 
-JDK 21 chạy `mvn -o -B -ntp test` và `mvn -o -B -ntp -DskipTests package` trong clone QA. Runner chạy suite chọn lọc trên bản sao khớp mã nguồn với MariaDB 12.2 mới và WebKit. Package và diff check đạt. Google OIDC và GitHub dùng fixture, SMTP/OTP/Redis dùng mock trong các ca liên quan. Provider thật, cấu hình log proxy triển khai và AUTH-LIVE là **NOT RUN**. Xuất bản/CI **chờ quyền owner**. Workflow GitHub hiện chạy Maven mặc định và package, nên ma trận MariaDB/WebKit local vẫn là bằng chứng riêng. [Log tích hợp](../qa/AUTH/final-review/integration.txt) · [SHA-256 JAR](../qa/AUTH/final-review/package.txt)
-
-### Nhánh QA và lệnh cho owner
-
-Clone QA nằm ở `target/qa-auth` trong workspace. Đã chọn mã AUTH, fixture và bằng chứng rút gọn, các quyết định và phần sổ tiến độ liên quan. Bản sổ trong clone chỉ mang các thay đổi cần cho AUTH cùng xác nhận BASE làm đầu vào. Các báo cáo, backup và tài liệu khác còn ở workspace chính. [Danh sách file](../qa/AUTH/final-review/scope.txt) · [Quét index](../qa/AUTH/final-review/scan.json)
-
-Sau khi duyệt staged diff, chạy PowerShell từ root workspace. Lệnh tạo draft PR dùng GitHub CLI đã đăng nhập. Nếu push bị từ chối, cần đối chiếu nhánh remote trước khi tiếp tục.
-
-```powershell
-Set-Location -LiteralPath '.\target\qa-auth'
-if ((git branch --show-current) -ne 'qa/auth') { throw 'Sai nhanh QA' }
-if ((git rev-parse HEAD) -ne 'f390c3adb9ff2180638a425225007e871d41b6f0') { throw 'Sai revision goc' }
-git diff --cached --check
-if ($LASTEXITCODE -ne 0) { throw 'Staged diff check failed' }
-python docs/qa/AUTH/final-review/verify-index.py
-if ($LASTEXITCODE -ne 0) { throw 'Index scan failed' }
-git diff --cached --stat
-git commit -m "feat(auth): secure password reset and OAuth account management"
-if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
-git rev-parse HEAD
-git push --set-upstream origin qa/auth
-if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
-gh pr create --repo tuanank5/cosmetics_shop --base main --head qa/auth --draft --title "AUTH: Secure password reset and OAuth account management" --body-file docs/qa/AUTH/final-review/pull-request.md
-```
+JDK 21 chạy `mvn -o -B -ntp test` và `mvn -o -B -ntp -DskipTests package` trong clone QA. Runner chạy suite chọn lọc trên bản sao khớp mã nguồn với MariaDB 12.2 mới và WebKit. Package và diff check đạt. Google OIDC và GitHub dùng fixture, SMTP/OTP/Redis dùng mock trong các ca liên quan. Provider thật, cấu hình log proxy triển khai và AUTH-LIVE là **NOT RUN**. CI đúng revision đã đạt sau merge. Workflow GitHub hiện chạy Maven mặc định và package, nên ma trận MariaDB/WebKit local vẫn là bằng chứng riêng. [Log tích hợp](../qa/AUTH/final-review/integration.txt) · [SHA-256 JAR](../qa/AUTH/final-review/package.txt)
 
 ## Kết quả sau quyết định của owner
 
@@ -90,4 +67,4 @@ Maven mặc định ghi nhận 318 ca, gồm 233 PASS, 85 SKIP và 0 lỗi. Lư�
 
 Dùng Temurin 21.0.13 và Maven 3.9.11 với cache offline. Từ checkout chứa working diff đã đối chiếu, chạy `mvn -o -B -ntp test` và `mvn -o -B -ntp -DskipTests package` với `-Dmaven.repo.local` chỉ đến cache. Truyền checkout và cache vào `run-mariadb.ps1 -Checkout … -MavenRepo …`; biến `BASE_PLAYWRIGHT` trỏ tới playwright-core có WebKit. Runner tạo một data directory mới, tự dừng MariaDB sau suite và ghi các dòng tổng hợp. [Runner](../qa/AUTH/run-mariadb.ps1) · [Maven mặc định](../qa/AUTH/test.txt) · [Package](../qa/AUTH/package.txt)
 
-Để ghi một lượt chạy riêng, dùng thêm `-EvidenceDirectory` trỏ tới thư mục bằng chứng đã tạo. Mã xử lý bộ chọn nằm ở `OAuth2ThaoTac.YeuCauDangNhap` và được đăng ký tại `Security_Config`. Khi được phép xuất bản, đối chiếu manifest với revision gửi review và CI trước khi ghi DONE. [Bằng chứng D1–D3](../qa/AUTH/owner-d1-d3/)
+Để ghi một lượt chạy riêng, dùng thêm `-EvidenceDirectory` trỏ tới thư mục bằng chứng đã tạo. Mã xử lý bộ chọn nằm ở `OAuth2ThaoTac.YeuCauDangNhap` và được đăng ký tại `Security_Config`. Manifest AUTH-FINAL đã được đối chiếu với tree của merge commit. [Bằng chứng D1–D3](../qa/AUTH/owner-d1-d3/)

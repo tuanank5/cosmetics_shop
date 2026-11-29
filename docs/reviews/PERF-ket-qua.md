@@ -1,6 +1,6 @@
 # PERF · Baseline và chi phí đọc giỏ Customer
 
-**IN_PROGRESS.** Owner giao phần độc lập sau BASE, AUTH và QUALITY. HEAD và ref local origin/main khi bắt đầu cùng ở `e33e4e3e72e23852b8dcc60623da822acd32cae7`. Workspace đã có tài liệu nghiệm thu chưa commit, backup và QA của các WP trước. Baseline được build trong clone mới. Ứng viên là cùng parent cộng bốn file trong manifest. Tổng tiến độ vẫn 3/19 DONE. AUTH-LIVE tiếp tục BLOCKED_EXTERNAL. [Giao thức chốt trước khi đo](../qa/PERF/protocol.md) · [Manifest ứng viên](../qa/PERF/candidate/source.json)
+**DONE · nghiệm thu ngày 28/11/2026.** Owner giao phần độc lập sau BASE, AUTH và QUALITY. HEAD và ref local origin/main khi bắt đầu cùng ở `e33e4e3e72e23852b8dcc60623da822acd32cae7`. Workspace đã có tài liệu nghiệm thu chưa commit, backup và QA của các WP trước. Baseline được build trong clone mới. Ứng viên là cùng parent cộng bốn file trong manifest. Khi bắt đầu PERF, tiến độ là 3/19 DONE. AUTH-LIVE tiếp tục BLOCKED_EXTERNAL. [Giao thức chốt trước khi đo](../qa/PERF/protocol.md) · [Manifest ứng viên](../qa/PERF/candidate/source.json)
 
 ## Phép đo
 
@@ -60,8 +60,14 @@ JVM dùng 56,31 → 49,95 CPU-giây trong cửa sổ HTTP/trace; peak RSS JVM 54
 | WebKit giỏ/checkout, đối chiếu dòng và badge | 6/6 | 6/6 |
 | WebKit và Edge đọc Home/catalog/PDP | 12 navigation/engine | 12 navigation/engine |
 
-Hai suite integration dùng fixture riêng, gồm quyền sở hữu, COD, tồn/voucher, rollback, mock MoMo và OAuth. Không gộp các lượt này vào sample latency. Regression login/provider dùng fixture; không dùng tài khoản sản xuất. Không thay migration, transaction thanh toán, đường ghi kho, Redis hay cấu hình production. Chưa có SHA ứng viên đã commit, PR, CI hoặc nghiệm thu. [Maven](../qa/PERF/candidate/test.txt) · [Integration](../qa/PERF/candidate/integration.txt) · [Package](../qa/PERF/candidate/package.txt) · [Giao thức tái lập](../qa/PERF/protocol.md)
+Hai suite integration dùng fixture riêng, gồm quyền sở hữu, COD, tồn/voucher, rollback, mock MoMo và OAuth. Không gộp các lượt này vào sample latency. Regression login/provider dùng fixture; không dùng tài khoản sản xuất. Không thay migration, transaction thanh toán, đường ghi kho, Redis hay cấu hình production. Tại checkpoint local, PR và CI còn chờ. [Maven](../qa/PERF/candidate/test.txt) · [Integration](../qa/PERF/candidate/integration.txt) · [Package](../qa/PERF/candidate/package.txt) · [Giao thức tái lập](../qa/PERF/protocol.md)
 
 ## PERF-FINAL · 28/11/2026
 
-Bốn file nguồn khớp manifest đã đo. Đã kiểm lại số liệu thô và chạy thêm WebKit với giỏ thay đổi qua hai tab trên MariaDB riêng. PERF vẫn IN_PROGRESS. [Kết quả, hồi quy RPS và giới hạn kiểm chứng](../qa/PERF/final-review/review.md)
+Bốn file nguồn khớp manifest đã đo. Đã kiểm lại số liệu thô và chạy thêm WebKit với giỏ thay đổi qua hai tab trên MariaDB riêng. Tại PERF-FINAL, trạng thái là IN_PROGRESS. [Kết quả, hồi quy RPS và giới hạn kiểm chứng](../qa/PERF/final-review/review.md)
+
+## PERF-CLOSEOUT · 28/11/2026
+
+[PR #9](https://github.com/tuanank5/cosmetics_shop/pull/9) đã merge ứng viên `1a161064f60b956d6f42a6b991daf3d513a99dcf` vào main tại `98d2fa3da4e10ae030f99c3e9a5899de17e2cf28`. HEAD và ref local origin/main khớp. Cả 49 blob trong manifest và tree `bec468760f6bb296a49447241f6cf52ce8ccab75` trùng bản đã review. Maven 237 PASS/88 SKIP, MariaDB 94/94, package PASS, WebKit giỏ/checkout 6/6 và sáu kịch bản thay đổi huy hiệu đạt trên checkout QA. Owner xác nhận [CI sau merge](https://github.com/tuanank5/cosmetics_shop/actions/runs/46117800147) PASS trên revision merge; phiên closeout bị chặn truy cập GitHub để kiểm tra run độc lập. [Regression cuối](../qa/PERF/final-review/review.md)
+
+Stash `PERF local files before sync` (`d1dd2aec84d61321a46fbec5b1b4ea66f2b20088`) được đối chiếu theo tên. Trong 49 file, 48 blob trùng main; chỉ sổ tiến độ cần hợp nhất thông tin nghiệm thu và phụ thuộc. Sau PERF, tiến độ là 4/19 DONE.

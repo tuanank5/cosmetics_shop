@@ -1,0 +1,298 @@
+{
+  "parent": "5bdada6bb370b281319ff671fd8a9b62b5673560",
+  "tree": "f2f20430fb115c3f97401659ca8c6502de392028",
+  "branch": "qa/voucher",
+  "fileCount": 55,
+  "sourceSha256": "a19f783050d4ea073b2f1aedfab234e65de1bb330c5dcbdd85dd57ed9cc24c51",
+  "cachedDiffCheck": "PASS",
+  "sourceVerified": 25,
+  "secretScan": {
+    "blobs": 55,
+    "detectors": [
+      "private-key",
+      "provider-token",
+      "jwt",
+      "authenticated-url",
+      "authorization",
+      "literal-credential"
+    ],
+    "matches": []
+  },
+  "files": [
+    {
+      "path": "docs/DECISIONS.md",
+      "blob": "04c943d6047d08929216b8603208d979f3e07f59",
+      "sha256": "18236734f57d6b88a8d3cdb5f61924f0fe3010c3dd060baf7a614b929deed852"
+    },
+    {
+      "path": "docs/design/02-erd.md",
+      "blob": "9b60ab0359a9cc5c38db437b4f1f96305e384dff",
+      "sha256": "84c3bd32b6000360f5dc1341225a5a4587265359b4964e3ee40a800a91cda194"
+    },
+    {
+      "path": "docs/design/03-order-payment-inventory.md",
+      "blob": "3329df98d6bd290b0b5cc288b34586cabd12258e",
+      "sha256": "cb52284e3054e9aa928143a9016f33a01e8cb026bee39e8504fe6ccf17b452ac"
+    },
+    {
+      "path": "docs/qa/VOUCHER/browser.cjs",
+      "blob": "c230fbc275693ab63efd62c417709bd31f2bb967",
+      "sha256": "8490261a23a12ea645d665c3d05807646dc7e2fe7d34c2d6a8fcd19b61a37951"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/bootstrap-before.txt",
+      "blob": "5f4064865537763b15b117f3b38ec9e123d32cb4",
+      "sha256": "a450992f94301fa60e718dcb25dfcaa452eb4b3a554f9cf21399d55d6bc95777"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/bootstrap.txt",
+      "blob": "264e94587481d10e45d5e191b89d579a02d2e2f3",
+      "sha256": "06206cfeebe52a7f25c07bca2c912298a8be1e1a6f2bc65a66824b0a219f047c"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/integration-before.txt",
+      "blob": "d7bee6a741dc12772cd1955550eefec5f3553ce7",
+      "sha256": "3b634f8359dbc7e9903b286c256bbeefaca4f4bf077aaa3fbca6b66f66fd3413"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/integration.txt",
+      "blob": "8c84a50fdfce3957b3d2ae84354348007c5ee726",
+      "sha256": "cb2c301365cef53068e3c41b18e686fa8b72fe051f5be9f7f3308d02e8393659"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/maven.txt",
+      "blob": "146d22ac7a0c99239fe51a14f9bf79129917877e",
+      "sha256": "daf70e1abc6b930250448764e216ff7bdad83f9f7692172250518f3163d0221c"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/package.txt",
+      "blob": "0beaf8841e782cca1fc9b2c91aa6c9e03a76553d",
+      "sha256": "168a0c011f51e40b76fc0c053f7ac4e5e5e5c404974d1ff174ada8cb0d351a8e"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/review.md",
+      "blob": "a2d4253b8262184cb5f8363398a6d58aec7c20e3",
+      "sha256": "6ba553629f96f776b1554f8dfeaa07f4223cd3695c57e6340d2b0ad7398279ce"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/run-bootstrap.ps1",
+      "blob": "537545e561d636f42bdd058c3555f084f6a72fae",
+      "sha256": "92f964a356e5918af50e565dcc0113600dbda2a21ee68e4b539e8f44abdc18e6"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/skip-final.json",
+      "blob": "a18d475e5e47aa2e74fa9687aad1ef1c96368967",
+      "sha256": "fac697f4086c103d60505f99f6373b90d366299e92f4c5d2b829e2c799276b1a"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/skip-initial.json",
+      "blob": "333eb5afd767baea0aac8a982d865a9420f64c18",
+      "sha256": "b1cd9fc436363087e8ee80acccf6785e678e3056f0d4abaef7460628914d59b2"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/source.json",
+      "blob": "320c65b77d1cb9a13e416b41215ff14f0ce6b796",
+      "sha256": "328f419bde7753c4762f5728c96bb4025a303770021268acbbb76a620457ed62"
+    },
+    {
+      "path": "docs/qa/VOUCHER/final-review/webkit.txt",
+      "blob": "c2032b273275ca628ae8bb3de0dcc940c03873a0",
+      "sha256": "cb209690207b24bccf5f0d5fb96e26caa3b2ea47c7afe0a83278440dafcdcf05"
+    },
+    {
+      "path": "docs/qa/VOUCHER/integration.txt",
+      "blob": "37da94381fba9ee8e2f61432516f8efbef66dff0",
+      "sha256": "33b2b7deb60ffdffeb307006184e42bfc4e48e264b15e97ba3d2d2465707d312"
+    },
+    {
+      "path": "docs/qa/VOUCHER/maven.txt",
+      "blob": "ec6db74d756145685aec151ee11f4a1af89990bb",
+      "sha256": "a3617f68b511bd6ccc6abe238ceb735c49ea098ca3cb2ee1546549ce73486048"
+    },
+    {
+      "path": "docs/qa/VOUCHER/package.txt",
+      "blob": "4d59586f7f886e7d8c14dbb04d5d32c606fe1c73",
+      "sha256": "d7902d340a9d9782751db174b98b5d0c6953f1904a6fdb456dc70c1e0cb606a6"
+    },
+    {
+      "path": "docs/qa/VOUCHER/run-browser.ps1",
+      "blob": "36dc70d122a8b6d6dc031d39fb759d67a7f2658b",
+      "sha256": "e7c97b433dbe7fdb0b253cec9e369bef1bb2cb4b7452a74d8c7f6e7cd68304fb"
+    },
+    {
+      "path": "docs/qa/VOUCHER/run-mariadb.ps1",
+      "blob": "280c7bfbb3b07896ffafcb4ea8762c4416acd42b",
+      "sha256": "7f138297d7b5e6e89ecd613cfec85d41cb80c672a1aa24eb674c311613944bce"
+    },
+    {
+      "path": "docs/qa/VOUCHER/skip.json",
+      "blob": "a6d96815760d0ae029268f3712f66e11160252d9",
+      "sha256": "7e78e6193e6f3dfcb72c10d744fb6c846bb7116ab5c4f61a2740368b276f2da4"
+    },
+    {
+      "path": "docs/qa/VOUCHER/source.json",
+      "blob": "ed2009c39ddd85928cf709016c30861be006e7c1",
+      "sha256": "e9c5cb564670d98cdf35d637dd3217437a71154a03a0d361e7f4d014c220afbd"
+    },
+    {
+      "path": "docs/qa/VOUCHER/verification.json",
+      "blob": "f913ea343269aa0a9ee905ddfb9c7c706a3346be",
+      "sha256": "4208ba5f0d69d3d3e611df4fddffe7616978a26fc61b6b3dc113aeaf42e744c8"
+    },
+    {
+      "path": "docs/qa/VOUCHER/webkit.txt",
+      "blob": "c2032b273275ca628ae8bb3de0dcc940c03873a0",
+      "sha256": "cb209690207b24bccf5f0d5fb96e26caa3b2ea47c7afe0a83278440dafcdcf05"
+    },
+    {
+      "path": "docs/requirements/01-srs.md",
+      "blob": "10c79829c857fb1a6ea339492d9f60adb4722947",
+      "sha256": "d0a2e6dae17bfd23036f9296f5fbab6ec408b26c2727773591e1f1989685ea1c"
+    },
+    {
+      "path": "docs/requirements/02-business-rules.md",
+      "blob": "7ae475e795fc82d760ed629870e44d53d978362b",
+      "sha256": "a6495800774857d12b95a468149d92e175b1760843a2a6ac433a9ee996dd7f02"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md",
+      "blob": "7429620ea8af2fc1479ab70582ba59af210496b9",
+      "sha256": "49cb41eca4c871230ac5b1ec072bb03f62509cfa2108fefad119b395ef1e22c1"
+    },
+    {
+      "path": "docs/reviews/VOUCHER-ket-qua.md",
+      "blob": "c9fcfcdc57da38aa0ccfcf0326d6eb9f2b70c857",
+      "sha256": "e897b8c99d0637a61485858bcbf57a17615f33dfed8b2a1a5b84a854c5068c2d"
+    },
+    {
+      "path": "docs/reviews/VOUCHER-quyet-dinh-1-3.md",
+      "blob": "08de3c4e9610bd30190f849d50c4de18c9568e22",
+      "sha256": "c55d76d6feb711f4cd84fac1e7ed0f54999d8058baf599579dade94c0a627686"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/controller/Checkout_Controller.java",
+      "blob": "97d2d38b2257e22674a83d51a32a3eb392a8b6db",
+      "sha256": "6e380a2860584e7cbb628c1207bd42ebf67530c3276c193a139fde68346c93a5"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
+      "blob": "b9ffdbd481d0f36d239eef354b5257ba4df80507",
+      "sha256": "f623c1303084f518192007a1a1be86fe97191b53015cdceab5d643a206122584"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/dto/Checkout_Form.java",
+      "blob": "b97bddbaeabcd95ae5d16c34455f75308a7078f9",
+      "sha256": "25067b2924b1dc54aca94f292f2b4a658f43a617ab66cd7c580ec80afa756a81"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java",
+      "blob": "9ab7c7064d4d2868982383acc90aee12eed690e1",
+      "sha256": "9803505426bc2003e66831d26a9e7d5a955e636f9ee58d2234563f6755dc8a3b"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
+      "blob": "96ec674fbf55754de548387bbcee0576e5a3b73d",
+      "sha256": "74506ded099e7052cb6d14d895d284072dde9ccb43f433d9621f04b28aa99a0d"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/repository/GioHang_Repository.java",
+      "blob": "8c460095ae7f99067c4659c8763568e3533c68dc",
+      "sha256": "8f17a6c97cfc5c3fbe344f02714ea723eb11a861bca0de46ea0343dae65b55f8"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java",
+      "blob": "906af54d468aea340099e317b032ca519dd37223",
+      "sha256": "08ab36fc5dbf81f38fdb1fa42ce6dcb952e49cad349dc7543f51d0fe7c7439ff"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/DonHang_Service.java",
+      "blob": "4505834627a4f55dc1376bd640a61ad3bfa53b4a",
+      "sha256": "b903e62ff9e60f100f85bb41d47541d9f027877294fc85cb1e8cd8d3e1ecc153"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java",
+      "blob": "01d886dfcec37fe9eb01c789b70e105e3f1dbe39",
+      "sha256": "dd72e369e0de7a2c431465d0c032097e8d3c4a51f2c145a4baeb2469217bc348"
+    },
+    {
+      "path": "src/main/java/com/beautyshop/service/ThanhToanMomo_Service.java",
+      "blob": "14c5fee7b7ea7d494f6a2d51042e96bea48ee7df",
+      "sha256": "8388196fc67eaf802e171d818859ca0399b2404fdbc35135220e68567286838b"
+    },
+    {
+      "path": "src/main/resources/db/migration/V9__phieu_giam_gia_hai_slot.sql",
+      "blob": "dcdb41b7dc1c8ee7f773e142b29ee0d0a894c91a",
+      "sha256": "a3ab217c243a4504ccccbf50e2d7ced09207d90aac40fbb252675f8e0f3882e5"
+    },
+    {
+      "path": "src/main/resources/static/js/checkout.js",
+      "blob": "99c261ff7386e1bf0e1ea1c5a566b9653772371d",
+      "sha256": "8dd997fffcc83379bc8a30ba5bab8b1355da206c5aff20dc73821c1d692b9cbe"
+    },
+    {
+      "path": "src/main/resources/templates/admin/voucher/form.html",
+      "blob": "86fcef84ce20d6b4d6ce4853d19f9cfddd286536",
+      "sha256": "2bd2ff1c9a17246998d6c066e08c866fba31029899a192c396e504327d632bf0"
+    },
+    {
+      "path": "src/main/resources/templates/admin/voucher/list.html",
+      "blob": "42ac1a75d3a9604d42ae363a8fba516ee831100e",
+      "sha256": "95ffa648e4478854b73aca82463cde6c0e767cf2865b9d4186345769c2c23a11"
+    },
+    {
+      "path": "src/main/resources/templates/cart/index.html",
+      "blob": "d8642c6e545b40109dbd7e825ea522d5df8ad863",
+      "sha256": "772da3792e7e1827bee86afefdcada80bc8521122a9c88f7b403df01b8325e91"
+    },
+    {
+      "path": "src/main/resources/templates/order/checkout.html",
+      "blob": "689b78d422ba34e6556ac7df17604d12ecbd6e7b",
+      "sha256": "8f2cb74d8a534a8afad6effd21eb71827b6a57849c8b43a2c4ea6aa3eda2dcc4"
+    },
+    {
+      "path": "src/main/resources/templates/order/detail.html",
+      "blob": "2dc6fce5f8d140d2e7cfa0122a847e61a07b7f2d",
+      "sha256": "98165a769880477b3be2b08f2d539dcc0cf3da9de6927b8e28581753ce6b555d"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/bootstrap/LocalDatabaseMigration_MariaDb_Test.java",
+      "blob": "229dd62f4a4238430cd7b29f3ad0650ac53f2b77",
+      "sha256": "fdece40667ccf68f05e158ad485a3f3051e5cd3b09d69a89da8e5f7b86da53f2"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/controller/CheckoutPagesTest.java",
+      "blob": "8ba176872efec5ca6a0d423ed7e235d0ba2352ac",
+      "sha256": "e093530ea0d35d05028b6f8d4d4ac2ef79411030caf78db80b80453a8a003340"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/controller/GioHangPagesTest.java",
+      "blob": "d2f4cf7d37ec656f38744d5374acfdb0806aa898",
+      "sha256": "c269b2918cda3e6b866bcbbf2cc2f161719610fb9b2540657cc68674d6b86683"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/DonHangCOD_MariaDb_Test.java",
+      "blob": "e5039d2bdb1b9bd5d1c30948244ebbc08bb72df1",
+      "sha256": "852a40965ef47881ade0f113fb8858d6b6eb06a940581d268b1edc79b3a2209f"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/Momo_MariaDb_Test.java",
+      "blob": "bee12f80e2a700adec36c0882b845c18695ef797",
+      "sha256": "9e2c9700b233cefc7bc1857bfd0025dac25b804c97404165dc988cb683f5fde3"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java",
+      "blob": "8067cd9a975af88da9cab52abdbfcde4ce33587e",
+      "sha256": "34ef4b57288c04056b49008e30fe6de73d122e34e204203e932a0d87dff0f1ff"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/integration/XacThucMigration_MariaDb_Test.java",
+      "blob": "14cb10af0d5027b5fa18fa96f21dcf85c524c6ae",
+      "sha256": "e164d61b39b8f5bc54d0fe5f405b1384a98c84dfc8caf48e43e43f575aa39a55"
+    },
+    {
+      "path": "src/test/java/com/beautyshop/service/CheckoutIntegrityTest.java",
+      "blob": "8e687ed6fc81a3224585df3c6bc0198d4f191bb8",
+      "sha256": "f3c2a9561ddd724e3af8eeed5a8518d34e77345713e4de394c27d9e23475e676"
+    }
+  ]
+}

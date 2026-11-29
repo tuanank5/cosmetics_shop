@@ -1,6 +1,6 @@
 # AUDIT · Nhật ký quản trị
 
-IN_PROGRESS trên main `4fa226210c95a4539ccb4279a2a78df54af7577f`, tiến độ 4/19 DONE. Owner duyệt AUDIT-D6 và AUDIT-D7. Ma trận dưới được lập trước khi sửa mã.
+**DONE theo AUDIT-A, owner nghiệm thu ngày 28/11/2026 tại `5bdada6bb370b281319ff671fd8a9b62b5673560`. Tiến độ 5/19 DONE. AUDIT PURGE — BLOCKED_EXTERNAL.** Ma trận dưới được lập trước khi sửa mã trên nền `4fa2262`.
 
 | Nguồn | Sự kiện và allowlist | Giới hạn |
 |---|---|---|
@@ -55,3 +55,26 @@ SHA-256 của tập source/test và runner AUDIT là `938173d57171d2dc0a24a0e905
 Công tắc phía server `app.audit.clearance-source-enabled` mặc định tắt. Khi tắt, kể cả Admin được phân công cũng nhận 409 trước khi preview hoặc purge. Chỉ mở sau khi có nguồn tin cậy cung cấp quan hệ chỉ đọc `audit_purge_clearance(batch_id, audit_id, expires_utc)` trong MariaDB. Nguồn này xác nhận hồ sơ **được phép dọn** sau khi kiểm mọi nghĩa vụ. Danh sách theo UUID phải cố định hoặc chỉ thu hẹp, hết hiệu lực theo UTC, được thu hồi khi có tranh chấp mới. Ứng dụng không có API hoặc luồng ghi cấp các xác nhận đó. Khi source bật, cùng correlation dùng cho preview và execute của một batch. Truy vấn xóa tự kiểm lại danh sách, hạn xác nhận, tuổi và các hold hiện hành. Thiếu quan hệ hoặc lỗi nguồn làm transaction thất bại. Chỉ fixture cung cấp nguồn giả lập; V8 không tạo nguồn hoặc tự phê duyệt dòng nào.
 
 Kiểm lại trên ứng viên cuối: Maven 240 PASS/95 SKIP, MariaDB 104/104 PASS, WebKit 3/3 nhóm, package PASS. Phạm vi chưa chạy được liệt kê theo testcase. [Kết quả và giới hạn](../qa/AUDIT/final-review/review.md)
+
+## Closeout PR 11
+
+Tại thời điểm đối chiếu 28/11/2026, owner chưa chọn A/B. **AUDIT IN_PROGRESS · 4/19 DONE.** HEAD và origin/main local cùng trỏ đến merge `5bdada6bb370b281319ff671fd8a9b62b5673560`. Commit merge ghi PR #11 từ qa/audit. Parent main là `4fa226210c95a4539ccb4279a2a78df54af7577f`, parent ứng viên là `b70880de7aa411ec045357877ba5cc66027c378e`. Owner xác nhận CI main sau merge PASS cho revision này. Phiên closeout bị chặn truy cập GitHub API nên chưa xác minh độc lập trường headSha/conclusion của run. [PR #11](https://github.com/tuanank5/cosmetics_shop/pull/11) · [CI main](https://github.com/tuanank5/cosmetics_shop/actions/runs/46125835016)
+
+Tree của ứng viên và merge cùng bằng `d78755f2dec54ed0d30093e7c17742cafe446c3e`. Tập đường dẫn thay đổi và cả 54 Git blob ID, SHA-256 đều khớp biên nhận stage. 30/30 tệp nguồn, test và harness khớp manifest cuối khi biểu diễn blob LF bằng CRLF của checkout đã đo. V1–V7 cùng blob với parent, chỉ bổ sung V8. Đã đối chiếu bằng chứng đúng tree, dùng lại kết quả regression. [Biên nhận local](../qa/AUDIT/final-review/staged.json) · [Manifest nguồn](../qa/AUDIT/final-review/source.json)
+
+| Gate | Bằng chứng trên candidate đã merge |
+|---|---|
+| D7 | ROLE_ADMIN đọc list/detail. Snapshot theo allowlist. SUCCESS cùng transaction, FAILED sau rollback bằng transaction riêng. Unique correlation/action, no-op không sinh SUCCESS. WebKit kiểm quyền, tìm/lọc/phân trang, Back, hai tab và no-JS. |
+| V8 và regression | Flyway V1→V8 và V7→V8 PASS, đọc được audit auth cũ. JDK 21 Maven 240 PASS/95 SKIP, MariaDB 104/104 PASS, WebKit 3/3 nhóm PASS, package PASS. Trong 95 phương thức bị skip mặc định, 67 chạy đạt trên fixture, 28 NOT RUN. |
+| D6 | 180 ngày, tối đa 500 dòng/batch, dry-run và số xóa thực, kiểm phiên Admin được phân công, hold và clearance từng ID. Cổng mặc định chặn cả preview lẫn execute. Fixture quyền mặc định 2/2 PASS. |
+| Vận hành | **AUDIT PURGE — BLOCKED_EXTERNAL**. Giữ `app.audit.clearance-source-enabled=false` trên môi trường thật. Owner cần nghiệm thu độ phủ đối soát/tranh chấp/nghĩa vụ lưu giữ, hạn UTC, thu hồi, tập ID không mở rộng khi retry và ACL nguồn độc lập trước khi bật. |
+
+[Review và bằng chứng từng gate](../qa/AUDIT/final-review/review.md) · [Danh sách SKIP](../qa/AUDIT/final-review/skip.json)
+
+Stash tìm theo tên `AUDIT local files before sync`, object `d88fc6c94ca693f6b2971793c3f3a6fc9543561a`. Trong 54 đường dẫn incoming, 52 blob trùng, hai tài liệu khác. Đã đối chiếu từng hunk và bổ sung mốc BASE/AUTH/QUALITY/PERF/PAYMENT còn thiếu trong sổ và roadmap. Stash còn nguyên.
+
+**Owner cần chọn A hoặc B.** Đề xuất A để nghiệm thu nhật ký D7 và guard D6 của revision này, tiếp tục theo dõi purge thật ở BLOCKED_EXTERNAL. B giữ AUDIT IN_PROGRESS đến khi nguồn clearance được triển khai và nghiệm thu. Owner đã chọn A tại mốc nghiệm thu bên dưới. [Ba quyết định chuẩn bị VOUCHER](VOUCHER-quyet-dinh-1-3.md)
+
+## Nghiệm thu owner
+
+28/11/2026 · Owner chọn AUDIT-A. AUDIT DONE trên merge `5bdada6bb370b281319ff671fd8a9b62b5673560` (PR #11, CI main PASS theo owner). D7 và guard D6 đạt. AUDIT PURGE — BLOCKED_EXTERNAL. Giữ công tắc tắt cho đến khi nghiệm thu độ phủ, quyền cấp, thu hồi, thời hạn và retry của nguồn clearance.

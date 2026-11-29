@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-28T11:06:18+07:00",
+  "repository": "tuanank5/cosmetics_shop",
+  "candidate": "faec99999cd4646ebc64f6f9fbe126aa4cc8bb39",
+  "remote_main": "3ea897b4fe9905d4007d0ead38278f38e8bf806b",
+  "branch": "qa/base-retest",
+  "github_branch_http_status": 404,
+  "pull_requests_for_head_all_states": 0,
+  "workflow_runs_for_candidate": 0,
+  "git_push": "Failed to connect to github.com port 443",
+  "github_create_tree": "MCP tool call requires approval, but approval policy is never",
+  "git_diff_check": "PASS",
+  "result": "BLOCKED_EXTERNAL"
+}

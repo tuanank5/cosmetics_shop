@@ -1,0 +1,32 @@
+{
+  "checkout": "target/qa-account-closeout",
+  "branch": "docs/account-closeout",
+  "parent": "610c816b5bd7f7bf924f80a62cec4eba0f7c59bb",
+  "stagedTree": "ba7c9104928edc43d3d18172d785a844fe3a2b41",
+  "count": 3,
+  "files": [
+    {
+      "path": "docs/qa/ACCOUNT/closeout/verification.json",
+      "blob": "08abcfe18eef88bbc6da4bda36adb51a7c330abf",
+      "sha256": "2e948c782da94159254b6a3341a1a8428968e8286fdbee37582b1fa8b7e6ed7a"
+    },
+    {
+      "path": "docs/reviews/ACCOUNT-ket-qua.md",
+      "blob": "a69e7fc2a2f577d48ccbbd86458b1695b4bef853",
+      "sha256": "ad9c7d3dc14e032f13378c79a99baf8fa742fa92e18b56396243e3b0193f9554"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md",
+      "blob": "958d9ff435b93e379794f326dc33a4a7b217797e",
+      "sha256": "2eadb5aac66e91974114886194821bc6059d5eec1d11ce192471c1741a0de5f4"
+    }
+  ],
+  "cachedDiffCheck": "PASS",
+  "scan": {
+    "blobs": 3,
+    "unexpectedMatches": 0,
+    "templateMatches": 1,
+    "reviewedTemplate": "synthetic Message-ID in pre-existing report text"
+  },
+  "localOnly": "This receipt describes the index of the QA clone and is excluded from that index."
+}

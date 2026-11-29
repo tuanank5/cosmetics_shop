@@ -1,0 +1,37 @@
+# ID|Màn hình|Route GET hoặc cơ chế|Tác nhân|Template|UC|Thành phần, ràng buộc và chuyển tiếp|Ảnh mới|Ảnh checkpoint
+01|Trang chủ|/|Công khai|home/index|01,02|Hero, nhóm sản phẩm, thẻ/đề xuất và điều hướng đến catalog hoặc chi tiết; khu vực có thể thiếu dữ liệu.|home|
+02|Danh sách sản phẩm|/products|Công khai|product/list|01|Từ khóa, lọc nhóm/hãng/giá, sắp xếp, thẻ và phân trang; bộ lọc không khớp có trạng thái rỗng.|catalog|UI-01P/catalog-390-nojs.webp
+03|Chi tiết SKU|/products/{slug}|Công khai|product/detail|02,15,22,23|Ảnh, chọn biến thể, giá/tồn, nút giỏ, yêu thích, đánh giá; hết hàng hạn chế thêm; review lỗi có trạng thái riêng.|detail|DATA-01/product-1366-nojs.png
+04|Đăng nhập|/login|Công khai|auth/login|04,06|Email, mật khẩu, nút gửi và liên kết reset; lỗi xác thực trả lại form; OAuth hiển thị theo cấu hình.|login|UI-01C/login-390-password-focus.webp
+05|Đăng ký và xác minh|/register|Công khai|auth/register|03|Họ tên/email/mật khẩu và bước OTP khi có challenge; gửi lại/hủy, báo mã sai hoặc vấn đề Redis/SMTP.|register|
+06|Quên mật khẩu|/forgot-password|Công khai|auth/forgot-password|07|Email có kiểu phù hợp và nút gửi; phản hồi chung khi yêu cầu tiếp nhận.|forgot|
+07|Đặt lại mật khẩu|/reset-password|Công khai có token hợp lệ|auth/reset-password|08|Mật khẩu và xác nhận; token hết hạn/sai chuyển trạng thái lỗi, thành công về login.||
+08|Bảo mật tài khoản|/account/security|Customer|auth/security|09,10,11|Danh sách phương thức, xác thực lại, thay mật khẩu hoặc liên kết/gỡ; thao tác lỗi giữ thông báo.||
+09|Hồ sơ|/account|Customer|auth/account|12|Form tên và SĐT, điều hướng sổ địa chỉ/bảo mật; validation hiển thị tại form.||
+10|Sổ địa chỉ|/account/addresses|Customer|auth/addresses|13,14|Danh sách, cờ mặc định, thêm/sửa/xóa; quay checkout theo nguồn hợp lệ.||
+11|Form địa chỉ|/account/addresses/new hoặc /{id}/edit|Customer|auth/address-form|13|Tên người nhận, điện thoại, địa chỉ, tùy chọn mặc định, lưu/hủy; báo lỗi nhập hoặc quyền.||
+12|Giỏ hàng|/cart|Công khai đọc; Guest/Customer ghi|cart/index|15|Dòng SKU, số lượng, giá, tổng và nút checkout; báo lỗi tồn, giỏ rỗng hướng về catalog.|cart|
+13|Checkout|/checkout|Customer|order/checkout|16,17,18|Địa chỉ, voucher, báo giá, lựa chọn trả tiền và nút đặt; thiếu địa chỉ dẫn tới thêm, báo giá lỗi hoặc giỏ rỗng có thông báo.||
+14|Lịch sử và bảng đơn|/orders hoặc /admin/orders|Customer hoặc Admin theo route|order/list|20,31|Danh sách, trạng thái và liên kết chi tiết; bố cục quản trị bổ sung tổng hợp, danh sách rỗng có thông báo.||
+15|Chi tiết đơn|/orders/{id} hoặc /admin/orders/{id}|Customer sở hữu hoặc Admin theo route|order/detail|19,20,21,23,25,31|Snapshot, dòng hàng, thanh toán và nút theo trạng thái/quyền; ID ngoài phạm vi trả 404.||
+16|Thanh toán mô phỏng|/payment/momo/mock/{id}|Customer sở hữu, mock bật|order/momo-mock|18,19|Biểu mẫu kết quả mô phỏng theo attempt; không dùng để thu tiền thật.||
+17|Trở về từ MoMo|/payment/momo/return|Công khai|order/momo-return|19|Thông báo quay về công khai và liên kết điều hướng; dữ liệu redirect chỉ để hiển thị.||
+18|Wishlist|/account/wishlist|Customer|auth/wishlist|22|Thẻ sản phẩm đã lưu, bỏ mục, trạng thái rỗng và liên kết catalog.||
+19|Form đánh giá|/orders/items/{id}/review|Customer đủ điều kiện|order/review|23,24|Sao, bình luận và trạng thái bản hiện tại; trùng, xung đột phiên bản hoặc kho lỗi có phản hồi.||
+20|Form đổi trả|/orders/{id}/returns/new|Customer sở hữu|return/form|25|Chọn dòng hàng, số lượng và lý do; giới hạn lượng, hạn và quyền; lỗi giữ form.||
+21|Danh sách đổi trả|/account/returns hoặc /admin/returns|Customer hoặc Admin theo route|return/list|26,37|Danh sách yêu cầu, trạng thái, link chi tiết; phạm vi theo vai trò.||
+22|Chi tiết đổi trả|/account/returns/{id} hoặc /admin/returns/{id}|Customer sở hữu hoặc Admin|return/detail|26,37|Lý do, mục trả, số lượng, trạng thái; phía Admin có thao tác chuyển khi hợp lệ.||
+23|Bảng catalog|/admin/catalog/{section}|Admin|admin/catalog/list|27,28|Tab nhóm, bản ghi, trạng thái và tạo/sửa/xóa; lỗi tham chiếu dùng flash.||
+24|Form catalog|/admin/catalog/{section}/new hoặc /{id}/edit|Admin|admin/catalog/form|27|Tên, slug và dữ liệu tùy loại; lỗi trùng slug hoặc FK giữ dữ liệu trên form.||
+25|Bảng SKU|/admin/catalog/products/{productId}/variants|Admin|admin/variant/list|29,30|SKU, giá, tồn thực/giữ và trạng thái; mở form hoặc ngừng hoạt động.||
+26|Form SKU|/admin/catalog/products/{productId}/variants/new hoặc /{variantId}/edit|Admin|admin/variant/form|29|SKU, giá, tồn, ảnh và trạng thái; sai ảnh, trùng, tồn dưới lượng giữ trả lỗi.||
+27|Tài khoản quản trị|/admin/users|Admin|admin/user/list|32,33|Tìm, lọc/trang, vai trò, kích hoạt và khóa/mở; thao tác có phản hồi.||
+28|Chi tiết tài khoản quản trị|/admin/users/{id}|Admin|admin/user/detail|33|Thông tin tài khoản, phương thức và lý do hỗ trợ reset; chỉ Admin có quyền.||
+29|Danh sách voucher|/admin/vouchers|Admin|admin/voucher/list|34,35|Mã, loại, mức, hạn, trạng thái và thủ tục xóa; voucher đã có lịch sử được giữ.||
+30|Form voucher|/admin/vouchers/new hoặc /{id}/edit|Admin|admin/voucher/form|34|Mã, loại, giá trị, ngưỡng, trần, lượt, cửa sổ UTC; lỗi không lưu.||
+31|Duyệt đánh giá|/admin/reviews|Admin|admin/user/reviews|36|Bộ lọc, trang, sản phẩm, sao, trạng thái, thao tác duyệt/ẩn; phân biệt rỗng và không tải được.||
+32|Dashboard|/admin/dashboard|Admin|admin/dashboard|38|Bộ lọc kỳ/ngưỡng, KPI, biểu đồ, bảng và đơn gần đây; phần review báo không khả dụng khi Mongo lỗi.||UI-01C/dashboard-390-table-nojs.webp
+33|Tra cứu FAQ và chat|/chat|Công khai|TuVanDa|39|Form câu hỏi, nguồn và kết quả; hiển thị chế độ hoặc phản hồi khi không đủ dữ liệu.|chat|
+34|Biểu mẫu tư vấn da|/tu-van-da|Công khai|chat/TuVanDa|41|Trường hồ sơ da, mục tiêu, nút tư vấn; dữ liệu thiếu/lỗi tích hợp có phản hồi.|skin|
+35|Quản trị nguồn tư vấn|/admin/ai|Admin|admin/chat/index|40|Trạng thái tích hợp/chỉ mục và thao tác nạp lại có bảo vệ quyền; hiển thị kết quả.||
+36|Trang lỗi|Qua HTTP error dispatch|Theo request|error/{400,403,404,409,413,429,500}; error.html|04,15,19,20,23,29|Thông điệp an toàn, hướng dẫn quay lại hoặc tiếp tục; không đưa stack trace vào giao diện.||SEC-01/404-mobile-nojs.png

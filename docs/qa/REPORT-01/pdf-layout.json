@@ -1,0 +1,18 @@
+{
+  "pages": 169,
+  "rendered": 169,
+  "sample_pages": [
+    1,
+    2,
+    4,
+    8,
+    24,
+    135,
+    111,
+    126,
+    169
+  ],
+  "blank_pages": [],
+  "ink_near_edge": [],
+  "heading_text_check": "PASS"
+}

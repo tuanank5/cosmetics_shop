@@ -1,0 +1,2343 @@
+{
+  "server": [
+    {
+      "version": "12.2.2-MariaDB",
+      "db": "beautyshop_demo"
+    }
+  ],
+  "migrations": [
+    {
+      "version": "1",
+      "description": "khoi tao co so du lieu",
+      "success": "1"
+    },
+    {
+      "version": "2",
+      "description": "ghi nhan tru kho cod",
+      "success": "1"
+    },
+    {
+      "version": "3",
+      "description": "ghi nhan gop gio hang",
+      "success": "1"
+    },
+    {
+      "version": "4",
+      "description": "them phien ban xac thuc",
+      "success": "1"
+    },
+    {
+      "version": "5",
+      "description": "nap faq beautyshop",
+      "success": "1"
+    },
+    {
+      "version": "6",
+      "description": "them danh tinh oauth",
+      "success": "1"
+    },
+    {
+      "version": "7",
+      "description": "xac thuc da phuong thuc",
+      "success": "1"
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "bai_viet_faq",
+      "column_name": "ma_faq",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "bai_viet_faq",
+      "column_name": "cau_hoi",
+      "column_type": "varchar(600)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bai_viet_faq",
+      "column_name": "cau_tra_loi",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bai_viet_faq",
+      "column_name": "url_nguon",
+      "column_type": "varchar(1000)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bai_viet_faq",
+      "column_name": "ngay_cap_nhat",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "bai_viet_faq",
+      "column_name": "dang_hoat_dong",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "ma_bien_the",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "ma_san_pham",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "sku",
+      "column_type": "varchar(100)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "ten_bien_the",
+      "column_type": "varchar(200)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "gia_ban",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "so_luong_trong_kho",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "so_luong_tam_giu",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "url_hinh_anh",
+      "column_type": "varchar(1000)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "ma_lo_minh_hoa",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "han_su_dung_minh_hoa",
+      "column_type": "date",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "column_name": "dang_hoat_dong",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "column_name": "ma_chi_tiet_doi_tra",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "column_name": "ma_yeu_cau_doi_tra",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "column_name": "ma_chi_tiet_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "column_name": "so_luong",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "ma_chi_tiet_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "ma_bien_the",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "sku_khi_dat",
+      "column_type": "varchar(100)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "ten_san_pham_khi_dat",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "ten_bien_the_khi_dat",
+      "column_type": "varchar(200)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "don_gia",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "column_name": "so_luong",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "column_name": "ma_chi_tiet_gio_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "column_name": "ma_gio_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "column_name": "ma_bien_the",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "column_name": "so_luong",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "ma_danh_gia",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "ma_san_pham",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "ma_chi_tiet_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "so_sao",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "noi_dung",
+      "column_type": "text",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "hien_thi",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_gia",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_muc",
+      "column_name": "ma_danh_muc",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "danh_muc",
+      "column_name": "ten_danh_muc",
+      "column_type": "varchar(160)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_muc",
+      "column_name": "duong_dan",
+      "column_type": "varchar(190)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_muc",
+      "column_name": "dang_hoat_dong",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "column_name": "ma_danh_tinh",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "column_name": "nha_cung_cap",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "column_name": "ma_dinh_danh_nha_cung_cap",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "column_name": "ngay_lien_ket",
+      "column_type": "datetime(6)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "column_name": "ma_dia_chi",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "column_name": "ten_nguoi_nhan",
+      "column_type": "varchar(160)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "column_name": "so_dien_thoai",
+      "column_type": "varchar(30)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "column_name": "dia_chi_chi_tiet",
+      "column_type": "varchar(600)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "column_name": "la_mac_dinh",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "ma_don_hang_hien_thi",
+      "column_type": "varchar(80)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "ma_phieu_giam_gia",
+      "column_type": "bigint(20)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "ten_nguoi_nhan",
+      "column_type": "varchar(160)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "sdt_nguoi_nhan",
+      "column_type": "varchar(30)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "dia_chi_khi_dat",
+      "column_type": "varchar(600)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "tam_tinh",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "so_tien_giam",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "phi_van_chuyen",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "tong_thanh_toan",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "trang_thai",
+      "column_type": "varchar(30)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "phuong_thuc_thanh_toan",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "don_hang",
+      "column_name": "ngay_giao_thanh_cong",
+      "column_type": "datetime(6)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "ghi_nhan_gop_gio_hang",
+      "column_name": "ma_gop",
+      "column_type": "char(36)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "ghi_nhan_gop_gio_hang",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "ghi_nhan_gop_gio_hang",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "column_name": "ma_bien_the",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "column_name": "so_luong",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "gio_hang",
+      "column_name": "ma_gio_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "gio_hang",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "gio_hang",
+      "column_name": "ngay_cap_nhat",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "ma_lan_thanh_toan",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "ma_yeu_cau",
+      "column_type": "varchar(150)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "ma_giao_dich_cong",
+      "column_type": "varchar(160)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "cong_thanh_toan",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "so_tien",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "trang_thai",
+      "column_type": "varchar(30)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "column_name": "ngay_thanh_toan",
+      "column_type": "datetime(6)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "email",
+      "column_type": "varchar(190)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "mat_khau_bam",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "ho_ten",
+      "column_type": "varchar(160)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "so_dien_thoai",
+      "column_type": "varchar(30)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "vai_tro",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "'CUSTOMER'",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "kich_hoat",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "phien_ban_xac_thuc",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "nha_cung_cap_oauth",
+      "column_type": "varchar(20)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "ma_danh_tinh_oauth",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nguoi_dung",
+      "column_name": "ngay_xac_minh_email",
+      "column_type": "datetime(6)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "ma_nhat_ky",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "ma_nguoi_thuc_hien",
+      "column_type": "bigint(20)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "vai_tro_nguoi_thuc_hien",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "hanh_dong",
+      "column_type": "varchar(60)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "loai_doi_tuong",
+      "column_type": "varchar(30)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "ma_doi_tuong",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "thoi_gian",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "ket_qua",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "ly_do",
+      "column_type": "varchar(40)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "column_name": "correlation_id",
+      "column_type": "char(36)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "ma_phieu_giam_gia",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "ma_ap_dung",
+      "column_type": "varchar(80)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "loai_giam_gia",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "gia_tri_giam",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "muc_giam_toi_da",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "don_toi_thieu",
+      "column_type": "decimal(15,0)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "gioi_han_su_dung",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "so_luot_da_dung",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "so_luot_tam_giu",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "bat_dau_luc",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "ket_thuc_luc",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "column_name": "dang_hoat_dong",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "ma_san_pham",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "ma_danh_muc",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "ma_thuong_hieu",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "ten_san_pham",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "duong_dan",
+      "column_type": "varchar(190)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "mo_ta",
+      "column_type": "text",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "thanh_phan",
+      "column_type": "text",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "huong_dan_su_dung",
+      "column_type": "text",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "loai_da_phu_hop",
+      "column_type": "varchar(600)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "dang_hoat_dong",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "column_name": "ma_yeu_thich",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "column_name": "ma_san_pham",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "column_name": "ma_giu_phieu_giam_gia",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "column_name": "ma_phieu_giam_gia",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "column_name": "trang_thai",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "column_name": "ma_giu_ton_kho",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "column_name": "ma_bien_the",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "column_name": "so_luong",
+      "column_type": "int(11)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "column_name": "trang_thai",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "column_name": "het_han_luc",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    },
+    {
+      "table_name": "thuong_hieu",
+      "column_name": "ma_thuong_hieu",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "thuong_hieu",
+      "column_name": "ten_thuong_hieu",
+      "column_type": "varchar(160)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "thuong_hieu",
+      "column_name": "duong_dan",
+      "column_type": "varchar(190)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "thuong_hieu",
+      "column_name": "dang_hoat_dong",
+      "column_type": "tinyint(1)",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": ""
+    },
+    {
+      "table_name": "van_chuyen",
+      "column_name": "ma_van_chuyen",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "van_chuyen",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "van_chuyen",
+      "column_name": "trang_thai",
+      "column_type": "varchar(30)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "van_chuyen",
+      "column_name": "ngay_gui_hang",
+      "column_type": "datetime(6)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "van_chuyen",
+      "column_name": "ngay_giao_thanh_cong",
+      "column_type": "datetime(6)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "ma_yeu_cau",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "token_bam",
+      "column_type": "binary(32)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "ngay_tao",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "het_han_luc",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "da_su_dung_luc",
+      "column_type": "datetime(6)",
+      "is_nullable": "YES",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "nguon_yeu_cau",
+      "column_type": "varchar(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "phien_ban_xac_thuc",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "column_name": "correlation_id",
+      "column_type": "char(36)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "column_name": "ma_yeu_cau_doi_tra",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": "auto_increment"
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "column_name": "ma_don_hang",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "column_name": "ma_nguoi_dung",
+      "column_type": "bigint(20)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "column_name": "trang_thai",
+      "column_type": "varchar(30)",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "column_name": "ly_do",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": "NULL",
+      "extra": ""
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "column_name": "ngay_yeu_cau",
+      "column_type": "datetime(6)",
+      "is_nullable": "NO",
+      "column_default": "current_timestamp(6)",
+      "extra": ""
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "bai_viet_faq",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_faq"
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "index_name": "idx_bien_the_san_pham_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "index_name": "uq_bien_the_san_pham_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "sku"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "index_name": "idx_chi_tiet_doi_tra_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_chi_tiet_don_hang"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_chi_tiet_doi_tra"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "index_name": "uq_chi_tiet_doi_tra_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_yeu_cau_doi_tra"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "index_name": "uq_chi_tiet_doi_tra_01",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_chi_tiet_don_hang"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "index_name": "idx_chi_tiet_don_hang_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "index_name": "idx_chi_tiet_don_hang_02",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_chi_tiet_don_hang"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "index_name": "idx_chi_tiet_gio_hang_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_chi_tiet_gio_hang"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "index_name": "uq_chi_tiet_gio_hang_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_gio_hang"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "index_name": "uq_chi_tiet_gio_hang_01",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "danh_gia",
+      "index_name": "idx_danh_gia_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "danh_gia",
+      "index_name": "idx_danh_gia_02",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "danh_gia",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_danh_gia"
+    },
+    {
+      "table_name": "danh_gia",
+      "index_name": "uq_danh_gia_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_chi_tiet_don_hang"
+    },
+    {
+      "table_name": "danh_muc",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_danh_muc"
+    },
+    {
+      "table_name": "danh_muc",
+      "index_name": "uq_danh_muc_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "duong_dan"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_danh_tinh"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "index_name": "uq_danh_tinh_oauth_subject",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "nha_cung_cap"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "index_name": "uq_danh_tinh_oauth_subject",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_dinh_danh_nha_cung_cap"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "index_name": "uq_danh_tinh_oauth_user",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "index_name": "uq_danh_tinh_oauth_user",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "nha_cung_cap"
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "index_name": "idx_dia_chi_nguoi_dung_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_dia_chi"
+    },
+    {
+      "table_name": "don_hang",
+      "index_name": "idx_don_hang_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "don_hang",
+      "index_name": "idx_don_hang_01",
+      "non_unique": "1",
+      "seq_in_index": "2",
+      "column_name": "ngay_tao"
+    },
+    {
+      "table_name": "don_hang",
+      "index_name": "idx_don_hang_02",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_phieu_giam_gia"
+    },
+    {
+      "table_name": "don_hang",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "don_hang",
+      "index_name": "uq_don_hang_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang_hien_thi"
+    },
+    {
+      "table_name": "ghi_nhan_gop_gio_hang",
+      "index_name": "idx_ghi_nhan_gop_gio_hang_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "ghi_nhan_gop_gio_hang",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_gop"
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "index_name": "idx_ghi_nhan_tru_kho_cod_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "gio_hang",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_gio_hang"
+    },
+    {
+      "table_name": "gio_hang",
+      "index_name": "uq_gio_hang_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "index_name": "idx_lan_thanh_toan_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_lan_thanh_toan"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "index_name": "uq_lan_thanh_toan_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_yeu_cau"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "index_name": "uq_lan_thanh_toan_02",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "cong_thanh_toan"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "index_name": "uq_lan_thanh_toan_02",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_giao_dich_cong"
+    },
+    {
+      "table_name": "nguoi_dung",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "nguoi_dung",
+      "index_name": "uq_nguoi_dung_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "email"
+    },
+    {
+      "table_name": "nguoi_dung",
+      "index_name": "uq_nguoi_dung_danh_tinh_oauth",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "nha_cung_cap_oauth"
+    },
+    {
+      "table_name": "nguoi_dung",
+      "index_name": "uq_nguoi_dung_danh_tinh_oauth",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_danh_tinh_oauth"
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "index_name": "ix_nhat_ky_target",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "loai_doi_tuong"
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "index_name": "ix_nhat_ky_target",
+      "non_unique": "1",
+      "seq_in_index": "2",
+      "column_name": "ma_doi_tuong"
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "index_name": "ix_nhat_ky_target",
+      "non_unique": "1",
+      "seq_in_index": "3",
+      "column_name": "thoi_gian"
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_nhat_ky"
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "index_name": "uq_nhat_ky_event",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "correlation_id"
+    },
+    {
+      "table_name": "nhat_ky_quan_tri",
+      "index_name": "uq_nhat_ky_event",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "hanh_dong"
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_phieu_giam_gia"
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "index_name": "uq_phieu_giam_gia_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_ap_dung"
+    },
+    {
+      "table_name": "san_pham",
+      "index_name": "idx_san_pham_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_danh_muc"
+    },
+    {
+      "table_name": "san_pham",
+      "index_name": "idx_san_pham_02",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_thuong_hieu"
+    },
+    {
+      "table_name": "san_pham",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "san_pham",
+      "index_name": "uq_san_pham_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "duong_dan"
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "index_name": "idx_san_pham_yeu_thich_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_yeu_thich"
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "index_name": "uq_san_pham_yeu_thich_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "index_name": "uq_san_pham_yeu_thich_01",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "index_name": "idx_tam_giu_phieu_giam_gia_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_phieu_giam_gia"
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_giu_phieu_giam_gia"
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "index_name": "uq_tam_giu_phieu_giam_gia_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "index_name": "idx_tam_giu_ton_kho_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "index_name": "idx_tam_giu_ton_kho_01",
+      "non_unique": "1",
+      "seq_in_index": "2",
+      "column_name": "trang_thai"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "index_name": "idx_tam_giu_ton_kho_02",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "trang_thai"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "index_name": "idx_tam_giu_ton_kho_02",
+      "non_unique": "1",
+      "seq_in_index": "2",
+      "column_name": "het_han_luc"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_giu_ton_kho"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "index_name": "uq_tam_giu_ton_kho_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "index_name": "uq_tam_giu_ton_kho_01",
+      "non_unique": "0",
+      "seq_in_index": "2",
+      "column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "thuong_hieu",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_thuong_hieu"
+    },
+    {
+      "table_name": "thuong_hieu",
+      "index_name": "uq_thuong_hieu_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "duong_dan"
+    },
+    {
+      "table_name": "van_chuyen",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_van_chuyen"
+    },
+    {
+      "table_name": "van_chuyen",
+      "index_name": "uq_van_chuyen_01",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "index_name": "ix_dat_lai_het_han",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "het_han_luc"
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "index_name": "ix_dat_lai_user",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "index_name": "ix_dat_lai_user",
+      "non_unique": "1",
+      "seq_in_index": "2",
+      "column_name": "ngay_tao"
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_yeu_cau"
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "index_name": "token_bam",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "token_bam"
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "index_name": "idx_yeu_cau_doi_tra_01",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "index_name": "idx_yeu_cau_doi_tra_02",
+      "non_unique": "1",
+      "seq_in_index": "1",
+      "column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "index_name": "PRIMARY",
+      "non_unique": "0",
+      "seq_in_index": "1",
+      "column_name": "ma_yeu_cau_doi_tra"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "table_name": "bien_the_san_pham",
+      "constraint_name": "fk_bien_the_san_pham_01",
+      "column_name": "ma_san_pham",
+      "referenced_table_name": "san_pham",
+      "referenced_column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "constraint_name": "fk_chi_tiet_doi_tra_01",
+      "column_name": "ma_yeu_cau_doi_tra",
+      "referenced_table_name": "yeu_cau_doi_tra",
+      "referenced_column_name": "ma_yeu_cau_doi_tra"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "constraint_name": "fk_chi_tiet_doi_tra_02",
+      "column_name": "ma_chi_tiet_don_hang",
+      "referenced_table_name": "chi_tiet_don_hang",
+      "referenced_column_name": "ma_chi_tiet_don_hang"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "constraint_name": "fk_chi_tiet_don_hang_01",
+      "column_name": "ma_don_hang",
+      "referenced_table_name": "don_hang",
+      "referenced_column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "constraint_name": "fk_chi_tiet_don_hang_02",
+      "column_name": "ma_bien_the",
+      "referenced_table_name": "bien_the_san_pham",
+      "referenced_column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "constraint_name": "fk_chi_tiet_gio_hang_01",
+      "column_name": "ma_gio_hang",
+      "referenced_table_name": "gio_hang",
+      "referenced_column_name": "ma_gio_hang"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "constraint_name": "fk_chi_tiet_gio_hang_02",
+      "column_name": "ma_bien_the",
+      "referenced_table_name": "bien_the_san_pham",
+      "referenced_column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "danh_gia",
+      "constraint_name": "fk_danh_gia_01",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "danh_gia",
+      "constraint_name": "fk_danh_gia_02",
+      "column_name": "ma_san_pham",
+      "referenced_table_name": "san_pham",
+      "referenced_column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "danh_gia",
+      "constraint_name": "fk_danh_gia_03",
+      "column_name": "ma_chi_tiet_don_hang",
+      "referenced_table_name": "chi_tiet_don_hang",
+      "referenced_column_name": "ma_chi_tiet_don_hang"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "constraint_name": "fk_danh_tinh_oauth_user",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "dia_chi_nguoi_dung",
+      "constraint_name": "fk_dia_chi_nguoi_dung_01",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "don_hang",
+      "constraint_name": "fk_don_hang_01",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "don_hang",
+      "constraint_name": "fk_don_hang_02",
+      "column_name": "ma_phieu_giam_gia",
+      "referenced_table_name": "phieu_giam_gia",
+      "referenced_column_name": "ma_phieu_giam_gia"
+    },
+    {
+      "table_name": "ghi_nhan_gop_gio_hang",
+      "constraint_name": "fk_ghi_nhan_gop_gio_hang_01",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "constraint_name": "fk_ghi_nhan_tru_kho_cod_01",
+      "column_name": "ma_don_hang",
+      "referenced_table_name": "don_hang",
+      "referenced_column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "constraint_name": "fk_ghi_nhan_tru_kho_cod_02",
+      "column_name": "ma_bien_the",
+      "referenced_table_name": "bien_the_san_pham",
+      "referenced_column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "gio_hang",
+      "constraint_name": "fk_gio_hang_01",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "constraint_name": "fk_lan_thanh_toan_01",
+      "column_name": "ma_don_hang",
+      "referenced_table_name": "don_hang",
+      "referenced_column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "san_pham",
+      "constraint_name": "fk_san_pham_01",
+      "column_name": "ma_danh_muc",
+      "referenced_table_name": "danh_muc",
+      "referenced_column_name": "ma_danh_muc"
+    },
+    {
+      "table_name": "san_pham",
+      "constraint_name": "fk_san_pham_02",
+      "column_name": "ma_thuong_hieu",
+      "referenced_table_name": "thuong_hieu",
+      "referenced_column_name": "ma_thuong_hieu"
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "constraint_name": "fk_san_pham_yeu_thich_01",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "san_pham_yeu_thich",
+      "constraint_name": "fk_san_pham_yeu_thich_02",
+      "column_name": "ma_san_pham",
+      "referenced_table_name": "san_pham",
+      "referenced_column_name": "ma_san_pham"
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "constraint_name": "fk_tam_giu_phieu_giam_gia_01",
+      "column_name": "ma_phieu_giam_gia",
+      "referenced_table_name": "phieu_giam_gia",
+      "referenced_column_name": "ma_phieu_giam_gia"
+    },
+    {
+      "table_name": "tam_giu_phieu_giam_gia",
+      "constraint_name": "fk_tam_giu_phieu_giam_gia_02",
+      "column_name": "ma_don_hang",
+      "referenced_table_name": "don_hang",
+      "referenced_column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "constraint_name": "fk_tam_giu_ton_kho_01",
+      "column_name": "ma_don_hang",
+      "referenced_table_name": "don_hang",
+      "referenced_column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "constraint_name": "fk_tam_giu_ton_kho_02",
+      "column_name": "ma_bien_the",
+      "referenced_table_name": "bien_the_san_pham",
+      "referenced_column_name": "ma_bien_the"
+    },
+    {
+      "table_name": "van_chuyen",
+      "constraint_name": "fk_van_chuyen_01",
+      "column_name": "ma_don_hang",
+      "referenced_table_name": "don_hang",
+      "referenced_column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "yeu_cau_dat_lai_mat_khau",
+      "constraint_name": "fk_dat_lai_user",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "constraint_name": "fk_yeu_cau_doi_tra_01",
+      "column_name": "ma_don_hang",
+      "referenced_table_name": "don_hang",
+      "referenced_column_name": "ma_don_hang"
+    },
+    {
+      "table_name": "yeu_cau_doi_tra",
+      "constraint_name": "fk_yeu_cau_doi_tra_02",
+      "column_name": "ma_nguoi_dung",
+      "referenced_table_name": "nguoi_dung",
+      "referenced_column_name": "ma_nguoi_dung"
+    }
+  ],
+  "checks": [
+    {
+      "table_name": "bien_the_san_pham",
+      "constraint_name": "ck_bien_the_san_pham_01",
+      "check_clause": "`gia_ban` >= 0"
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "constraint_name": "ck_bien_the_san_pham_02",
+      "check_clause": "`so_luong_trong_kho` >= 0"
+    },
+    {
+      "table_name": "bien_the_san_pham",
+      "constraint_name": "ck_bien_the_san_pham_03",
+      "check_clause": "`so_luong_tam_giu` >= 0 and `so_luong_tam_giu` <= `so_luong_trong_kho`"
+    },
+    {
+      "table_name": "chi_tiet_doi_tra",
+      "constraint_name": "ck_chi_tiet_doi_tra_01",
+      "check_clause": "`so_luong` > 0"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "constraint_name": "ck_chi_tiet_don_hang_01",
+      "check_clause": "`so_luong` > 0"
+    },
+    {
+      "table_name": "chi_tiet_don_hang",
+      "constraint_name": "ck_chi_tiet_don_hang_02",
+      "check_clause": "`don_gia` >= 0"
+    },
+    {
+      "table_name": "chi_tiet_gio_hang",
+      "constraint_name": "ck_chi_tiet_gio_hang_01",
+      "check_clause": "`so_luong` > 0"
+    },
+    {
+      "table_name": "danh_gia",
+      "constraint_name": "ck_danh_gia_01",
+      "check_clause": "`so_sao` between 1 and 5"
+    },
+    {
+      "table_name": "danh_tinh_oauth",
+      "constraint_name": "ck_danh_tinh_oauth_provider",
+      "check_clause": "`nha_cung_cap` in ('google','github')"
+    },
+    {
+      "table_name": "don_hang",
+      "constraint_name": "ck_don_hang_01",
+      "check_clause": "`tam_tinh` >= 0 and `so_tien_giam` >= 0 and `phi_van_chuyen` >= 0 and `tong_thanh_toan` >= 0"
+    },
+    {
+      "table_name": "ghi_nhan_tru_kho_cod",
+      "constraint_name": "ck_ghi_nhan_tru_kho_cod_01",
+      "check_clause": "`so_luong` > 0"
+    },
+    {
+      "table_name": "lan_thanh_toan",
+      "constraint_name": "ck_lan_thanh_toan_01",
+      "check_clause": "`so_tien` >= 0"
+    },
+    {
+      "table_name": "nguoi_dung",
+      "constraint_name": "ck_nguoi_dung_danh_tinh_oauth",
+      "check_clause": "`nha_cung_cap_oauth` is null and `ma_danh_tinh_oauth` is null or `nha_cung_cap_oauth` is not null and `ma_danh_tinh_oauth` is not null and `nha_cung_cap_oauth` in ('google','github') and `ma_danh_tinh_oauth` <> ''"
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "constraint_name": "ck_phieu_giam_gia_01",
+      "check_clause": "`gioi_han_su_dung` >= 0 and `so_luot_da_dung` >= 0 and `so_luot_tam_giu` >= 0 and `so_luot_da_dung` + `so_luot_tam_giu` <= `gioi_han_su_dung`"
+    },
+    {
+      "table_name": "phieu_giam_gia",
+      "constraint_name": "ck_phieu_giam_gia_02",
+      "check_clause": "`gia_tri_giam` >= 0 and `don_toi_thieu` >= 0 and (`muc_giam_toi_da` is null or `muc_giam_toi_da` >= 0)"
+    },
+    {
+      "table_name": "tam_giu_ton_kho",
+      "constraint_name": "ck_tam_giu_ton_kho_01",
+      "check_clause": "`so_luong` > 0"
+    }
+  ]
+}

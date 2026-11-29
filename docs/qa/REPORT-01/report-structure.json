@@ -1,0 +1,13 @@
+{
+  "UC": 41,
+  "TC": 57,
+  "MH": 36,
+  "FR": 22,
+  "NFR": 7,
+  "figures": 101,
+  "editable_diagrams": 91,
+  "numbered_tables": 140,
+  "docx_tables": 147,
+  "pdf_present": true,
+  "structural_checks": "PASS"
+}
