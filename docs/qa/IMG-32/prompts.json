@@ -1,0 +1,290 @@
+﻿[
+    {
+        "sku":  "DEMO-001",
+        "researchId":  "R001",
+        "product":  "Moisturizing Cream",
+        "variant":  "Hũ demo",
+        "uniqueVisualDescription":  "Wide low satin ivory screw-lid cream jar, compact proportions",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-002",
+        "researchId":  "R002",
+        "product":  "Hydrating Hyaluronic Acid Water Gel",
+        "variant":  "Gel demo",
+        "uniqueVisualDescription":  "Slender frosted glass airless pump with pale aqua visible gel",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-003",
+        "researchId":  "R003",
+        "product":  "Invisible Mineral Sunscreen SPF 50",
+        "variant":  "Tuýp demo",
+        "uniqueVisualDescription":  "Tapered matte sunscreen tube with hinged bottom cap",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-004",
+        "researchId":  "R004",
+        "product":  "Hydrating Micellar Water",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Rounded rectangular clear bottle filled with transparent micellar water",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-005",
+        "researchId":  "R005",
+        "product":  "Eczema Relief Moisturizing Cream",
+        "variant":  "Tuýp demo",
+        "uniqueVisualDescription":  "Short wide pearl-white squeeze tube, broad flip-top",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-006",
+        "researchId":  "R006",
+        "product":  "Toleriane Purifying Foaming Face Wash",
+        "variant":  "400 ml",
+        "uniqueVisualDescription":  "Opaque white cleanser bottle with sculpted foaming pump, 400 ml scale cue",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-007",
+        "researchId":  "R007",
+        "product":  "Vitamin C12 Serum",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Small amber glass dropper serum, black pipette bulb",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-008",
+        "researchId":  "R008",
+        "product":  "Hyalu B5 Pure Hyaluronic Acid Serum",
+        "variant":  "50 ml",
+        "uniqueVisualDescription":  "Clear glass dropper serum, silver-white top, cool highlights",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-009",
+        "researchId":  "R009",
+        "product":  "Anthelios Mineral Tinted Sunscreen for Face",
+        "variant":  "Tinted",
+        "uniqueVisualDescription":  "Slim sand-beige tinted sunscreen tube with neutral tint cue",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-010",
+        "researchId":  "R010",
+        "product":  "Atoderm Lip Balm",
+        "variant":  "0,51 fl oz",
+        "uniqueVisualDescription":  "Tiny clear balm pot with champagne metal lid",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-011",
+        "researchId":  "R011",
+        "product":  "Hydrabio Toner",
+        "variant":  "8,4 fl oz",
+        "uniqueVisualDescription":  "Tall slim frosted pale-blue toner bottle, white screw cap",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-012",
+        "researchId":  "R012",
+        "product":  "Hydrabio H2O Micellar Water",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Soft-corner square transparent bottle with pale aqua micellar water",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-013",
+        "researchId":  "R013",
+        "product":  "Hydrabio Foaming Gel",
+        "variant":  "13,53 fl oz",
+        "uniqueVisualDescription":  "Broad translucent cyan foaming cleanser pump bottle",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-014",
+        "researchId":  "R014",
+        "product":  "Caffeine Solution 5% + EGCG Eye Serum",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Petite amber glass eye-serum dropper",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-015",
+        "researchId":  "R015",
+        "product":  "Caffeine 3% + Escin 1% Face Serum",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Squat ivory airless pump serum bottle with chrome collar",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-016",
+        "researchId":  "R016",
+        "product":  "PHA 5% Exfoliating Lip Serum",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Small blush translucent lip serum applicator tube",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-017",
+        "researchId":  "R017",
+        "product":  "Squalane + Amino Acids Lip Balm",
+        "variant":  "Tuýp demo",
+        "uniqueVisualDescription":  "Rounded matte ivory balm tube with angled lip applicator",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-018",
+        "researchId":  "R018",
+        "product":  "Radiant Tone Cleansing Gel",
+        "variant":  "6,8 fl oz",
+        "uniqueVisualDescription":  "Tall clear cylindrical cleansing gel bottle with pale golden liquid",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-019",
+        "researchId":  "R019",
+        "product":  "Immersive Hydration Daily Lotion SPF 30",
+        "variant":  "2,5 fl oz",
+        "uniqueVisualDescription":  "Compact pearl-white oval sunscreen airless pump",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-020",
+        "researchId":  "R020",
+        "product":  "Immersive Hydration Gel-Cream",
+        "variant":  "1,7 oz",
+        "uniqueVisualDescription":  "Low clear glass jar with pale aqua gel and thick base",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-021",
+        "researchId":  "R021",
+        "product":  "Immersive Hydration Moisture Boost Serum",
+        "variant":  "1 fl oz",
+        "uniqueVisualDescription":  "Square clear-glass serum dropper with champagne collar",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-022",
+        "researchId":  "R022",
+        "product":  "Cicalfate+ Restorative Protective Cream",
+        "variant":  "Tuýp demo",
+        "uniqueVisualDescription":  "Elongated slim matte restorative cream tube",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-023",
+        "researchId":  "R023",
+        "product":  "Avène Thermal Spring Water",
+        "variant":  "Chai xịt demo",
+        "uniqueVisualDescription":  "Tall brushed aluminum thermal mist aerosol can",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-024",
+        "researchId":  "R024",
+        "product":  "XeraCalm A.D Replenishing Balm",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Soft-touch pale cream cylindrical airless balm bottle",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-025",
+        "researchId":  "R025",
+        "product":  "XeraCalm A.D Replenishing Cleansing Oil",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Curved translucent amber cleansing oil pump bottle",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-026",
+        "researchId":  "R026",
+        "product":  "Moisturizing Cream",
+        "variant":  "16 oz",
+        "uniqueVisualDescription":  "Large 16 oz broad tall matte-white cream tub",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-027",
+        "researchId":  "R027",
+        "product":  "Enhanced Moisturizer",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Slim frosted ivory lotion pump bottle with silver pump",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-028",
+        "researchId":  "R028",
+        "product":  "Daily Facial Moisturizer",
+        "variant":  "Tuýp demo",
+        "uniqueVisualDescription":  "Tapered pearl-white facial moisturizer tube with small cap",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-029",
+        "researchId":  "R029",
+        "product":  "Moisturizing Lotion",
+        "variant":  "16 oz",
+        "uniqueVisualDescription":  "Tall rectangular lotion dispenser with long pump",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-030",
+        "researchId":  "R030",
+        "product":  "Skin Perfecting 2% BHA Liquid Exfoliant",
+        "variant":  "118 ml",
+        "uniqueVisualDescription":  "Short broad amber exfoliant bottle with black dropper",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-031",
+        "researchId":  "R031",
+        "product":  "Resist Youth-Extending Daily Hydrating Fluid SPF 50",
+        "variant":  "Chai demo",
+        "uniqueVisualDescription":  "Narrow pale-champagne matte-metallic sunscreen fluid pump vial",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    },
+    {
+        "sku":  "DEMO-026-B",
+        "researchId":  "R026",
+        "product":  "Moisturizing Cream",
+        "variant":  "4 oz",
+        "uniqueVisualDescription":  "Smaller 4 oz squat matte-white cream jar",
+        "sharedStyle":  "square photoreal premium clean beauty studio packshot, blank unbranded packaging, ivory backdrop, softbox, natural shadow",
+        "assetType":  "AI_ILLUSTRATION"
+    }
+]

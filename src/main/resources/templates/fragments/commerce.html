@@ -4,6 +4,7 @@
 <span th:fragment="image(url)" class="commerce-image" aria-hidden="true">
     <img th:if="${url != null}" th:src="@{${url}}" alt="" width="96" height="96" loading="lazy" decoding="async" data-commerce-image>
     <span class="commerce-monogram" aria-hidden="true">B</span>
+    <span class="image-illustration-badge" th:if="${url != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(url)}">Ảnh minh họa</span>
 </span>
 <svg th:fragment="icon(name)" th:switch="${name}" class="shop-icon" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"

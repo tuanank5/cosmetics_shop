@@ -13,6 +13,7 @@
             <div class="pdp-media" th:with="coAnh=${!#strings.isEmpty(#strings.trim(sku.urlHinhAnh))}">
                 <img th:if="${coAnh}" data-sku-image th:src="@{${sku.urlHinhAnh}}"
                      th:alt="|${sanPham.tenSanPham} · ${sku.tenBienThe}|" width="600" height="600" decoding="async">
+                <span class="image-illustration-badge" th:if="${coAnh and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(sku.urlHinhAnh)}">Ảnh minh họa</span>
                 <div class="store-placeholder" th:hidden="${coAnh}">
                     <span class="pdp-monogram" aria-hidden="true">B</span>
                     <span>Chưa có ảnh cho biến thể này</span>

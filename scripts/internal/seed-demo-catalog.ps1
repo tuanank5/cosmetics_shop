@@ -6,13 +6,30 @@
     [string] $User,
     [ValidateRange(1, 65535)]
     [int] $Port = 3306,
-    [string] $Client = 'mariadb.exe'
+    [string] $Client = 'mariadb.exe',
+    [switch] $ImagesOnly
 )
 
 $ErrorActionPreference = 'Stop'
 if (-not $env:DB_PASSWORD) { throw 'Set DB_PASSWORD for the local demo database.' }
 $csv = Join-Path $PSScriptRoot '../../docs/data/product-research.csv'
 $rows = @(Import-Csv -LiteralPath $csv -Encoding UTF8 | Where-Object verified -eq 'yes')
+$imageRoot = Join-Path $PSScriptRoot '../../assets-raw/products'
+$manifestPath = Join-Path $imageRoot 'manifest.json'
+$imageBySku = @{}
+if (Test-Path -LiteralPath $manifestPath -PathType Leaf) {
+    $entries = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($entry in $entries) {
+        if ($entry.status -ne 'AI_ILLUSTRATION' -or $entry.sku -notmatch '^DEMO-[0-9]{3}(?:-[A-Z])?$' -or
+            $entry.image -cne "assets-raw/products/$($entry.sku)/main.png") {
+            throw "Invalid product image manifest entry: $($entry.sku)"
+        }
+        $file = Join-Path (Join-Path $imageRoot $entry.sku) 'main.png'
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Product image missing for $($entry.sku)" }
+        if ($imageBySku.ContainsKey($entry.sku)) { throw "Duplicate manifest SKU: $($entry.sku)" }
+        $imageBySku[$entry.sku] = "/product-images/$($entry.sku)/main.png"
+    }
+}
 $products = @($rows | Group-Object research_id)
 if ($products.Count -lt 30 -or $products.Count -gt 50) { throw 'Expected 30 to 50 sourced products.' }
 if (($rows.variant_sku | Sort-Object -Unique).Count -ne $rows.Count) { throw 'Duplicate demo SKU.' }
@@ -22,14 +39,13 @@ function SqlText([string] $Value) {
     return "CONVERT(X'$hex' USING utf8mb4)"
 }
 
-# Demo images ship inside the JAR (static/img/products) so they survive redeploys; empty image_path -> NULL placeholder.
-$imageDir = Join-Path $PSScriptRoot '../../src/main/resources/static/img/products'
+# Demo SKU illustrations are served from the configured external product-image directory.
 function ImageSql([string] $Path) {
     if ([string]::IsNullOrWhiteSpace($Path)) { return 'NULL' }
-    if ($Path -cnotmatch '^/img/products/[a-z0-9](?:[a-z0-9-]{0,98}[a-z0-9])?\.(?:webp|jpg|png)$') { throw "Invalid image_path: $Path" }
-    $file = Join-Path $imageDir ($Path.Substring('/img/products/'.Length))
-    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "image_path not found in static/img/products: $Path" }
-    if ((Get-Item -LiteralPath $file).Length -gt 300KB) { throw "Image larger than 300 KB: $Path" }
+    if ($Path -cnotmatch '^/product-images/DEMO-[0-9]{3}(?:-[A-Z])?/main\.png$') { throw "Invalid image_path: $Path" }
+    $sku = [IO.Path]::GetFileName([IO.Path]::GetDirectoryName($Path))
+    $file = Join-Path (Join-Path $imageRoot $sku) 'main.png'
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Product image not found: $Path" }
     return "'$Path'"
 }
 
@@ -41,11 +57,23 @@ function Slug([string] $Value) {
 
 $statements = [Collections.Generic.List[string]]::new()
 $statements.Add('START TRANSACTION;')
+if ($ImagesOnly -and ($rows.Count -ne 32 -or $products.Count -ne 31 -or $imageBySku.Count -ne 32)) {
+    throw 'IMG-35 requires the complete verified catalog and image manifest.'
+}
 foreach ($product in $products) {
     $row = $product.Group[0]
     $id = $row.research_id.ToLowerInvariant()
     if ($id -notmatch '^r[0-9]{3}$') { throw "Invalid product ID: $id" }
     $slug = "demo-$id"
+    if ($ImagesOnly) {
+        foreach ($variant in $product.Group) {
+            $sku = $variant.variant_sku
+            if (!$imageBySku.ContainsKey($sku)) { throw "Missing manifest SKU: $sku" }
+            $image = ImageSql $imageBySku[$sku]
+            $statements.Add("UPDATE bien_the_san_pham b JOIN san_pham s USING(ma_san_pham) SET b.url_hinh_anh=$image WHERE BINARY b.sku='$sku' AND s.duong_dan='$slug' AND (b.url_hinh_anh IS NULL OR b.url_hinh_anh LIKE '/img/products/%');")
+        }
+        continue
+    }
     $brand = SqlText $row.brand
     $category = SqlText $row.category
     $brandSlug = SqlText (Slug $row.brand)
@@ -73,7 +101,8 @@ ON DUPLICATE KEY UPDATE ma_san_pham=ma_san_pham;
         $sku = $variant.variant_sku
         $price = $variant.demo_price_vnd
         $stock = switch ($sku) { 'DEMO-013' { 0 } 'DEMO-004' { 1 } default { 12 } }
-        $image = ImageSql $variant.image_path
+        $image = 'NULL'
+        if ($imageBySku.ContainsKey($sku)) { $image = ImageSql $imageBySku[$sku] }
         # Re-running the seed refreshes demo images only; an Admin-uploaded /uploads/sku image is never overwritten.
         $statements.Add(@"
 INSERT INTO bien_the_san_pham (ma_san_pham, sku, ten_bien_the, gia_ban, so_luong_trong_kho, url_hinh_anh)
@@ -82,20 +111,22 @@ ON DUPLICATE KEY UPDATE url_hinh_anh = IF(url_hinh_anh IS NULL OR url_hinh_anh L
 "@)
     }
 }
-$statements.Add(@'
+if (!$ImagesOnly) { $statements.Add(@'
 INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, muc_giam_toi_da, don_toi_thieu,
     gioi_han_su_dung, bat_dau_luc, ket_thuc_luc)
 VALUES ('DEMO10', 'PERCENT', 10, 50000, 200000, 20, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 30 DAY)
 ON DUPLICATE KEY UPDATE ma_phieu_giam_gia=ma_phieu_giam_gia;
-COMMIT;
 '@)
+}
+$statements.Add('COMMIT;')
 
 $oldPassword = $env:MYSQL_PWD
 try {
     $env:MYSQL_PWD = $env:DB_PASSWORD
     $statements -join "`n" | & $Client --no-defaults --protocol=tcp --skip-ssl -h 127.0.0.1 -P $Port -u $User --default-character-set=utf8mb4 $Database
     if ($LASTEXITCODE -ne 0) { throw "MariaDB seed failed (exit $LASTEXITCODE)." }
-    Write-Output "Demo catalog imported: $($products.Count) products, $($rows.Count) SKUs."
+    if ($ImagesOnly) { Write-Output "Image URL update executed for $($rows.Count) requested SKUs." }
+    else { Write-Output "Demo catalog imported: $($products.Count) products, $($rows.Count) SKUs." }
 } finally {
     $env:MYSQL_PWD = $oldPassword
 }

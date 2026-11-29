@@ -274,7 +274,8 @@ class GiaoDienPagesTest {
 
     @ParameterizedTest
     @org.junit.jupiter.params.provider.NullAndEmptySource
-    @org.junit.jupiter.params.provider.ValueSource(strings = {"   ", "/uploads/sku/fixture.png", "/img/products/r001.webp"})
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"   ", "/uploads/sku/fixture.png", "/img/products/r001.webp",
+        "/product-images/DEMO-026-B/main.png"})
     void catalogAnhCoFallbackSsrVaKhongGuiUrlRong(String url) throws Exception {
         var card = mock(TheSanPham.class);
         when(card.getDuongDan()).thenReturn("kiem-thu");
@@ -290,8 +291,11 @@ class GiaoDienPagesTest {
         if (url == null || url.isBlank()) {
             assertThat(html).doesNotContain("data-catalog-image");
         } else {
-            assertThat(html).contains("data-catalog-image", "width=\"400\" height=\"500\"",
-                "loading=\"eager\"", "loading=\"lazy\"", "alt=\"\"");
+            boolean anhSkuDemo = url.startsWith("/product-images/");
+            String imageTag = "<img(?=[^>]*data-catalog-image)(?=[^>]*src=\"" + java.util.regex.Pattern.quote(url)
+                + "\")(?=[^>]*width=\"400\")(?=[^>]*height=\"" + (anhSkuDemo ? 400 : 500) + "\")[^>]*>";
+            assertThat(html).containsPattern(imageTag)
+                .contains("loading=\"eager\"", "loading=\"lazy\"", "alt=\"\"");
         }
     }
 
