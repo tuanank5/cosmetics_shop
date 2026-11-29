@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Câu hỏi thường gặp · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content reference-page">
+    <header class="reference-hero">
+        <h1>Câu hỏi thường gặp</h1>
+        <p>Bản xem trước, chờ duyệt nội dung công bố.</p>
+    </header>
+    <form class="card catalog-form" method="get" th:action="@{/shop/faq}">
+        <div>
+            <label for="shop-query">Từ khóa</label>
+            <input id="shop-query" type="search" name="q" th:value="${tuKhoa}" th:maxlength="${gioiHanTuKhoa}">
+        </div>
+        <div>
+            <label for="shop-topic">Chủ đề</label>
+            <select id="shop-topic" name="topic">
+                <option value="">Tất cả chủ đề</option>
+                <option th:each="muc : ${cacChuDe}" th:value="${muc.name()}" th:text="${muc.nhan()}"
+                        th:selected="${muc == chuDe}"></option>
+            </select>
+        </div>
+        <div><button type="submit" class="btn btn--primary">Tìm câu hỏi</button></div>
+    </form>
+    <p th:if="${cacNhom.isEmpty()}">Chưa tìm thấy câu hỏi phù hợp.</p>
+    <section class="card" th:each="nhom : ${cacNhom}" th:attr="aria-labelledby=${'shop-topic-' + nhom.chuDe.name()}">
+        <h2 th:id="${'shop-topic-' + nhom.chuDe.name()}" th:text="${nhom.chuDe.nhan()}"></h2>
+        <article th:each="bai : ${nhom.baiViet}">
+            <h3 th:text="${bai.cauHoi}"></h3>
+            <p th:text="${bai.cauTraLoi}"></p>
+            <a class="text-link" th:href="@{${bai.url}}">Xem trang liên quan</a>
+        </article>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

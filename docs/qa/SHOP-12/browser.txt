@@ -1,0 +1,3 @@
+﻿[SHOP-12 WebKit] PASS 9 footer destinations, mobile keyboard with JavaScript disabled, FAQ filter and guest auth boundary
+[AI-OPS WebKit] PASS disabled
+[AI-OPS WebKit] PASS enabled

@@ -1,0 +1,4 @@
+﻿(MariaDB 12.2)
+Successfully validated 14 migrations
+Successfully applied 14 migrations to schema `account_app`, now at version v14
+Initialized JPA EntityManagerFactory for persistence unit 'default'
