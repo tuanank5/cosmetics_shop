@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Chi tiết thông báo · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" class="page-content" tabindex="-1">
+    <a class="text-link" th:href="@{/account/notifications}">Về hộp thông báo</a>
+    <article class="card">
+        <h1 th:text="${thongBao.tieuDe}"></h1>
+        <p th:text="${thongBao.noiDung}"></p>
+        <a class="text-link" th:unless="${thongBao.duongDan.isEmpty()}"
+           th:href="@{/account/notifications/{ma}/open(ma=${thongBao.maChienDich})}">Xem sản phẩm</a>
+        <p th:if="${thongBao.ngayDoc != null}">Đã đọc</p>
+        <form th:if="${thongBao.ngayDoc == null}" method="post"
+              th:action="@{/account/notifications/{ma}/read(ma=${thongBao.maChienDich})}">
+            <button class="btn btn--secondary" type="submit">Đánh dấu đã đọc</button>
+        </form>
+    </article>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

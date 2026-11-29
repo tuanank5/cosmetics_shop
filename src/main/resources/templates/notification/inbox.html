@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Thông báo · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" class="page-content" tabindex="-1">
+    <h1>Thông báo</h1>
+    <p th:if="${#lists.isEmpty(cacThongBao)}">Bạn chưa có thông báo.</p>
+    <ul th:unless="${#lists.isEmpty(cacThongBao)}" class="commerce-stack">
+        <li th:each="tin : ${cacThongBao}" class="card">
+            <span th:if="${tin.ngayDoc == null}">Chưa đọc</span>
+            <a class="text-link" th:href="@{/account/notifications/{ma}(ma=${tin.maChienDich})}" th:text="${tin.tieuDe}"></a>
+        </li>
+    </ul>
+    <nav th:if="${pager.tongTrang > 1}" aria-label="Trang thông báo">
+        <a class="text-link" th:if="${pager.truoc != null}" th:href="@{${pager.truoc}}">Trang trước</a>
+        <span th:text="|${pager.trang + 1}/${pager.tongTrang}|"></span>
+        <a class="text-link" th:if="${pager.sau != null}" th:href="@{${pager.sau}}">Trang sau</a>
+    </nav>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

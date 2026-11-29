@@ -1,0 +1,46 @@
+﻿[INFO] --- compiler:3.14.1:compile (default-compile) @ beautyshop ---
+19:01:39.563 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 13 migrations (execution time 00:00.030s)
+19:01:39.699 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `refund_fresh`: << Empty Schema >>
+19:01:39.729 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "1 - khoi tao co so du lieu"
+19:01:39.878 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "2 - ghi nhan tru kho cod"
+19:01:39.892 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "3 - ghi nhan gop gio hang"
+19:01:39.913 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "4 - them phien ban xac thuc"
+19:01:39.934 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "5 - nap faq beautyshop"
+19:01:39.946 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "6 - them danh tinh oauth"
+19:01:39.965 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "7 - xac thuc da phuong thuc"
+19:01:40.005 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "8 - nhat ky nghiep vu"
+19:01:40.025 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "9 - phieu giam gia hai slot"
+19:01:40.115 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "10 - thu trang thai tai khoan"
+19:01:40.127 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "11 - kiem dinh hang tra"
+19:01:40.216 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "12 - so hoan tien"
+19:01:40.239 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_fresh` to version "13 - chung tu hoan cod"
+19:01:40.270 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 13 migrations to schema `refund_fresh`, now at version v13 (execution time 00:00.404s)
+19:01:40.351 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 13 migrations (execution time 00:00.017s)
+19:01:40.450 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 13 migrations (execution time 00:00.014s)
+19:01:40.493 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `refund_upgrade`: << Empty Schema >>
+19:01:40.503 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "1 - khoi tao co so du lieu"
+19:01:40.615 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "2 - ghi nhan tru kho cod"
+19:01:40.626 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "3 - ghi nhan gop gio hang"
+19:01:40.642 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "4 - them phien ban xac thuc"
+19:01:40.656 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "5 - nap faq beautyshop"
+19:01:40.666 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "6 - them danh tinh oauth"
+19:01:40.685 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "7 - xac thuc da phuong thuc"
+19:01:40.717 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "8 - nhat ky nghiep vu"
+19:01:40.738 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "9 - phieu giam gia hai slot"
+19:01:40.824 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "10 - thu trang thai tai khoan"
+19:01:40.841 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "11 - kiem dinh hang tra"
+19:01:40.910 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 11 migrations to schema `refund_upgrade`, now at version v11 (execution time 00:00.332s)
+19:01:40.951 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 13 migrations (execution time 00:00.010s)
+19:01:40.958 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `refund_upgrade`: 11
+19:01:40.961 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "12 - so hoan tien"
+19:01:40.981 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `refund_upgrade`, now at version v12 (execution time 00:00.016s)
+19:01:41.012 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 13 migrations (execution time 00:00.010s)
+19:01:41.012 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `refund_upgrade`: 12
+19:01:41.019 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `refund_upgrade` to version "13 - chung tu hoan cod"
+19:01:41.038 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `refund_upgrade`, now at version v13 (execution time 00:00.016s)
+19:01:41.063 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 13 migrations (execution time 00:00.010s)
+19:01:41.084 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 13 migrations (execution time 00:00.011s)
+19:01:41.084 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `refund_upgrade`: 13
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.123 s -- in com.beautyshop.integration.HoanTienMigration_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

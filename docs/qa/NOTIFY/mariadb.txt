@@ -1,0 +1,2 @@
+﻿mariadb	bind_address
+12.2.2-MariaDB	127.0.0.1

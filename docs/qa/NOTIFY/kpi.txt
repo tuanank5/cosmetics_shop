@@ -1,0 +1,22 @@
+﻿[INFO] --- compiler:3.14.1:compile (default-compile) @ beautyshop ---
+2026-11-29T19:22:15.337+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.056s)
+2026-11-29T19:22:15.466+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_kpi`: << Empty Schema >>
+2026-11-29T19:22:15.526+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "1 - khoi tao co so du lieu"
+2026-11-29T19:22:15.670+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "2 - ghi nhan tru kho cod"
+2026-11-29T19:22:15.689+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "3 - ghi nhan gop gio hang"
+2026-11-29T19:22:15.705+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "4 - them phien ban xac thuc"
+2026-11-29T19:22:15.726+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "5 - nap faq beautyshop"
+2026-11-29T19:22:15.733+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "6 - them danh tinh oauth"
+2026-11-29T19:22:15.758+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "7 - xac thuc da phuong thuc"
+2026-11-29T19:22:15.805+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "8 - nhat ky nghiep vu"
+2026-11-29T19:22:15.841+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "9 - phieu giam gia hai slot"
+2026-11-29T19:22:15.937+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "10 - thu trang thai tai khoan"
+2026-11-29T19:22:15.968+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "11 - kiem dinh hang tra"
+2026-11-29T19:22:16.058+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "12 - so hoan tien"
+2026-11-29T19:22:16.087+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "13 - chung tu hoan cod"
+2026-11-29T19:22:16.143+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_kpi` to version "14 - thong bao khuyen mai"
+2026-11-29T19:22:16.176+07:00  INFO 11512 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema `refund_kpi`, now at version v14 (execution time 00:00.453s)
+2026-11-29T19:22:18.648+07:00  INFO 11512 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.13 s -- in com.beautyshop.integration.ThongKe_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

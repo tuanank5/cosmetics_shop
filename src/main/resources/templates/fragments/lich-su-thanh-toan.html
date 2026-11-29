@@ -20,6 +20,8 @@
             </dl>
         </li>
     </ol>
+    <p><a class="text-link" th:if="${quanTri}" th:href="@{/admin/orders/{id}/refunds(id=${chiTiet.don.maDonHang})}">Yêu cầu hoàn tiền</a>
+        <a class="text-link" th:unless="${quanTri}" th:href="@{/orders/{id}/refunds(id=${chiTiet.don.maDonHang})}">Yêu cầu hoàn tiền</a></p>
 </section>
 </body>
 </html>

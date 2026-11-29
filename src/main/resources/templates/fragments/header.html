@@ -79,6 +79,14 @@
           <span class="cart-count" th:if="${uiCartCount != null}" th:text="${uiCartCount}"
                 th:attr="aria-label=|${uiCartCount} sản phẩm trong giỏ|">0</span>
         </a>
+        <a class="header-action" th:href="@{/account/notifications}" sec:authorize="hasRole('CUSTOMER')"
+           th:attr="aria-current=${#strings.startsWith(path, '/account/notifications') ? 'page' : null},
+                    aria-label=${uiNotifyCount != null and uiNotifyCount > 0 ? 'Thông báo · ' + uiNotifyCount + ' chưa đọc' : 'Thông báo'}">
+          <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-2 9h16c0-2-2-3-2-9ZM10 21h4"/>
+          </svg>
+          <span id="notify-unread" class="cart-count" th:if="${uiNotifyCount != null and uiNotifyCount > 0}" th:text="${uiNotifyCount}"></span>
+        </a>
         <a class="header-action" th:href="@{/account}" sec:authorize="hasRole('CUSTOMER')" aria-label="Tài khoản"
            th:attr="aria-current=${path == '/account' ? 'page' : null}, data-active-group=${#strings.startsWith(path, '/account/') ? 'account' : null}">
           <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

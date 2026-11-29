@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Xem trước thông báo · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" class="page-content admin-workspace" tabindex="-1" th:with="cd=${trang.chienDich}">
+    <a class="text-link" th:href="@{/admin/notifications}">Soạn thông báo khác</a>
+    <h1 th:text="${cd.ngayGui == null ? 'Xem trước thông báo' : 'Thông báo đã gửi'}"></h1>
+    <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
+    <section class="admin-panel">
+        <h2 th:text="${cd.tieuDe}"></h2>
+        <p th:text="${cd.noiDung}"></p>
+        <p th:unless="${cd.duongDan.isEmpty()}" th:text="|Đường dẫn ${cd.duongDan}|"></p>
+        <p th:text="|${trang.soNguoiNhan} khách hàng|"></p>
+        <p th:if="${cd.ngayGui == null and !trang.choPhepGui}">Gửi thông báo đang tắt.</p>
+        <form th:if="${cd.ngayGui == null and trang.choPhepGui and trang.soNguoiNhan > 0}" method="post"
+              th:action="@{/admin/notifications/{ma}/send(ma=${cd.maChienDich})}">
+            <input type="hidden" name="phienBan" th:value="${trang.phienBan}">
+            <button class="btn btn--primary" type="submit">Xác nhận gửi</button>
+        </form>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

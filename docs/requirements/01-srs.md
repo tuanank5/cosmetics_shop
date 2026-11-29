@@ -67,3 +67,7 @@ Merchant Sandbox, endpoint HTTPS công khai phù hợp IPN, host free-tier thự
 **05-ACCOUNT (P0).** Tại danh sách và chi tiết tài khoản, Admin theo dõi lý do khóa/mở và kết quả SMTP. Khóa có hiệu lực với password, Google và GitHub kể cả khi gửi thư lỗi. Thư thật chờ owner xác nhận kênh hỗ trợ công khai. [Quyết định ACCOUNT](../DECISIONS.md#account--quyết-định-owner-ngày-28112026)
 
 **10-RETURN.** Customer xem tiến độ từng dòng trong hồ sơ của mình. Admin dùng mã kiện vật lý để tiếp nhận nhiều đợt, ghi kết luận từng dòng, xác nhận nhập phần đủ bán và đóng hồ sơ có chứng từ. Kết quả kiểm định đã xác nhận đọc được ngay khi hồ sơ còn mở chờ xử lý nghĩa vụ tiền. [BR17](02-business-rules.md)
+
+**11-REFUND.** Admin ghi nhận yêu cầu hoàn toàn phần khi đủ hàng đúng SKU đã kiểm định trong hồ sơ hợp lệ. Số hoàn gồm phí giao thực trả sau voucher SHIP. Khi chưa đủ, chuyển đổi hàng hoặc hỗ trợ. Admin đang hiệu lực có quyền xác minh COD qua chứng từ độc lập khớp giao dịch. Có thể là người đã lập yêu cầu. Kết quả chưa rõ giữ PENDING. [Quyết định REFUND](../DECISIONS.md#refund--quyết-định-owner-ngày-29112026)
+
+**14-NOTIFY.** Admin soạn, xem trước số người nhận và chủ động xác nhận phát thông báo trong website. Customer xem và đánh dấu đã đọc thông báo của mình. Quyết định 11 về đối tượng phát production còn chờ owner. [Phạm vi fixture](../reviews/NOTIFY-ket-qua.md)

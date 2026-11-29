@@ -1,0 +1,47 @@
+﻿[INFO] --- compiler:3.14.1:compile (default-compile) @ beautyshop ---
+2026-11-29T16:55:35.127+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.020s)
+2026-11-29T16:55:35.201+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_app`: << Empty Schema >>
+2026-11-29T16:55:35.219+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "1 - khoi tao co so du lieu"
+2026-11-29T16:55:35.342+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "2 - ghi nhan tru kho cod"
+2026-11-29T16:55:35.357+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "3 - ghi nhan gop gio hang"
+2026-11-29T16:55:35.370+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "4 - them phien ban xac thuc"
+2026-11-29T16:55:35.386+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "5 - nap faq beautyshop"
+2026-11-29T16:55:35.395+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "6 - them danh tinh oauth"
+2026-11-29T16:55:35.418+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "7 - xac thuc da phuong thuc"
+2026-11-29T16:55:35.456+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "8 - nhat ky nghiep vu"
+2026-11-29T16:55:35.481+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "9 - phieu giam gia hai slot"
+2026-11-29T16:55:35.554+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "10 - thu trang thai tai khoan"
+2026-11-29T16:55:35.574+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "11 - kiem dinh hang tra"
+2026-11-29T16:55:35.639+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `refund_app` to version "12 - so hoan tien"
+2026-11-29T16:55:35.662+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema `refund_app`, now at version v12 (execution time 00:00.335s)
+2026-11-29T16:55:36.992+07:00  INFO 8376 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.32 s -- in com.beautyshop.integration.Audit_MariaDb_Test
+2026-11-29T16:55:42.950+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.018s)
+2026-11-29T16:55:42.954+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_app`: 12
+2026-11-29T16:55:43.075+07:00  INFO 8376 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.786 s -- in com.beautyshop.integration.CatalogDonHang_MariaDb_Test
+2026-11-29T16:55:52.861+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.022s)
+2026-11-29T16:55:52.867+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_app`: 12
+2026-11-29T16:55:53.051+07:00  INFO 8376 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.617 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+2026-11-29T16:56:00.609+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.008s)
+2026-11-29T16:56:00.613+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_app`: 12
+2026-11-29T16:56:00.700+07:00  INFO 8376 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[REFUND WebKit] PASS Admin SSR/PRG, CSRF, COD unpaid, owner mobile no-JS, ownership
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.01 s -- in com.beautyshop.integration.HoanTien_MariaDb_Test
+2026-11-29T16:56:11.243+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.008s)
+2026-11-29T16:56:11.246+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_app`: 12
+2026-11-29T16:56:11.329+07:00  INFO 8376 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[WARNING] Tests run: 9, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 5.614 s -- in com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test
+2026-11-29T16:56:16.791+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.007s)
+2026-11-29T16:56:16.793+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_app`: 12
+2026-11-29T16:56:16.860+07:00  INFO 8376 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.105 s -- in com.beautyshop.integration.Momo_MariaDb_Test
+2026-11-29T16:56:21.856+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.006s)
+2026-11-29T16:56:21.859+07:00  INFO 8376 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `refund_app`: 12
+2026-11-29T16:56:21.922+07:00  INFO 8376 --- [BeautyShop] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.972 s -- in com.beautyshop.integration.PhieuGiamGia_MariaDb_Test
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.184 s <<< FAILURE! -- in com.beautyshop.integration.ThongKe_MariaDb_Test
+[ERROR]   ThongKe_MariaDb_Test.doanhThuTheoNgayVietNamLoaiDonHuyVaCustomerBiChan:149
+[ERROR] Tests run: 76, Failures: 1, Errors: 0, Skipped: 1
+[INFO] BUILD FAILURE

@@ -8,6 +8,8 @@ Hoàn toàn phần đúng giao dịch thực thu, xác minh để không chi tr�
 
 **Điều kiện tiên quyết.** Cần PAYMENT, AUDIT, quyết định 13–14; quyết định 3 cho xử lý lượt. Hồ sơ hàng trả cần RETURN; late payment độc lập kiểm định. Trạng thái tại lúc soạn prompt: **BLOCKED_OWNER**. Ghi ID hoặc biên bản owner duyệt vào sổ trước khi dùng quy tắc còn mở. Chỉ thực hiện phần độc lập đã được giao nếu một gate của gói còn BLOCKED.
 
+Owner chốt REFUND-3 A, REFUND-13 A+B và REFUND-14 A điều chỉnh ngày 29/11/2026. Admin đang hiệu lực được lập và xác minh cùng yêu cầu COD. Xác minh thực chi mặc định tắt cho tới nghiệm thu nguồn độc lập. [Quyết định owner](../../../DECISIONS.md#refund--quyết-định-owner-ngày-29112026)
+
 ## Phần đang chạy và phạm vi ảnh hưởng
 
 COD có thu tiền, MoMo có REFUND_PENDING. Sổ hoàn gắn attempt, Momo_Facade, SauMua_Service, ThongKe_Repository và order/return detail. Rủi ro chi hai lần hoặc hoàn cả đơn từ một mục. Chỉ hoàn toàn phần, chỉ ghi thành công khi có chứng cứ.

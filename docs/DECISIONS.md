@@ -156,10 +156,26 @@ Baseline `e100a1e1edd32a26b36877572aa2eeac06801c41`. Owner giao 10-RETURN trên 
 | RETURN-4 | Mỗi kiện có mã đối chiếu vật lý, mỗi thao tác có mã duy nhất. Xác nhận theo đợt, chống ghi trùng theo dòng nhận. Khóa hồ sơ và SKU, kiểm tổng dưới khóa. Chứng từ nhập, tăng tồn đủ bán và audit cùng commit. |
 | RETURN-5 | Mọi lượng và nghĩa vụ liên quan phải có kết luận cuối kèm chứng cứ trước đóng. Khi nghĩa vụ tiền còn chờ, giữ hồ sơ mở và cho đọc kết quả kiểm định. Không tự hoàn tiền, trả quota, sửa attempt hay snapshot. Không nhập bù từ trạng thái legacy. |
 
-RETURN chờ review source, regression, CI, merge và nghiệm thu riêng. FEFO, quản lý lô và REFUND ngoài phạm vi.
+Quyết định triển khai yêu cầu review source, regression, CI, merge và nghiệm thu riêng. FEFO, quản lý lô và REFUND ngoài phạm vi.
+
+## Nghiệm thu RETURN ngày 29/11/2026
+
+Owner nghiệm thu **10-RETURN — DONE trong phạm vi fixture** cho RETURN-1 đến RETURN-5. Source đã merge tại `16060628d4ed599ab6b4214b9a5a463f0c60352e` qua PR #20. Hồ sơ closeout vào main qua PR #21 tại `fa99f2963d631203b08e50dde3fb4f5329f92212`. Tiến độ chính thức tăng từ 9/19 lên **10/19 DONE**. [Closeout RETURN](reviews/RETURN-ket-qua.md#closeout-sau-merge-pr-20--28112026)
+
+Phạm vi gồm nhận nhiều kiện, kiểm định từng dòng, nhập lại đúng một lần phần đủ bán, kiểm quyền sở hữu và đóng hồ sơ kèm chứng từ fixture. Closeout ghi ba lượt CI đạt, 333 lượt PASS, 0 FAIL và 86 phương thức NOT RUN. Nghiệm thu này dựa trên bằng chứng fixture COD và MoMo mock. UAT thủ công, kiểm kiện vật lý và vận hành production còn ngoài phạm vi. REFUND tiếp tục **BLOCKED_OWNER**. [Bằng chứng QA](qa/RETURN/closeout/verification.json)
 
 ## AI-HISTORY · Owner phê duyệt ngày 29/11/2026
 
 - **AI-HISTORY-D8 APPROVED.** Mỗi câu hỏi và câu trả lời có mốc tạo riêng và hết hạn sau 90 ngày. Mọi lần đọc loại tin hết hạn ngay. Xem lại không gia hạn. Worker dọn vật lý trong vòng 24 giờ khi dịch vụ vận hành bình thường, retry theo lô, theo dõi backlog và cảnh báo trễ.
 - **AI-HISTORY-D9 APPROVED.** Customer được xóa cuộc của mình. Đánh dấu đang xóa, chặn đọc/ghi ngay, dọn tin và metadata theo lô idempotent trong vòng 24 giờ khi hoạt động bình thường. Biên nhận tối thiểu không chứa nội dung, chặn hồi sinh khi retry hoặc restore. Backup tối đa 30 ngày, chỉ operator được cấp quyền truy cập. Giữ biên nhận bao phủ mọi backup còn phục hồi được. Restore trên namespace cách ly phải đối chiếu biên nhận và hạn từng tin trước khi mở. SLA dọn dữ liệu hoạt động không phải SLA hủy mọi byte trong backup.
 - **AI-HISTORY-D10 ngoài phạm vi.** Chỉ lưu và xem lại. Không đưa tin cũ vào prompt, embedding hoặc RAG.
+
+## REFUND · Quyết định owner ngày 29/11/2026
+
+| Mã | Phương án hiện hành | Phạm vi |
+|---|---|---|
+| REFUND-3 | A. Giữ lượt voucher HÀNG và SHIP đã `CONSUMED` sau khi hoàn tiền. | Release `HELD` và hủy COD chưa thu theo quy tắc hiện hành. |
+| REFUND-13 | A+B. Chỉ hoàn toàn phần số thực thu, gồm phí giao thực trả sau voucher SHIP. | Cộng hàng đúng SKU, đủ bán, đã mở hoặc hỏng đã xác nhận kiểm định trong hồ sơ hợp lệ. Chưa đủ toàn đơn thì đổi hàng hoặc hỗ trợ. |
+| REFUND-14 | A điều chỉnh, thay thế B. Admin đang hiệu lực có thể lập và xác minh cùng yêu cầu COD. | Chỉ ghi `SUCCEEDED` khi chứng từ độc lập, duy nhất, khớp attempt, người nhận, tiền và trạng thái thực chi cuối. Chưa rõ giữ `PENDING`. |
+
+Nguồn chứng từ do đơn vị vận hành kiểm soát độc lập. Quyền ADMIN hiện hành đủ thực hiện, không có phân hệ kế toán hoặc vai trò xác minh riêng. Giữ tắt xác minh thực chi tới khi hoàn thành nghiệm thu và xác minh nguồn. Dữ liệu giả chỉ dành cho kiểm thử. [Hồ sơ phương án](reviews/REFUND-owner-decisions-proposal.md) · [Báo cáo triển khai](reviews/REFUND-ket-qua.md)
