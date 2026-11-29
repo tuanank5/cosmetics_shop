@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${tieuDe + ' · BeautyShop'})}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content reference-page">
+    <header class="reference-hero">
+        <h1 th:text="${tieuDe}"></h1>
+        <p>Bản xem trước, chờ duyệt nội dung công bố.</p>
+    </header>
+    <article class="card" th:switch="${trang}">
+        <th:block th:case="'about'">
+            <p>BeautyShop giới thiệu mỹ phẩm và sản phẩm chăm sóc da từ nhiều thương hiệu. Trang sản phẩm hiển thị giá và số lượng có thể mua theo biến thể bạn chọn.</p>
+            <a class="text-link" th:href="@{/products}">Xem sản phẩm</a>
+        </th:block>
+        <th:block th:case="'contact'">
+            <p th:if="${lienHeCuaHang.dienThoai == null and lienHeCuaHang.email == null}">Chưa cấu hình kênh liên hệ cho bản xem trước.</p>
+            <ul th:if="${lienHeCuaHang.dienThoai != null or lienHeCuaHang.email != null}">
+                <li th:if="${lienHeCuaHang.dienThoai}">
+                    <a th:href="${lienHeCuaHang.goiDien()}" th:text="${lienHeCuaHang.dienThoai}"></a>
+                </li>
+                <li th:if="${lienHeCuaHang.email}">
+                    <a th:href="${lienHeCuaHang.guiEmail()}" th:text="${lienHeCuaHang.email}"></a>
+                </li>
+            </ul>
+        </th:block>
+        <th:block th:case="'buying'">
+            <ol>
+                <li>Mở sản phẩm, chọn biến thể và thêm vào giỏ.</li>
+                <li>Đăng nhập, kiểm tra giỏ và chọn địa chỉ giao hàng.</li>
+                <li>Chọn phương thức thanh toán, kiểm tra tổng tiền rồi đặt hàng.</li>
+            </ol>
+            <a class="text-link" th:href="@{/products}">Tìm sản phẩm</a>
+        </th:block>
+        <th:block th:case="'payment'">
+            <p>Với COD, bạn thanh toán khi nhận hàng. Các phương thức khả dụng được hiển thị lúc đặt hàng.</p>
+            <a class="text-link" th:href="@{/cart}">Xem giỏ hàng</a>
+        </th:block>
+        <th:block th:case="'shipping'">
+            <p>Phí giao hàng tiêu chuẩn là <strong th:replace="~{fragments/ui :: money(${phiGiaoHang})}"></strong>.
+                Đơn được miễn phí giao hàng khi tiền hàng sau giảm giá từ
+                <strong th:replace="~{fragments/ui :: money(${nguongMienPhi})}"></strong>.</p>
+            <p>Bạn có thể kiểm tra phí thực trả trước khi đặt hàng.</p>
+        </th:block>
+        <th:block th:case="'returns'">
+            <p>Bạn có thể gửi yêu cầu đổi trả trong 7 ngày kể từ khi giao thành công. Cửa hàng duyệt yêu cầu và kiểm tra sản phẩm nhận lại.</p>
+            <a class="text-link" th:href="@{/account/returns}">Xem yêu cầu đổi trả của tôi</a>
+        </th:block>
+        <th:block th:case="'privacy'">
+            <p>BeautyShop dùng thông tin người nhận và địa chỉ bạn nhập để xử lý giao hàng. Đăng nhập để xem và quản lý địa chỉ đã lưu trong tài khoản.</p>
+            <a class="text-link" th:href="@{/account/addresses}">Quản lý địa chỉ giao hàng</a>
+        </th:block>
+        <th:block th:case="'terms'">
+            <p>Trước khi đặt hàng, kiểm tra biến thể, số lượng, địa chỉ giao hàng và tổng tiền. Bạn có thể theo dõi đơn sau khi đăng nhập.</p>
+            <a class="text-link" th:href="@{/orders}">Theo dõi đơn hàng</a>
+        </th:block>
+    </article>
+    <p><a class="text-link" th:href="@{/shop/faq}">Tra cứu câu hỏi thường gặp</a></p>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

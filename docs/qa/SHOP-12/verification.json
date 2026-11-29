@@ -1,0 +1,25 @@
+{
+  "scope": "SHOP-12 dev/test preview and canonical FAQ regression",
+  "baseline": "4818f73b479062b6acd22fa2c6697ebf73a36801",
+  "java": "21",
+  "runs": {
+    "mavenDefault": { "PASS": 274, "FAIL": 0, "SKIP": 174, "log": "maven.txt" },
+    "mariaDbAndWebKit": { "PASS": 18, "FAIL": 0, "SKIP": 0, "log": "integration.txt" },
+    "mavenPackage": { "status": "PASS", "log": "package.txt" }
+  },
+  "webKit": {
+    "status": "PASS",
+    "includedInMariaDbAndWebKit": true,
+    "shopFooterDestinations": 9,
+    "aiOpsProvider": "loopback mock",
+    "log": "browser.txt"
+  },
+  "database": {
+    "fresh": "PASS V1–V14",
+    "hibernateValidate": "PASS",
+    "appliedMigrationsChanged": false,
+    "log": "database.txt"
+  },
+  "notRun": ["manual owner UAT", "live map pin", "reindex of approved production content"],
+  "blockedOwner": ["publication of approved store content, contact information and FAQ"]
+}

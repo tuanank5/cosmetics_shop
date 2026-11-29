@@ -21,6 +21,8 @@ public class DonNhatKy_Service {
         AND (loai_doi_tuong <> 'ORDER' OR (
           NOT EXISTS (SELECT 1 FROM lan_thanh_toan t WHERE t.ma_don_hang=nhat_ky_quan_tri.ma_doi_tuong
             AND t.trang_thai IN ('PENDING','REFUND_PENDING'))
+          AND NOT EXISTS (SELECT 1 FROM so_hoan_tien h JOIN lan_thanh_toan t USING (ma_lan_thanh_toan)
+            WHERE t.ma_don_hang=nhat_ky_quan_tri.ma_doi_tuong AND h.trang_thai='PENDING')
           AND NOT EXISTS (SELECT 1 FROM yeu_cau_doi_tra r WHERE r.ma_don_hang=nhat_ky_quan_tri.ma_doi_tuong
             AND r.trang_thai NOT IN ('COMPLETED','REJECTED'))))
         """;

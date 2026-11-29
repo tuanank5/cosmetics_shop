@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Soạn thông báo khuyến mãi · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" class="page-content admin-workspace" tabindex="-1">
+    <h1>Soạn thông báo khuyến mãi</h1>
+    <div th:replace="~{fragments/ui :: notices(${null}, ${error})}"></div>
+    <form method="post" th:action="@{/admin/notifications}" class="admin-panel catalog-form">
+        <label>Tiêu đề <input name="tieuDe" maxlength="120" required th:value="${form.tieuDe}"></label>
+        <label>Nội dung <textarea name="noiDung" rows="5" maxlength="2000" required th:text="${form.noiDung}"></textarea></label>
+        <label>Đường dẫn sản phẩm <input name="duongDan" maxlength="160" placeholder="/products" th:value="${form.duongDan}"></label>
+        <label>Nhóm người nhận
+            <select name="kieuNguoiNhan">
+                <option value="ALL_ACTIVE" th:selected="${form.kieuNguoiNhan?.name() == 'ALL_ACTIVE'}">Tất cả Customer đang hoạt động</option>
+                <option value="SELECTED" th:selected="${form.kieuNguoiNhan?.name() == 'SELECTED'}">Customer được chọn</option>
+            </select>
+        </label>
+        <label>Mã Customer được chọn
+            <textarea name="danhSachMa" rows="3" maxlength="6000" th:text="${form.danhSachMa}" aria-describedby="notify-ids"></textarea>
+        </label>
+        <p id="notify-ids">Chỉ điền khi chọn Customer theo danh sách. Tách mã bằng dấu phẩy hoặc xuống dòng.</p>
+        <button class="btn btn--primary" type="submit">Xem trước thông báo</button>
+    </form>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

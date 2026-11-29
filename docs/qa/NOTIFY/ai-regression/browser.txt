@@ -1,0 +1,4 @@
+﻿[AI-HISTORY WebKit] PASS offline
+[AI-HISTORY WebKit] PASS online
+[AI-OPS WebKit] PASS disabled
+[AI-OPS WebKit] PASS enabled

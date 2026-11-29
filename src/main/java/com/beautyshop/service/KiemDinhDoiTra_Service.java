@@ -234,6 +234,8 @@ public class KiemDinhDoiTra_Service {
                         OR (d.phuong_thuc_thanh_toan='MOMO' AND t.cong_thanh_toan IN ('MOMO','MOMO_MOCK'))))
                     OR EXISTS (SELECT 1 FROM lan_thanh_toan t WHERE t.ma_don_hang=d.ma_don_hang
                         AND t.trang_thai IN ('PENDING','REFUND_PENDING'))
+                    OR EXISTS (SELECT 1 FROM so_hoan_tien h JOIN lan_thanh_toan t USING (ma_lan_thanh_toan)
+                        WHERE t.ma_don_hang=d.ma_don_hang AND h.trang_thai='PENDING')
                     OR EXISTS (SELECT 1 FROM tam_giu_phieu_giam_gia g WHERE g.ma_don_hang=d.ma_don_hang AND g.trang_thai='HELD')
                     OR EXISTS (SELECT 1 FROM tam_giu_ton_kho g WHERE g.ma_don_hang=d.ma_don_hang AND g.trang_thai='HELD'))
                 """).param(lenh.hoSo()).query(Integer.class).single() == 0, "Đơn còn nghĩa vụ thanh toán hoặc đối soát.");

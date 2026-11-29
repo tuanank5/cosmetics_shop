@@ -1,0 +1,238 @@
+{
+    "baselineCommit":  "da8fed1590cc6945ece32bed47eaccc1ad99f3b0",
+    "baselineTree":  "0f1f6123e9fa6ea379c503851c41c1fce9a04cb7",
+    "branch":  "feat/full-refund",
+    "artifact":  "5e2e5c4eb393c6de7717acff09d2d3a796935180eab3e3e77b5e6befd046324d",
+    "files":  [
+                  {
+                      "path":  "docs/data/bang_doi_chieu_ten.csv",
+                      "blob":  "baefff91483238baa9e64c6d5817598220e3024d",
+                      "sha256":  "74c96a66b86cf12b8dd23a733cffbe474093579ee84484ef1f9eddd0cb8e2321"
+                  },
+                  {
+                      "path":  "docs/DECISIONS.md",
+                      "blob":  "7fd52786f48c748e114d81816fa6b697f03e3121",
+                      "sha256":  "810098607e9bc4cad638f80dc57537fbb783e0a7f0028bf5ba51e9c540ccc03e"
+                  },
+                  {
+                      "path":  "docs/design/02-erd.md",
+                      "blob":  "e12c002856e705b8eba8bfd5a79c453dc32135ec",
+                      "sha256":  "6c35a12029b77c4095304d61cece1beef1e72e10fbaae14723c1f866b218869b"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/browser.cjs",
+                      "blob":  "124149e673514b3bca13622d63bfa0db6df1e71f",
+                      "sha256":  "a9e46463878a174f1b2041c1ce53846ebf41f05096657411e4489bfb647f887a"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/browser.txt",
+                      "blob":  "108ffca3962b6d09328b8ef9f883e7102264851e",
+                      "sha256":  "33633848fa83484c76e48349c785059ac37f9f749eb1c80d3d5b0309733a1348"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/integration.txt",
+                      "blob":  "6a55991eeec316174fca0f5ac0a2c0444bde4409",
+                      "sha256":  "507ff0ccdc0562328a0913a2b53b95b15c30d61936095fff3621e195ff775107"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/integration-cod-first.txt",
+                      "blob":  "f4334c8caad74e53afc33f8c4e860961f6ce0333",
+                      "sha256":  "15c3fd42d080f0058cace2380e905baefac2c1f4aa9ac2325031a4d980849811"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/integration-diagnostic-jdk25.txt",
+                      "blob":  "ddfa99ad1fd6742e64cda7de521bfdfeb4d52470",
+                      "sha256":  "10c077363c3f1271925fbb6f16459611a1dfa424ab38e0a8f823368273dc881f"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/jdk.txt",
+                      "blob":  "0375361611365d88fea7ffba30b3ebf6fb6e2e38",
+                      "sha256":  "c6342160d0cd04fe29d41189de11a409a4ac3b5aa953f2a0de2b51c1984d13cc"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/kpi.txt",
+                      "blob":  "234f1d22c198309eb658c7f85d17197481e67199",
+                      "sha256":  "2c5305a30a31a29f1cdb8ddb88ea366a44c357178bbb682c364442e8e1773d9f"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/mariadb.txt",
+                      "blob":  "81f79cb4a021ded3437ecc7c4eb6024841a56095",
+                      "sha256":  "6f3ebba604d4cb8a425740b3d791a93cac2bfb409d71d97e1b16b0f3704ae508"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/maven.txt",
+                      "blob":  "def1ebc7ff29b3646cc1df71555cf006652e0907",
+                      "sha256":  "4b03d95b72061114758b95de87b59979d0b148d6aabbf30e075b80fa2ac9a51f"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/migration.txt",
+                      "blob":  "f6a0d64e525fa04621962c46ca65144152e04c06",
+                      "sha256":  "d950e00740e5dbee9a1285784e80a12c0e82c5fdc730cda0bc1c2b6d287c7a49"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/package.txt",
+                      "blob":  "54a4483671174095be9bb35badd2b15085ad01e5",
+                      "sha256":  "9af77f79b77f97c3b30493822c7726d44068bfa6bb66df11a5c46efae8dc51b5"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/run-fixture.ps1",
+                      "blob":  "6472f423a8f32683ed94c8533ff85c565f6c0e73",
+                      "sha256":  "d3e58f1e0ab871be80a4ea2c615331ff763afd3fc016e9c081e709a0749c0c49"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/summarize.ps1",
+                      "blob":  "b5605774554f715c2b40db043921ddda28153810",
+                      "sha256":  "ea10b93435f4e6dc675cdf9e782fbadde961e0201d6a2e232ec9a876c22b468f"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/test-plan.md",
+                      "blob":  "22840329d570e9371698d8cb0dc7894b3f23a1fa",
+                      "sha256":  "a76a78da6ae2805d13a124ac3024f54ba205a93ba479b8ec31de7605ed677642"
+                  },
+                  {
+                      "path":  "docs/qa/REFUND/verification.json",
+                      "blob":  "8cdd0a710c90f7076ec521712a23a21337d5b279",
+                      "sha256":  "de76f31c2bdf7d96e53ba0e8e556e73a78381975df042a0656c3e8a91d6afe94"
+                  },
+                  {
+                      "path":  "docs/requirements/01-srs.md",
+                      "blob":  "8732c4a4eee1aaa81984ae794639f950082eed04",
+                      "sha256":  "d517f9efa782f42ee8aafce69e4739be49867f05f7b06fdf59a814511642bc70"
+                  },
+                  {
+                      "path":  "docs/requirements/02-business-rules.md",
+                      "blob":  "d7a7064b0072f93e64e4d497e7c976438de3502f",
+                      "sha256":  "2bb3549f5ce355de46e7cbaff2c409ce59c4257e4b1717f35855c989e87c034c"
+                  },
+                  {
+                      "path":  "docs/reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md",
+                      "blob":  "9edea0a27053271e88b2144529967afb4d9cd348",
+                      "sha256":  "f1f078c1c0376d5aa2d516535f051e42a7373d88d788d251dcbe7576ee7629bf"
+                  },
+                  {
+                      "path":  "docs/reviews/implementation-prompts/next-upgrade/11-REFUND.md",
+                      "blob":  "c73cf7878d42a94eb72a055ec63231ff33681409",
+                      "sha256":  "b293794d9f44d0d5733d34df8dcec4dc2a07955702d5e059d1ca38ac8fce71fb"
+                  },
+                  {
+                      "path":  "docs/reviews/REFUND-ket-qua.md",
+                      "blob":  "42568eab395276a6e189e0dabac7fd85a20580e3",
+                      "sha256":  "6433cc2be7d18f32e5755cfc1e403d3c8b46411f9ca483129cc9b9a63405dbb8"
+                  },
+                  {
+                      "path":  "docs/reviews/REFUND-owner-decisions-proposal.md",
+                      "blob":  "b753d740648d4d856d607b1f2d3c80fef319a6b8",
+                      "sha256":  "4ce9c34cce2d0a3681b51b62a85fdd82a2a14b9c6050fe2810743ffbafb4a435"
+                  },
+                  {
+                      "path":  "docs/ui/screenshots/REFUND/preview-cod.png",
+                      "blob":  "f1c98fd9ab6cd397cb9ffb31dd04481255438b0a",
+                      "sha256":  "2d0c38f8cf904e194f3bd7fb1bd0b2ca5479ee6da5f216d536cf7b68d63da9ff"
+                  },
+                  {
+                      "path":  "docs/ui/screenshots/REFUND/preview-return.png",
+                      "blob":  "ab7115affc2f301a75a4bfabb3fab689282fb099",
+                      "sha256":  "d2b81eae4ab9a2caa714c82d8ef2e827196a213ebe55baea02d4d7ac0f51e391"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/controller/admin/AdminHoanTien_Controller.java",
+                      "blob":  "d62ec494a8151fac6ecfb3c20002fcf33e7c8f81",
+                      "sha256":  "3ee7dfd1e2a52ae3a1eb37db61b80e396cc0f33304e6ada2047ac2f4f750cf99"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/controller/HoanTien_Controller.java",
+                      "blob":  "37c85e3e223bc62cb828ed269cf8f401042df2b1",
+                      "sha256":  "05024b01ba528fd8e5880f9cae00b87ecd386e9bd5cc52c907812ac2ae234182"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/dto/HoanTien_Form.java",
+                      "blob":  "a4e719a148e7d4e22567d8c188b788f657461d28",
+                      "sha256":  "c159bd7af9bc9ec257591a7e189ee3d70039f259309ba4e5a2f7d77d9669c893"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/order/BaoPhuHoanTien.java",
+                      "blob":  "2dc2ff6ef914b1979809ae5f770a6e4faa98520d",
+                      "sha256":  "59de9fec0191646a4790384db7b1163efab388bff0dbe34ee2ed649a9bb5be57"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/order/NganSachHoanTien.java",
+                      "blob":  "903a6adad6b710e36b74217d835540fcb781e1fa",
+                      "sha256":  "fc5bf88b895a8d154a145db2544f5c8d03f43f847442b4a513b7105977bf94c4"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
+                      "blob":  "4bbdc233290ce2e8b6b7fd5cdbe18f78fbf2a397",
+                      "sha256":  "2f50b1bc42fce82a006ad2a861af2a1b53a7228ad1f9e3d0e5739620f5209120"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/repository/HoanTien_Repository.java",
+                      "blob":  "16868b3e4e3605e7cf5571d8ae8b19d551c001d3",
+                      "sha256":  "0973bb3327c8454ef01b2785ee9bc8ae99a25934a2dd629738c6a1aa6cb2fdc2"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/service/DonNhatKy_Service.java",
+                      "blob":  "6c477917cbdd6e1a33bf4eb3d52a40cb4eea92d9",
+                      "sha256":  "b56ba845480fc21e7a1ccfeba71f81030bdc6d9165f40df9832ce87cae7c3ce3"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/service/HoanTien_Service.java",
+                      "blob":  "341333ec64b3ed064c3c722a31a34b3dd82b488a",
+                      "sha256":  "4ff731a364beec214d4c40a07c128c0cb7300477fcf4b1e1f5fbea5b7378e78b"
+                  },
+                  {
+                      "path":  "src/main/java/com/beautyshop/service/KiemDinhDoiTra_Service.java",
+                      "blob":  "1324331c0f2cad00ea97757354797f340e191084",
+                      "sha256":  "619165746edb966dd3971d7fcae06a9598067f614637a33687ee08c061d6466d"
+                  },
+                  {
+                      "path":  "src/main/resources/application.properties",
+                      "blob":  "b04713074bc5529d99be02b1f930672079fd724e",
+                      "sha256":  "bbbc0f6219270d2f29a716fbfc2a4ec5783b644c27ed8a2c6b9fc7df62ae7f46"
+                  },
+                  {
+                      "path":  "src/main/resources/db/migration/V12__so_hoan_tien.sql",
+                      "blob":  "26466862ad56b9a1b40394073a181f01fb308c99",
+                      "sha256":  "9209181cdbc5b5155ca863221eb29f3a5caf989164f275b8833d30ea6b29b534"
+                  },
+                  {
+                      "path":  "src/main/resources/db/migration/V13__chung_tu_hoan_cod.sql",
+                      "blob":  "80ab16f6f6608330dbe90cdbf290a29385fd3217",
+                      "sha256":  "0cb8df735adeadc5fd957c946016ec9607e96fc9be21db041be94289efb50297"
+                  },
+                  {
+                      "path":  "src/main/resources/templates/fragments/lich-su-thanh-toan.html",
+                      "blob":  "36671f22c1efa78e46f38c0c7f9006b15a1cd015",
+                      "sha256":  "d46fcea320968dcdbac865eec0a9518c53519edd0c52c2e5afa19376862bf8c3"
+                  },
+                  {
+                      "path":  "src/main/resources/templates/order/refunds.html",
+                      "blob":  "5d58e66823c14bc3c7a8d14598e2a91af3f32440",
+                      "sha256":  "fafd010c3f1caab82caa54f7cd3228b1d668e66b5d2b9d930a34d2c4f704118e"
+                  },
+                  {
+                      "path":  "src/test/java/com/beautyshop/integration/HoanTien_MariaDb_Test.java",
+                      "blob":  "8a92ffe577a2d87a5661f3bc61fac9349c7557b1",
+                      "sha256":  "f1ff940546960516837b547d6cabcd03fd3ce58bc7011a655bf817b7f0a6da2e"
+                  },
+                  {
+                      "path":  "src/test/java/com/beautyshop/integration/HoanTienMigration_MariaDb_Test.java",
+                      "blob":  "eb8731b2a437862ddbc33d2cbacb1e951c512f22",
+                      "sha256":  "3794808c9678c6a7377fc703f2ff5aab26b00ab861a2ec0b461fc92a51c478c4"
+                  },
+                  {
+                      "path":  "src/test/java/com/beautyshop/order/BaoPhuHoanTienTest.java",
+                      "blob":  "2abc3633b90d3312fdb8beea79750ee8afe437c7",
+                      "sha256":  "7f7e7405aca01db2fb62402a667b900c67fef21c0369569728b7b159c6aa37e2"
+                  },
+                  {
+                      "path":  "src/test/java/com/beautyshop/order/NganSachHoanTienTest.java",
+                      "blob":  "a39b0e15e24d340bfc4f37c6a57936ff31d2e9d3",
+                      "sha256":  "9d1755d868f5bca4c60090a287b3298a47464f6cd72fbb6f0e33413aeb3c87c7"
+                  },
+                  {
+                      "path":  "src/test/java/com/beautyshop/service/HoanTienGateTest.java",
+                      "blob":  "0c6d1c240a389682da43f9f8584207139f58f6c2",
+                      "sha256":  "1780ef00dbda4ce97db901a97d9e9a96c846a7911cdf0bbe36e5ca5aa20f0afd"
+                  }
+              ]
+}

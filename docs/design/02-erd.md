@@ -232,6 +232,14 @@ AUTH dùng hai khóa duy nhất của `danh_tinh_oauth` để gắn mỗi danh t
 
 BR21 dùng quan hệ hiện có từ danh mục/thương hiệu qua sản phẩm và SKU tới dòng đơn, đơn hàng, lượt giữ và đổi trả. Kho vẫn theo SKU. Audit metadata mã lô và mô hình FEFO đề xuất nằm trong [checkpoint ADMIN-UX-BIZ-01](../reviews/ADMIN-UX-BIZ-01-tiep-tuc.md).
 
+### REFUND V12–V13
+
+`so_hoan_tien` tham chiếu duy nhất đến một `lan_thanh_toan` qua khóa gồm attempt, cổng và số tiền. Bao phủ nối từ `chi_tiet_don_hang` qua `chi_tiet_doi_tra` đến `dong_nhan_doi_tra`, `kien_doi_tra` và kết quả kiểm định đang được dòng nhận tham chiếu. Chỉ lấy kiện đã xác nhận trong hồ sơ hợp lệ. V13 thêm ngày thực chi và unique cho mã chứng từ, đồng thời bắt buộc ngày thực chi khi COD SUCCEEDED. Quan hệ bằng chứng chỉ đọc nằm ngoài schema ứng dụng. [Quyết định REFUND](../DECISIONS.md#refund--quyết-định-owner-ngày-29112026)
+
+### NOTIFY V14
+
+`chien_dich_thong_bao` giữ draft, đích và nhóm người nhận. `muc_tieu_thong_bao` giữ mã Customer đã chọn. Khi phát, `thong_bao_nguoi_dung` lưu snapshot người nhận theo khóa ghép chiến dịch và tài khoản, cùng ngày đọc nullable. Ngày phát, tổng người nhận và correlation audit được ghi cùng transaction với các bản ghi hộp thư. [Phạm vi fixture](../reviews/NOTIFY-ket-qua.md)
+
 P23 không đổi schema MariaDB. Nội dung đánh giá (sao, bình luận, trạng thái duyệt, phiên bản) lưu ở MongoDB, collection `danh_gia`, khóa duy nhất `maChiTietDonHang` (mã dòng đơn MariaDB). Điều kiện đánh giá BR16 vẫn kiểm trên các bảng MariaDB `chi_tiet_don_hang`, `don_hang` trước khi ghi. Từ DATA-01, bảng MariaDB `danh_gia` chỉ giữ lịch sử và được đưa vào bản sao lưu SQL. Ứng dụng dùng duy nhất MongoDB cho nội dung đánh giá. Cấu trúc document và index xem [báo cáo P23](../reviews/P23-danh-gia-mongodb.md).
 
 V9 bổ sung bốn quan hệ giữa phiếu và sản phẩm, danh mục, thương hiệu, người dùng. Mỗi quan hệ dùng khóa chính ghép hai ID và FK về hai bảng nguồn. Chứng từ lượt có unique (đơn, slot) và (đơn, phiếu). Cột phiếu cũ của đơn tiếp tục trỏ tới mã HÀNG. V9 giữ bộ đếm và tiền đơn cũ, giữ trạng thái HELD/CONSUMED/RELEASED có sẵn, ánh xạ COD từ đơn có mã. Snapshot theo dòng và phí chuẩn chưa được ghi thời điểm cũ có giá trị NULL. [Migration V9](../../src/main/resources/db/migration/V9__phieu_giam_gia_hai_slot.sql)

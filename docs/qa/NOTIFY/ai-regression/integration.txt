@@ -1,0 +1,5 @@
+﻿[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.10 s -- in com.beautyshop.integration.LichSuTuVan_Mongo_Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.896 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.83 s -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

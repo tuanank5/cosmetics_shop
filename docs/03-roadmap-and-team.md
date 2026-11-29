@@ -178,3 +178,7 @@ PAYMENT giữ PARTIAL_ACCEPTED / BLOCKED_DEPENDENCY. Lịch sử từng lần th
 Owner chốt **8/19 DONE** gồm BASE, AUTH, QUALITY, PERF, AUDIT, VOUCHER, PAYMENT và ORDER. VOUCHER và PAYMENT được nghiệm thu với COD và MoMo mock tại `e4c00c8`. ORDER được nghiệm thu tại `13c586a`. AUTH-LIVE, PAY-LIVE và AUDIT PURGE tiếp tục BLOCKED_EXTERNAL. [Quyết định owner](DECISIONS.md#nghiệm-thu-voucher-payment-và-order-ngày-28112026)
 
 Sau closeout PR #18, owner nghiệm thu **ACCOUNT DONE** trong phạm vi fixture của source `610c816`. Tiến độ chính thức **9/19 DONE**. SMTP production tiếp tục tắt và đối soát email thủ công chờ phân công. [Quyết định nghiệm thu ACCOUNT](DECISIONS.md#nghiệm-thu-account-ngày-28112026)
+
+## Nghiệm thu ngày 29/11/2026
+
+Owner nghiệm thu **RETURN DONE** trong phạm vi fixture của PR #20 tại `1606062`. Tiến độ chính thức **10/19 DONE**. REFUND tiếp tục **BLOCKED_OWNER**. [Quyết định nghiệm thu RETURN](DECISIONS.md#nghiệm-thu-return-ngày-29112026) · [Sổ 19 WP](reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md)

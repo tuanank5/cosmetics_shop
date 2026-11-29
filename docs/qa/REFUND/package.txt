@@ -1,0 +1,5 @@
+﻿[INFO] Tests are skipped.
+[INFO] Building jar: C:\Users\ADMIN\Downloads\.4-HK1\Java_WWW\main\cosmetics_shop\target\refund-11\target\beautyshop-0.0.1-SNAPSHOT.jar
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ beautyshop ---
+[INFO] Replacing main artifact C:\Users\ADMIN\Downloads\.4-HK1\Java_WWW\main\cosmetics_shop\target\refund-11\target\beautyshop-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] BUILD SUCCESS

@@ -48,6 +48,18 @@
           <a th:href="@{/admin/catalog/categories}">Quản lý danh mục</a>
           <a th:href="@{/admin/catalog/brands}">Quản lý thương hiệu</a>
         </th:block>
+        <details th:if="${uiShopPreview}" data-shop-links>
+          <summary>Thông tin cửa hàng</summary>
+          <a th:href="@{/shop/about}">Giới thiệu</a>
+          <a th:href="@{/shop/contact}">Liên hệ</a>
+          <a th:href="@{/shop/buying}">Hướng dẫn mua hàng</a>
+          <a th:href="@{/shop/payment}">Thanh toán</a>
+          <a th:href="@{/shop/shipping}">Vận chuyển</a>
+          <a th:href="@{/shop/returns}">Đổi trả</a>
+          <a th:href="@{/shop/privacy}">Bảo mật</a>
+          <a th:href="@{/shop/terms}">Điều khoản</a>
+          <a th:href="@{/shop/faq}">Câu hỏi thường gặp</a>
+        </details>
       </nav>
       <section class="footer-contact" aria-labelledby="footer-contact">
         <h2 id="footer-contact">Địa chỉ liên hệ</h2>

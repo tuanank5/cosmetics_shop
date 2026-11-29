@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Yêu cầu hoàn tiền · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content" th:classappend="${quanTri} ? 'admin-workspace'">
+    <nav th:replace="~{fragments/ui :: breadcrumbTrail('Yêu cầu hoàn tiền', ~{:: .crumb-parent}, false)}">
+        <li class="crumb-parent" th:if="${quanTri}"><a th:href="@{/admin/orders/{id}(id=${maDon})}">Chi tiết đơn</a></li>
+        <li class="crumb-parent" th:unless="${quanTri}"><a th:href="@{/orders/{id}(id=${maDon})}">Chi tiết đơn</a></li>
+    </nav>
+    <h1>Yêu cầu hoàn tiền</h1>
+    <p th:text="|Đơn hàng ${trang.maDon}|"></p>
+    <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
+    <div class="commerce-stack">
+        <section class="card" aria-labelledby="refund-list-heading">
+            <h2 id="refund-list-heading">Trạng thái yêu cầu</h2>
+            <p th:if="${#lists.isEmpty(trang.yeuCau)}">Chưa có yêu cầu hoàn tiền.</p>
+            <ul th:unless="${#lists.isEmpty(trang.yeuCau)}">
+                <li th:each="h : ${trang.yeuCau}">
+                    <p><strong th:text="${h.phuongThuc}"></strong> · <span th:text="${h.trangThai}"></span></p>
+                    <p class="notice" th:if="${h.mock}">Mô phỏng MoMo</p>
+                    <dl>
+                        <dt>Mã yêu cầu hoàn</dt><dd th:text="${h.maYeuCau}"></dd>
+                        <dt>Số tiền yêu cầu</dt><dd><span th:replace="~{fragments/ui :: money(${h.yeuCau})}"></span></dd>
+                        <dt>Đang chờ xử lý</dt><dd><span th:replace="~{fragments/ui :: money(${h.dangGiu})}"></span></dd>
+                        <dt>Đã hoàn</dt><dd><span th:replace="~{fragments/ui :: money(${h.daHoan})}"></span></dd>
+                    </dl>
+                    <th:block th:if="${quanTri and h.codDangCho}">
+                        <form method="post" th:if="${trang.xacMinhCod}"
+                              th:action="@{/admin/orders/{id}/refunds/{ma}/verify-cod(id=${maDon},ma=${h.maYeuCau})}">
+                            <button class="btn btn--secondary" type="submit">Đối chiếu chứng từ COD</button>
+                        </form>
+                        <p th:unless="${trang.xacMinhCod}">Xác minh thực chi COD đang tắt.</p>
+                    </th:block>
+                </li>
+            </ul>
+        </section>
+        <section th:if="${quanTri and trang.coHoSoTra}" class="admin-panel" aria-labelledby="refund-returns-heading">
+            <h2 id="refund-returns-heading">Đối chiếu kiểm định hàng trả</h2>
+            <p th:if="${#lists.isEmpty(trang.doiChieuDoiTra)}">Chưa có dòng nhận đã xác nhận.</p>
+            <ul th:unless="${#lists.isEmpty(trang.doiChieuDoiTra)}">
+                <li th:each="dong : ${trang.doiChieuDoiTra}">
+                    <a class="text-link" th:href="@{/admin/returns/{id}(id=${dong.maYeuCauDoiTra})}"
+                       th:text="|Hồ sơ #${dong.maYeuCauDoiTra}|"></a>
+                    <span th:text="| · Kiện #${dong.maKien} · Dòng nhận #${dong.maDongNhan}|"></span>
+                    <p th:text="|Dòng đơn #${dong.maChiTietDonHang} · SKU ${dong.skuKhiDat} · Đã mua ${dong.daMua}|"></p>
+                    <p th:text="|Thực nhận ${dong.thucNhan} · Đủ bán ${dong.duBan} · Đã mở ${dong.daMo} · Hỏng ${dong.hong} · Cách ly khác ${dong.cachLyKhac}|"></p>
+                </li>
+            </ul>
+        </section>
+        <section th:if="${quanTri and trang.baoPhu != null}" class="admin-panel"
+                 aria-labelledby="refund-eligibility-heading" th:with="phu=${trang.baoPhu}">
+            <h2 id="refund-eligibility-heading">Điều kiện hoàn hàng trả</h2>
+            <p th:if="${phu.mock}">Nguồn thanh toán MoMo mô phỏng</p>
+            <p th:text="${phu.thongBao}"></p>
+            <ul>
+                <li th:each="muc : ${phu.cacMuc}" th:text="|SKU ${muc.sku} · Đối chiếu ${muc.daDoiChieu}/${muc.daMua}|"></li>
+            </ul>
+            <dl th:if="${phu.soTienHoan != null}">
+                <dt>Tiền hàng sau giảm</dt><dd><span th:replace="~{fragments/ui :: money(${phu.tienHang})}"></span></dd>
+                <dt>Phí giao đã trả sau voucher</dt><dd><span th:replace="~{fragments/ui :: money(${phu.phiGiao})}"></span></dd>
+                <dt>Số tiền hoàn toàn phần</dt><dd><span th:replace="~{fragments/ui :: money(${phu.soTienHoan})}"></span></dd>
+            </dl>
+        </section>
+        <section th:if="${quanTri}" class="admin-panel" aria-labelledby="refund-create-heading">
+            <h2 id="refund-create-heading">Ghi nhận yêu cầu</h2>
+            <p>Yêu cầu chỉ dùng để theo dõi và đối soát. Quy trình chi tiền đang tắt.</p>
+            <p th:if="${#lists.isEmpty(trang.coTheTao)}">Hiện chưa có lần thanh toán đủ điều kiện ghi nhận thêm.</p>
+            <form method="post" th:each="lan : ${trang.coTheTao}" th:action="@{/admin/orders/{id}/refunds(id=${maDon})}">
+                <input type="hidden" name="maLan" th:value="${lan.maLanThanhToan}">
+                <input type="hidden" name="khoa" th:value="${khoaTheoLan.get(lan.maLanThanhToan)}">
+                <p th:text="|Lần thanh toán #${lan.maLanThanhToan} · ${lan.congThanhToan == 'MOMO_MOCK' ? 'MoMo mô phỏng' : lan.congThanhToan}|"></p>
+                <p><span th:replace="~{fragments/ui :: money(${lan.soTien})}"></span></p>
+                <button class="btn btn-primary" type="submit">Ghi nhận yêu cầu hoàn</button>
+            </form>
+        </section>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

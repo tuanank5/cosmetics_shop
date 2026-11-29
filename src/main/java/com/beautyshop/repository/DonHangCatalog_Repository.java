@@ -64,6 +64,11 @@ public class DonHangCatalog_Repository {
                             OR (d.phuong_thuc_thanh_toan = 'MOMO' AND t.cong_thanh_toan IN ('MOMO', 'MOMO_MOCK')))
                     ))
                     OR EXISTS (
+                        SELECT 1 FROM so_hoan_tien h
+                        JOIN lan_thanh_toan t USING (ma_lan_thanh_toan)
+                        WHERE t.ma_don_hang = d.ma_don_hang AND h.trang_thai = 'PENDING'
+                    )
+                    OR EXISTS (
                         SELECT 1 FROM chi_tiet_doi_tra ct
                         JOIN yeu_cau_doi_tra dt ON dt.ma_yeu_cau_doi_tra = ct.ma_yeu_cau_doi_tra
                         WHERE ct.ma_chi_tiet_don_hang = c.ma_chi_tiet_don_hang

@@ -1,6 +1,6 @@
 # 10-RETURN · Kiểm định và nhập lại kho
 
-**IN_PROGRESS · 9/19 DONE.** Owner duyệt RETURN-1 đến RETURN-5 cho fixture tại baseline `e100a1e1edd32a26b36877572aa2eeac06801c41`. Nghiệm thu, CI và triển khai production có gate riêng. [Quyết định](../DECISIONS.md#return--quyết-định-owner-ngày-28112026)
+**DONE trong phạm vi fixture · 10/19 DONE.** Owner nghiệm thu RETURN-1 đến RETURN-5 ngày 29/11/2026 trên source đã merge tại `1606062`. [Quyết định nghiệm thu](../DECISIONS.md#nghiệm-thu-return-ngày-29112026)
 
 ## Tiếp nhận phiên trước
 
@@ -97,7 +97,7 @@ try {
 
 ## Closeout sau merge PR #20 · 28/11/2026
 
-**PASS · MERGED / READY_FOR_OWNER_ACCEPTANCE** trong phạm vi fixture đã duyệt. RETURN giữ **IN_PROGRESS**, tiến độ chính thức **9/19 DONE** đến quyết định nghiệm thu của owner. Ba run CI dưới đây cập nhật mục “remote CI chưa chạy” trong bằng chứng lịch sử RETURN-FINAL. [PR #20](https://github.com/tuanank5/cosmetics_shop/pull/20) · [Dữ liệu đối chiếu closeout](../qa/RETURN/closeout/verification.json)
+Tại mốc closeout ngày 28/11/2026, RETURN đạt **PASS · MERGED / READY_FOR_OWNER_ACCEPTANCE** trong phạm vi fixture. Ba lượt CI dưới đây cập nhật mục “remote CI chưa chạy” trong bằng chứng lịch sử RETURN-FINAL. [PR #20](https://github.com/tuanank5/cosmetics_shop/pull/20) · [Dữ liệu đối chiếu closeout](../qa/RETURN/closeout/verification.json)
 
 | Đối tượng Git | SHA |
 |---|---|
@@ -127,3 +127,7 @@ GitHub chạy Temurin 21, `mvn -B test` và `mvn -B -DskipTests package`. MariaD
 | Nhận 0, hàng mở, thời hạn và legacy | Kiện sai khớp 0 giữ APPROVED và tồn 10. Đối chiếu có 1 hàng khớp mới sang RECEIVED. Test nhiều đợt nhận kiện sau hạn gửi yêu cầu, chặn nhận vượt. WebKit kiểm hàng mở bị cách ly. Migration V10 đủ năm trạng thái, sau migrate hai lần vẫn còn 5 đơn vị đã yêu cầu, tồn 8 và 0 bút toán nhập. | Xác minh mã kiện là cùng một kiện vật lý, niêm phong, chất lượng mỹ phẩm và chứng từ giải quyết tiền thuộc quy trình đối chiếu thực tế. |
 
 Các finding về audit form cũ, rollback sau SUCCESS, đối chiếu hai kiện/chứng từ cũ và chờ điều hướng đăng nhập WebKit đã đóng trên source merge. Manual UAT, tải và dữ liệu production, SMTP và provider thanh toán thật vẫn NOT RUN. Chi tiền thật và đối soát khoản hoàn thuộc REFUND. Không có blocker kỹ thuật trong phạm vi trình nghiệm thu fixture. [Assertion MariaDB](../../src/test/java/com/beautyshop/integration/KiemDinhDoiTra_MariaDb_Test.java) · [Assertion dùng chung](../../src/test/java/com/beautyshop/integration/DoiTraFixture.java)
+
+## Nghiệm thu owner ngày 29/11/2026
+
+Owner đồng ý nghiệm thu **RETURN DONE** trong phạm vi fixture của PR #20 tại `1606062`. Quyết định dựa trên bằng chứng closeout, gồm ba lượt CI đạt, 333 lượt PASS, 0 FAIL và 86 phương thức NOT RUN. Chưa ghi kết quả cho ca UAT thủ công. REFUND tiếp tục **BLOCKED_OWNER**. [Quyết định nghiệm thu](../DECISIONS.md#nghiệm-thu-return-ngày-29112026)

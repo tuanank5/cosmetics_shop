@@ -24,6 +24,8 @@
 | BR20 | Giữ lịch sử audit cho nghiệp vụ quan trọng; xóa mềm product khi đã từng bán |
 | BR21 | Từ ADMIN-UX-BIZ-01, chỉ tắt SKU, sản phẩm, danh mục hoặc thương hiệu khi các đơn liên quan đã kết thúc và đã xử lý nghĩa vụ liên quan. Áp dụng cả form sửa, thao tác tắt trực tiếp và checkout đồng thời. |
 
+**REFUND-3, REFUND-13, REFUND-14.** Giữ lượt voucher HÀNG và SHIP đã dùng. Cộng hàng đúng SKU đủ bán, đã mở hoặc hỏng được xác nhận trong các hồ sơ hợp lệ. Khi đủ mọi dòng, yêu cầu đúng toàn số thực thu, gồm phí giao thực trả sau voucher SHIP. Trường hợp chưa đủ chuyển đổi hàng hoặc hỗ trợ. Một Admin đang hiệu lực có thể lập và xác minh cùng yêu cầu COD. Chỉ ghi SUCCEEDED với chứng từ độc lập, cuối cùng, duy nhất, khớp attempt, số tiền và người nhận. Kết quả chưa rõ giữ PENDING. [Quyết định REFUND](../DECISIONS.md#refund--quyết-định-owner-ngày-29112026)
+
 ## Thứ tự tính tiền
 
 1. `subtotal = Σ(unitPriceSnapshot × quantity)`.

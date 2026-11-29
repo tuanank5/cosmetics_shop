@@ -1,6 +1,6 @@
 # Sổ thực thi nâng cấp · 10 phase, 19 Work Package
 
-**9/19 DONE (BASE, AUTH, QUALITY, PERF, AUDIT, VOUCHER, PAYMENT, ORDER, ACCOUNT).** [Quyết định owner](../DECISIONS.md#nghiệm-thu-account-ngày-28112026)
+**10/19 DONE (BASE, AUTH, QUALITY, PERF, AUDIT, VOUCHER, PAYMENT, ORDER, ACCOUNT, RETURN).** [Quyết định owner](../DECISIONS.md#nghiệm-thu-return-ngày-29112026)
 
 ## Thứ tự thực thi và trạng thái
 
@@ -17,15 +17,15 @@ Số thứ tự là số tệp. “Chờ BASE/phụ thuộc” xác định gate
 | 7 | 3 | [PAYMENT](implementation-prompts/next-upgrade/07-PAYMENT.md) | DONE | Owner nghiệm thu 28/11/2026. Lịch sử attempt và bốn gate sau VOUCHER trong phạm vi COD/MoMo mock. | `e4c00c8` · [Revalidation](PAYMENT-ket-qua.md#revalidation-pr-12) |
 | 8 | 3 | [PAY-LIVE](implementation-prompts/next-upgrade/08-PAY-LIVE.md) | Chờ phụ thuộc · BLOCKED_EXTERNAL | Xác nhận môi trường thật, revision và số đầu kỳ. | — |
 | 9 | 4 | [ORDER](implementation-prompts/next-upgrade/09-ORDER.md) | DONE | Owner nghiệm thu 28/11/2026. Danh sách đơn Customer, bộ lọc, điều hướng và mua lại. | 28/11/2026 · PR #14 · `13c586a` · [Báo cáo](ORDER-ket-qua.md) |
-| 10 | 4 | [RETURN](implementation-prompts/next-upgrade/10-RETURN.md) | IN_PROGRESS | MERGED / READY_FOR_OWNER_ACCEPTANCE trong phạm vi fixture. Chờ owner nghiệm thu. | 28/11/2026 · [PR #20](https://github.com/tuanank5/cosmetics_shop/pull/20) · merge `1606062` · 3 CI đạt · 333 lượt PASS, 86 phương thức NOT RUN · [Closeout](RETURN-ket-qua.md#closeout-sau-merge-pr-20--28112026) · [QA](../qa/RETURN/closeout/verification.json) |
-| 11 | 4 | [REFUND](implementation-prompts/next-upgrade/11-REFUND.md) | BLOCKED_OWNER | Duyệt 3, 13–14 và nguồn bằng chứng chi tiền. | — |
+| 10 | 4 | [RETURN](implementation-prompts/next-upgrade/10-RETURN.md) | DONE | Owner nghiệm thu RETURN-1–5 trên fixture ngày 29/11/2026. | [PR #20](https://github.com/tuanank5/cosmetics_shop/pull/20) · merge `1606062` · [Nghiệm thu](RETURN-ket-qua.md#nghiệm-thu-owner-ngày-29112026) |
+| 11 | 4 | [REFUND](implementation-prompts/next-upgrade/11-REFUND.md) | IN_PROGRESS | Owner chốt REFUND-3 A, REFUND-13 A+B và REFUND-14 A điều chỉnh. Ledger hoàn toàn phần và xác minh COD trên fixture. Xác minh thực chi tắt; chờ nghiệm thu nguồn độc lập, provider, CI và owner UAT. | 29/11/2026 · `da8fed1` + candidate · [Quyết định](../DECISIONS.md#refund--quyết-định-owner-ngày-29112026) · [Kết quả](REFUND-ket-qua.md) |
 | 12 | 5 | [AI-OPS](implementation-prompts/next-upgrade/12-AI-OPS.md) | IN_PROGRESS | Guard và metrics trên /chat, trạng thái Admin và audit reindex. BASE, AUDIT đã nghiệm thu. | 29/11/2026 · baseline `fa99f29` · local QA 278 PASS, 117 NOT RUN · chờ owner review, PR/CI chưa chạy · [Báo cáo](AI-OPS-ket-qua.md) · [QA](../qa/AI-OPS/verification.json) |
 | 13 | 5 | [AI-HISTORY](implementation-prompts/next-upgrade/13-AI-HISTORY.md) | IN_PROGRESS | Owner duyệt AI-HISTORY-D8–D9 ngày 29/11/2026. F1 đóng trên fixture. QA local 299 lượt PASS, 0 FAIL trên `4d56db3` + thay đổi AI-HISTORY. Chờ FINAL. | [Hồ sơ triển khai](AI-HISTORY-ket-qua.md) · [Quyết định](../DECISIONS.md) |
-| 14 | 6 | [NOTIFY](implementation-prompts/next-upgrade/14-NOTIFY.md) | BLOCKED_OWNER | Duyệt 11; sẵn hợp đồng phân quyền và sự kiện gửi. | — |
-| 15 | 6 | [SHOP-12](implementation-prompts/next-upgrade/15-SHOP-12.md) | BLOCKED_OWNER | Owner duyệt nội dung từng trang; phối hợp AI-OPS về reindex. | — |
+| 14 | 6 | [NOTIFY](implementation-prompts/next-upgrade/14-NOTIFY.md) | IN_PROGRESS | Candidate gồm soạn, xem trước, phát trên fixture và inbox. Quyết định 11 về đối tượng nhận chờ chốt trước bật gửi thật. | `feat/upgrade-batch` · [Kết quả NOTIFY](NOTIFY-ket-qua.md) |
+| 15 | 6 | [SHOP-12](implementation-prompts/next-upgrade/15-SHOP-12.md) | IN_PROGRESS · công bố BLOCKED_OWNER | Tám trang SSR và FAQ xem trước trên dev/test. Chờ duyệt nội dung, liên hệ, địa chỉ/pin và nguồn FAQ để công bố. | `feat/upgrade-batch` · [Kết quả](SHOP-12-ket-qua.md) |
 | 16 | 7 | [PERF](implementation-prompts/next-upgrade/16-PERF.md) | DONE | Tree merge trùng tree đã review, regression đạt. Owner xác nhận CI sau merge PASS. | `98d2fa3` · [PR #9](https://github.com/tuanank5/cosmetics_shop/pull/9) · [CI sau merge](https://github.com/tuanank5/cosmetics_shop/actions/runs/46117800147) · [Báo cáo](PERF-ket-qua.md) |
 | 17 | 7 | [QUALITY](implementation-prompts/next-upgrade/17-QUALITY.md) | DONE | Review local, tree merge khớp, CI sau merge PASS theo xác nhận owner. | `e33e4e3` · [PR #8](https://github.com/tuanank5/cosmetics_shop/pull/8) · [Nghiệm thu](QUALITY-ket-qua.md) |
-| 18 | 8 | [BACKUP](implementation-prompts/next-upgrade/18-BACKUP.md) | BLOCKED_OWNER / phụ thuộc | Duyệt quyền/quota, có fixture và hợp đồng audit. | — |
+| 18 | 8 | [BACKUP](implementation-prompts/next-upgrade/18-BACKUP.md) | IN_PROGRESS · vận hành BLOCKED_OWNER | Manifest và diễn tập fixture. Duyệt quyền, nơi lưu, quota, retention và mốc dừng ghi trước khi mở thật. | `feat/upgrade-batch` · [Kết quả](BACKUP-ket-qua.md) |
 | 19 | 9 | [UI-UAT](implementation-prompts/next-upgrade/19-UI-UAT.md) | IN_PROGRESS | AUTOMATED_QA_PASS / MANUAL_UAT_PENDING. 548 tổ hợp trình duyệt đạt. Chờ owner kiểm thủ công trên thiết bị thật. | 29/11/2026 · `fb70c8b` · [Kết quả](UI-UAT-ket-qua.md) · [Ma trận](../qa/UI-UAT/coverage.csv) |
 
 ## Nhánh công việc có thể làm song song
@@ -44,6 +44,10 @@ Số thứ tự là số tệp. “Chờ BASE/phụ thuộc” xác định gate
 Trên mỗi dòng, điền owner, revision gốc/tích hợp, PR/CI và kết quả; nối biên bản theo mẫu `ngày | WP | trạng thái trước → sau | quyết định/phụ thuộc | môi trường/fixture | PASS/FAIL/SKIP/NOT RUN | log/ảnh | bước kế tiếp`. Khi bị chặn, ghi người có thể mở khóa, quyết định cụ thể và phạm vi còn làm độc lập. Chỉ ghi DONE khi checkpoint, regression ảnh hưởng và review/CI đúng revision đã được xác nhận. Giữ lịch sử các lần thử, không cộng gộp suite khác môi trường.
 
 Mục 15 (restore web) và 17 (tự sinh mã SKU) tiếp tục ngoài phạm vi. D48 đã chốt MongoDB cho lịch sử Customer. D49 giao AUTH/AUTH-LIVE phân biệt logout BeautyShop với phiên Google, chỉ sửa lỗi ứng dụng tái hiện được.
+
+## Nhật ký đợt nghiệm thu chung
+
+Owner nghiệm thu **RETURN DONE** ngày 29/11/2026. Bản gom kết hợp main, candidate REFUND đã rà và NOTIFY trên fixture. [Quyết định RETURN](../DECISIONS.md#nghiệm-thu-return-ngày-29112026) · [Phạm vi đợt chung](UPGRADE-BATCH-ket-qua.md)
 
 ## Nhật ký ACCOUNT
 
