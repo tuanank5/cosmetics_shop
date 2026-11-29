@@ -11,11 +11,16 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 class AdminTuVan_Controller {
     private final TuVan_Service tuVanService;
 
-    AdminTuVan_Controller(TuVan_Service tuVanService) { this.tuVanService = tuVanService; }
+    private final java.util.Optional<com.beautyshop.service.DonLichSuTuVan_Job> cleanup;
+    AdminTuVan_Controller(TuVan_Service tuVanService, java.util.Optional<com.beautyshop.service.DonLichSuTuVan_Job> cleanup) {
+        this.tuVanService = tuVanService;
+        this.cleanup = cleanup;
+    }
 
     @GetMapping
     String trangThai(Model model) {
         model.addAttribute("trangThai", tuVanService.trangThai());
+        cleanup.ifPresent(job -> model.addAttribute("historyStats",job.stats()));
         return "admin/chat/index";
     }
 

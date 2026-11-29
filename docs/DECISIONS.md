@@ -157,3 +157,9 @@ Baseline `e100a1e1edd32a26b36877572aa2eeac06801c41`. Owner giao 10-RETURN trên 
 | RETURN-5 | Mọi lượng và nghĩa vụ liên quan phải có kết luận cuối kèm chứng cứ trước đóng. Khi nghĩa vụ tiền còn chờ, giữ hồ sơ mở và cho đọc kết quả kiểm định. Không tự hoàn tiền, trả quota, sửa attempt hay snapshot. Không nhập bù từ trạng thái legacy. |
 
 RETURN chờ review source, regression, CI, merge và nghiệm thu riêng. FEFO, quản lý lô và REFUND ngoài phạm vi.
+
+## AI-HISTORY · Owner phê duyệt ngày 29/11/2026
+
+- **AI-HISTORY-D8 APPROVED.** Mỗi câu hỏi và câu trả lời có mốc tạo riêng và hết hạn sau 90 ngày. Mọi lần đọc loại tin hết hạn ngay. Xem lại không gia hạn. Worker dọn vật lý trong vòng 24 giờ khi dịch vụ vận hành bình thường, retry theo lô, theo dõi backlog và cảnh báo trễ.
+- **AI-HISTORY-D9 APPROVED.** Customer được xóa cuộc của mình. Đánh dấu đang xóa, chặn đọc/ghi ngay, dọn tin và metadata theo lô idempotent trong vòng 24 giờ khi hoạt động bình thường. Biên nhận tối thiểu không chứa nội dung, chặn hồi sinh khi retry hoặc restore. Backup tối đa 30 ngày, chỉ operator được cấp quyền truy cập. Giữ biên nhận bao phủ mọi backup còn phục hồi được. Restore trên namespace cách ly phải đối chiếu biên nhận và hạn từng tin trước khi mở. SLA dọn dữ liệu hoạt động không phải SLA hủy mọi byte trong backup.
+- **AI-HISTORY-D10 ngoài phạm vi.** Chỉ lưu và xem lại. Không đưa tin cũ vào prompt, embedding hoặc RAG.

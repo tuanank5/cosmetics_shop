@@ -1,0 +1,6 @@
+AI-HISTORY manifest seal OK
+AI-HISTORY manifest verify OK
+99 document(s) restored successfully. 0 document(s) failed to restore.
+AI-HISTORY F1 mismatched ledger UUID: quarantine reconciliation refused before mutation (restoreDeletedAndExpired)
+AI-HISTORY reconciliation complete {"schema":1,"deleted":2,"kept":1}
+AI-HISTORY reconciliation complete {"schema":1,"deleted":0,"kept":1}

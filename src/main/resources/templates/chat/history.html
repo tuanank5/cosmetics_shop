@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Lịch sử tư vấn')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content">
+    <h1 th:text="${conversation == null ? 'Lịch sử tư vấn' : 'Chi tiết cuộc tư vấn'}"></h1>
+    <p th:if="${historyNotice}" role="status" th:text="${historyNotice}"></p>
+    <p th:if="${historyError}" role="alert" th:text="${historyError}"></p>
+    <p><a th:href="@{/chat}">Quay lại tư vấn</a></p>
+    <a th:if="${conversation != null or historyError != null}" th:href="@{/account/chat-history}">Danh sách cuộc tư vấn</a>
+    <section th:if="${conversations != null}">
+        <p>Mỗi tin được lưu tối đa 90 ngày. Bạn có thể xóa cả cuộc bất cứ lúc nào.</p>
+        <form method="post" th:action="@{/account/chat-history}"><button class="btn btn--primary">Tạo cuộc mới</button></form>
+        <p th:if="${conversations.empty}">Chưa có cuộc tư vấn còn nội dung trong thời hạn lưu.</p>
+        <ul><li th:each="c : ${conversations}"><a th:href="@{/account/chat-history/{id}(id=${c.id})}">Cuộc tư vấn · <time th:text="${c.createdAt}"></time></a></li></ul>
+        <a th:if="${next}" th:href="@{/account/chat-history(cursor=${next})}">Tải thêm cuộc tư vấn</a>
+    </section>
+    <section th:if="${turns != null}">
+        <p th:if="${turns.empty}">Cuộc chưa có tin hoặc các tin đã hết hạn.</p>
+        <article th:each="t : ${turns}" class="card">
+            <h2 th:text="|Lượt ${t.seq}|"></h2>
+            <p><strong>Bạn</strong></p><p th:text="${t.question ?: 'Câu hỏi đã hết hạn.'}"></p>
+            <p><strong>BeautyShop</strong></p><p th:text="${t.answer ?: 'Câu trả lời đã hết hạn.'}"></p>
+        </article>
+        <p th:if="${next}"><a th:href="@{/account/chat-history/{id}(id=${conversation},cursor=${next})}">Tải thêm lượt</a></p>
+        <p><a th:href="@{/chat(cuoc=${conversation})}">Tiếp tục gửi câu hỏi</a></p>
+        <form method="post" th:action="@{/account/chat-history/{id}/delete(id=${conversation})}">
+            <label><input type="checkbox" name="confirm" value="true" required> Tôi xác nhận xóa toàn bộ cuộc tư vấn này.</label>
+            <button class="btn btn--secondary">Xóa cuộc</button>
+        </form>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body></html>

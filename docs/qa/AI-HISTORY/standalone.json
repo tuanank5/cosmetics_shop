@@ -1,0 +1,34 @@
+{
+  "source": "4d56db36a42e39973304528ca9bd6c598b8f6137",
+  "run": "history-prep-a2498246021c4317a362077e0089bbdc",
+  "fixtureOnly": true,
+  "phases": [
+    {
+      "phase": "seed",
+      "mongo": "6.0.8",
+      "passed": [
+        "S01-standalone-indexes",
+        "S09-oversize-bson-rejected",
+        "S02-replay-and-unique",
+        "S03-owner-predicates",
+        "S04-interrupted-before-publication"
+      ]
+    },
+    {
+      "phase": "offline",
+      "passed": [
+        "S07a-loopback-offline"
+      ]
+    },
+    {
+      "phase": "recover",
+      "mongo": "6.0.8",
+      "passed": [
+        "S07b-restart-and-repair",
+        "S05-cursor-tied-times",
+        "S06-expiry-before-cleanup",
+        "S08-delete-fence-and-late-worker"
+      ]
+    }
+  ]
+}
