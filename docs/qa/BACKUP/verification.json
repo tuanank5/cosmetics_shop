@@ -1,0 +1,20 @@
+{
+  "scope": "Offline synthetic backup manifest and restore rehearsal",
+  "baseline": "53f668d76d0f78272f1d1739ca8fcaf78b0ef942",
+  "sourceCandidateTree": "6012bc9c61cbb23ef14552a1dc40755b5418dfa4",
+  "java": "21",
+  "runs": {
+    "mavenDefault": { "PASS": 278, "FAIL": 0, "SKIP": 175, "log": "maven.txt" },
+    "backupFixture": { "PASS": 5, "FAIL": 0, "SKIP": 0, "log": "integration.txt" },
+    "mavenPackage": { "status": "PASS", "log": "package.txt" }
+  },
+  "restore": {
+    "status": "PASS",
+    "mariaDb": "V14, fresh restore schema, order/attempt/refund/voucher/stock/owner",
+    "mongoDb": "separate loopback process, review and two AI-HISTORY collections and their fixture indexes",
+    "uploads": "SKU reference and image bytes",
+    "log": "restore.txt"
+  },
+  "notRun": ["disk full", "interrupted production job", "browser and audit for admin jobs", "real history erasure ledger", "live external reconciliation", "manual owner UAT"],
+  "blockedOwner": ["production backup access, storage, quota, retention, write fence and manifest signing"]
+}

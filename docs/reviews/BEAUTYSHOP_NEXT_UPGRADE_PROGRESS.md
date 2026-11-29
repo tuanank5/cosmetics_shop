@@ -25,7 +25,7 @@ Số thứ tự là số tệp. “Chờ BASE/phụ thuộc” xác định gate
 | 15 | 6 | [SHOP-12](implementation-prompts/next-upgrade/15-SHOP-12.md) | IN_PROGRESS · công bố BLOCKED_OWNER | Tám trang SSR và FAQ xem trước trên dev/test. Chờ duyệt nội dung, liên hệ, địa chỉ/pin và nguồn FAQ để công bố. | `feat/upgrade-batch` · [Kết quả](SHOP-12-ket-qua.md) |
 | 16 | 7 | [PERF](implementation-prompts/next-upgrade/16-PERF.md) | DONE | Tree merge trùng tree đã review, regression đạt. Owner xác nhận CI sau merge PASS. | `98d2fa3` · [PR #9](https://github.com/tuanank5/cosmetics_shop/pull/9) · [CI sau merge](https://github.com/tuanank5/cosmetics_shop/actions/runs/46117800147) · [Báo cáo](PERF-ket-qua.md) |
 | 17 | 7 | [QUALITY](implementation-prompts/next-upgrade/17-QUALITY.md) | DONE | Review local, tree merge khớp, CI sau merge PASS theo xác nhận owner. | `e33e4e3` · [PR #8](https://github.com/tuanank5/cosmetics_shop/pull/8) · [Nghiệm thu](QUALITY-ket-qua.md) |
-| 18 | 8 | [BACKUP](implementation-prompts/next-upgrade/18-BACKUP.md) | BLOCKED_OWNER / phụ thuộc | Duyệt quyền/quota, có fixture và hợp đồng audit. | — |
+| 18 | 8 | [BACKUP](implementation-prompts/next-upgrade/18-BACKUP.md) | IN_PROGRESS · vận hành BLOCKED_OWNER | Manifest và diễn tập fixture. Duyệt quyền, nơi lưu, quota, retention và mốc dừng ghi trước khi mở thật. | `feat/upgrade-batch` · [Kết quả](BACKUP-ket-qua.md) |
 | 19 | 9 | [UI-UAT](implementation-prompts/next-upgrade/19-UI-UAT.md) | IN_PROGRESS | AUTOMATED_QA_PASS / MANUAL_UAT_PENDING. 548 tổ hợp trình duyệt đạt. Chờ owner kiểm thủ công trên thiết bị thật. | 29/11/2026 · `fb70c8b` · [Kết quả](UI-UAT-ket-qua.md) · [Ma trận](../qa/UI-UAT/coverage.csv) |
 
 ## Nhánh công việc có thể làm song song

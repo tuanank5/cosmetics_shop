@@ -8,7 +8,8 @@ Checkout riêng `target/upgrade-batch`, nhánh `feat/upgrade-batch`. Gốc `main
 | 3 | AI-OPS, AI-HISTORY và UI-UAT có bằng chứng trên main. Ca UAT thủ công thực hiện theo từng vai trò và thiết bị trên bản tích hợp cuối. |
 | 2 | REFUND và NOTIFY có trong checkout chung. Xác minh thực chi COD và gửi thông báo thật mặc định tắt. |
 | 1 | SHOP-12 có bản xem trước tám trang và FAQ trên dev/test. Công bố chờ duyệt nội dung. |
-| 3 | BACKUP, AUTH-LIVE và PAY-LIVE còn đầu vào riêng. |
+| 1 | BACKUP có manifest và diễn tập đa store trên fixture. Vận hành thật chờ duyệt. |
+| 2 | AUTH-LIVE và PAY-LIVE còn đầu vào môi trường. |
 
 ## Đầu vào cần bổ sung để gom hết
 
@@ -27,3 +28,5 @@ Kiểm JDK 21 trên bản gom ghi **358 PASS, 0 FAIL** theo các suite Maven m�
 Hồi quy AI chạy riêng **22 PASS, 0 FAIL** với MariaDB, MongoDB và WebKit trên cùng source. Có AI-OPS bật/tắt và lịch sử tư vấn online/offline. Hai ca AI-HISTORY về schema baseline V11 và diễn tập restore bằng mongosh giữ bằng chứng cũ; kiểm trên V14 ở lượt này gồm migration chung và các ca lịch sử chọn lọc. [Log AI tích hợp](../qa/NOTIFY/ai-regression/integration.txt) · [Log WebKit AI](../qa/NOTIFY/ai-regression/browser.txt)
 
 Sau khi bổ sung SHOP-12, Maven mặc định đạt **274 PASS**, **174 SKIP**. Suite SHOP-12 và hồi quy AI-OPS đạt **18 PASS** với MariaDB và WebKit. Cả hai lượt đều có **0 FAIL**. [Bằng chứng SHOP-12](../qa/SHOP-12/verification.json)
+
+Sau khi bổ sung phần fixture BACKUP, Maven mặc định đạt **278 PASS**, **175 SKIP**, package thành công. Suite BACKUP đạt **5 PASS**, gồm restore SQL V14, BSON MongoDB và ảnh SKU. Cả hai lượt đều có **0 FAIL**. [Bằng chứng BACKUP](../qa/BACKUP/verification.json)
