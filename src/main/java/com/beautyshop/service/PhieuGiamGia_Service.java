@@ -75,6 +75,7 @@ public class PhieuGiamGia_Service {
         form.setDanhMuc(hienIds(pv.dich().get(Chieu.DANH_MUC)));
         form.setThuongHieu(hienIds(pv.dich().get(Chieu.THUONG_HIEU)));
         form.setNguoiDung(hienIds(pv.dich().get(Chieu.NGUOI_DUNG)));
+        form.setNhomKhach(form.getNguoiDung().isBlank() ? PhieuGiamGia_Form.NhomKhach.ALL : PhieuGiamGia_Form.NhomKhach.SELECTED);
         return form;
     }
 
@@ -110,6 +111,17 @@ public class PhieuGiamGia_Service {
             errors.reject("voucher.scope","Nhập danh sách ID nguyên dương, cách nhau bằng dấu phẩy.");
             return;
         }
+        var khach = dich.get(Chieu.NGUOI_DUNG);
+        if (form.getNhomKhach() != null && (form.getNhomKhach() == PhieuGiamGia_Form.NhomKhach.ALL) != khach.isEmpty()) {
+            errors.rejectValue("nguoiDung", "voucher.target", "Kiểm tra đối tượng khách hàng đã chọn.");
+            return;
+        }
+        var khachMoi = new java.util.HashSet<>(khach);
+        if (ma != null && !khachMoi.isEmpty()) khachMoi.removeAll(repository.phamVi(ma).dich().getOrDefault(Chieu.NGUOI_DUNG,Set.of()));
+        if (!repository.khachMoiHoatDong(khachMoi)) {
+            errors.rejectValue("nguoiDung","voucher.customer","Khách hàng mới chọn phải đang hoạt động.");
+            return;
+        }
         var pv = new PhieuGiamGia_Repository.PhamVi(form.getSlot().name(), form.getGioiHanKhach(), dich);
         if (!repository.dichHopLe(pv) || (ma != null && !repository.quotaHopLe(ma,pv.gioiHanKhach()))) {
             errors.reject("voucher.scope","Đối tượng không hợp lệ hoặc quota khách thấp hơn số lượt đã giữ và dùng.");
@@ -142,7 +154,7 @@ public class PhieuGiamGia_Service {
         var truoc = timTheoMa(ma, true).cauHinh();
         var event = audit.batDau(SuKienQuanTri_Service.HanhDong.VOUCHER_DELETE, "VOUCHER", ma);
         if (!repository.xoaChuaSuDung(ma)) {
-            throw new IllegalStateException("Mã giảm giá đã gắn với đơn hàng hoặc có lượt sử dụng. Hãy tắt mã này.");
+            throw new IllegalStateException("Mã giảm giá đã gắn với chiến dịch, đơn hàng hoặc có lượt sử dụng. Hãy tắt mã này.");
         }
         audit.thanhCong(event, ma, truoc.dangHoatDong(), null);
     }

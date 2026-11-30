@@ -110,6 +110,9 @@ public class NguoiDung_Service {
         }
         if (maAdmin == maMucTieu && !kichHoat) return KetQua.TU_KHOA;
         var mucTieu = dau.getMaNguoiDung() == maMucTieu ? dau : sau;
+        if (mucTieu.getVaiTro() != NguoiDung.VaiTro.CUSTOMER) {
+            throw new AccessDeniedException("Chỉ được thay đổi trạng thái tài khoản khách hàng.");
+        }
         if (id == null || lyDo == null || lyDo.isMoKhoa() != kichHoat) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Hãy chọn lý do phù hợp.");
         }

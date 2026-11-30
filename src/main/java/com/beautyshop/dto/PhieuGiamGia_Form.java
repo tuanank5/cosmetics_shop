@@ -88,5 +88,10 @@ public class PhieuGiamGia_Form {
     public String getNguoiDung() { return nguoiDung; }
     public void setNguoiDung(String ids) { this.nguoiDung = ids; }
 
+    public enum NhomKhach { ALL, SELECTED }
+    private NhomKhach nhomKhach;
+    public NhomKhach getNhomKhach() { return nhomKhach; }
+    public void setNhomKhach(NhomKhach value) { nhomKhach = value; }
+
     public enum LoaiGiamGia { FIXED, PERCENT }
 }

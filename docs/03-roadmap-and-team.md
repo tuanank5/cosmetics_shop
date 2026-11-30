@@ -184,3 +184,7 @@ Sau closeout PR #18, owner nghiệm thu **ACCOUNT DONE** trong phạm vi fixture
 Owner nghiệm thu **RETURN DONE** trong phạm vi fixture của PR #20 tại `1606062`. Tiến độ chính thức **10/19 DONE**. REFUND tiếp tục **BLOCKED_OWNER**. [Quyết định nghiệm thu RETURN](DECISIONS.md#nghiệm-thu-return-ngày-29112026) · [Sổ 19 WP](reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md)
 
 - **CORE-01** · Chuẩn hóa mã hiển thị cho đơn, catalog, khách hàng, lần thanh toán, đổi trả và hoàn tiền. [Kết quả MariaDB và phạm vi triển khai](reviews/CORE-01-ma-nghiep-vu.md)
+
+## ADMIN-PLUS · 30/11/2026
+
+Voucher, quyền khóa tài khoản, chiến dịch email và quản trị sao lưu đã triển khai trên working tree. Release dữ liệu thật chờ backup/restore ngoài repository và cấu hình vận hành. [Hồ sơ release](reviews/ADMIN-PLUS-release-readiness.md)

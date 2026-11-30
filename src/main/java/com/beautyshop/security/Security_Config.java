@@ -73,7 +73,7 @@ public class Security_Config {
         return http
                 .addFilterBefore(new TrangThaiTaiKhoan_Filter(nguoiDungRepository), AuthorizationFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/", "/products", "/products/**", "/login", "/register","/register/**","/oauth2/**",
+                    .requestMatchers("/", "/products", "/products/**", "/login", "/promo/unsubscribe","/register","/register/**","/oauth2/**",
                             "/login/oauth2/**", "/forgot-password", "/reset-password",
                             "/css/**", "/js/**", "/img/**", "/error", "/favicon.ico").permitAll()
                     .requestMatchers(HttpMethod.GET, "/cart", "/cart/**", "/uploads/sku/*", "/product-images/*/main.png").permitAll()
