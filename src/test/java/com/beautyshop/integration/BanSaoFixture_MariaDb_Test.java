@@ -116,6 +116,20 @@ class BanSaoFixture_MariaDb_Test {
                     assertThat(col.find().first()).isEqualTo(source.getCollection(collection).find().first());
                     assertThat(col.listIndexes()).containsExactlyInAnyOrderElementsOf(source.getCollection(collection).listIndexes());
                 }
+                if ("true".equals(System.getenv("ADMIN_PLUS_ARCHIVE_TEST"))) {
+                    var process=new ProcessBuilder("python","docs/qa/ADMIN-PLUS/archive_fixture.py",work.toString(),
+                        nguon.uri(),nguon.db,dich.uri(),dich.db).redirectErrorStream(true)
+                        .redirectOutput(work.resolve("encrypted-restore.log").toFile()).start();
+                    try {
+                        assertThat(process.waitFor(150,TimeUnit.SECONDS)).isTrue();
+                        assertThat(process.exitValue()).as("encrypted-restore.log").isZero();
+                    } finally { process.destroyForcibly(); }
+                    for (String collection:COLLECTIONS) {
+                        var col=mongoDich.getDatabase("encrypted_qa").getCollection(collection);
+                        assertThat(col.find().first()).isEqualTo(source.getCollection(collection).find().first());
+                        assertThat(col.listIndexes()).containsExactlyInAnyOrderElementsOf(source.getCollection(collection).listIndexes());
+                    }
+                }
                 Path anhDich = Files.createDirectory(work.resolve("uploads-khoi-phuc")).resolve(ANH);
                 Files.copy(uploads.resolve(ANH), anhDich);
                 assertThat(Files.mismatch(uploads.resolve(ANH), anhDich)).isEqualTo(-1);
