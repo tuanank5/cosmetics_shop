@@ -6,6 +6,9 @@ import jakarta.persistence.*;
 
 @MappedSuperclass
 public abstract class MucDanhMucSanPhamThuongHieu {
+    @Column(name = "ma_hien_thi", length = 40, insertable = false, updatable = false)
+    private String maHienThi;
+
     @Column(name = "duong_dan", nullable = false, length = 190)
     private String duongDan;
 

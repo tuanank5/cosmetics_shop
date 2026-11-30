@@ -20,7 +20,7 @@
                     <p><strong th:text="${h.phuongThuc}"></strong> · <span th:text="${h.trangThai}"></span></p>
                     <p class="notice" th:if="${h.mock}">Mô phỏng MoMo</p>
                     <dl>
-                        <dt>Mã yêu cầu hoàn</dt><dd th:text="${h.maYeuCau}"></dd>
+                        <dt>Mã yêu cầu hoàn</dt><dd th:text="${h.maHienThi ?: h.maYeuCau}"></dd>
                         <dt>Số tiền yêu cầu</dt><dd><span th:replace="~{fragments/ui :: money(${h.yeuCau})}"></span></dd>
                         <dt>Đang chờ xử lý</dt><dd><span th:replace="~{fragments/ui :: money(${h.dangGiu})}"></span></dd>
                         <dt>Đã hoàn</dt><dd><span th:replace="~{fragments/ui :: money(${h.daHoan})}"></span></dd>
@@ -41,7 +41,7 @@
             <ul th:unless="${#lists.isEmpty(trang.doiChieuDoiTra)}">
                 <li th:each="dong : ${trang.doiChieuDoiTra}">
                     <a class="text-link" th:href="@{/admin/returns/{id}(id=${dong.maYeuCauDoiTra})}"
-                       th:text="|Hồ sơ #${dong.maYeuCauDoiTra}|"></a>
+                       th:text="|Hồ sơ ${dong.maHoSo ?: '#' + dong.maYeuCauDoiTra}|"></a>
                     <span th:text="| · Kiện #${dong.maKien} · Dòng nhận #${dong.maDongNhan}|"></span>
                     <p th:text="|Dòng đơn #${dong.maChiTietDonHang} · SKU ${dong.skuKhiDat} · Đã mua ${dong.daMua}|"></p>
                     <p th:text="|Thực nhận ${dong.thucNhan} · Đủ bán ${dong.duBan} · Đã mở ${dong.daMo} · Hỏng ${dong.hong} · Cách ly khác ${dong.cachLyKhac}|"></p>
@@ -69,7 +69,7 @@
             <form method="post" th:each="lan : ${trang.coTheTao}" th:action="@{/admin/orders/{id}/refunds(id=${maDon})}">
                 <input type="hidden" name="maLan" th:value="${lan.maLanThanhToan}">
                 <input type="hidden" name="khoa" th:value="${khoaTheoLan.get(lan.maLanThanhToan)}">
-                <p th:text="|Lần thanh toán #${lan.maLanThanhToan} · ${lan.congThanhToan == 'MOMO_MOCK' ? 'MoMo mô phỏng' : lan.congThanhToan}|"></p>
+                <p th:text="|Lần thanh toán ${lan.maHienThi ?: '#' + lan.maLanThanhToan} · ${lan.congThanhToan == 'MOMO_MOCK' ? 'MoMo mô phỏng' : lan.congThanhToan}|"></p>
                 <p><span th:replace="~{fragments/ui :: money(${lan.soTien})}"></span></p>
                 <button class="btn btn-primary" type="submit">Ghi nhận yêu cầu hoàn</button>
             </form>

@@ -19,11 +19,11 @@ public interface SanPham_Repository
         """;
 
     @Query(value = """
-        select new com.beautyshop.dto.MucCatalogAdmin(s.maSanPham, s.tenSanPham, s.duongDan, s.dangHoatDong,
+        select new com.beautyshop.dto.MucCatalogAdmin(s.maSanPham, s.maHienThi, s.tenSanPham, s.duongDan, s.dangHoatDong,
                d.tenDanhMuc, t.tenThuongHieu, count(b), min(b.urlHinhAnh))
         from SanPham s join s.danhMuc d join s.thuongHieu t left join BienTheSanPham b on b.sanPham = s
         """ + LOC + """
-        group by s.maSanPham, s.tenSanPham, s.duongDan, s.dangHoatDong, d.tenDanhMuc, t.tenThuongHieu
+        group by s.maSanPham, s.maHienThi, s.tenSanPham, s.duongDan, s.dangHoatDong, d.tenDanhMuc, t.tenThuongHieu
         order by s.tenSanPham, s.maSanPham
         """, countQuery = """
         select count(s) from SanPham s join s.danhMuc d join s.thuongHieu t
@@ -32,7 +32,7 @@ public interface SanPham_Repository
 
     default Page<MucCatalogAdmin> danhSachAdmin(String q, Boolean active, Long category, Long brand, Pageable pageable) {
         return docTrangAdmin(q, active, category, brand, pageable)
-            .map(muc -> new MucCatalogAdmin(muc.ma(), muc.ten(), muc.duongDan(), muc.dangHoatDong(), muc.danhMuc(),
+            .map(muc -> new MucCatalogAdmin(muc.ma(), muc.maHienThi(), muc.ten(), muc.duongDan(), muc.dangHoatDong(), muc.danhMuc(),
                 muc.thuongHieu(), muc.soBienThe(), AnhBienTheHienThi.hopLe(muc.urlHinhAnh())));
     }
 }

@@ -1,0 +1,10 @@
+﻿Rows / distinct DH field values; next DH; trigger count; Flyway version
+Source: 53	53
+100001
+8
+16
+Restored: 53	53
+100001
+8
+16
+Allocation after restore: DH01122026-100001

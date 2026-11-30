@@ -41,7 +41,10 @@ class ThongBaoKhuyenMai_MariaDb_Test extends DoiTraFixture {
         var a = taiKhoan("CUSTOMER");
         var b = taiKhoan("CUSTOMER");
         var c = taiKhoan("CUSTOMER");
-        String url = tao(admin, "SELECTED", a.id() + "," + b.id() + "," + a.id());
+        String maKhach = jdbc.sql("SELECT ma_hien_thi FROM nguoi_dung WHERE ma_nguoi_dung=?")
+            .param(a.id()).query(String.class).single();
+        assertThat(maKhach).matches("KH[0-9]{8}-[0-9]{5,}");
+        String url = tao(admin, "SELECTED", maKhach + "," + b.id() + "," + a.id());
         String ma = url.substring(url.lastIndexOf('/') + 1);
         assertThat(xem(admin, url).soNguoiNhan()).isEqualTo(2);
         assertThat(soDaGui(ma)).isZero();

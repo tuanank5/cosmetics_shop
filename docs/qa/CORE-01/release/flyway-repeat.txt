@@ -1,0 +1,6 @@
+run 1 Successfully validated 16 migrations (execution time 00:00.021s)
+run 1 Successfully applied 16 migrations to schema `core01_release_34b88d7de24a421a9c4218f616003c0e`, now at version v16 (execution time 00:00.363s)
+run 1 Successfully validated 16 migrations (execution time 00:00.008s)
+run 2 Successfully validated 16 migrations (execution time 00:00.032s)
+run 2 Schema `core01_release_34b88d7de24a421a9c4218f616003c0e` is up to date. No migration necessary.
+run 2 Successfully validated 16 migrations (execution time 00:00.008s)

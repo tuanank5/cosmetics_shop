@@ -10,7 +10,9 @@ import com.beautyshop.security.PhienNguoiDung;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.UUID;
@@ -45,9 +47,6 @@ public class ThongBaoKhuyenMai_Service {
         String dich = duongDan(form.duongDan());
         String nhap = form.danhSachMa() == null ? "" : form.danhSachMa().strip();
         List<Long> mucTieu = danhSachMa(form.kieuNguoiNhan(), nhap);
-        if (!mucTieu.isEmpty() && repository.customerTonTai(mucTieu).size() != mucTieu.size()) {
-            throw new IllegalArgumentException("Danh sách có mã không phải tài khoản Customer.");
-        }
         UUID ma = UUID.randomUUID();
         repository.tao(ma.toString(), actor, form, dich, mucTieu);
         return ma;
@@ -126,16 +125,35 @@ public class ThongBaoKhuyenMai_Service {
         return path;
     }
 
-    static List<Long> danhSachMa(Kieu kieu, String nhap) {
+    private List<Long> danhSachMa(Kieu kieu, String nhap) {
         if (kieu == Kieu.ALL_ACTIVE && nhap.isEmpty()) return List.of();
-        if (kieu != Kieu.SELECTED || !nhap.matches("[1-9][0-9]{0,18}(?:[\\s,]+[1-9][0-9]{0,18})*")) {
+        if (kieu != Kieu.SELECTED) {
             throw new IllegalArgumentException("Danh sách mã Customer không phù hợp với nhóm đã chọn.");
         }
-        try {
-            return Arrays.stream(nhap.split("[\\s,]+")).map(Long::valueOf).distinct().sorted().toList();
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Mã Customer ngoài giới hạn.");
+        var mas = Arrays.stream(nhap.split("[\\s,]+", -1)).distinct().toList();
+        var codes = new ArrayList<String>();
+        var ids = new ArrayList<Long>();
+        for (String ma : mas) {
+            if (ma.matches("KH[0-9]{8}-[0-9]{5,19}")) {
+                codes.add(ma);
+            } else if (ma.matches("[1-9][0-9]{0,18}")) {
+                try {
+                    ids.add(Long.valueOf(ma));
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException("Mã Customer ngoài giới hạn.");
+                }
+            } else {
+                throw new IllegalArgumentException("Danh sách mã Customer không hợp lệ.");
+            }
         }
+        var khach = repository.customerTonTai(ids, codes);
+        var hopLe = new HashSet<String>();
+        for (var muc : khach) {
+            hopLe.add(Long.toString(muc.maNguoiDung()));
+            hopLe.add(muc.maHienThi());
+        }
+        if (!hopLe.containsAll(mas)) throw new IllegalArgumentException("Danh sách có mã không phải tài khoản Customer.");
+        return khach.stream().map(ThongBaoKhuyenMai_Repository.Khach::maNguoiDung).sorted().toList();
     }
 
     private static String dauVanTay(List<Long> nhan) {

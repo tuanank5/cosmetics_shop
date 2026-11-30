@@ -20,7 +20,7 @@
             <span class="admin-badge" th:attr="data-status=${chiTiet.thanhToan}" th:text="${nhanThanhToanAdmin}"></span>
         </div>
     </header>
-    <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
+    <div th:replace="~{fragments/ui :: notices(${message == null ? null : don.maHienThi + ' · ' + message}, ${error == null ? null : don.maHienThi + ' · ' + error})}"></div>
     <p class="notice" th:if="${chiTiet.mock}">MÔ PHỎNG - KHÔNG THU TIỀN</p>
     <p class="notice" th:if="${chiTiet.canHoanTien > 0}">Giao dịch cần được kiểm tra để hoàn tiền.</p>
     <div class="admin-order-layout">

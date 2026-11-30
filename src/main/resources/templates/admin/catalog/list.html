@@ -35,7 +35,7 @@
             <tr th:each="item : ${items}" th:id="|admin-row-${item.ma}|" tabindex="-1"
                 th:with="soDon=${donDangXuLy?.get(item.ma) ?: 0}, biChan=${item.dangHoatDong and soDon > 0}, lyDo=|catalog-block-${item.ma}|">
                 <td th:if="${product}"><span th:replace="~{fragments/admin-table :: thumbnail(${item.urlHinhAnh})}"></span></td>
-                <td class="admin-code" th:text="${item.ma}"></td>
+                <td class="admin-code" th:text="${item.maHienThi ?: item.ma}"></td>
                 <th scope="row"><span th:text="${item.ten}"></span><small class="admin-muted" th:text="${item.duongDan}"></small></th>
                 <td th:if="${product}" th:text="${item.danhMuc}"></td>
                 <td th:if="${product}" th:text="${item.thuongHieu}"></td>

@@ -46,7 +46,7 @@ class CheckoutIntegrityTest {
         when(cart.timBienThe(22L,true)).thenReturn(Optional.of(line("245000",10,0)));
         when(voucherRepository.timPhieuHopLe("SAVE50")).thenReturn(Optional.of(
             new PhieuGiamGia_Repository.Phieu(50,"FIXED",new BigDecimal("50000"),null,BigDecimal.ZERO)));
-        when(orders.tao(anyString(),eq(7L),any(),any(),any(),any(),any(),any(),any(),any(),anyBoolean())).thenReturn(901L);
+        when(orders.tao(eq(7L),any(),any(),any(),any(),any(),any(),any(),any(),anyBoolean())).thenReturn(901L);
     }
     MucGio line(String price,int stockCount,int quantity) {
         return new MucGio(22,"Kem dưỡng","4 oz",new BigDecimal(price),stockCount,quantity,"QA-22",null,null,null);
@@ -57,7 +57,7 @@ class CheckoutIntegrityTest {
         assertThat(service.datCOD(7,1,"SAVE50")).isEqualTo(901L);
         verify(voucherRepository).khoaMa("SAVE50","");
         verify(voucherRepository).ghiSlot(901,50,"HANG",new BigDecimal("50000"),false);
-        verify(orders).tao(anyString(),eq(7L),eq(50L),any(),any(),any(),eq(new BigDecimal("490000")),eq(new BigDecimal("50000")),eq(new BigDecimal("25000")),eq(new BigDecimal("465000")),eq(false));
+        verify(orders).tao(eq(7L),eq(50L),any(),any(),any(),eq(new BigDecimal("490000")),eq(new BigDecimal("50000")),eq(new BigDecimal("25000")),eq(new BigDecimal("465000")),eq(false));
         verify(stock).deductCOD(901,22,2);verify(orders).taoThanhToanCOD(901,new BigDecimal("465000"));
         verify(cart).xoaCacMuc(8);verifyNoInteractions(payments);
     }

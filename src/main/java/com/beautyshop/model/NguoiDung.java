@@ -11,6 +11,9 @@ public class NguoiDung {
     @Column(name = "ma_nguoi_dung")
     private Long maNguoiDung;
 
+    @Column(name = "ma_hien_thi", length = 40, insertable = false, updatable = false)
+    private String maHienThi;
+
     @Column(name = "email", nullable = false, length = 190)
     private String email;
 
