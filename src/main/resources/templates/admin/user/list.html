@@ -49,7 +49,8 @@
                     <td>
                         <div class="catalog-actions">
                             <a class="btn btn--secondary admin-button" data-admin-entry th:href="@{${'/admin/users/' + muc.maNguoiDung + userListQuery}}">Chi tiết</a>
-                            <form th:if="${muc.maNguoiDung != maAdmin}" method="post"
+                            <details th:if="${muc.vaiTro.name() == 'CUSTOMER'}"><summary th:text="${muc.kichHoat ? 'Khóa' : 'Mở khóa'}"></summary>
+                            <form method="post"
                                   th:action="@{/admin/users/{id}/status(id=${muc.maNguoiDung})}">
                                 <input type="hidden" name="q" th:value="${q}">
                                 <input type="hidden" name="page" th:value="${ketQua.number}">
@@ -64,8 +65,8 @@
                                                 th:value="${r.name()}" th:text="${r.nhan}"></option>
                                     </select>
                                 </label>
-                                <button type="submit" class="btn btn--secondary admin-button admin-toggle-account" th:text="${muc.kichHoat ? 'Khóa' : 'Mở khóa'}"></button>
-                            </form>
+                                <button type="submit" class="btn btn--secondary admin-button admin-toggle-account">Xác nhận</button>
+                            </form></details>
                         </div>
                     </td>
                 </tr>
