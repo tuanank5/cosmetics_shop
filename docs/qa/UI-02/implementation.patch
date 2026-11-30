@@ -1,0 +1,54 @@
+--- before-session/storefront.css
++++ after-session/storefront.css
+@@ -1157,24 +1157,36 @@
+ }
+ 
+ 
+-/* Keep product actions in the same moving frame as their product. */
++/* UI-02: one moving frame for product links and their always-visible actions.
++   The ring does not affect layout; only the image is scaled inside its media crop. */
++:is(.product-tile, .wishlist-card) {
++    --card-ease: cubic-bezier(.2, .65, .3, 1);
++    --card-edge: #bba077;
++    --card-highlight: #dfc699;
++    --card-shadow: 0 0 0 1px var(--card-edge), 0 6px 14px rgb(0 0 0 / 18%);
++}
+ :is(.product-tile, .wishlist-card) :is(a, button):focus-visible {
+-    outline: 3px solid #dfc699;
++    outline: 3px solid var(--card-highlight);
+     outline-offset: 2px;
++}
++:is(.product-tile, .wishlist-card):has(:focus-visible) {
++    box-shadow: var(--card-shadow);
++}
++:is(.product-tile, .wishlist-card):has(:focus-visible) :is(.store-card-body h3, .wishlist-card-body h2) {
++    color: var(--card-highlight);
+ }
+ 
+ @media (hover: hover) and (pointer: fine) {
+     :is(.product-tile, .wishlist-card):hover {
+-        box-shadow: 0 0 0 1px #bba077, 0 6px 14px rgb(0 0 0 / 18%);
++        box-shadow: var(--card-shadow);
+     }
+     :is(.product-tile, .wishlist-card):hover :is(.store-card-body h3, .wishlist-card-body h2) {
+-        color: #dfc699;
++        color: var(--card-highlight);
+     }
+ }
+ 
+ @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+     :is(.product-tile, .wishlist-card) {
+-        --card-ease: cubic-bezier(.2, .65, .3, 1);
+         transition: transform 240ms var(--card-ease), box-shadow 240ms var(--card-ease);
+     }
+     :is(.store-card-media > [data-catalog-image], .wishlist-media [data-commerce-image]) {
+@@ -1184,7 +1196,8 @@
+         transition: color 240ms var(--card-ease);
+     }
+     :is(.product-tile, .wishlist-card):hover { transform: translateY(-4px); }
+-    :is(.product-tile, .wishlist-card):hover :is([data-catalog-image], [data-commerce-image]) {
++    .product-tile:hover .store-card-media > [data-catalog-image],
++    .wishlist-card:hover .wishlist-media [data-commerce-image] {
+         transform: scale(1.04);
+     }
+ }

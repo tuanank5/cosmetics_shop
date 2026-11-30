@@ -75,6 +75,16 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
         """)
     List<TheSanPhamCoMa> timTheTheoMa(@Param("ma") Collection<Long> ma);
 
+    /** UI media only; the same active hierarchy as the public catalog, with no stock mutation. */
+    @Query("""
+        select s.maSanPham as maSanPham, b.sku as sku, b.tenBienThe as tenBienThe, b.urlHinhAnh as anhGoc
+        from BienTheSanPham b join b.sanPham s join s.thuongHieu t join s.danhMuc d
+        where s.maSanPham in :ma and s.dangHoatDong = true and b.dangHoatDong = true
+          and t.dangHoatDong = true and d.dangHoatDong = true and b.urlHinhAnh is not null
+        order by s.maSanPham, b.giaBan, b.maBienThe
+        """)
+    List<AnhThe> timAnhThe(@Param("ma") Collection<Long> ma);
+
     /** Trang chủ chương 2: chuỗi loại da thô của các sản phẩm đang bán (cùng điều kiện hiển thị với /products). */
     @Query("""
         select distinct s.loaiDaPhuHop
@@ -110,6 +120,14 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
 
     /** Giữ tên cũ của P21; mọi thẻ đều có mã sản phẩm từ P23 (tóm tắt đánh giá theo lô). */
     interface TheSanPhamCoMa extends TheSanPham {
+    }
+
+    interface AnhThe {
+        Long getMaSanPham();
+        String getSku();
+        String getTenBienThe();
+        String getAnhGoc();
+        default String getUrlHinhAnh() { return AnhBienTheHienThi.hopLe(getAnhGoc()); }
     }
 
     interface TheSanPham {

@@ -4,6 +4,7 @@
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content">
     <h1>MÔ PHỎNG - KHÔNG THU TIỀN</h1>
+    <p th:text="|Mã đơn hàng ${lan.request.maHienThi}|"></p>
     <p th:text="|Số tiền mô phỏng: ${#numbers.formatInteger(lan.request.amount, 1, 'POINT')} ₫|"></p>
     <form method="post" th:action="@{/payment/momo/mock/{id}(id=${lan.request.maDonHang})}">
         <input type="hidden" name="requestId" th:value="${lan.request.requestId}">

@@ -1,0 +1,43 @@
+{
+  "finishedAt": "2026-11-29T19:55:33.464073+00:00",
+  "java": "21.0.13",
+  "maven": "3.9.11",
+  "cache": "target/core01-m2",
+  "buildDirectory": "target/ui02-accordion-build",
+  "test": {
+    "status": "PASS",
+    "tests": 467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 176,
+    "passed": 291
+  },
+  "package": "PASS",
+  "relevantSuites": {
+    "com.beautyshop.controller.GiaoDienPagesTest": {
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.beautyshop.dto.AnhTheSanPhamTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.beautyshop.repository.CuaHangNoiBatRepositoryTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.beautyshop.service.AnhTheSanPhamServiceTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "Default Maven fixtures plus new DTO/service/MVC tests and real JPQL on in-memory H2. Gated integrations remain skipped. Live MariaDB HTTP is recorded separately."
+}

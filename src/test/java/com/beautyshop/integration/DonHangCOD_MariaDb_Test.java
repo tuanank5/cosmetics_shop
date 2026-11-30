@@ -90,11 +90,42 @@ class DonHangCOD_MariaDb_Test {
             .andExpect(status().isForbidden());
 
         long maDon = datDon(session, chu.maDiaChi(), voucher);
+        String maHienThi = jdbc.sql("SELECT ma_don_hang_hien_thi FROM don_hang WHERE ma_don_hang=?")
+            .param(maDon).query(String.class).single();
+        assertThat(maHienThi).matches("DH[0-9]{8}-[0-9]{5,}");
+        String maThanhToan = jdbc.sql("SELECT ma_hien_thi FROM lan_thanh_toan WHERE ma_don_hang=?")
+            .param(maDon).query(String.class).single();
+        assertThat(maThanhToan).matches("TT[0-9]{8}-[0-9]{5,}");
+        mvc.perform(get("/orders/" + maDon).session(session)).andExpect(status().isOk())
+            .andExpect(content().string(containsString(">" + maThanhToan + "<")));
+        mvc.perform(get("/admin/orders/" + maDon).session(phienAdmin)).andExpect(status().isOk())
+            .andExpect(content().string(containsString(">" + maHienThi + "<")))
+            .andExpect(content().string(containsString(">" + maThanhToan + "<")));
+        String maCu = "BS-" + UUID.randomUUID();
+        long donCu = jdbc.sql("""
+            INSERT INTO don_hang(ma_don_hang_hien_thi,ma_nguoi_dung,ten_nguoi_nhan,sdt_nguoi_nhan,
+                dia_chi_khi_dat,tam_tinh,tong_thanh_toan,trang_thai,phuong_thuc_thanh_toan)
+            VALUES (?,?,'Fixture','0','Fixture',0,0,'CANCELLED','COD') RETURNING ma_don_hang
+            """).params(maCu, chu.id()).query(Long.class).single();
+        mvc.perform(get("/orders").session(session).param("q", maCu))
+            .andExpect(content().string(containsString(">" + maCu + "<")));
+        mvc.perform(get("/admin/orders").session(phienAdmin).param("q", maCu))
+            .andExpect(content().string(containsString(">" + maCu + "<")));
+        mvc.perform(get("/orders/" + donCu).session(session)).andExpect(status().isOk())
+            .andExpect(content().string(containsString(">" + maCu + "<")));
+        mvc.perform(get("/orders/" + donCu).session(phienKhac)).andExpect(status().isNotFound());
+        mvc.perform(get("/admin/orders/" + donCu).session(phienAdmin)).andExpect(status().isOk())
+            .andExpect(content().string(containsString(">" + maCu + "<")));
+        mvc.perform(get("/orders").session(session).param("q", maHienThi))
+            .andExpect(content().string(containsString(">" + maHienThi + "<")));
+        mvc.perform(get("/admin/orders").session(phienAdmin).param("q", maHienThi))
+            .andExpect(content().string(containsString(">" + maHienThi + "<")));
         assertThat(ton(variant)).isEqualTo(2);
         assertThat(luot(voucher)).isEqualTo(1);
         assertThat(gioHangRepository.docGio(chu.id())).isEmpty();
         mvc.perform(get("/orders/" + maDon).session(session)).andExpect(status().isOk())
             .andExpect(content().string(containsString("505.000")))
+            .andExpect(content().string(containsString(maHienThi)))
             .andExpect(content().string(containsString("Địa chỉ snapshot")));
         mvc.perform(get("/orders/" + maDon).session(phienKhac)).andExpect(status().isNotFound());
         mvc.perform(post("/orders/" + maDon + "/cancel").session(phienKhac).with(csrf()))

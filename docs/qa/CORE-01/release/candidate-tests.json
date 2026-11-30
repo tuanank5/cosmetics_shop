@@ -1,0 +1,28 @@
+{
+  "migration": [
+    "Tests run: 1, Failures: 0, Errors: 0, Skipped: 0"
+  ],
+  "default": [
+    "Tests run: 454, Failures: 0, Errors: 0, Skipped: 176"
+  ],
+  "package": [
+    "BUILD SUCCESS"
+  ],
+  "regression": [
+    "Tests run: 58, Failures: 0, Errors: 0, Skipped: 3"
+  ],
+  "bootstrap-upgrades": [
+    "Tests run: 16, Failures: 0, Errors: 0, Skipped: 0"
+  ],
+  "webkit": [
+    "Tests run: 3, Failures: 0, Errors: 0, Skipped: 0"
+  ],
+  "webkit_evidence": [
+    "[REFUND WebKit] PASS Admin SSR/PRG, CSRF, COD unpaid, ownership, full RETURN and same-Admin fixture verification",
+    "[RETURN WebKit] PASS desktop Admin and mobile Customer",
+    "[NOTIFY WebKit] PASS compose, preview, send, mobile no-JS, two-tab read and internal destination"
+  ],
+  "old-binary-on-v16": [
+    "Tests run: 1, Failures: 0, Errors: 0, Skipped: 0"
+  ]
+}

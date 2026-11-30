@@ -1,0 +1,240 @@
+{
+  "base": "http://127.0.0.1:18091",
+  "finishedAt": "2026-11-29T20:34:13.172Z",
+  "checks": [
+    {
+      "name": "GET /",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "home renders shared cards",
+      "pass": true,
+      "detail": {
+        "count": 21
+      }
+    },
+    {
+      "name": "GET /products?page=0&size=12",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "GET /products?page=1&size=12",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "GET /products?page=2&size=12",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "pagination preserves all 31 products without duplicates",
+      "pass": true,
+      "detail": {
+        "cards": 31,
+        "unique": 31
+      }
+    },
+    {
+      "name": "all catalog cards have image, illustration label and hidden fallback",
+      "pass": true
+    },
+    {
+      "name": "one-image cards honestly label their three crops",
+      "pass": true
+    },
+    {
+      "name": "one-image cards reuse only their existing SKU image",
+      "pass": true
+    },
+    {
+      "name": "two-SKU product uses both real variant images and one honest crop",
+      "pass": true,
+      "detail": {
+        "urls": [
+          "/product-images/DEMO-026-B/main.png",
+          "/product-images/DEMO-026/main.png",
+          "/product-images/DEMO-026-B/main.png"
+        ]
+      }
+    },
+    {
+      "name": "native crop groups are independent per catalog product",
+      "pass": true
+    },
+    {
+      "name": "each card has one selected default crop",
+      "pass": true
+    },
+    {
+      "name": "crop controls are outside the product link",
+      "pass": true
+    },
+    {
+      "name": "home sections use independent crop groups for repeated products",
+      "pass": true
+    },
+    {
+      "name": "return hashes target the whole card",
+      "pass": true
+    },
+    {
+      "name": "GET /products?q=Vanicream",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "search renders matching shared cards",
+      "pass": true,
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "name": "GET /products?q=UI02-no-product-7c923",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "empty search has no product cards",
+      "pass": true
+    },
+    {
+      "name": "GET /products?sort=priceAsc",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "price sorting remains ascending",
+      "pass": true,
+      "detail": {
+        "prices": [
+          195000,
+          235000,
+          245000,
+          245000,
+          260000,
+          270000,
+          275000,
+          310000,
+          325000,
+          345000,
+          345000,
+          355000
+        ]
+      }
+    },
+    {
+      "name": "GET /products?brand=demo-avene",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "brand filter returns a subset of shared cards",
+      "pass": true,
+      "detail": {
+        "brand": "demo-avene",
+        "count": 4
+      }
+    },
+    {
+      "name": "all 32 IMG-35 PNG responses match manifest SHA-256",
+      "pass": true,
+      "detail": {
+        "count": 32
+      }
+    },
+    {
+      "name": "guest wishlist action redirects to login",
+      "pass": true
+    },
+    {
+      "name": "GET /products/demo-r026",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "GET /products/demo-r026?variant=27",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "PDP form keeps explicit variant 27",
+      "pass": true
+    },
+    {
+      "name": "GET /cart",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "guest cart accepts selected DEMO-026-B",
+      "pass": true
+    },
+    {
+      "name": "GET /products/demo-r026?variant=26",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "PDP form keeps explicit variant 26",
+      "pass": true
+    },
+    {
+      "name": "GET /cart",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "guest cart accepts selected DEMO-026",
+      "pass": true
+    },
+    {
+      "name": "cart POST still requires CSRF",
+      "pass": true
+    },
+    {
+      "name": "server serves the current shared stylesheet",
+      "pass": true
+    },
+    {
+      "name": "server serves the current scoped accordion stylesheet",
+      "pass": true
+    },
+    {
+      "name": "server serves the current tilt script",
+      "pass": true
+    }
+  ],
+  "passed": 38,
+  "failed": 0,
+  "scope": "Real Spring Boot + MariaDB HTTP; guest session only. No rendered browser checks or authenticated wishlist mutation."
+}

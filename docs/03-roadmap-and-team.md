@@ -182,3 +182,21 @@ Sau closeout PR #18, owner nghiệm thu **ACCOUNT DONE** trong phạm vi fixture
 ## Nghiệm thu ngày 29/11/2026
 
 Owner nghiệm thu **RETURN DONE** trong phạm vi fixture của PR #20 tại `1606062`. Tiến độ chính thức **10/19 DONE**. REFUND tiếp tục **BLOCKED_OWNER**. [Quyết định nghiệm thu RETURN](DECISIONS.md#nghiệm-thu-return-ngày-29112026) · [Sổ 19 WP](reviews/BEAUTYSHOP_NEXT_UPGRADE_PROGRESS.md)
+
+- **CORE-01** · Chuẩn hóa mã hiển thị cho đơn, catalog, khách hàng, lần thanh toán, đổi trả và hoàn tiền. [Kết quả MariaDB và phạm vi triển khai](reviews/CORE-01-ma-nghiep-vu.md)
+
+## UI-02 · Tương tác product card · 30/11/2026
+
+Đã hoàn thiện hiệu ứng dùng chung cho trang chủ, catalog/tìm kiếm và wishlist; giữ nghiệp vụ và hành động hiện có. Build JDK 21 đạt 281 test, 176 skip, đóng gói thành công; HTTP demo MariaDB đạt 28/28, gồm 32 ảnh IMG-35 và giỏ theo SKU đã chọn. Chrome chưa kết nối nên nghiệm thu trực quan desktop/tablet/mobile, bàn phím và clipping carousel còn mở. [Báo cáo và giới hạn kiểm chứng](reviews/UI-02-product-card-hover.md)
+
+Bổ sung accordion ảnh theo prompt tiếp theo: dùng ảnh các SKU hợp lệ, ba ảnh đầu nếu đủ; hai ảnh cộng một crop; một ảnh thành ba crop có nhãn rõ. Radio native hỗ trợ tap/bàn phím, ảnh được đọc theo lô, giữ nghiệp vụ và schema. Maven đạt 291 test, 176 skip, package thành công; HTTP MariaDB đạt 37/37. Chrome/render còn NOT RUN. [Nguồn ảnh, fallback, file sửa và bằng chứng](reviews/UI-02-product-accordion.md)
+
+UI-02 revision 3D trong workspace gốc: đã thay hiệu ứng bằng accordion 500 ms, tilt ±6° và ánh sáng champagne, giữ dữ liệu ảnh và chức năng. Maven 291 PASS/176 SKIPPED, package đạt; JavaScript VM 11/11 và HTTP MariaDB 38/38 đạt. Browser không kết nối, Chrome headless lỗi GPU/renderer nên render desktop/mobile và thao tác trực quan còn BLOCKED_ENVIRONMENT. Chưa commit. [Báo cáo, file sửa và phạm vi chưa nghiệm thu](reviews/UI-02-3d-accordion-tilt.md)
+
+## UI2–UI6 · 30/11/2026
+
+Đã triển khai giao diện đơn hàng, dashboard tài khoản, bộ chọn đối tượng voucher, trình soạn thông báo và sticky header trong workspace. Đã chạy Maven JDK 21, fixture MariaDB, WebKit và Chrome headless. [Ma trận prompt, báo cáo và bằng chứng](qa/UI-05/results.md)
+
+## ADMIN-PLUS · 30/11/2026
+
+Voucher, quyền khóa tài khoản, chiến dịch email và quản trị sao lưu đã triển khai trên working tree. Release dữ liệu thật chờ backup/restore ngoài repository và cấu hình vận hành. [Hồ sơ release](reviews/ADMIN-PLUS-release-readiness.md)

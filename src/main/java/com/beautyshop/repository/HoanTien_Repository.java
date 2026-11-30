@@ -22,7 +22,7 @@ public class HoanTien_Repository {
             SELECT ma_lan_thanh_toan, cong_thanh_toan, so_tien, trang_thai,
                    ngay_thanh_toan IS NOT NULL AS co_ngay_thu,
                    COALESCE(ma_giao_dich_cong REGEXP '^[1-9][0-9]{0,18}$', FALSE) AS co_ma_giao_dich,
-                   ma_yeu_cau = CONCAT('COD-', ma_don_hang) AS la_lan_cod
+                   ma_yeu_cau = CONCAT('COD-', ma_don_hang) AS la_lan_cod, ma_hien_thi
             FROM lan_thanh_toan WHERE ma_don_hang = ? ORDER BY ma_lan_thanh_toan
             """).param(maDon).query(Lan.class).list();
     }
@@ -36,7 +36,7 @@ public class HoanTien_Repository {
         return jdbc.sql("""
             SELECT y.ma_yeu_cau_doi_tra, k.ma_kien, n.ma_dong_nhan, c.ma_chi_tiet_don_hang,
                    c.sku_khi_dat, c.so_luong AS da_mua, n.thuc_nhan, q.du_ban, q.da_mo,
-                   q.hong, q.khac AS cach_ly_khac
+                   q.hong, q.khac AS cach_ly_khac, y.ma_hien_thi AS ma_ho_so
             FROM yeu_cau_doi_tra y
             JOIN don_hang dh ON dh.ma_don_hang = y.ma_don_hang AND dh.ma_nguoi_dung = y.ma_nguoi_dung
             JOIN chi_tiet_doi_tra d USING (ma_yeu_cau_doi_tra)
@@ -80,7 +80,7 @@ public class HoanTien_Repository {
     public List<YeuCau> theoDon(long maDon) {
         return jdbc.sql("""
             SELECT h.ma_yeu_cau_hoan, h.ma_lan_thanh_toan, h.cong_thanh_toan, h.so_tien_thuc_thu,
-                   h.so_tien_yeu_cau, h.trang_thai, h.nguon_thuc_thu, h.ngay_tao
+                   h.so_tien_yeu_cau, h.trang_thai, h.nguon_thuc_thu, h.ngay_tao, h.ma_hien_thi
             FROM so_hoan_tien h JOIN lan_thanh_toan l USING (ma_lan_thanh_toan)
             WHERE l.ma_don_hang = ? ORDER BY h.ngay_tao, h.ma_yeu_cau_hoan
             """).param(maDon).query(YeuCau.class).list();
@@ -136,10 +136,10 @@ public class HoanTien_Repository {
     public enum TrangThai { PENDING, SUCCEEDED, FAILED }
 
     public record Lan(long maLanThanhToan, String congThanhToan, BigDecimal soTien, String trangThai,
-                      boolean coNgayThu, boolean coMaGiaoDich, boolean laLanCod) {}
+                      boolean coNgayThu, boolean coMaGiaoDich, boolean laLanCod, String maHienThi) {}
 
     public record DongKiemDaChot(long maYeuCauDoiTra, long maKien, long maDongNhan, long maChiTietDonHang,
-                                String skuKhiDat, int daMua, int thucNhan, int duBan, int daMo, int hong, int cachLyKhac) {}
+                                String skuKhiDat, int daMua, int thucNhan, int duBan, int daMo, int hong, int cachLyKhac, String maHoSo) {}
 
     public record LenhDaLuu(String maYeuCauHoan, long maLanThanhToan, long maNguoiTao) {}
 
@@ -152,7 +152,7 @@ public class HoanTien_Repository {
 
     public record YeuCau(String maYeuCauHoan, long maLanThanhToan, String congThanhToan,
                          BigDecimal soTienThucThu, BigDecimal soTienYeuCau, TrangThai trangThai,
-                         NguonThucThu nguonThucThu, LocalDateTime ngayTao) {
+                         NguonThucThu nguonThucThu, LocalDateTime ngayTao, String maHienThi) {
         public BigDecimal daHoan() { return trangThai == TrangThai.SUCCEEDED ? soTienYeuCau : BigDecimal.ZERO; }
         public BigDecimal dangGiu() { return trangThai == TrangThai.PENDING ? soTienYeuCau : BigDecimal.ZERO; }
     }

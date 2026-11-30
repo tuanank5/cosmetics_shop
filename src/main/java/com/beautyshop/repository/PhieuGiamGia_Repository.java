@@ -76,6 +76,7 @@ public class PhieuGiamGia_Repository {
         return jdbc.sql("""
             DELETE FROM phieu_giam_gia
             WHERE ma_phieu_giam_gia = :ma AND so_luot_da_dung = 0 AND so_luot_tam_giu = 0
+              AND NOT EXISTS (SELECT 1 FROM chien_dich_thong_bao WHERE ma_phieu = :ma)
               AND NOT EXISTS (SELECT 1 FROM don_hang WHERE ma_phieu_giam_gia = :ma)
               AND NOT EXISTS (SELECT 1 FROM tam_giu_phieu_giam_gia WHERE ma_phieu_giam_gia = :ma)
             """).param("ma", ma).update() == 1;
@@ -199,6 +200,11 @@ public class PhieuGiamGia_Repository {
             if (jdbc.sql(sql).param("ids",entry.getValue()).query(Integer.class).single() != entry.getValue().size()) return false;
         }
         return true;
+    }
+
+    public boolean khachMoiHoatDong(java.util.Set<Long> moi) {
+        return moi.isEmpty() || jdbc.sql("SELECT COUNT(*) FROM nguoi_dung WHERE vai_tro='CUSTOMER' AND kich_hoat AND ma_nguoi_dung IN (:ids)")
+            .param("ids",moi).query(Integer.class).single()==moi.size();
     }
 
     public boolean quotaHopLe(long ma,Integer quota) {

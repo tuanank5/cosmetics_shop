@@ -40,6 +40,22 @@ class ThuTaiKhoan_MariaDb_Test {
                 verified ? LocalDateTime.now() : null).query(Long.class).single();
     }
 
+    @Test
+    void chanThayDoiQuanTriVienDuoiKhoa() throws Exception {
+        long a=tao(true,true), b=tao(true,true);
+        for (long[] pair : List.of(new long[]{a,b},new long[]{b,a})) {
+            for (boolean mo : List.of(false,true)) {
+                UUID operation=UUID.randomUUID();
+                assertThatThrownBy(()->admin(pair[0],()->users.datTrangThai(pair[1],mo,0,operation,
+                    mo ? LyDoTaiKhoan.DA_XU_LY_RUI_RO : LyDoTaiKhoan.BAO_VE_TAI_KHOAN)))
+                    .isInstanceOf(org.springframework.security.access.AccessDeniedException.class);
+                assertThat(jdbc.sql("SELECT COUNT(*) FROM nhat_ky_quan_tri WHERE correlation_id=? AND ket_qua='SUCCESS'")
+                    .param(operation.toString()).query(Integer.class).single()).isZero();
+            }
+            assertThat(jdbc.sql("SELECT kich_hoat FROM nguoi_dung WHERE ma_nguoi_dung=?").param(pair[1]).query(Boolean.class).single()).isTrue();
+        }
+    }
+
     private String email(long id) {
         return jdbc.sql("SELECT email FROM nguoi_dung WHERE ma_nguoi_dung=?").param(id).query(String.class).single();
     }

@@ -1,0 +1,3 @@
+JVM 1 | next before 100001 | next after 100003 | committed in range 2
+JVM 2 | next before 100003 | next after 100005 | committed in range 2
+V16 after MariaDB and application restart | next before 100023 | next after 100025 | checkout regression passed

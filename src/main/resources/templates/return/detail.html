@@ -11,7 +11,7 @@
     </th:block>
     <a class="back-link text-link" th:unless="${base == '/admin/returns'}" th:href="@{${backToCustomerReturns}}"><span aria-hidden="true">←</span> <span>Quay lại yêu cầu đổi trả</span></a>
     <article th:with="yc=${trang.chiTiet.yeuCau}">
-        <h1 th:text="|Yêu cầu #${yc.ma}|">Yêu cầu đổi trả</h1>
+        <h1 th:text="|Yêu cầu ${yc.maHoSo ?: '#' + yc.ma}|">Yêu cầu đổi trả</h1>
         <div th:if="${message != null or error != null}" class="return-update" tabindex="-1"
              th:attr="data-admin-restore-focus=${focusReturnUpdate == true ? 'true' : null},autofocus=${focusReturnUpdate == true ? 'autofocus' : null}">
             <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>

@@ -1,0 +1,54 @@
+﻿version	script	checksum	success	installed_on
+1	V1__khoi_tao_co_so_du_lieu.sql	-1659280632	1	2026-11-26 23:34:57
+2	V2__ghi_nhan_tru_kho_cod.sql	1666293548	1	2026-11-26 23:34:57
+3	V3__ghi_nhan_gop_gio_hang.sql	-534203273	1	2026-11-26 23:34:57
+4	V4__them_phien_ban_xac_thuc.sql	1565813462	1	2026-11-26 23:34:57
+5	V5__nap_faq_beautyshop.sql	-487335215	1	2026-11-26 23:34:57
+6	V6__them_danh_tinh_oauth.sql	-413680991	1	2026-11-26 23:34:57
+7	V7__xac_thuc_da_phuong_thuc.sql	-1742517093	1	2026-11-26 23:34:57
+8	V8__nhat_ky_nghiep_vu.sql	-1065799483	1	2026-11-30 00:28:50
+9	V9__phieu_giam_gia_hai_slot.sql	-760843847	1	2026-11-30 00:28:50
+10	V10__thu_trang_thai_tai_khoan.sql	1246516888	1	2026-11-30 00:28:50
+11	V11__kiem_dinh_hang_tra.sql	-1921380098	1	2026-11-30 00:28:50
+12	V12__so_hoan_tien.sql	-649184741	1	2026-11-30 00:28:50
+13	V13__chung_tu_hoan_cod.sql	-425203011	1	2026-11-30 00:28:50
+14	V14__thong_bao_khuyen_mai.sql	-1377653175	1	2026-11-30 00:28:50
+15	V15__ma_nghiep_vu.sql	1961304180	1	2026-11-30 01:18:08
+16	V16__ma_khach_hang_va_thanh_toan.sql	-1617065937	1	2026-11-30 01:35:54
+TABLE_NAME	INDEX_NAME	indexed_columns
+danh_muc	ma_hien_thi	ma_hien_thi
+don_hang	uq_don_hang_01	ma_don_hang_hien_thi
+lan_thanh_toan	ma_hien_thi	ma_hien_thi
+nguoi_dung	ma_hien_thi	ma_hien_thi
+san_pham	ma_hien_thi	ma_hien_thi
+so_hoan_tien	ma_hien_thi	ma_hien_thi
+thuong_hieu	ma_hien_thi	ma_hien_thi
+yeu_cau_doi_tra	ma_hien_thi	ma_hien_thi
+TRIGGER_NAME	ACTION_STATEMENT
+cap_ma_danh_muc	SET NEW.ma_hien_thi = dinh_dang_ma_nghiep_vu('DM', UTC_TIMESTAMP(6), NEXT VALUE FOR thu_tu_dm)
+cap_ma_don_hang	SET NEW.ma_don_hang_hien_thi = IF(NEW.ma_don_hang_hien_thi = '', dinh_dang_ma_nghiep_vu('DH', NEW.ngay_tao, NEXT VALUE FOR thu_tu_dh), NEW.ma_don_hang_hien_thi)
+cap_ma_khach_hang	SET NEW.ma_hien_thi = IF(NEW.vai_tro = 'CUSTOMER',
+\n    dinh_dang_ma_nghiep_vu('KH', NEW.ngay_tao, NEXT VALUE FOR thu_tu_kh), NULL)
+cap_ma_lan_thanh_toan	SET NEW.ma_hien_thi = dinh_dang_ma_nghiep_vu('TT', NEW.ngay_tao, NEXT VALUE FOR thu_tu_tt)
+cap_ma_san_pham	SET NEW.ma_hien_thi = dinh_dang_ma_nghiep_vu('SP', NEW.ngay_tao, NEXT VALUE FOR thu_tu_sp)
+cap_ma_so_hoan_tien	SET NEW.ma_hien_thi = dinh_dang_ma_nghiep_vu('HT', NEW.ngay_tao, NEXT VALUE FOR thu_tu_ht)
+cap_ma_thuong_hieu	SET NEW.ma_hien_thi = dinh_dang_ma_nghiep_vu('TH', UTC_TIMESTAMP(6), NEXT VALUE FOR thu_tu_th)
+cap_ma_yeu_cau_doi_tra	SET NEW.ma_hien_thi = dinh_dang_ma_nghiep_vu('DT', NEW.ngay_yeu_cau, NEXT VALUE FOR thu_tu_dt)
+TABLE_NAME
+thu_tu_dh
+thu_tu_dm
+thu_tu_dt
+thu_tu_ht
+thu_tu_kh
+thu_tu_sp
+thu_tu_th
+thu_tu_tt
+prefix	total	missing	distinct_codes	standardized
+DH	126	0	126	0
+SP	31	31	0	0
+DM	6	6	0	0
+TH	8	8	0	0
+KH	7	7	0	0
+DT	0	0	0	0
+TT	126	126	0	0
+HT	0	0	0	0

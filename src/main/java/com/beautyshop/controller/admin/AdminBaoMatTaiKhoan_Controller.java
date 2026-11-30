@@ -39,6 +39,8 @@ class AdminBaoMatTaiKhoan_Controller {
         var user = users.docBaoMatAdmin(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         model.addAttribute("id", id);
         model.addAttribute("lichSuTrangThai", thu.lichSu(id));
+        model.addAttribute("maKhach", user.getVaiTro() == VaiTro.CUSTOMER ?
+            (user.getMaHienThi() == null ? Long.toString(id) : user.getMaHienThi()) : null);
         model.addAttribute("hoTen", user.getHoTen());
         model.addAttribute("email", user.getEmail());
         model.addAttribute("coMatKhau", user.getCoMatKhau());

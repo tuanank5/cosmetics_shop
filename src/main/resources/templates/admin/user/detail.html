@@ -9,6 +9,7 @@
     </nav>
     <h1>Chi tiết tài khoản</h1>
     <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
+    <p th:if="${maKhach}" th:text="|Mã khách hàng ${maKhach}|"></p>
     <p th:text="${hoTen}"></p>
     <p th:text="${email}"></p>
     <p th:text="${daXacMinhEmail ? 'Email đã xác minh' : 'Email chưa xác minh'}"></p>

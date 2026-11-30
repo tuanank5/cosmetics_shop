@@ -1,0 +1,19 @@
+{
+  "base": "http://127.0.0.1:18091",
+  "checks": [
+    {
+      "name": "browser QA completes",
+      "pass": false,
+      "detail": "Headless Chrome did not expose its local debugging endpoint."
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "screenshots": [],
+  "blocked": "Headless Chrome did not expose its local debugging endpoint.",
+  "passed": 0,
+  "failed": 1,
+  "finishedAt": "2026-11-29T20:24:10.152Z",
+  "status": "BLOCKED_ENVIRONMENT",
+  "renderAssertionsRun": 0
+}

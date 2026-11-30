@@ -36,12 +36,60 @@ class ThongBaoKhuyenMai_MariaDb_Test extends DoiTraFixture {
     @LocalServerPort int port;
 
     @Test
+    void luaChonTuCatalogVaCacTrangTaiKhoan() throws Exception {
+        var admin = taiKhoan("ADMIN");
+        var khach = taiKhoan("CUSTOMER");
+        var sku = taoSku();
+        for (var path : java.util.List.of("/account", "/orders", "/account/security", "/account/addresses",
+                "/account/returns", "/account/wishlist")) {
+            mvc.perform(get(path).session(khach.session())).andExpect(status().isOk());
+        }
+        mvc.perform(post("/account").session(khach.session()).with(csrf()).param("hoTen","Profile QA"))
+            .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/account").session(khach.session())).andExpect(content().string(containsString("Profile QA")));
+        mvc.perform(post("/account").session(khach.session()).param("hoTen","Test")).andExpect(status().isForbidden());
+        mvc.perform(get("/orders").session(khach.session()).param("q","EMPTY"))
+            .andExpect(content().string(containsString("Chưa có đơn hàng phù hợp")));
+        mvc.perform(get("/admin/vouchers/new").session(admin.session())).andExpect(content().string(containsString("data-picker=")));
+        mvc.perform(get("/admin/notifications").session(admin.session())).andExpect(content().string(containsString("data-picker=")));
+        for (var kind : java.util.List.of("danhMuc","thuongHieu","sanPham","khach","dich")) {
+            mvc.perform(post("/admin/options/"+kind).session(admin.session()).with(csrf()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].label").exists());
+        }
+        mvc.perform(post("/admin/options/dich").session(admin.session()).with(csrf()).param("q",sku.slug()))
+            .andExpect(jsonPath("$[0].value").value("/products/"+sku.slug()));
+        mvc.perform(post("/admin/options/sanPham").session(admin.session()).with(csrf()).param("selected",Long.toString(sku.sanPham())))
+            .andExpect(jsonPath("$[0].value").value(Long.toString(sku.sanPham())));
+        mvc.perform(post("/admin/options/khach").session(khach.session()).with(csrf())).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void chanSanPhamNgungBanTruocKhiGui() throws Exception {
+        var admin = taiKhoan("ADMIN");
+        var customer = taiKhoan("CUSTOMER");
+        var sku = taoSku();
+        var form = post("/admin/notifications").session(admin.session()).with(csrf())
+            .param("tieuDe","QA").param("noiDung","QA").param("duongDan","/products/"+sku.slug())
+            .param("kieuNguoiNhan","SELECTED").param("danhSachMa",Long.toString(customer.id()));
+        String draft = mvc.perform(form).andExpect(status().is3xxRedirection())
+            .andReturn().getResponse().getRedirectedUrl();
+        var preview = xem(admin,draft);
+        jdbc.sql("UPDATE san_pham SET dang_hoat_dong=FALSE WHERE ma_san_pham=?").param(sku.sanPham()).update();
+        mvc.perform(post(draft+"/send").session(admin.session()).with(csrf()).param("phienBan",preview.phienBan()))
+            .andExpect(flash().attributeExists("error"));
+        mvc.perform(form).andExpect(model().attributeExists("error"));
+    }
+
+    @Test
     void thayDoiNguoiNhanVaQuyenDocHaiTab() throws Exception {
         var admin = taiKhoan("ADMIN");
         var a = taiKhoan("CUSTOMER");
         var b = taiKhoan("CUSTOMER");
         var c = taiKhoan("CUSTOMER");
-        String url = tao(admin, "SELECTED", a.id() + "," + b.id() + "," + a.id());
+        String maKhach = jdbc.sql("SELECT ma_hien_thi FROM nguoi_dung WHERE ma_nguoi_dung=?")
+            .param(a.id()).query(String.class).single();
+        assertThat(maKhach).matches("KH[0-9]{8}-[0-9]{5,}");
+        String url = tao(admin, "SELECTED", maKhach + "," + b.id() + "," + a.id());
         String ma = url.substring(url.lastIndexOf('/') + 1);
         assertThat(xem(admin, url).soNguoiNhan()).isEqualTo(2);
         assertThat(soDaGui(ma)).isZero();
@@ -117,6 +165,9 @@ class ThongBaoKhuyenMai_MariaDb_Test extends DoiTraFixture {
     void webKitSoanGuiVaDocHaiTabKhongJs() throws Exception {
         var admin = taiKhoan("ADMIN");
         var chu = taiKhoan("CUSTOMER");
+        // The voucher browser scenario selects two distinct products on a fresh database.
+        taoSku();
+        taoSku();
         var runner = new ProcessBuilder("node", System.getenv("NOTIFY_BROWSER_SCRIPT"),
             "http://127.0.0.1:" + port, Long.toString(chu.id()));
         for (var acc : Map.of("NOTIFY_ADMIN", admin.id(), "NOTIFY_CUSTOMER", chu.id()).entrySet()) {

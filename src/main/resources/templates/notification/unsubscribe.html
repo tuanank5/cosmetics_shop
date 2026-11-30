@@ -1,0 +1,6 @@
+<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/head :: head('Hủy nhận email khuyến mãi')}"></head>
+<body><div th:replace="~{fragments/header :: siteHeader}"></div><main class="page-content" id="main"><h1>Hủy nhận email khuyến mãi</h1>
+<p th:if="${done}" role="status">Đã xử lý yêu cầu hủy nhận email.</p>
+<form th:unless="${done}" method="post" th:action="@{/promo/unsubscribe}">
+<input type="hidden" name="token"><button class="btn btn--primary" disabled>Xác nhận hủy nhận</button></form>
+<script defer th:src="@{/js/promo-unsubscribe.js}"></script></main><div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>

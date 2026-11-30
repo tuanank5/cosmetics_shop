@@ -179,3 +179,11 @@ Phạm vi gồm nhận nhiều kiện, kiểm định từng dòng, nhập lại
 | REFUND-14 | A điều chỉnh, thay thế B. Admin đang hiệu lực có thể lập và xác minh cùng yêu cầu COD. | Chỉ ghi `SUCCEEDED` khi chứng từ độc lập, duy nhất, khớp attempt, người nhận, tiền và trạng thái thực chi cuối. Chưa rõ giữ `PENDING`. |
 
 Nguồn chứng từ do đơn vị vận hành kiểm soát độc lập. Quyền ADMIN hiện hành đủ thực hiện, không có phân hệ kế toán hoặc vai trò xác minh riêng. Giữ tắt xác minh thực chi tới khi hoàn thành nghiệm thu và xác minh nguồn. Dữ liệu giả chỉ dành cho kiểm thử. [Hồ sơ phương án](reviews/REFUND-owner-decisions-proposal.md) · [Báo cáo triển khai](reviews/REFUND-ket-qua.md)
+
+## CORE-01 · Mã hiển thị nghiệp vụ
+
+Theo yêu cầu CORE-01, mỗi loại đối tượng có sequence MariaDB riêng, ngày tạo theo giờ Việt Nam và hậu tố tối thiểu năm chữ số. Đơn mới dùng cột hiển thị hiện hành. Các đối tượng còn lại dùng cột bổ sung, còn khóa và mã tích hợp tiếp tục phục vụ quan hệ hiện có. Khoảng trống khi rollback được chấp nhận. Owner xác nhận giữ D47 và chỉ cập nhật các kênh hiện có. [Mapping, tương thích và phục hồi](reviews/CORE-01-ma-nghiep-vu.md)
+
+## ADMIN-PLUS · 30/11/2026
+
+Theo yêu cầu ADMIN-PLUS, owner mở rộng D47 cho phép email khuyến mãi qua kênh bật riêng, chỉ tới Customer hoạt động đã xác minh và chủ động đăng ký. Hủy quảng cáo độc lập với thư giao dịch và hộp thư trong website. Quyền đổi trạng thái tài khoản giới hạn ở đích Customer. Admin vận hành backup cần allowlist phía server. Quyền tải bản sao, retention vận hành và khôi phục production còn chờ quyết định.

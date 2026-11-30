@@ -1,0 +1,26 @@
+{
+  "finishedAt": "2026-11-29T20:31:48.488706+00:00",
+  "java": "21.0.13",
+  "maven": "3.9.11",
+  "buildDirectory": "target/ui02-3d-build",
+  "test": {
+    "status": "PASS",
+    "tests": 467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 176,
+    "passed": 291
+  },
+  "package": "PASS",
+  "note": "Default Maven fixtures; gated integrations remain skipped. Final package and HTTP include latest CSS/JS.",
+  "validatedAt": "2026-11-29T20:35:52.301931+00:00",
+  "sourceHashes": {
+    "src/main/resources/templates/fragments/product-card.html": "e6be466815357c285cb919aca0bcae427e15429b7dbd77bb1ee8c3df1e8bf1b8",
+    "src/main/resources/templates/fragments/head.html": "16d4c07f9b8b39bac7ed867ce0347ab64f4e738bb1c8b25f718c16e52ba4fbf9",
+    "src/main/resources/static/css/product-accordion.css": "60b754210f7389987962eef7361acb66e12a51bf418862c9d456e75285b39581",
+    "src/main/resources/static/js/product-card-3d.js": "454a8b1ae455b29cc771592c415072fa841b4c6fa444d5a39762a1e7e0bd22d6",
+    "src/main/resources/static/js/app.js": "9e44f02341de3b43ff7fb4ba1fc2aeb7816b56772c38994ac9c8464c84198da0",
+    "src/test/java/com/beautyshop/controller/GiaoDienPagesTest.java": "294f68967873f5ae3def85eb93283f47cecfb53cc99e26b686bae46817ed4737",
+    "docs/03-roadmap-and-team.md": "3583e890949303ce26a7262c6fbab7abb7be9d4728fb29ef1dd468826a2a2bbe"
+  }
+}

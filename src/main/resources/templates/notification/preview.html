@@ -10,12 +10,28 @@
     <section class="admin-panel">
         <h2 th:text="${cd.tieuDe}"></h2>
         <p th:text="${cd.noiDung}"></p>
-        <p th:unless="${cd.duongDan.isEmpty()}" th:text="|Đường dẫn ${cd.duongDan}|"></p>
+        <p th:unless="${cd.duongDan.isEmpty()}">Trang đích khi nhấn thông báo
+            <a class="text-link" th:href="@{${cd.duongDan}}" th:text="${cd.duongDan}"></a>
+        </p>
+        <p th:text="${cd.kieuNguoiNhan.name() == 'SELECTED' ? 'Nhóm khách hàng đã chọn' : 'Tất cả khách hàng đủ điều kiện'}"></p>
         <p th:text="|${trang.soNguoiNhan} khách hàng|"></p>
+        <p th:if="${cd.kenh != 'WEB' and cd.ngayGui == null}" th:text="|Kênh email · ${trang.soEmail} người đủ điều kiện tại thời điểm xem trước|"></p>
+        <section th:if="${thongKe != null}"><h3>Đối tượng email trước khi áp dụng phạm vi voucher</h3>
+        <p th:text="|Tổng ${thongKe.tong} · Đã xác minh ${thongKe.xac_minh} · Đã đồng ý ${thongKe.dong_y}|"></p>
+        <p th:text="|Không hoạt động ${thongKe.khoa} · Thiếu xác minh ${thongKe.thieu_xac_minh} · Thiếu đồng ý ${thongKe.thieu_dong_y} · Giới hạn 24 giờ ${thongKe.gioi_han}|"></p>
+        <p>Hàng đợi kiểm tra lại điều kiện ngay trước khi gửi. Hạn mức toàn hệ thống có thể làm chậm thời điểm gửi.</p>
+        <details th:if="${thuMau != null}" open><summary>Xem trước email</summary>
+        <p th:text="${thuMau.subject}"></p>
+        <label class="promo-mobile"><input type="checkbox"> Xem ở chiều rộng điện thoại</label>
+        <div class="promo-mail-body" th:utext="${thuMau.html}"></div>
+        </details></section>
+        <form method="post" th:if="${cd.ngayGui != null and cd.kenh != 'WEB'}" th:action="@{/admin/notifications/{ma}/cancel-email(ma=${cd.maChienDich})}"><button>Hủy email đang chờ</button></form>
+        <ul th:if="${cd.ngayGui != null}"><li th:each="m : ${trang.ketQua}" th:text="|${m.trang_thai} · ${m.tong}|"></li></ul>
         <p th:if="${cd.ngayGui == null and !trang.choPhepGui}">Gửi thông báo đang tắt.</p>
         <form th:if="${cd.ngayGui == null and trang.choPhepGui and trang.soNguoiNhan > 0}" method="post"
               th:action="@{/admin/notifications/{ma}/send(ma=${cd.maChienDich})}">
             <input type="hidden" name="phienBan" th:value="${trang.phienBan}">
+            <label th:if="${cd.kieuNguoiNhan.name() == 'ALL_ACTIVE'}"><input type="checkbox" required name="tatCa" value="true"> Tôi xác nhận gửi tới tất cả khách hàng đủ điều kiện.</label>
             <button class="btn btn--primary" type="submit">Xác nhận gửi</button>
         </form>
     </section>

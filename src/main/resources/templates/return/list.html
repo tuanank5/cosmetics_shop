@@ -22,12 +22,12 @@
             <tbody>
                 <tr th:each="muc : ${yeuCau}" th:id="|${listSource != null ? 'admin-row' : 'customer-return'}-${muc.ma}|"
                     data-scroll-row tabindex="-1">
-                    <th scope="row" th:text="|#${muc.ma}|"></th>
+                    <th scope="row" th:text="|${muc.maHoSo ?: '#' + muc.ma}|"></th>
                     <td th:text="${muc.maHienThi}"></td>
                     <td th:text="${muc.trangThai.label}"></td>
                     <td><a class="btn btn--secondary admin-button" data-scroll-entry
                            th:href="${listSource == null} ? @{/account/returns/{id}(id=${muc.ma},listPage=${pager.trang})} : @{${listSource.vao(base + '/' + muc.ma)}}"
-                           th:aria-label="|Xem yêu cầu #${muc.ma}|">Xem yêu cầu</a></td>
+                           th:aria-label="|Xem yêu cầu ${muc.maHoSo ?: '#' + muc.ma}|">Xem yêu cầu</a></td>
                 </tr>
             </tbody>
         </table>

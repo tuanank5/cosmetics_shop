@@ -31,6 +31,7 @@
             </div>
             <div class="catalog-actions voucher-row-actions">
                 <a class="btn btn--secondary" data-admin-entry th:href="@{${listSource.vao('/admin/vouchers/' + phieu.maPhieuGiamGia + '/edit')}}">Sửa</a>
+                <a class="text-link" th:href="@{/admin/notifications(voucher=${phieu.maPhieuGiamGia})}">Tạo thông báo cho mã giảm giá</a>
                 <form method="post" th:action="@{/admin/vouchers/{id}/delete(id=${phieu.maPhieuGiamGia})}">
                     <th:block th:replace="~{fragments/admin-table :: listSource(${listSource.truongAn()})}"></th:block>
                     <button class="btn btn--secondary" type="submit" th:aria-label="|Xóa mã giảm giá ${cauHinh.maApDung}|">Xóa nếu chưa sử dụng</button>

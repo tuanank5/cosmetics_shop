@@ -66,6 +66,7 @@ class GiaoDienPagesTest {
     @MockitoBean com.beautyshop.service.EmailVerification_Service emailVerificationService;
     @MockitoBean CuaHang_Service cuaHangService;
     @MockitoBean SauMua_Service sauMuaService;
+    @MockitoBean com.beautyshop.service.AnhTheSanPham_Service anhTheSanPhamService;
 
     @BeforeEach
     void danhGiaMacDinh() {
@@ -297,6 +298,31 @@ class GiaoDienPagesTest {
             assertThat(html).containsPattern(imageTag)
                 .contains("loading=\"eager\"", "loading=\"lazy\"", "alt=\"\"");
         }
+    }
+
+    @ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1, 2, 3})
+    void accordionRenderNguonAnhVaKhongLongRadioTrongLinkChiTiet(int soAnh) throws Exception {
+        var card = mock(TheSanPham.class);
+        when(card.getMaSanPham()).thenReturn(99L);
+        when(card.getDuongDan()).thenReturn("kiem-thu-accordion");
+        when(card.getTenSanPham()).thenReturn("Serum <kiểm thử>");
+        when(card.getGiaTu()).thenReturn(new BigDecimal("125000"));
+        when(card.getUrlHinhAnh()).thenReturn("/img/products/fixture-1.webp");
+        when(cuaHangService.timSanPham(anyString(), anyString(), anyString(), anyString(), anyString(), any()))
+            .thenReturn(new PageImpl<>(List.of(card), PageRequest.of(0, 12), 1));
+        var nguon = java.util.stream.IntStream.rangeClosed(1, soAnh)
+            .mapToObj(i -> new com.beautyshop.dto.AnhTheSanPham_Dto.NguonAnh("/img/products/fixture-" + i + ".webp", "Ảnh kiểm thử " + i))
+            .toList();
+        var boAnh = com.beautyshop.dto.AnhTheSanPham_Dto.tu(nguon);
+        when(anhTheSanPhamService.anhThe(anyCollection())).thenReturn(Map.of(99L, boAnh));
+        String html = mvc.perform(get("/products")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String panels = html.substring(html.indexOf("<fieldset class=\"bs-product-3d__accordion\""), html.indexOf("</fieldset>", html.indexOf("<fieldset class=\"bs-product-3d__accordion\"")));
+        var urls = java.util.regex.Pattern.compile("<img[^>]*src=\"([^\"]+)\"").matcher(panels).results().map(m -> m.group(1)).toList();
+        assertThat(urls).containsExactlyElementsOf(boAnh.khungAnh().stream().map(com.beautyshop.dto.AnhTheSanPham_Dto.KhungAnh::url).toList());
+        String link = html.substring(html.indexOf("<a class=\"store-card\""), html.indexOf("</a>", html.indexOf("<a class=\"store-card\"")));
+        assertThat(link).contains("Xem sản phẩm", "Serum &lt;kiểm thử&gt;").doesNotContain("<input", "<fieldset", "<label");
+        assertThat(html).contains(boAnh.chuThich(), "id=\"catalog-product-99\"", "name=\"bs-product-accordion-catalog-99\"");
     }
 
     @Test

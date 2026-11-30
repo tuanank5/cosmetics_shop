@@ -7,22 +7,48 @@
     <h1>Soạn thông báo khuyến mãi</h1>
     <div th:replace="~{fragments/ui :: notices(${null}, ${error})}"></div>
     <form method="post" th:action="@{/admin/notifications}" class="admin-panel catalog-form">
+        <h2>Nội dung thông báo</h2>
         <label>Tiêu đề <input name="tieuDe" maxlength="120" required th:value="${form.tieuDe}"></label>
         <label>Nội dung <textarea name="noiDung" rows="5" maxlength="2000" required th:text="${form.noiDung}"></textarea></label>
-        <label>Đường dẫn sản phẩm <input name="duongDan" maxlength="160" placeholder="/products" th:value="${form.duongDan}"></label>
-        <label>Nhóm người nhận
-            <select name="kieuNguoiNhan">
-                <option value="ALL_ACTIVE" th:selected="${form.kieuNguoiNhan?.name() == 'ALL_ACTIVE'}">Tất cả Customer đang hoạt động</option>
-                <option value="SELECTED" th:selected="${form.kieuNguoiNhan?.name() == 'SELECTED'}">Customer được chọn</option>
+        <label>Trang đích khi nhấn thông báo
+            <select name="destinationMode">
+                <option value="catalog">Danh mục sản phẩm</option>
+                <option value="product" th:selected="${#strings.startsWith(form.duongDan,'/products/')}">Một sản phẩm cụ thể</option>
             </select>
         </label>
-        <label>Mã Customer được chọn
-            <textarea name="danhSachMa" rows="3" maxlength="6000" th:text="${form.danhSachMa}" aria-describedby="notify-ids"></textarea>
+        <fieldset data-picker="dich" th:data-url="@{/admin/options/dich}"><legend>Chọn sản phẩm</legend>
+            <input type="hidden" name="duongDan" th:value="${#strings.isEmpty(form.duongDan) ? '/products' : form.duongDan}">
+        </fieldset>
+        <label>Loại khuyến mãi <input name="loai" maxlength="40" th:value="${form.loai}"></label>
+        <input type="hidden" name="maPhieu" th:value="${form.maPhieu}">
+        <label>Kênh gửi <select name="kenh"><option value="WEB">Thông báo trong website</option>
+        <option value="EMAIL" th:disabled="${!choPhepEmail}" th:selected="${form.kenh?.name() == 'EMAIL'}">Email</option>
+        <option value="BOTH" th:disabled="${!choPhepEmail}" th:selected="${form.kenh?.name() == 'BOTH'}">Website và email</option></select></label>
+        <small th:unless="${choPhepEmail}">Kênh email quảng cáo đang tắt hoặc thiếu cấu hình.</small>
+        <fieldset><legend>Hiệu lực ưu đãi theo giờ Việt Nam</legend><small>Chiến dịch email có mã giảm giá dùng thời gian của mã.</small>
+        <label>Từ ngày giờ <input type="datetime-local" name="hieuLucTu" th:value="${form.hieuLucTu}"></label>
+        <label>Đến ngày giờ <input type="datetime-local" name="hieuLucDen" th:value="${form.hieuLucDen}"></label></fieldset>
+        <h2>Đối tượng nhận</h2>
+        <label><input type="checkbox" name="locXacMinh" value="true" th:checked="${form.locXacMinh}"> Email đã xác minh</label>
+        <label><input type="checkbox" name="locDongY" value="true" th:checked="${form.locDongY}"> Đã đồng ý nhận email khuyến mãi</label>
+        <label>Nhóm người nhận
+            <select name="kieuNguoiNhan">
+                <option value="ALL_ACTIVE" th:selected="${form.kieuNguoiNhan?.name() == 'ALL_ACTIVE'}">Tất cả khách hàng đang hoạt động</option>
+                <option value="SELECTED" th:selected="${form.kieuNguoiNhan?.name() == 'SELECTED'}">Khách hàng được chọn</option>
+            </select>
         </label>
-        <p id="notify-ids">Chỉ điền khi chọn Customer theo danh sách. Tách mã bằng dấu phẩy hoặc xuống dòng.</p>
+        <p data-all-active-note th:hidden="${form.kieuNguoiNhan?.name() == 'SELECTED'}">Thông báo sẽ được gửi đến tất cả khách hàng đủ điều kiện sau khi bạn xác nhận.</p>
+        <fieldset data-picker="khach" th:data-url="@{/admin/options/khach}"><legend>Chọn khách hàng nhận thông báo</legend>
+            <input type="hidden" name="danhSachMa" th:value="${form.danhSachMa}">
+        </fieldset>
         <button class="btn btn--primary" type="submit">Xem trước thông báo</button>
     </form>
+    <section th:if="${ganDay != null and !ganDay.isEmpty()}"><h2>Chiến dịch gần đây của bạn</h2>
+        <ul><li th:each="cd : ${ganDay}"><a class="text-link" th:href="@{/admin/notifications/{id}(id=${cd.ma_chien_dich})}" th:text="${cd.tieu_de}"></a>
+        <small th:text="${cd.ngay_gui == null ? 'Bản nháp' : 'Đã xác nhận'}"></small></li></ul>
+    </section>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
+<script defer th:src="@{/js/admin-picker.js}"></script>
 </body>
 </html>

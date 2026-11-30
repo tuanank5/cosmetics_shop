@@ -1,0 +1,738 @@
+[
+  {
+    "sku": "DEMO-001",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-001/front.png",
+        "sha256": "adf349648333407c88afed497ea2eba5a4b6dd95cd0efb78cefad9ead12c7a7d",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-001/side.png",
+        "sha256": "1cea462753d60f1e78b086f31b5bbc8586e54b4ccdaf0a6110602d1e62b2f62b",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-001/detail.png",
+        "sha256": "30a5695894a307cfe87cdd0de4c5754153e095d3875193714751235870ef1c77",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-002",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-002/front.png",
+        "sha256": "5d8549436ea5b064917d28f98feff219f8eb9f6102cc8ce6488f831ff02c0e35",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-002/side.png",
+        "sha256": "9181b9567706dba4c833a4585ef99d016da398ca440b42d2e9dee3aa76df20aa",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-002/detail.png",
+        "sha256": "ea49428c86d3bfeec4c262b10f34ceab85cb1cd9919f88d2609457f739625e28",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-003",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-003/front.png",
+        "sha256": "2627df011b67e35d08e333afef0ac93e298c745918484476e49518c6453cc954",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-003/side.png",
+        "sha256": "f5ee9022c7d67b3d84b96ba5311ea9a4bac54e35e1063ee08115145d1669bb9c",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-003/detail.png",
+        "sha256": "1e31492462ac227fbc6935f92bb98bdf9bc514e60a2e3b95a0ed671db1dd6a46",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-004",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-004/front.png",
+        "sha256": "24c4cbab33af29c6f668829384640db5e53015709fe12b2c5f6259fd50158bee",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-004/side.png",
+        "sha256": "079ca693d57843af39d41cf34dd99af9b295684de0157aacfae4da92949fbaa4",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-004/detail.png",
+        "sha256": "f42c67b1c726cc8bc119fecd97d828e3de63ff7957fffbad6872f1d9bfeac5a9",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-005",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-005/front.png",
+        "sha256": "b5994c5dfa59f5cf4d386bde7321df2fb064a9c668d691ce8c2512a15902c420",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-005/side.png",
+        "sha256": "96c612d89b5b19d21866a709d6c5223c7a4b37ad3d292318c6e1f18019e6d9c4",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-005/detail.png",
+        "sha256": "16073b15456fea98be94c2087842916c580e984568395fadfade5148d991deb6",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-006",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-006/front.png",
+        "sha256": "e8c895f96abacc81c5a63883e2adc08125dcaed558c2637cd2607f318f76a6ab",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-006/side.png",
+        "sha256": "ae1a753f4e9c59bcb29599a7d19e2247ff3f404ef7046238dc8a1f3b7c1e066f",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-006/detail.png",
+        "sha256": "3bb63982cf1117a3e4daaf89c0a714023b6983a5b0bb8071334270b70db2ab74",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-007",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-007/front.png",
+        "sha256": "a48b1219024a74e58dff4583e232594e21c3181fa32a83d779d9f97dcbf18071",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-007/side.png",
+        "sha256": "2214d58dd754418eb197bddaec19c5f2c334a8c016945ee92a532744b2f08e55",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-007/detail.png",
+        "sha256": "9dbc419d74f0df6c8a4df7926129f1d4a7504eb85cb4d828b968480ed138238a",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-008",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-008/front.png",
+        "sha256": "4359e358ac4f2b3b96cb39f1c9ecdb5ee19bc4fd9d3ccfa6e19187d6268bc1b9",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-008/side.png",
+        "sha256": "0fc6492f3f25adbe1d8590e48c5fe2c5571ff623d72e4f2a04e2ecb06e31bafb",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-008/detail.png",
+        "sha256": "1d47717938b78acb2dc850934c7c9fe1ce58f90a93e8dec8e210bffd4e471e39",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-009",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-009/front.png",
+        "sha256": "47c887ade6a61ab41a1faf36357421798f94f8c866b81f04c26902c64d9d6997",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-009/side.png",
+        "sha256": "aa6b2051824374afa4723e4e9349bde6e01238f4c51e31cfe6d849aa51502aa8",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-009/detail.png",
+        "sha256": "ea3ae50cf00ae8511db3d822c803bbb85de94f1a2e3e76091e6811c64be92f5b",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-010",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-010/front.png",
+        "sha256": "7b11da6a49cee350cec5cbb283d904c764a025866d0bf7c0e39d38d0e2b5edf0",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-010/side.png",
+        "sha256": "c28fd01442904ed1e60120d223a6e9e1b7763a84b3d6e1821983e3e1be80688b",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-010/detail.png",
+        "sha256": "9bd0a662dac405813a93181a1a43e2b1db67847fcb00b677174aef80c4fc59d9",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-011",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-011/front.png",
+        "sha256": "fac3afc43f64030acddbe507e59405f13a6db879758cf09b78ba08ad5bf51005",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-011/side.png",
+        "sha256": "924eb4d86e051141210cd5f2f2f8cbae6e4cf6289af26046f3bd9d6fffd81fc5",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-011/detail.png",
+        "sha256": "5569f19a1bd0db8605ff0ff73f9fd07d3d7032273f39007f825e1f97ade8186d",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-012",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-012/front.png",
+        "sha256": "52ad69f8ee9e609de357aa40397954f5325589506d17c8338302fc9b45544382",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-012/side.png",
+        "sha256": "6aadeac62e904d8b98134256c6008360dca492037e7c468a5aad29f89dc70ccb",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-012/detail.png",
+        "sha256": "f3afe26a7982b80f9d8748e23274339292c7bc48342e57ab08610de88f686295",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-013",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-013/front.png",
+        "sha256": "335a88e221a077f2631a5fdeb0670f23fe28e00236a8894ae89f44db1400979b",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-013/side.png",
+        "sha256": "a028e1cc3cd9a1d2ee80b39511cf566f1410fc6dc91c801d71629ab5df279bca",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-013/detail.png",
+        "sha256": "6f279884991ec167d8834403d5be0ef4aa68a25fc427edba017eb96b7149e9c1",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-014",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-014/front.png",
+        "sha256": "31332bc077837ccb6f081dba4983c6e0b2eb5fdc2122a53721c2a513628ddc90",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-014/side.png",
+        "sha256": "5422b4ab30e20a6fe6b4e30f78278e5ea7430235fedb26f2a9c80e0628e4a97a",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-014/detail.png",
+        "sha256": "3aad3e18421d087d050c8fffaaf5b8ee0861c14fc2442d34590e52ac29592233",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-015",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-015/front.png",
+        "sha256": "bb3937b508f99df962efbc91e9047066d03545d1289110138cba1a73eff8f077",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-015/side.png",
+        "sha256": "235c3edec47b35268ebc47071c61e2adbbd619fc1e057720f07dfac8582748b0",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-015/detail.png",
+        "sha256": "d83eaf59965422538f0a6c2282cf1799fde2d336f78b3d4c4e24d0099ae4669c",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-016",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-016/front.png",
+        "sha256": "7c4b1cada932f0b856b849c190a152cbcba38e034567d8da92c4c1e359f20340",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-016/side.png",
+        "sha256": "206671d1201ee2b94b76f8ae0013d413cca11771dbaeecc71a8c1da91a7b96dc",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-016/detail.png",
+        "sha256": "8aa7b9b32292226fcf6dc36ef47de89d6fc4f206e1f4709bd5541c89cb5834c5",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-017",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-017/front.png",
+        "sha256": "a9f6c28c1893de23acddc8d0786937467c917d2328a4b44e52c09be58b829b62",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-017/side.png",
+        "sha256": "6f6950b7c8b6fa1f66ec0c7ed9e52a32eeda92ed1709dea8c12450ef539979e7",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-017/detail.png",
+        "sha256": "abe3d744758a6b6d4022475fe5779fd34140d4f326c603ad99af180b7705acbc",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-018",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-018/front.png",
+        "sha256": "f2c6a0c77d2fd0d87fab1a87df3549321caf176fb1dfaf0c40927a0702b0b99a",
+        "width": 1312,
+        "height": 1312
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-018/side.png",
+        "sha256": "c3289782720fc3ba86a2f766ce965cdb631a92b64e8ce527c403d48b0daba4db",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-018/detail.png",
+        "sha256": "ad448f1ff2023a0c3574fa7da0b3c710cb3b96bb54517b3276b129fb407b7814",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-019",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-019/front.png",
+        "sha256": "f9fe4758e29c79f95eef0d4ac868d6e720a8706cd01a5c95e96f376c3a10eea0",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-019/side.png",
+        "sha256": "c9280e8fba0fa095c4d6465c3d668a15659179ec3544b14057ac91ab5ca6a164",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-019/detail.png",
+        "sha256": "2d2b35b673cf51b3b81718ce9636638e043cd737ddeaadebfaf25ada404d3034",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-020",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-020/front.png",
+        "sha256": "e03909cfcbe4a67113121894ee66340ae5b8c1a913c2298b1dc197152cb6a01f",
+        "width": 1312,
+        "height": 1312
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-020/side.png",
+        "sha256": "d0b41fbb326fb5b053e8dbb1215c4d7121b420837636530358ea1ee651b1c5b4",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-020/detail.png",
+        "sha256": "a079ff86c6dedc9c9be46fe6f97b5ef9feddefe8b9e18aba51970d3e235b0aea",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-021",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-021/front.png",
+        "sha256": "ec352d551e8a91af625885778d944650f667002af9d5e66076ae5aebd2c027ef",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-021/side.png",
+        "sha256": "89d49d974d91c0ba3f13d298205bdfbfbfad1aa4330f4c8330576a1b89dec279",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-021/detail.png",
+        "sha256": "74f1d75604debe4ed09b6649b8c652fa1e78bcf79aef4ca9065b5dcf745fa469",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-022",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-022/front.png",
+        "sha256": "4a0999dc93c65a1315d0d5783a3d4014f33c3507837fdc2d07041dadab027868",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-022/side.png",
+        "sha256": "814527b73bfe99d1d93c68c711d3e227e11ba3cd9828157b5d51f92c7f87e955",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-022/detail.png",
+        "sha256": "7a2315d860fbc71ddf5f61a5b1aeac7abcecf15d64f9307772f576b2ad3cf797",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-023",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-023/front.png",
+        "sha256": "bd242f3e67cac7e2710f79244c33b025af8737f88bfb63d234994bb6132b51cc",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-023/side.png",
+        "sha256": "4c7b054212170f5d4999f79013c673aa955d4f1c3553c8c7328da1b949778ec3",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-023/detail.png",
+        "sha256": "f091ded7b3588fc1797085cb5ac687b6359a2a9e4ae6e8d13cc842034c48c55d",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-024",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-024/front.png",
+        "sha256": "fe4039b1ca2e4377faf90f740fa962e5b3cbf9f5d507e20fa3c74cb2f631170c",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-024/side.png",
+        "sha256": "9d09087fb6f2640d9ab817bf2f98300e3922467005178afa481ab445e2f6da31",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-024/detail.png",
+        "sha256": "16c73170df6d72a59b020b9cff361346e8f67ed0cd986d75289460fcce03fc31",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-025",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-025/front.png",
+        "sha256": "dcc266dcc862af0535ac7046e893be7465c7b71c8b573f0f7af4e49d9d11d045",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-025/side.png",
+        "sha256": "3eb53579f80c7feefe0da78e6e7cf932cde9e18eb15ff256f486cbf950a35309",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-025/detail.png",
+        "sha256": "d4b9b889b387777e72a4875f5865783af364f11236ac25e959af54f0c52dd3ad",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-026",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-026/front.png",
+        "sha256": "c76099dfa2dadf1acafc4867c676c8fa36aee7e667ae5acb713a85ba4bffd71f",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-026/side.png",
+        "sha256": "4f35c64a147fd348775b49a3f8eccb089b62a0ffc4fd9e1f288b6bd0328ddf3c",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-026/detail.png",
+        "sha256": "587554f9e7ddc90a6db8955b99c615833c47c90a4ab4289220d41f1e7729472a",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-027",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-027/front.png",
+        "sha256": "6be69828005e8a4b0b424bbc97985c3d0b7191f35fa4437f7917ae6bd800c200",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-027/side.png",
+        "sha256": "66b1d104ce5f97fcb50c620f0861fda68675bb5820d3b4e874a599dba0948f65",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-027/detail.png",
+        "sha256": "a726f0d1cdfdfd52888d8dddc3d3703bab1abefee4cf2348a9c9f1b328c91061",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-028",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-028/front.png",
+        "sha256": "7fb4e520c99b8a60811c2832ace7f69e3334f30e73b265a0e57b391e2eeae0da",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-028/side.png",
+        "sha256": "dbf9c1f526ac553c0497f9c741cf8c81623e221fd06f04ee084feacdffc87852",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-028/detail.png",
+        "sha256": "f51bdac9f109259eeb82d23635f39f62638030e6d959b4ba186ccf5a5585838e",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-029",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-029/front.png",
+        "sha256": "55a85cb8b39a67513429a3589efa10f29d3089c47e5e637cab120250c31c362d",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-029/side.png",
+        "sha256": "d872d0d221179b415ab3c93a200287cf150ef220c9f71551e7831d27ea884734",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-029/detail.png",
+        "sha256": "112aba3faa95d96f6645a8fc9fde6f18b3c38b5b58cbecca42ace99c370857e7",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-030",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-030/front.png",
+        "sha256": "e1c47fef4b117798dc69cce9a6475fa91f7a282183b86784cafdedde20551f7f",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-030/side.png",
+        "sha256": "77e1bad1543d0ff32c9aaeff2e15d31936d1d568b2c9f134e178b7a3e9e52b7a",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-030/detail.png",
+        "sha256": "340bc5048983d85b0727f24a0ae4fd9205735f4c3dc76cb661e8c99ef0b69b01",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-031",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-031/front.png",
+        "sha256": "51aaa0b29ce7b85e85ff1d92830f332fa720be17ff837a4a4ede8abd2bb592c9",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-031/side.png",
+        "sha256": "f2d1ff5aaccf34de409ea822acf4729b693177f057d24922318d88895006bfcc",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-031/detail.png",
+        "sha256": "14d11533b747c051cdf897c1a0e2a94bc267261144d0dcf32abd2b928177216b",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  },
+  {
+    "sku": "DEMO-026-B",
+    "views": {
+      "front": {
+        "image": "assets-raw/products/DEMO-026-B/front.png",
+        "sha256": "df7a165db33419cfc62ae6c3932926f7570745ed4e4c1863db3fa5f4a9f9f7fe",
+        "width": 1254,
+        "height": 1254
+      },
+      "side": {
+        "image": "assets-raw/products/DEMO-026-B/side.png",
+        "sha256": "8c3c9f14795b1e03eeb4799c87180b2445c0388dcd98d7db950fe3ce4f2ceea6",
+        "width": 1254,
+        "height": 1254
+      },
+      "detail": {
+        "image": "assets-raw/products/DEMO-026-B/detail.png",
+        "sha256": "cafcdb458d81a32b52dd4996eda230bcd664dd3afaf81f059647d23d0f75562e",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  }
+]

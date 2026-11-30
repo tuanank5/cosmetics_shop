@@ -27,7 +27,7 @@ Seeder chỉ kết nối loopback và nhận database có tên dành riêng cho 
 Dùng client MariaDB và nhập mật khẩu khi được nhắc. Chọn đường dẫn file ngoài Git.
 
 ```powershell
-mariadb-dump -h 127.0.0.1 -P 3306 -u $env:DB_USER -p --single-transaction --result-file=target/beautyshop-demo-backup.sql beautyshop_demo
+mariadb-dump -h 127.0.0.1 -P 3306 -u $env:DB_USER -p --single-transaction --routines --triggers --result-file=target/beautyshop-demo-backup.sql beautyshop_demo
 ```
 
 Để diễn tập khôi phục, tạo `beautyshop_demo_restore` trống, cấp quyền cho user trên đó và nhập bản dump. Dùng `source` để giữ nguyên dữ liệu UTF-8, hoặc nhập từ client SQL có hỗ trợ file.

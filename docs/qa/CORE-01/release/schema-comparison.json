@@ -1,0 +1,11 @@
+{
+  "pk_fk_column_entries": 118,
+  "matching_demo_and_clean_schema_sha256": "f591b45d7c1baf61b95dd1edd840b9ddc36762c6835d3ba1d012c5ecf7ee5fec",
+  "v16_defaults": [
+    "lan_thanh_toan\tngay_tao\tutc_timestamp(6)",
+    "nguoi_dung\tngay_tao\tutc_timestamp(6)",
+    "san_pham\tngay_tao\tutc_timestamp(6)"
+  ],
+  "trigger_bodies_sha256": "262be02da409e01c01d15b26ca5a3248ca448717e920ad296eda62c30d064bae",
+  "formatter_sha256": "f7b970c6bc13ca29ea16c49fab36fcbd800e0182adf1e2c83bf3ef80c6d0e4cd"
+}

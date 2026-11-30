@@ -1,0 +1,379 @@
+diff --git a/src/main/java/com/beautyshop/controller/admin/AdminLuaChon_Controller.java b/src/main/java/com/beautyshop/controller/admin/AdminLuaChon_Controller.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee02769cfc7ce1fbfc1fa86073f659d55460b0fb
+--- /dev/null
++++ b/src/main/java/com/beautyshop/controller/admin/AdminLuaChon_Controller.java
+@@ -0,0 +1,26 @@
++package com.beautyshop.controller.admin;
++
++import com.beautyshop.repository.LuaChonQuanTri_Repository;
++import java.util.List;
++import java.util.Set;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.bind.annotation.*;
++import org.springframework.web.server.ResponseStatusException;
++
++@RestController
++public class AdminLuaChon_Controller {
++    private final LuaChonQuanTri_Repository repository;
++
++    public AdminLuaChon_Controller(LuaChonQuanTri_Repository repository) { this.repository = repository; }
++
++    @PostMapping("/admin/options/{kind}")
++    public List<LuaChonQuanTri_Repository.LuaChon> tim(@PathVariable String kind,
++            @RequestParam(defaultValue="") String q, @RequestParam(defaultValue="0") int page,
++            @RequestParam(defaultValue="") List<String> selected) {
++        if (!Set.of("sanPham","danhMuc","thuongHieu","khach","dich","nguoiDung").contains(kind) ||
++                page < 0 || q.length() > 190 || selected.size() > 100) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
++        }
++        return repository.tim(kind,q.strip(),page,selected);
++    }
++}
+diff --git a/src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java b/src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java
+index 9ab7c7064d4d2868982383acc90aee12eed690e1..4e836d98fe2a6967bcbdefed46e734d80804a1f4 100644
+--- a/src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java
++++ b/src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java
+@@ -88,5 +88,10 @@ public class PhieuGiamGia_Form {
+     public String getNguoiDung() { return nguoiDung; }
+     public void setNguoiDung(String ids) { this.nguoiDung = ids; }
+ 
++    public enum NhomKhach { ALL, SELECTED }
++    private NhomKhach nhomKhach;
++    public NhomKhach getNhomKhach() { return nhomKhach; }
++    public void setNhomKhach(NhomKhach value) { nhomKhach = value; }
++
+     public enum LoaiGiamGia { FIXED, PERCENT }
+ }
+diff --git a/src/main/java/com/beautyshop/repository/LuaChonQuanTri_Repository.java b/src/main/java/com/beautyshop/repository/LuaChonQuanTri_Repository.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..6c7c254aafb0a3adb8ddc9b89397cf59f5c974ad
+--- /dev/null
++++ b/src/main/java/com/beautyshop/repository/LuaChonQuanTri_Repository.java
+@@ -0,0 +1,57 @@
++package com.beautyshop.repository;
++
++import java.util.List;
++import org.springframework.jdbc.core.simple.JdbcClient;
++import org.springframework.stereotype.Repository;
++
++@Repository
++public class LuaChonQuanTri_Repository {
++    private final JdbcClient jdbc;
++
++    public LuaChonQuanTri_Repository(JdbcClient jdbc) { this.jdbc = jdbc; }
++
++    private static final String PRODUCTS = """
++        FROM san_pham s JOIN thuong_hieu t USING (ma_thuong_hieu) JOIN danh_muc d USING (ma_danh_muc)
++        """;
++    public static final String PUBLIC_PRODUCT = """
++        s.dang_hoat_dong AND t.dang_hoat_dong AND d.dang_hoat_dong AND EXISTS
++        (SELECT 1 FROM bien_the_san_pham v WHERE v.ma_san_pham=s.ma_san_pham AND v.dang_hoat_dong)
++        """;
++
++    public record LuaChon(String value, String label) {}
++
++    public List<LuaChon> tim(String loai, String q, int page, List<String> selected) {
++        String source = switch (loai) {
++            case "sanPham", "dich" -> {
++                boolean dich = loai.equals("dich");
++                String value = dich ? "CONCAT('/products/',s.duong_dan)" : "CAST(s.ma_san_pham AS CHAR)";
++                yield "SELECT " + value + " val, CONCAT(s.ten_san_pham,' · ',t.ten_thuong_hieu,' #',COALESCE(s.ma_hien_thi,s.ma_san_pham),"
++                    + "IF(s.dang_hoat_dong,'',' · Ngừng hoạt động')) label, s.ma_san_pham productId, s.duong_dan extra "
++                    + PRODUCTS + (dich ? " WHERE " + PUBLIC_PRODUCT : "");
++            }
++            case "danhMuc" -> catalog("danh_muc");
++            case "thuongHieu" -> catalog("thuong_hieu");
++            case "khach", "nguoiDung" -> """
++                SELECT CAST(ma_nguoi_dung AS CHAR) val, CONCAT(ho_ten,' · ',COALESCE(ma_hien_thi,ma_nguoi_dung)) label,
++                       NULL productId, email extra FROM nguoi_dung WHERE vai_tro='CUSTOMER'
++                """ + (loai.equals("nguoiDung") && !selected.isEmpty() ? "" : " AND kich_hoat");
++            default -> throw new IllegalArgumentException();
++        };
++        String sql = "SELECT val,label FROM (" + source + ") choices WHERE ";
++        if (!selected.isEmpty()) {
++            return jdbc.sql(sql + "val IN (:ids)").param("ids",selected)
++                .query((r,n) -> new LuaChon(r.getString(1),r.getString(2))).list();
++        }
++        return jdbc.sql(sql + """
++            (LOCATE(:q,label)>0 OR LOCATE(:q,extra)>0 OR val=:q OR :q='' OR EXISTS
++            (SELECT 1 FROM bien_the_san_pham b WHERE b.ma_san_pham=choices.productId AND LOCATE(:q,b.sku)>0))
++            ORDER BY label,val LIMIT 20 OFFSET :offset
++            """).param("q",q).param("offset",20L*page)
++            .query((r,n) -> new LuaChon(r.getString(1),r.getString(2))).list();
++    }
++
++    private String catalog(String table) {
++        return "SELECT CAST(ma_"+table+" AS CHAR) val, CONCAT(ten_"+table+
++            ",' · ',COALESCE(ma_hien_thi,ma_"+table+"),IF(dang_hoat_dong,'',' · Ngừng hoạt động')) label, NULL productId, duong_dan extra FROM "+table;
++    }
++}
+diff --git a/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java b/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java
+index 906af54d468aea340099e317b032ca519dd37223..6998b4c00886fec7aab03666fc660f361896e8be 100644
+--- a/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java
++++ b/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java
+@@ -201,6 +201,11 @@ public class PhieuGiamGia_Repository {
+         return true;
+     }
+ 
++    public boolean khachMoiHoatDong(java.util.Set<Long> moi) {
++        return moi.isEmpty() || jdbc.sql("SELECT COUNT(*) FROM nguoi_dung WHERE vai_tro='CUSTOMER' AND kich_hoat AND ma_nguoi_dung IN (:ids)")
++            .param("ids",moi).query(Integer.class).single()==moi.size();
++    }
++
+     public boolean quotaHopLe(long ma,Integer quota) {
+         return quota == null || jdbc.sql("""
+             SELECT NOT EXISTS (SELECT 1 FROM tam_giu_phieu_giam_gia g JOIN don_hang d USING(ma_don_hang)
+diff --git a/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java b/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java
+index 01d886dfcec37fe9eb01c789b70e105e3f1dbe39..1d518582682faf8fcc8b337db0b668e57a913612 100644
+--- a/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java
++++ b/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java
+@@ -75,6 +75,7 @@ public class PhieuGiamGia_Service {
+         form.setDanhMuc(hienIds(pv.dich().get(Chieu.DANH_MUC)));
+         form.setThuongHieu(hienIds(pv.dich().get(Chieu.THUONG_HIEU)));
+         form.setNguoiDung(hienIds(pv.dich().get(Chieu.NGUOI_DUNG)));
++        form.setNhomKhach(form.getNguoiDung().isBlank() ? PhieuGiamGia_Form.NhomKhach.ALL : PhieuGiamGia_Form.NhomKhach.SELECTED);
+         return form;
+     }
+ 
+@@ -110,6 +111,17 @@ public class PhieuGiamGia_Service {
+             errors.reject("voucher.scope","Nhập danh sách ID nguyên dương, cách nhau bằng dấu phẩy.");
+             return;
+         }
++        var khach = dich.get(Chieu.NGUOI_DUNG);
++        if (form.getNhomKhach() != null && (form.getNhomKhach() == PhieuGiamGia_Form.NhomKhach.ALL) != khach.isEmpty()) {
++            errors.rejectValue("nguoiDung", "voucher.target", "Kiểm tra đối tượng khách hàng đã chọn.");
++            return;
++        }
++        var khachMoi = new java.util.HashSet<>(khach);
++        if (ma != null && !khachMoi.isEmpty()) khachMoi.removeAll(repository.phamVi(ma).dich().getOrDefault(Chieu.NGUOI_DUNG,Set.of()));
++        if (!repository.khachMoiHoatDong(khachMoi)) {
++            errors.rejectValue("nguoiDung","voucher.customer","Khách hàng mới chọn phải đang hoạt động.");
++            return;
++        }
+         var pv = new PhieuGiamGia_Repository.PhamVi(form.getSlot().name(), form.getGioiHanKhach(), dich);
+         if (!repository.dichHopLe(pv) || (ma != null && !repository.quotaHopLe(ma,pv.gioiHanKhach()))) {
+             errors.reject("voucher.scope","Đối tượng không hợp lệ hoặc quota khách thấp hơn số lượt đã giữ và dùng.");
+diff --git a/src/main/resources/static/css/admin.css b/src/main/resources/static/css/admin.css
+index 75cbaa660d05d4952dc6c63dbaf1b54268aca0bb..3eab085f1001f8da7fe36a6705aa1e2ee1c6183d 100644
+--- a/src/main/resources/static/css/admin.css
++++ b/src/main/resources/static/css/admin.css
+@@ -292,3 +292,18 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
+     .kpi-grid + .kpi-grid { margin-top: var(--space-2); }
+     .dashboard-alert-table :is(th, td) { padding-inline: 4px; }
+ }
++
++.catalog-form [data-picker] { min-width: 0; padding: 1rem; border: 1px solid #c9bfba; border-radius: .5rem; }
++.admin-picker-options { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .5rem; }
++.catalog-form [data-picker] button { padding: .45rem .7rem; border: 1px solid #b9ada7; background: white; color: #312625; border-radius: .4rem; }
++.catalog-form [data-picker] button:disabled { opacity: .55; }
++.catalog-form [data-picker][hidden] { display: none; }
++
++.admin-picker { position: relative; }
++.admin-picker summary { cursor: pointer; border: 1px solid #9c9088; border-radius: .35rem; padding: .65rem; }
++.admin-picker-panel { position: absolute; z-index: 5; inset-inline: 0; max-height: min(45vh,24rem); overflow: auto; padding: .75rem; background: white; color: #302723; border: 1px solid #9c9088; }
++.admin-picker-panel [role=listbox] { display: grid; max-height: 10rem; overflow: auto; }
++.admin-picker-panel [aria-selected=true] { font-weight: bold; }
++.admin-picker-panel [aria-selected=true]::before { content: "✓ "; }
++.admin-picker-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
++.admin-picker :focus-visible { outline: 2px solid #705524; outline-offset: 1px; }
+diff --git a/src/main/resources/static/js/admin-picker.js b/src/main/resources/static/js/admin-picker.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..282ae2b0eb0480932ed7b7adb9e9861652df7021
+--- /dev/null
++++ b/src/main/resources/static/js/admin-picker.js
+@@ -0,0 +1,139 @@
++﻿(() => {
++  const form = document.querySelector('form:has([data-picker])');
++  if (!form) return;
++  const recipient = form.elements.kieuNguoiNhan;
++  const allActiveNote = form.querySelector('[data-all-active-note]');
++  if (allActiveNote) {
++    const updateNote = () => { allActiveNote.hidden = recipient.value !== 'ALL_ACTIVE'; };
++    recipient.addEventListener('change', updateNote);
++    updateNote();
++  }
++  const target = form.elements.destinationMode;
++  const node = (tag, value) => Object.assign(document.createElement(tag), {textContent: value});
++  for (const group of form.querySelectorAll('[data-picker]')) {
++    const kind = group.dataset.picker;
++    const hidden = group.querySelector('input[type=hidden]');
++    const selected = new Map(hidden.value.split(',').map(v => v.trim()).filter(v => v && v !== '/products').map(v => [v,v]));
++    const search = document.createElement('input');
++    const picker = document.createElement('details');
++    picker.className = 'admin-picker';
++    const summary = document.createElement('summary');
++    const panel = document.createElement('div');
++    panel.className = 'admin-picker-panel';
++    picker.append(summary,panel);
++    search.type = 'search';
++    search.setAttribute('role','combobox');
++    search.setAttribute('aria-controls','options-'+kind);
++    search.setAttribute('aria-expanded','false');
++    search.maxLength = 190;
++    const label = node('label','Tìm kiếm');
++    label.append(search);
++    const choices = node('div',''), chips = node('div',''), status = node('small','');
++    status.setAttribute('role','status');
++    choices.id = 'options-'+kind;
++    choices.setAttribute('role','listbox');
++    choices.setAttribute('aria-label',group.querySelector('legend').textContent);
++    choices.setAttribute('aria-multiselectable',String(kind !== 'dich'));
++    chips.className = choices.className = 'admin-picker-options';
++    const button = (caption, action) => {
++      const b = node('button',caption);
++      b.type = 'button';
++      b.addEventListener('click',action);
++      return b;
++    };
++    let page = 0, version = 0, timer;
++    const prev = button('Trang trước', () => { page--; load(); });
++    const next = button('Trang sau', () => { page++; load(); });
++    const enabled = () => (kind !== 'nguoiDung' || form.elements.nhomKhach.value === 'SELECTED') && (kind !== 'khach' || recipient.value === 'SELECTED') &&
++      (kind !== 'dich' || target.value === 'product');
++    function sync() {
++      group.hidden = !enabled();
++      search.disabled = !enabled();
++      hidden.value = enabled() ? [...selected.keys()].join(',') : kind === 'dich' ? '/products' : '';
++      search.setCustomValidity(enabled() && ['khach','dich','nguoiDung'].includes(kind) && !selected.size ? 'Vui lòng chọn một mục.' : '');
++      summary.textContent = group.querySelector('legend').textContent + ' · ' + selected.size + ' đã chọn';
++      clear.disabled = !selected.size;
++      chips.replaceChildren();
++      for (const [id,name] of selected) chips.append(button(name+' ×', () => {
++        selected.delete(id); sync(); load(); search.focus();
++      }));
++      if (kind === 'khach') status.textContent = 'Đã chọn '+selected.size+' khách hàng.';
++    }
++    async function request(params) {
++      const csrf = form.querySelector('input[name="_csrf"]');
++      params.set(csrf.name,csrf.value);
++      const response = await fetch(group.dataset.url, {method:'POST',body:params});
++      if (!response.ok) throw Error();
++      return response.json();
++    }
++    async function load() {
++      const seq = ++version;
++      choices.replaceChildren();
++      next.disabled = prev.disabled = true;
++      status.textContent = 'Đang tải…';
++      try {
++        const rows = await request(new URLSearchParams({q:search.value,page}));
++        if (seq !== version) return;
++        for (const row of rows) {
++          const b = button(row.label, () => {
++            if (selected.has(row.value)) selected.delete(row.value);
++            else {
++              if (kind === 'dich') selected.clear();
++              selected.set(row.value,row.label);
++            }
++            sync();
++            for (const item of choices.children) item.setAttribute('aria-selected',String(selected.has(item.dataset.value)));
++          });
++          b.dataset.value = row.value;
++          b.setAttribute('role','option');
++          b.setAttribute('aria-selected',String(selected.has(row.value)));
++          choices.append(b);
++        }
++        prev.disabled = page === 0;
++        next.disabled = rows.length < 20;
++        status.textContent = (rows.length ? '' : 'Không có kết quả. ') + 'Đã chọn '+selected.size+'.';
++      } catch { if (seq === version) status.textContent = 'Không tải được danh sách. Tìm lại để thử lại.'; }
++    }
++    search.addEventListener('invalid', () => { if (enabled()) picker.open = true; });
++    search.addEventListener('keydown', event => {
++      if (event.key === 'Enter') { event.preventDefault(); page = 0; load(); }
++    });
++    search.addEventListener('input', () => { clearTimeout(timer); version++; page = 0; timer = setTimeout(load,200); });
++    search.addEventListener('focus', () => { if (!choices.childElementCount) load(); });
++    const clear = button('Xóa tất cả', () => { selected.clear(); sync(); load(); search.focus(); });
++    const done = button('Xong', () => { picker.open = false; summary.focus(); });
++    const actions = node('div','');
++    actions.className = 'admin-picker-actions';
++    actions.append(prev,next,clear,done);
++    panel.append(label,status,choices,chips,actions);
++    group.append(picker);
++    picker.addEventListener('toggle', () => {
++      search.setAttribute('aria-expanded',String(picker.open));
++      if (picker.open) search.focus();
++    });
++    picker.addEventListener('keydown', event => {
++      if (event.key === 'Escape') { picker.open = false; summary.focus(); }
++      if (!['ArrowDown','ArrowUp'].includes(event.key) || !choices.children.length) return;
++      event.preventDefault();
++      const items = Array.from(choices.children);
++      const index = items.indexOf(document.activeElement);
++      items[(index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
++    });
++    document.addEventListener('click', event => { if (!picker.contains(event.target)) picker.open = false; });
++    prev.disabled = next.disabled = true;
++    const control = kind === 'nguoiDung' ? form.elements.nhomKhach : kind === 'khach' ? recipient : kind === 'dich' ? target : null;
++    control?.addEventListener('change', () => { sync(); if (enabled()) load(); });
++    sync();
++    const ids = [...selected.keys()];
++    (async () => {
++      try {
++        for (let i=0;i<ids.length;i+=100) {
++          const params = new URLSearchParams();
++          ids.slice(i,i+100).forEach(id => params.append('selected',id));
++          for (const row of await request(params)) if (selected.has(row.value)) selected.set(row.value,row.label);
++        }
++        sync();
++      } catch { status.textContent = 'Không tải được tên các mục đã chọn.'; }
++    })();
++  }
++})();
+diff --git a/src/main/resources/templates/admin/voucher/form.html b/src/main/resources/templates/admin/voucher/form.html
+index 86fcef84ce20d6b4d6ce4853d19f9cfddd286536..25c38a8e3ba8bbe354f9ea15fc991f45707af372 100644
+--- a/src/main/resources/templates/admin/voucher/form.html
++++ b/src/main/resources/templates/admin/voucher/form.html
+@@ -20,11 +20,16 @@
+         <small class="catalog-error" th:errors="*{maApDung}"></small>
+         <label>Phạm vi giảm <select th:field="*{slot}"><option value="HANG">Hàng</option><option value="VAN_CHUYEN">Vận chuyển</option></select></label>
+         <label>Số lượt tối đa mỗi khách <input type="number" th:field="*{gioiHanKhach}" min="0"></label>
+-        <p>Nhập ID cách nhau bằng dấu phẩy. Để trống để áp dụng cho mọi đối tượng trong chiều đó.</p>
+-        <label>Sản phẩm <input th:field="*{sanPham}" maxlength="4000"></label>
+-        <label>Danh mục <input th:field="*{danhMuc}" maxlength="4000"></label>
+-        <label>Thương hiệu <input th:field="*{thuongHieu}" maxlength="4000"></label>
+-        <label>Khách hàng <input th:field="*{nguoiDung}" maxlength="4000"></label>
++        <p>Để trống một nhóm để áp dụng cho tất cả trong nhóm đó. Sản phẩm phải thỏa đồng thời các nhóm đã chọn.</p>
++        <fieldset data-picker="sanPham" th:data-url="@{/admin/options/sanPham}"><legend>Sản phẩm</legend><input type="hidden" th:field="*{sanPham}"></fieldset>
++        <fieldset data-picker="danhMuc" th:data-url="@{/admin/options/danhMuc}"><legend>Danh mục</legend><input type="hidden" th:field="*{danhMuc}"></fieldset>
++        <fieldset data-picker="thuongHieu" th:data-url="@{/admin/options/thuongHieu}"><legend>Thương hiệu</legend><input type="hidden" th:field="*{thuongHieu}"></fieldset>
++        <label>Đối tượng khách hàng được sử dụng mã giảm giá
++            <select th:field="*{nhomKhach}"><option value="ALL">Tất cả khách hàng đủ điều kiện</option><option value="SELECTED">Chỉ những khách hàng được chọn</option></select>
++        </label>
++        <p>Thiết lập này quyết định khách hàng nào được phép áp dụng voucher. Nó không tự động gửi email hoặc thông báo.</p>
++        <fieldset data-picker="nguoiDung" th:data-url="@{/admin/options/nguoiDung}"><legend>Khách hàng</legend><input type="hidden" th:field="*{nguoiDung}"></fieldset>
++        <small class="catalog-error" th:errors="*{nguoiDung}"></small>
+         <label>Loại giảm giá
+             <select th:field="*{loaiGiamGia}" required>
+                 <option value="">Chọn loại</option>
+@@ -53,5 +58,6 @@
+     </form>
+ </main>
+ <div th:replace="~{fragments/footer :: siteFooter}"></div>
++<script defer th:src="@{/js/admin-picker.js}"></script>
+ </body>
+ </html>
+diff --git a/src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java b/src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java
+index 8067cd9a975af88da9cab52abdbfcde4ce33587e..7c64d1c09154dec8d9f3a4113f5ffa47ed92821b 100644
+--- a/src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java
++++ b/src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java
+@@ -60,6 +60,17 @@ class PhieuGiamGia_MariaDb_Test {
+             .param(id).query(Integer.class).single()).isOne();
+     }
+ 
++    @Test
++    void chonRongKhongMoRongVaLuuKhongGuiThongBao() throws Exception {
++        String code="QA"+java.util.UUID.randomUUID().toString().substring(0,10);
++        var before=jdbc.sql("SELECT COUNT(*) FROM chien_dich_thong_bao").query(Long.class).single();
++        mvc.perform(form(BASE+"/new",code,"FIXED","10000").param("nhomKhach","SELECTED"))
++            .andExpect(model().attributeHasFieldErrors("form","nguoiDung"));
++        mvc.perform(form(BASE+"/new",code,"FIXED","10000").param("nhomKhach","ALL"))
++            .andExpect(status().is3xxRedirection());
++        assertThat(jdbc.sql("SELECT COUNT(*) FROM chien_dich_thong_bao").query(Long.class).single()).isEqualTo(before);
++    }
++
+     @Test
+     void adminCrudChuanHoaMaVaKhoaQuyenGhi() throws Exception {
+         String code = UUID.randomUUID().toString();

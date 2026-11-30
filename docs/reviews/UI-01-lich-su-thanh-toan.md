@@ -1,0 +1,7 @@
+﻿# UI-01 · Lịch sử thanh toán của khách hàng
+
+Sửa order/customer-detail.html và static/css/reference-pages.css. Mỗi lần thử dùng dữ liệu chiTiet.lichSu theo thứ tự repository trả về. Card hiển thị phương thức, số tiền, badge và giờ Việt Nam. Dòng thanh toán thành công yêu cầu trạng thái phù hợp và timestamp có giá trị. Repository chủ động trả NULL cho mã tham chiếu trong truy vấn customer. Tổng tiền dùng các giá trị của đơn và fragment money, với cột tiền không ngắt dòng. Các form hành động giữ nguyên.
+
+Đã chạy Maven offline package gồm toàn bộ test mặc định trên JDK 21 với output riêng target/ui01-build. BUILD SUCCESS. Không ghi database. Kiểm tra Chrome dùng hai khối template thực được render bằng Thymeleaf với bốn lần thanh toán lấy qua SELECT trên beautyshop_demo (COD UNPAID/PAID và MOMO_MOCK FAILED/PAID). Mỗi trường hợp ở 390, 768 và 1440 px đều không tràn viewport, tổng tiền nằm trên một dòng, dòng thời điểm thanh toán chỉ hiện cho PAID. Xem docs/qa/UI-01/layout.json và docs/ui/screenshots/UI-01/payment-{390,768,1440}.png.
+
+Ảnh chụp là preview sau thay đổi của hai khối, không phải trang đã đăng nhập. Chưa nghiệm thu click các hành động trên phiên customer thực. Demo hiện không có đơn nhiều lần thử, đơn thiếu giao dịch hay lần thanh toán mang trạng thái hoàn tiền. Kiểm tra tĩnh các nhánh lặp, danh sách trống và nhãn hoàn tiền. Không bổ sung trạng thái hoàn tiền một phần hoặc giao dịch giả.

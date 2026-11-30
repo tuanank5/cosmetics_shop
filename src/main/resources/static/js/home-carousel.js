@@ -7,7 +7,7 @@
   const track = root.querySelector('.home-carousel-track');
   const slides = [...root.querySelectorAll('.home-slide')];
   const pagination = root.querySelector('.home-carousel-pagination');
-  const header = stage.querySelector('.site-header');
+  const header = document.querySelector('.site-header[data-storefront]');
   const menu = header?.querySelector('.header-menu');
   const discovery = header?.querySelector('.nav-discovery');
   if (!track || slides.length < 2 || !pagination || !menu) return;
@@ -43,10 +43,11 @@
   };
   document.addEventListener('click', (event) => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a.store-card[id]');
-    if (!link || !productAnchor.test(link.id) || link.target === '_blank') return;
+    const link = event.target.closest('a.store-card');
+    const id = link?.id || link?.closest('.product-tile')?.id;
+    if (!link || !productAnchor.test(id || '') || link.target === '_blank') return;
     try {
-      history.replaceState({ ...history.state, beautyshopHomeProduct: link.id }, '', location.href);
+      history.replaceState({ ...history.state, beautyshopHomeProduct: id }, '', location.href);
     } catch { /* The server Back link still has a stable anchor. */ }
   });
   let swiper, frame, initial = true;
@@ -154,7 +155,7 @@
       delete root.dataset.carouselFallback;
       if (source) { /* pageshow restores the source after native layout restoration. */ }
       else if (below) below.scrollIntoView({ block: 'start' });
-      else scrollTo(0, preserveFooter ? beforeY : stage.offsetTop);
+      else scrollTo(0, preserveFooter ? beforeY : 0);
       sync(); controls();
     } catch { disable('initialization-error'); }
   };

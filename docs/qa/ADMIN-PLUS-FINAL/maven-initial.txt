@@ -1,0 +1,2 @@
+﻿[ERROR] Tests run: 77, Failures: 0, Errors: 7, Skipped: 3
+[INFO] BUILD FAILURE

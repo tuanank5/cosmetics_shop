@@ -12,7 +12,7 @@
         <h1>Chi tiết đơn hàng</h1>
         <p class="muted">Theo dõi trạng thái và thông tin chi tiết về đơn hàng của bạn tại BeautyShop.</p>
     </header>
-    <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
+    <div th:replace="~{fragments/ui :: notices(${message == null ? null : don.maHienThi + ' · ' + message}, ${error == null ? null : don.maHienThi + ' · ' + error})}"></div>
     <form method="post" th:action="@{/orders/{id}/reorder(id=${don.maDonHang})}">
         <input type="hidden" name="proof" th:value="${chuKyMuaLai}">
         <input type="hidden" name="requestId" th:value="${maMuaLai}">
@@ -59,7 +59,32 @@
 
     <div class="order-detail-layout">
         <div class="commerce-stack">
-            <div th:replace="~{fragments/lich-su-thanh-toan :: lichSu(false)}"></div>
+            <section class="card payment-history" aria-labelledby="lich-su-thanh-toan">
+                <h2 id="lich-su-thanh-toan">Lịch sử thanh toán</h2>
+                <p th:if="${#lists.isEmpty(chiTiet.lichSu)}">Đơn chưa có lần thanh toán nào được ghi nhận.</p>
+                <ol th:unless="${#lists.isEmpty(chiTiet.lichSu)}">
+                    <li th:each="lan, st : ${chiTiet.lichSu}">
+                        <header>
+                            <strong th:text="|Lần thanh toán ${st.count}|"></strong>
+                            <span class="payment-state" th:attr="data-state=${lan.trangThai}" th:text="${lan.nhanTrangThai()}"></span>
+                        </header>
+                        <div class="payment-amount">
+                            <span th:text="${lan.phuongThuc()}"></span>
+                            <span th:replace="~{fragments/ui :: money(${lan.soTien})}"></span>
+                        </div>
+                        <dl>
+                            <th:block th:if="${lan.maHienThi != null}">
+                                <dt>Mã thanh toán</dt><dd th:text="${lan.maHienThi}"></dd>
+                            </th:block>
+                            <dt>Khởi tạo (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayTao)}"></dd>
+                            <th:block th:if="${lan.ngayThanhToan != null and (lan.trangThai == 'PAID' or lan.trangThai == 'REFUND_PENDING' or lan.trangThai == 'REFUNDED')}">
+                                <dt>Đã thanh toán (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayThanhToan)}"></dd>
+                            </th:block>
+                        </dl>
+                    </li>
+                </ol>
+                <a class="text-link" th:href="@{/orders/{id}/refunds(id=${don.maDonHang})}">Yêu cầu hoàn tiền</a>
+            </section>
             <section class="card" aria-labelledby="order-delivery-title">
                 <div class="reference-card-title"><svg th:replace="~{fragments/commerce :: icon('pin')}"></svg><h2 id="order-delivery-title">Thông tin giao hàng</h2></div>
                 <dl class="order-delivery-grid">
@@ -105,7 +130,7 @@
                 <ul>
                     <li th:each="yeuCau : ${yeuCauDoiTra}">
                         <a class="text-link" th:href="@{/account/returns/{id}(id=${yeuCau.ma})}"
-                           th:text="|Yêu cầu #${yeuCau.ma}|"></a>
+                           th:text="|Yêu cầu ${yeuCau.maHoSo ?: '#' + yeuCau.ma}|"></a>
                         <span class="badge" th:text="${yeuCau.trangThai.label}"></span>
                     </li>
                 </ul>

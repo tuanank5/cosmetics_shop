@@ -12,8 +12,10 @@
             <dl>
                 <dt>Thời điểm tạo (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayTao)}"></dd>
                 <dt>Thời điểm thanh toán (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayThanhToan)}"></dd>
+                <th:block th:if="${quanTri or lan.maHienThi != null}">
+                    <dt>Mã lần thanh toán</dt><dd th:text="${lan.maHienThi ?: lan.maLan}"></dd>
+                </th:block>
                 <th:block th:if="${quanTri}">
-                    <dt>Mã lần thanh toán</dt><dd th:text="${lan.maLan}"></dd>
                     <dt>Mã yêu cầu</dt><dd th:text="${lan.maYeuCau ?: 'Chưa ghi nhận'}"></dd>
                     <dt>Mã giao dịch cổng</dt><dd th:text="${lan.maGiaoDich ?: 'Chưa ghi nhận'}"></dd>
                 </th:block>

@@ -61,6 +61,17 @@ class PhieuGiamGia_MariaDb_Test {
     }
 
     @Test
+    void chonRongKhongMoRongVaLuuKhongGuiThongBao() throws Exception {
+        String code="QA"+java.util.UUID.randomUUID().toString().substring(0,10);
+        var before=jdbc.sql("SELECT COUNT(*) FROM chien_dich_thong_bao").query(Long.class).single();
+        mvc.perform(form(BASE+"/new",code,"FIXED","10000").param("nhomKhach","SELECTED"))
+            .andExpect(model().attributeHasFieldErrors("form","nguoiDung"));
+        mvc.perform(form(BASE+"/new",code,"FIXED","10000").param("nhomKhach","ALL"))
+            .andExpect(status().is3xxRedirection());
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM chien_dich_thong_bao").query(Long.class).single()).isEqualTo(before);
+    }
+
+    @Test
     void adminCrudChuanHoaMaVaKhoaQuyenGhi() throws Exception {
         String code = UUID.randomUUID().toString();
         mvc.perform(get(BASE).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.anonymous()))

@@ -1,0 +1,32 @@
+﻿[
+    {
+        "group":  1,
+        "files":  9,
+        "sha256":  "00E433E12EDA6DF4530D5D5B3ACE40A2AD1B67F3318989B54F2A84EB3EC63AC6",
+        "tree":  "37b7a8294594b25ce60985d88a4811f776701558"
+    },
+    {
+        "group":  2,
+        "files":  3,
+        "sha256":  "32266DFEEFEE0B794CA74F504DAF35E339BDFC76CC560D0F8F565E3D4DF0EE1D",
+        "tree":  "fde5628c39ada4ef36ca7aec81634a9c22a5faa6"
+    },
+    {
+        "group":  3,
+        "files":  21,
+        "sha256":  "6C68EAC4BD4FBA78CD70889A32D33F950B4A17ABB39BEA6B25EAB436EF9F9F12",
+        "tree":  "8e06262202f0ab4c43eb1f4a9d5a5a438ba9b4f2"
+    },
+    {
+        "group":  4,
+        "files":  8,
+        "sha256":  "75226CD07AFB0DFA9BEDFEF81574922213FBF8219960662987CCA52B673E86DD",
+        "tree":  "440896f9faee88c6067351362ce91d87da33a748"
+    },
+    {
+        "group":  5,
+        "files":  33,
+        "sha256":  "47DDC6527A5DFF3082DF635A73E96700400FD4E7FF27A450BA7BFE752B5637AA",
+        "tree":  "62d73ee665e2945069c8e29bf162dd1d9c990fb5"
+    }
+]

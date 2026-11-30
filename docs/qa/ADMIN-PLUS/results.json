@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-30",
+  "java": "Temurin 21.0.13",
+  "maven": "3.9.11",
+  "flyway": "11.7.2",
+  "default_tests": {
+    "total": 481,
+    "passed": 293,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 188
+  },
+  "integration": {
+    "total": 41,
+    "passed": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "package": {
+    "status": "PASS",
+    "sha256": "bd2a2671a4aa0b5aa25c5f8b3945db7ac446a1723ca00864cc39020eeff1fe2c"
+  },
+  "browser": {
+    "engine": "Chrome",
+    "widths": [
+      1440,
+      768,
+      390
+    ],
+    "pages": 6,
+    "errors": []
+  },
+  "promo_fixture_tests": [
+    "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+    "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+    "nangCapV16KhongBatConsentCu",
+    "chienDichVoucherChiGuiNhomDaChon",
+    "backupCanAllowlistVaCsrf",
+    "xacNhanGuiThuVaHopThuTheoChu",
+    "hanMucVaTuChoiXacThucSmtp",
+    "retryHanMucVaMatPhanHoi"
+  ],
+  "smtp": {
+    "fixture": "PASS",
+    "gmail": "BLOCKED_CONFIG"
+  },
+  "restore": {
+    "encrypted_fixture": "PASS",
+    "source_backup": "BLOCKED_ENVIRONMENT",
+    "production_restore": "NOT_VERIFIED"
+  },
+  "source": {
+    "mariadb": "12.2.2",
+    "catalog": "beautyshop_demo",
+    "flyway_before": 16,
+    "flyway_after": 16,
+    "new_outbox_present": false,
+    "mongo": "6.0.8",
+    "namespace": "beautyshop_demo",
+    "collections": [
+      "danh_gia"
+    ]
+  }
+}

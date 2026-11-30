@@ -11,12 +11,12 @@ public interface DanhMuc_Repository extends DanhMucSanPhamThuongHieu_Repository<
     List<DanhMuc> findAllByDangHoatDongTrueOrderByTenDanhMucAsc();
 
     @Query("""
-        select new com.beautyshop.dto.MucCatalogAdmin(d.maDanhMuc, d.tenDanhMuc, d.duongDan, d.dangHoatDong)
+        select new com.beautyshop.dto.MucCatalogAdmin(d.maDanhMuc, d.maHienThi, d.tenDanhMuc, d.duongDan, d.dangHoatDong)
         from DanhMuc d order by d.tenDanhMuc, d.maDanhMuc
         """)
     List<MucCatalogAdmin> docDanhSachAdmin();
     @Query("""
-        select new com.beautyshop.dto.MucCatalogAdmin(d.maDanhMuc, d.tenDanhMuc, d.duongDan, d.dangHoatDong)
+        select new com.beautyshop.dto.MucCatalogAdmin(d.maDanhMuc, d.maHienThi, d.tenDanhMuc, d.duongDan, d.dangHoatDong)
         from DanhMuc d
         where (:q = '' or lower(d.tenDanhMuc) like :q escape '!' or lower(d.duongDan) like :q escape '!')
           and (:active is null or d.dangHoatDong = :active)
