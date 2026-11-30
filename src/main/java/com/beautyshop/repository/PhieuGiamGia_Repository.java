@@ -201,6 +201,11 @@ public class PhieuGiamGia_Repository {
         return true;
     }
 
+    public boolean khachMoiHoatDong(java.util.Set<Long> moi) {
+        return moi.isEmpty() || jdbc.sql("SELECT COUNT(*) FROM nguoi_dung WHERE vai_tro='CUSTOMER' AND kich_hoat AND ma_nguoi_dung IN (:ids)")
+            .param("ids",moi).query(Integer.class).single()==moi.size();
+    }
+
     public boolean quotaHopLe(long ma,Integer quota) {
         return quota == null || jdbc.sql("""
             SELECT NOT EXISTS (SELECT 1 FROM tam_giu_phieu_giam_gia g JOIN don_hang d USING(ma_don_hang)

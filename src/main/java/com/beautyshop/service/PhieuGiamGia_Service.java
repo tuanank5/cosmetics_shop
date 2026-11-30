@@ -75,6 +75,7 @@ public class PhieuGiamGia_Service {
         form.setDanhMuc(hienIds(pv.dich().get(Chieu.DANH_MUC)));
         form.setThuongHieu(hienIds(pv.dich().get(Chieu.THUONG_HIEU)));
         form.setNguoiDung(hienIds(pv.dich().get(Chieu.NGUOI_DUNG)));
+        form.setNhomKhach(form.getNguoiDung().isBlank() ? PhieuGiamGia_Form.NhomKhach.ALL : PhieuGiamGia_Form.NhomKhach.SELECTED);
         return form;
     }
 
@@ -108,6 +109,17 @@ public class PhieuGiamGia_Service {
             dich.put(Chieu.NGUOI_DUNG,docIds(form.getNguoiDung()));
         } catch (NumberFormatException e) {
             errors.reject("voucher.scope","Nhập danh sách ID nguyên dương, cách nhau bằng dấu phẩy.");
+            return;
+        }
+        var khach = dich.get(Chieu.NGUOI_DUNG);
+        if (form.getNhomKhach() != null && (form.getNhomKhach() == PhieuGiamGia_Form.NhomKhach.ALL) != khach.isEmpty()) {
+            errors.rejectValue("nguoiDung", "voucher.target", "Kiểm tra đối tượng khách hàng đã chọn.");
+            return;
+        }
+        var khachMoi = new java.util.HashSet<>(khach);
+        if (ma != null && !khachMoi.isEmpty()) khachMoi.removeAll(repository.phamVi(ma).dich().getOrDefault(Chieu.NGUOI_DUNG,Set.of()));
+        if (!repository.khachMoiHoatDong(khachMoi)) {
+            errors.rejectValue("nguoiDung","voucher.customer","Khách hàng mới chọn phải đang hoạt động.");
             return;
         }
         var pv = new PhieuGiamGia_Repository.PhamVi(form.getSlot().name(), form.getGioiHanKhach(), dich);

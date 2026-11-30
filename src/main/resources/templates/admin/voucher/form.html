@@ -20,11 +20,16 @@
         <small class="catalog-error" th:errors="*{maApDung}"></small>
         <label>Phạm vi giảm <select th:field="*{slot}"><option value="HANG">Hàng</option><option value="VAN_CHUYEN">Vận chuyển</option></select></label>
         <label>Số lượt tối đa mỗi khách <input type="number" th:field="*{gioiHanKhach}" min="0"></label>
-        <p>Nhập ID cách nhau bằng dấu phẩy. Để trống để áp dụng cho mọi đối tượng trong chiều đó.</p>
-        <label>Sản phẩm <input th:field="*{sanPham}" maxlength="4000"></label>
-        <label>Danh mục <input th:field="*{danhMuc}" maxlength="4000"></label>
-        <label>Thương hiệu <input th:field="*{thuongHieu}" maxlength="4000"></label>
-        <label>Khách hàng <input th:field="*{nguoiDung}" maxlength="4000"></label>
+        <p>Để trống một nhóm để áp dụng cho tất cả trong nhóm đó. Sản phẩm phải thỏa đồng thời các nhóm đã chọn.</p>
+        <fieldset data-picker="sanPham" th:data-url="@{/admin/options/sanPham}"><legend>Sản phẩm</legend><input type="hidden" th:field="*{sanPham}"></fieldset>
+        <fieldset data-picker="danhMuc" th:data-url="@{/admin/options/danhMuc}"><legend>Danh mục</legend><input type="hidden" th:field="*{danhMuc}"></fieldset>
+        <fieldset data-picker="thuongHieu" th:data-url="@{/admin/options/thuongHieu}"><legend>Thương hiệu</legend><input type="hidden" th:field="*{thuongHieu}"></fieldset>
+        <label>Đối tượng khách hàng được sử dụng mã giảm giá
+            <select th:field="*{nhomKhach}"><option value="ALL">Tất cả khách hàng đủ điều kiện</option><option value="SELECTED">Chỉ những khách hàng được chọn</option></select>
+        </label>
+        <p>Thiết lập này quyết định khách hàng nào được phép áp dụng voucher. Nó không tự động gửi email hoặc thông báo.</p>
+        <fieldset data-picker="nguoiDung" th:data-url="@{/admin/options/nguoiDung}"><legend>Khách hàng</legend><input type="hidden" th:field="*{nguoiDung}"></fieldset>
+        <small class="catalog-error" th:errors="*{nguoiDung}"></small>
         <label>Loại giảm giá
             <select th:field="*{loaiGiamGia}" required>
                 <option value="">Chọn loại</option>
@@ -53,5 +58,6 @@
     </form>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
+<script defer th:src="@{/js/admin-picker.js}"></script>
 </body>
 </html>
