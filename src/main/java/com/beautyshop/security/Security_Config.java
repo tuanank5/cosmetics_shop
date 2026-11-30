@@ -76,8 +76,8 @@ public class Security_Config {
                     .requestMatchers("/", "/products", "/products/**", "/login", "/promo/unsubscribe","/register","/register/**","/oauth2/**",
                             "/login/oauth2/**", "/forgot-password", "/reset-password",
                             "/css/**", "/js/**", "/img/**", "/error", "/favicon.ico").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/cart", "/cart/**", "/uploads/sku/*", "/product-images/*/main.png").permitAll()
-                    .requestMatchers(HttpMethod.HEAD, "/product-images/*/main.png").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/cart", "/cart/**", "/uploads/sku/*", "/product-images/*/*").permitAll()
+                    .requestMatchers(HttpMethod.HEAD, "/product-images/*/*").permitAll()
                     .requestMatchers(HttpMethod.HEAD, "/uploads/sku/*").permitAll()
                     .requestMatchers(HttpMethod.GET, "/chat", "/shop/**").permitAll()
                     .requestMatchers(HttpMethod.POST, "/chat").permitAll()

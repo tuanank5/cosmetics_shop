@@ -2,7 +2,7 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/head :: head('Đơn hàng · BeautyShop')}"></head>
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
-<main id="main" tabindex="-1" class="page-content" th:classappend="${orderOrigin != null ? 'admin-workspace' : null}">
+<main id="main" tabindex="-1" class="page-content" th:classappend="${orderOrigin != null ? 'admin-workspace' : 'customer-orders'}">
     <th:block th:if="${base == '/orders'}">
         <nav th:replace="~{fragments/ui :: breadcrumb('Đơn hàng của bạn', ~{:: .crumb-parent})}">
             <li class="crumb-parent"><a th:href="@{/account}">Tài khoản</a></li>
@@ -112,7 +112,7 @@
                 <tr th:each="muc : ${donHang}" th:id="|customer-order-${muc.maDonHang}|" data-scroll-row tabindex="-1">
                     <th scope="row" th:text="${muc.maHienThi}"></th>
                     <td><time th:datetime="|${muc.ngayTao}Z|" th:text="${#temporals.format(muc.ngayTao.plusHours(7), 'dd/MM/yyyy HH:mm')}"></time></td>
-                    <td th:text="${muc.trangThai.label}"></td>
+                    <td><span class="customer-order-status" th:text="${muc.trangThai.label}"></span></td>
                     <td class="num"><span th:replace="~{fragments/ui :: money(${muc.tong})}"></span></td>
                     <td><a class="btn btn--secondary admin-button" data-scroll-entry
                            th:href="@{${customerOrigin.chiTietKhach(muc.maDonHang,pager.trang)}}"

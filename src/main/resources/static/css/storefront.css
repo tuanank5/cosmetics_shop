@@ -422,12 +422,11 @@
     background: var(--color-surface);
     color: var(--color-ink);
     text-decoration: none;
-    transition: border-color 160ms;
 }
-.store-card:hover { border-color: var(--color-primary); }
+
 .shop-catalog .store-card { scroll-margin-block-start: var(--space-4); }
-.store-card:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
 .store-card-media {
+    overflow: hidden;
     position: relative;
     display: grid;
     place-items: center;
@@ -1155,4 +1154,50 @@
     .order-timeline li:not(:last-child)::before { inset: 50% auto calc(-50% - 8px) 6px; height: auto; width: 1px; }
     .order-address { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); }
     .chat-message { max-width: 100%; }
+}
+
+
+/* UI-02: one moving frame for product links and their always-visible actions.
+   The ring does not affect layout; only the image is scaled inside its media crop. */
+:is(.product-tile, .wishlist-card) {
+    --card-ease: cubic-bezier(.2, .65, .3, 1);
+    --card-edge: #bba077;
+    --card-highlight: #dfc699;
+    --card-shadow: 0 0 0 1px var(--card-edge), 0 6px 14px rgb(0 0 0 / 18%);
+}
+:is(.product-tile, .wishlist-card) :is(a, button):focus-visible {
+    outline: 3px solid var(--card-highlight);
+    outline-offset: 2px;
+}
+:is(.product-tile, .wishlist-card):has(:focus-visible) {
+    box-shadow: var(--card-shadow);
+}
+:is(.product-tile, .wishlist-card):has(:focus-visible) :is(.store-card-body h3, .wishlist-card-body h2) {
+    color: var(--card-highlight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.product-tile, .wishlist-card):hover {
+        box-shadow: var(--card-shadow);
+    }
+    :is(.product-tile, .wishlist-card):hover :is(.store-card-body h3, .wishlist-card-body h2) {
+        color: var(--card-highlight);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(.product-tile, .wishlist-card) {
+        transition: transform 240ms var(--card-ease), box-shadow 240ms var(--card-ease);
+    }
+    :is(.store-card-media > [data-catalog-image], .wishlist-media [data-commerce-image]) {
+        transition: transform 240ms var(--card-ease);
+    }
+    :is(.store-card-body h3, .wishlist-card-body h2) {
+        transition: color 240ms var(--card-ease);
+    }
+    :is(.product-tile, .wishlist-card):hover { transform: translateY(-4px); }
+    .product-tile:hover .store-card-media > [data-catalog-image],
+    .wishlist-card:hover .wishlist-media [data-commerce-image] {
+        transform: scale(1.04);
+    }
 }

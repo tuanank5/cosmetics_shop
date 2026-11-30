@@ -1,0 +1,424 @@
+--- before-session/src/main/resources/templates/fragments/product-card.html
++++ after-session/src/main/resources/templates/fragments/product-card.html
+@@ -1,7 +1,11 @@
+ <!DOCTYPE html>
++<!--
++From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/rude-shrimp-21
++MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson)
++-->
+ <html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+ <body>
+-<article th:fragment="productCard(the, uuTienAnh)" class="product-tile bs-product-accordion-card"
++<article th:fragment="productCard(the, uuTienAnh)" class="product-tile bs-product-3d" data-bs-product-3d
+          th:id="${navOrigin != null and the.maSanPham != null ? navOrigin + '-product-' + the.maSanPham : null}" tabindex="-1"
+          th:with="preview=${catalogPreviewMedia != null ? catalogPreviewMedia[the.duongDan] : null},
+                   boAnh=${preview == null and anhTheSanPham != null and the.maSanPham != null ? anhTheSanPham[the.maSanPham] : null},
+@@ -10,23 +14,24 @@
+                   coAnh=${boAnh != null or !#strings.isEmpty(#strings.trim(thumbnail))},
+                   coVideo=${preview != null and preview['previewVideoUrl'] != null},
+                   anhMinhHoa=${boAnh != null and !coVideo ? boAnh.coAnhMinhHoa(urlAnhMinhHoa) : (thumbnail != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(thumbnail))}">
+-    <div class="store-card-media bs-product-accordion" data-bs-product-accordion
+-         th:classappend="${(anhMinhHoa ? ' ai-illustration' : '') + (coAnh and !coVideo ? ' bs-product-accordion--crops' : '')}">
+-        <fieldset th:if="${coAnh and !coVideo}" class="bs-product-accordion__panels" data-bs-accordion-panels>
++    <div class="bs-product-3d__surface">
++    <div class="store-card-media bs-product-3d__media" data-bs-product-accordion
++         th:classappend="${(anhMinhHoa ? ' ai-illustration' : '') + (coAnh and !coVideo ? ' bs-product-3d__media--panels' : '')}">
++        <fieldset th:if="${coAnh and !coVideo}" class="bs-product-3d__accordion" data-bs-accordion-panels>
+             <legend class="visually-hidden" th:text="|Xem ảnh ${the.tenSanPham}. ${boAnh != null ? boAnh.chuThich : '3 khung cắt từ cùng một ảnh'}|"></legend>
+-            <label th:each="khung : ${#numbers.sequence(0, 2)}" class="bs-product-accordion__panel"
++            <label th:each="khung : ${#numbers.sequence(0, 2)}" class="bs-product-3d__panel"
+                    th:title="${boAnh != null ? boAnh.khungAnh[khung].moTa : null}"
+-                   th:classappend="|bs-product-accordion__panel--${boAnh != null ? boAnh.khungAnh[khung].kieuCat : khung}|">
+-                <input class="bs-product-accordion__choice" type="radio"
++                   th:classappend="|bs-product-3d__panel--crop-${boAnh != null ? boAnh.khungAnh[khung].kieuCat : khung}|">
++                <input class="bs-product-3d__choice" type="radio"
+                        th:name="|bs-product-accordion-${navOrigin ?: 'card'}-${the.maSanPham}|"
+                        th:value="${khung}" th:checked="${khung == 0}">
+-                <img class="bs-product-accordion__image" data-catalog-image th:src="@{${boAnh != null ? boAnh.khungAnh[khung].url : thumbnail}}" alt=""
++                <img class="bs-product-3d__image" data-catalog-image th:src="@{${boAnh != null ? boAnh.khungAnh[khung].url : thumbnail}}" alt=""
+                      width="400" th:height="${anhMinhHoa ? 400 : 500}" th:loading="${uuTienAnh and khung == 0 ? 'eager' : 'lazy'}" decoding="async">
+-                <span class="bs-product-accordion__label" th:text="${boAnh != null ? boAnh.khungAnh[khung].nhan : (khung == 0 ? 'Toàn ảnh' : (khung == 1 ? 'Cắt giữa' : 'Cắt phải'))}"></span>
++                <span class="bs-product-3d__label" th:text="${boAnh != null ? boAnh.khungAnh[khung].nhan : (khung == 0 ? 'Toàn ảnh' : (khung == 1 ? 'Cắt giữa' : 'Cắt phải'))}"></span>
+                 <span th:if="${boAnh != null}" class="visually-hidden" th:text="| · ${boAnh.khungAnh[khung].moTa}|"></span>
+             </label>
+         </fieldset>
+-        <p th:if="${coAnh and !coVideo}" class="bs-product-accordion__note" data-bs-accordion-note
++        <p th:if="${coAnh and !coVideo}" class="bs-product-3d__note" data-bs-accordion-note
+            th:text="${boAnh != null ? boAnh.chuThich : '3 khung cắt từ cùng một ảnh'}">3 khung cắt từ cùng một ảnh</p>
+         <img th:if="${coAnh and coVideo}" data-catalog-image th:src="@{${thumbnail}}" alt="" width="400" th:height="${anhMinhHoa ? 400 : 500}"
+              th:loading="${uuTienAnh ? 'eager' : 'lazy'}" decoding="async">
+@@ -58,12 +63,13 @@
+         </th:block>
+         <span class="badge" th:classappend="${the.soLuongKhaDungLonNhat > 0 ? 'badge--success' : 'badge--error'}"
+               th:text="${the.soLuongKhaDungLonNhat > 0 ? 'Còn hàng' : 'Hết hàng'}"></span>
+-        <span class="bs-product-accordion-card__details">Xem sản phẩm <span aria-hidden="true">→</span></span>
++        <span class="bs-product-3d__details">Xem sản phẩm <span aria-hidden="true">→</span></span>
+     </div>
+ </a>
+ <th:block th:replace="~{fragments/wishlist :: control(${the.maSanPham}, ${the.tenSanPham}, ${navOrigin}, true,
+     ${wishlistSaved != null and wishlistSaved.contains(the.maSanPham)})}"></th:block>
+ <button class="preview-toggle btn btn--secondary" type="button" data-preview-toggle hidden>Phát video xem trước</button>
++    </div>
+ </article>
+ </body>
+ </html>
+--- before-session/src/main/resources/templates/fragments/head.html
++++ after-session/src/main/resources/templates/fragments/head.html
+@@ -15,5 +15,6 @@
+   <link id="brand-hero-css" th:if="${brandHeroCss ?: false}" rel="stylesheet" th:href="@{/css/brand-hero.css}">
+   <link rel="stylesheet" th:href="@{/css/admin.css}">
+   <script defer th:src="@{/js/app.js}"></script>
++  <script defer th:unless="${#strings.startsWith(uiPath ?: '', '/admin')}" th:src="@{/js/product-card-3d.js}"></script>
+ </head>
+ </html>
+--- before-session/src/main/resources/static/css/product-accordion.css
++++ after-session/src/main/resources/static/css/product-accordion.css
+@@ -1,53 +1,78 @@
+-/* Reuse validated SKU photos. Any added crops are labelled rather than presented as
+-   more photographs. Native image-view radios also work without JavaScript. */
+-.bs-product-accordion-card {
+-    container: bs-product-card / inline-size;
++/*
++From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/rude-shrimp-21
++MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson)
++*/
++
++/* A stationary article surrounds the rotating surface. Keep every image source
++   and native radio from the existing catalog; a crop is never another photo. */
++.bs-product-3d.product-tile, .bs-product-3d.product-tile:hover {
++    --bs-tilt-x: 0deg;
++    --bs-tilt-y: 0deg;
++    --bs-pointer-x: 50%;
++    --bs-pointer-y: 50%;
++    --bs-lift: 0px;
++    --bs-gold: var(--card-highlight, #dfc699);
++    --bs-ease: cubic-bezier(.25, .78, .22, 1);
++    perspective: 1100px;
++    scroll-margin-block-start: var(--space-4);
++    transform: none;
++    transition: none;
++    box-shadow: none;
++}
++.bs-product-3d__surface {
++    position: relative;
+     display: flex;
+     flex-direction: column;
+-    scroll-margin-block-start: var(--space-4);
++    min-width: 0;
++    height: 100%;
++    border-radius: 3px;
++    background: var(--color-surface);
++    box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-gold) 25%, transparent), 0 6px 18px rgb(0 0 0 / 12%);
++    transform-style: preserve-3d;
+ }
+-.bs-product-accordion-card > .store-card { flex: 1; height: auto; border: 0; }
+-.bs-product-accordion-card .bs-product-accordion {
++.bs-product-3d__surface > .store-card { flex: 1; height: auto; border: 0; background: transparent; }
++.bs-product-3d .bs-product-3d__media {
+     flex: none;
+     width: 100%;
++    overflow: hidden;
+     background: #171719;
+-    border: 1px solid #746149;
+-    border-radius: 2px;
++    border: 1px solid color-mix(in srgb, var(--bs-gold) 40%, #171719);
++    border-radius: 3px;
+ }
+-.bs-product-accordion-card .bs-product-accordion--crops {
++.bs-product-3d .bs-product-3d__media--panels {
+     display: grid;
+     grid-template-rows: minmax(0, 1fr) auto;
+     align-items: stretch;
+     justify-items: stretch;
+     gap: 4px;
+-    padding: 6px;
++    padding: 5px;
+ }
+-.bs-product-accordion__panels {
++.bs-product-3d__accordion {
+     position: relative;
+-    display: grid;
+-    grid-template-columns: repeat(3, minmax(0, 1fr));
+-    align-items: end;
+-    gap: 4px;
++    container-type: inline-size;
++    display: block;
+     min-width: 0;
+     min-height: 0;
+     margin: 0;
+     padding: 0;
++    overflow: hidden;
+     border: 0;
++}
++.bs-product-3d__accordion[hidden] { display: none; }
++.bs-product-3d__panel {
++    display: none;
++    min-width: 0;
++    margin: 0;
+     overflow: hidden;
+-}
+-.bs-product-accordion__panels[hidden] { display: none; }
+-.bs-product-accordion__panel {
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    min-width: 0;
+-    min-height: 44px;
+-    margin: 0;
+-    color: #c5b9a7;
++    border: 1px solid color-mix(in srgb, var(--bs-gold) 35%, transparent);
++    border-radius: 2px;
+     background: #222224;
+     cursor: pointer;
+ }
+-.bs-product-accordion__choice {
++/* Mobile, touch and reduced motion: one complete main image without JS. */
++.bs-product-3d__panel:first-of-type { display: block; width: 100%; height: 100%; border: 0; }
++.bs-product-3d__choice {
++    display: none;
+     position: absolute;
+     width: 1px;
+     height: 1px;
+@@ -56,57 +81,99 @@
+     clip-path: inset(50%);
+     overflow: hidden;
+ }
+-.bs-product-accordion .bs-product-accordion__image {
++.bs-product-3d .bs-product-3d__image {
+     position: absolute;
+-    inset: 0 0 44px;
++    inset: 0;
++    display: block;
+     width: 100%;
+-    height: calc(100% - 44px);
++    max-width: none;
++    height: 100%;
+     object-fit: contain;
++    pointer-events: none;
++    user-select: none;
++}
++.bs-product-3d__label { display: none; }
++.bs-product-3d__note { margin: 0; color: var(--color-muted); font-size: 10px; line-height: 1.4; text-align: center; }
++.bs-product-3d__panel:has(:focus-visible) { outline: 3px solid var(--bs-gold); outline-offset: -3px; }
++.bs-product-3d .image-illustration-badge { z-index: 5; inset-block: 8px auto; inset-inline-start: 8px; max-width: calc(100% - 64px); pointer-events: none; }
++.bs-product-3d .store-card-media video { z-index: 3; }
++.bs-product-3d .product-wishlist, .bs-product-3d .preview-toggle { z-index: 8; }
++.bs-product-3d__details { display: inline-flex; align-items: center; gap: 8px; padding-block-start: 4px; color: var(--bs-gold); font-size: 12px; line-height: 1.4; }
++.bs-product-3d__details > span { font-size: 16px; }
++.bs-product-3d .bs-product-3d__media--unavailable { grid-template-rows: 1fr; }
++.bs-product-3d__media--unavailable > .image-illustration-badge { display: none; }
++.bs-product-3d:focus-visible > .bs-product-3d__surface,
++.bs-product-3d:has(:focus-visible) > .bs-product-3d__surface { outline: 2px solid var(--bs-gold); outline-offset: 2px; }
++
++/* Lighting is clipped to the photograph and never covers price, badges or controls. */
++.bs-product-3d__media::after {
++    position: absolute;
++    z-index: 2;
++    inset: 0;
++    content: '';
++    background: radial-gradient(circle at var(--bs-pointer-x) var(--bs-pointer-y), color-mix(in srgb, var(--bs-gold) 17%, transparent), transparent 52%);
+     opacity: 0;
+     pointer-events: none;
+ }
+-.bs-product-accordion__panel--1 .bs-product-accordion__image { object-fit: cover; object-position: 50% 45%; }
+-.bs-product-accordion__panel--2 .bs-product-accordion__image { object-fit: cover; object-position: 68% 68%; }
+-.bs-product-accordion__panel:has(:checked) { color: #f3dfba; box-shadow: inset 0 -2px #dfc699; }
+-.bs-product-accordion__panel:has(:checked) .bs-product-accordion__image { opacity: 1; }
+-.bs-product-accordion__panel:has(:focus-visible) { outline: 3px solid #dfc699; outline-offset: -3px; }
+-.bs-product-accordion__label { position: relative; font-size: 10px; font-weight: 500; line-height: 1.25; text-align: center; }
+-.bs-product-accordion__note { margin: 0; color: #c5b9a7; font-size: 10px; line-height: 1.4; text-align: center; }
+-.bs-product-accordion > .image-illustration-badge {
+-    inset-block: 8px auto;
+-    inset-inline-start: 8px;
+-    max-width: calc(100% - 64px);
+-    pointer-events: none;
++@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
++    .bs-product-3d__surface { transform: rotateX(var(--bs-tilt-x)) rotateY(var(--bs-tilt-y)) translateY(var(--bs-lift)); transition: transform 230ms cubic-bezier(.22, .7, .22, 1), box-shadow 300ms; }
++    .bs-product-3d:hover > .bs-product-3d__surface { --bs-lift: -4px; box-shadow: 0 0 0 1px var(--bs-gold), 0 16px 28px rgb(0 0 0 / 24%); }
++    .bs-product-3d .bs-product-3d__media { transform: translateZ(14px); }
++    .bs-product-3d .store-card-body { transform: translateZ(3px); }
++    .bs-product-3d .product-wishlist, .bs-product-3d .preview-toggle { transform: translateZ(22px); }
++    .bs-product-3d__accordion { display: flex; gap: 4px; }
++    .bs-product-3d__choice { display: block; }
++    .bs-product-3d__panel, .bs-product-3d__panel:first-of-type {
++        position: relative;
++        display: block;
++        flex: 1 1 0;
++        width: auto;
++        height: auto;
++        border: 1px solid color-mix(in srgb, var(--bs-gold) 35%, transparent);
++        transition: flex-grow 500ms var(--bs-ease), border-color 500ms;
++    }
++    .bs-product-3d__panel--crop-0 { --bs-crop: 1.12; --bs-crop-origin: 50% 50%; }
++    .bs-product-3d__panel--crop-1 { --bs-crop: 1.6; --bs-crop-origin: 50% 23%; }
++    .bs-product-3d__panel--crop-2 { --bs-crop: 1.5; --bs-crop-origin: 50% 76%; }
++    .bs-product-3d .bs-product-3d__image {
++        inset: 0 auto auto 50%;
++        width: 100cqw;
++        transform: translateX(-50%) scale(var(--bs-crop, 1.12));
++        transform-origin: var(--bs-crop-origin, center);
++        transition: width 500ms var(--bs-ease), transform 500ms var(--bs-ease), transform-origin 500ms;
++    }
++    .bs-product-3d__label {
++        position: absolute;
++        display: block;
++        z-index: 1;
++        top: 50%;
++        left: 50%;
++        padding: 5px 7px;
++        border-radius: 2px;
++        color: #f5f0e6;
++        background: rgb(14 14 16 / 75%);
++        font-size: 10px;
++        font-weight: 500;
++        line-height: 1.25;
++        white-space: nowrap;
++        transform: translate(-50%, -50%) rotate(-90deg);
++        transition: transform 500ms var(--bs-ease), top 500ms var(--bs-ease);
++        pointer-events: none;
++    }
++    .bs-product-3d__panel:hover { flex-grow: 4; border-color: var(--bs-gold); }
++    .bs-product-3d__panel:hover .bs-product-3d__image { width: 100%; transform: translateX(-50%) scale(1.02); transform-origin: center; }
++    .bs-product-3d__panel:hover .bs-product-3d__label { top: calc(100% - 20px); transform: translate(-50%, -50%); }
++    /* Keyboard focus overrides the parked pointer. */
++    .bs-product-3d__accordion:has(:focus-visible) .bs-product-3d__panel { flex-grow: 1; }
++    .bs-product-3d__accordion .bs-product-3d__panel:has(:focus-visible) { flex-grow: 4; }
++    .bs-product-3d__panel:has(:focus-visible) .bs-product-3d__image { width: 100%; transform: translateX(-50%) scale(1.02); transform-origin: center; }
++    .bs-product-3d__panel:has(:focus-visible) .bs-product-3d__label { top: calc(100% - 20px); transform: translate(-50%, -50%); }
++    .bs-product-3d.is-tilting .bs-product-3d__media::after { opacity: 1; }
++    .bs-product-3d__media::after { transition: opacity 230ms; }
++    .bs-product-3d:focus-visible > .bs-product-3d__surface,
++    .bs-product-3d:has(:focus-visible) > .bs-product-3d__surface { transform: none; }
+ }
+-.bs-product-accordion-card__details { display: inline-flex; align-items: center; gap: 8px; padding-block-start: 4px; color: #dfc699; font-size: 12px; line-height: 1.4; }
+-.bs-product-accordion-card__details > span { font-size: 16px; }
+-.bs-product-accordion-card:has(.bs-product-accordion__choice:focus-visible) { box-shadow: var(--card-shadow); }
+-.bs-product-accordion--unavailable { grid-template-rows: 1fr; }
+-.bs-product-accordion--unavailable > .image-illustration-badge { display: none; }
+-
+-@container bs-product-card (max-width: 155px) {
+-    .bs-product-accordion-card .bs-product-accordion--crops { padding: 0; gap: 2px; }
+-    .bs-product-accordion__panels { gap: 2px; }
+-}
+-
+-/* Wide cards get the accordion. Compact cards keep the main image and tap controls. */
+-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+-    @container bs-product-card (min-width: 192px) {
+-        .bs-product-accordion__panels { display: flex; align-items: stretch; }
+-        .bs-product-accordion__panel { position: relative; flex: 1 1 0; min-width: 44px; overflow: hidden; align-items: end; padding-block-end: 8px; }
+-        .bs-product-accordion__panel:has(:checked) { flex-grow: 4; }
+-        .bs-product-accordion .bs-product-accordion__image { inset: 0; height: 100%; opacity: 1; }
+-        .bs-product-accordion__label { padding: 4px; border-radius: 2px; color: #f3dfba; background: rgb(14 14 16 / 88%); }
+-        .bs-product-accordion__panels:where(:has(.bs-product-accordion__panel:hover)) .bs-product-accordion__panel { flex-grow: 1; }
+-        .bs-product-accordion__panels .bs-product-accordion__panel:hover { flex-grow: 4; }
+-        .bs-product-accordion__panels:has(:focus-visible) .bs-product-accordion__panel { flex-grow: 1; }
+-        .bs-product-accordion__panels .bs-product-accordion__panel:has(:focus-visible) { flex-grow: 4; }
+-    }
+-}
+-@media (prefers-reduced-motion: no-preference) {
+-    .bs-product-accordion__panel { transition: flex-grow 240ms var(--card-ease), color 240ms var(--card-ease), box-shadow 240ms var(--card-ease); }
+-    .bs-product-accordion .bs-product-accordion__image { transition: transform 240ms var(--card-ease); }
+-}
+-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+-    .bs-product-accordion__panel:hover .bs-product-accordion__image { transform: scale(1.04); }
+-}
++.bs-product-3d.is-preview-playing .bs-product-3d__accordion { visibility: hidden; pointer-events: none; }
++.bs-product-3d.is-preview-playing > .bs-product-3d__surface { transform: none; }
++.bs-product-3d.is-preview-playing .bs-product-3d__media::after,
++.bs-product-3d__media--unavailable::after { display: none; }
+--- /dev/null
++++ after-session/src/main/resources/static/js/product-card-3d.js
+@@ -0,0 +1,63 @@
++/*
++From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/rude-shrimp-21
++MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson)
++*/
++(() => {
++  'use strict';
++  const desktop = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
++  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
++  const entries = [];
++  const clamp = value => Math.max(-.5, Math.min(.5, value));
++  const properties = ['--bs-tilt-x', '--bs-tilt-y', '--bs-pointer-x', '--bs-pointer-y'];
++  document.querySelectorAll('[data-bs-product-3d]').forEach(card => {
++    let frame = 0;
++    let point;
++    const reset = () => {
++      cancelAnimationFrame(frame);
++      frame = 0;
++      point = null;
++      card.classList.remove('is-tilting');
++      properties.forEach(property => card.style.removeProperty(property));
++    };
++    const draw = () => {
++      frame = 0;
++      if (!point || !desktop.matches || reduced.matches || document.hidden ||
++          card.classList.contains('is-preview-playing') || card.matches(':focus-visible') || card.querySelector(':focus-visible') ||
++          card.querySelector('.bs-product-3d__media--unavailable')) {
++        reset();
++        return;
++      }
++      // The outer article never rotates, so these bounds do not feed back into the tilt.
++      const bounds = card.getBoundingClientRect();
++      if (!bounds.width || !bounds.height) return reset();
++      const x = clamp((point.x - bounds.left) / bounds.width - .5);
++      const y = clamp((point.y - bounds.top) / bounds.height - .5);
++      card.style.setProperty('--bs-tilt-x', `${(-y * 12).toFixed(2)}deg`);
++      card.style.setProperty('--bs-tilt-y', `${(x * 12).toFixed(2)}deg`);
++      card.style.setProperty('--bs-pointer-x', `${((x + .5) * 100).toFixed(1)}%`);
++      card.style.setProperty('--bs-pointer-y', `${((y + .5) * 100).toFixed(1)}%`);
++      card.classList.add('is-tilting');
++    };
++    const track = event => {
++      if (event.pointerType !== 'mouse' || event.buttons || !desktop.matches || reduced.matches ||
++          event.target.closest('button, form')) {
++        reset();
++        return;
++      }
++      point = { x: event.clientX, y: event.clientY };
++      if (!frame) frame = requestAnimationFrame(draw);
++    };
++    card.addEventListener('pointerenter', track, { passive: true });
++    card.addEventListener('pointermove', track, { passive: true });
++    ['pointerleave', 'pointercancel', 'pointerdown', 'focusin'].forEach(event => card.addEventListener(event, reset));
++    card.addEventListener('error', reset, true);
++    entries.push(reset);
++  });
++  const resetAll = () => entries.forEach(reset => reset());
++  desktop.addEventListener('change', resetAll);
++  reduced.addEventListener('change', resetAll);
++  document.addEventListener('visibilitychange', () => { if (document.hidden) resetAll(); });
++  window.addEventListener('pagehide', resetAll);
++  window.addEventListener('blur', resetAll);
++  window.addEventListener('resize', resetAll, { passive: true });
++})();
+--- before-session/src/main/resources/static/js/app.js
++++ after-session/src/main/resources/static/js/app.js
+@@ -104,7 +104,7 @@
+         if (panels.contains(document.activeElement)) media.closest('.product-tile')?.querySelector('.store-card')?.focus();
+         panels.hidden = true;
+         media.querySelector('[data-bs-accordion-note]').hidden = true;
+-        media.classList.add('bs-product-accordion--unavailable');
++        media.classList.add('bs-product-3d__media--unavailable');
+       } else {
+         image.hidden = true;
+       }
+--- before-session/src/test/java/com/beautyshop/controller/GiaoDienPagesTest.java
++++ after-session/src/test/java/com/beautyshop/controller/GiaoDienPagesTest.java
+@@ -317,7 +317,7 @@
+         var boAnh = com.beautyshop.dto.AnhTheSanPham_Dto.tu(nguon);
+         when(anhTheSanPhamService.anhThe(anyCollection())).thenReturn(Map.of(99L, boAnh));
+         String html = mvc.perform(get("/products")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+-        String panels = html.substring(html.indexOf("<fieldset class=\"bs-product-accordion__panels\""), html.indexOf("</fieldset>", html.indexOf("<fieldset class=\"bs-product-accordion__panels\"")));
++        String panels = html.substring(html.indexOf("<fieldset class=\"bs-product-3d__accordion\""), html.indexOf("</fieldset>", html.indexOf("<fieldset class=\"bs-product-3d__accordion\"")));
+         var urls = java.util.regex.Pattern.compile("<img[^>]*src=\"([^\"]+)\"").matcher(panels).results().map(m -> m.group(1)).toList();
+         assertThat(urls).containsExactlyElementsOf(boAnh.khungAnh().stream().map(com.beautyshop.dto.AnhTheSanPham_Dto.KhungAnh::url).toList());
+         String link = html.substring(html.indexOf("<a class=\"store-card\""), html.indexOf("</a>", html.indexOf("<a class=\"store-card\"")));
+--- before-session/docs/03-roadmap-and-team.md
++++ after-session/docs/03-roadmap-and-team.md
+@@ -190,3 +190,5 @@
+ Đã hoàn thiện hiệu ứng dùng chung cho trang chủ, catalog/tìm kiếm và wishlist; giữ nghiệp vụ và hành động hiện có. Build JDK 21 đạt 281 test, 176 skip, đóng gói thành công; HTTP demo MariaDB đạt 28/28, gồm 32 ảnh IMG-35 và giỏ theo SKU đã chọn. Chrome chưa kết nối nên nghiệm thu trực quan desktop/tablet/mobile, bàn phím và clipping carousel còn mở. [Báo cáo và giới hạn kiểm chứng](reviews/UI-02-product-card-hover.md)
+ 
+ Bổ sung accordion ảnh theo prompt tiếp theo: dùng ảnh các SKU hợp lệ, ba ảnh đầu nếu đủ; hai ảnh cộng một crop; một ảnh thành ba crop có nhãn rõ. Radio native hỗ trợ tap/bàn phím, ảnh được đọc theo lô, giữ nghiệp vụ và schema. Maven đạt 291 test, 176 skip, package thành công; HTTP MariaDB đạt 37/37. Chrome/render còn NOT RUN. [Nguồn ảnh, fallback, file sửa và bằng chứng](reviews/UI-02-product-accordion.md)
++
++UI-02 revision 3D trong workspace gốc: đã thay hiệu ứng bằng accordion 500 ms, tilt ±6° và ánh sáng champagne, giữ dữ liệu ảnh và chức năng. Maven 291 PASS/176 SKIPPED, package đạt; JavaScript VM 11/11 và HTTP MariaDB 38/38 đạt. Browser không kết nối, Chrome headless lỗi GPU/renderer nên render desktop/mobile và thao tác trực quan còn BLOCKED_ENVIRONMENT. Chưa commit. [Báo cáo, file sửa và phạm vi chưa nghiệm thu](reviews/UI-02-3d-accordion-tilt.md)

@@ -9,6 +9,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.beans.factory.ObjectProvider;
+import com.beautyshop.service.AnhTheSanPham_Service;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
@@ -23,10 +25,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 class CuaHang_Controller {
     private final CuaHang_Service cuaHangService;
     private final SauMua_Service sauMua;
+    private final ObjectProvider<AnhTheSanPham_Service> anhTheSanPham;
 
-    CuaHang_Controller(CuaHang_Service cuaHangService, SauMua_Service sauMua) {
+    CuaHang_Controller(CuaHang_Service cuaHangService, SauMua_Service sauMua,
+            ObjectProvider<AnhTheSanPham_Service> anhTheSanPham) {
         this.cuaHangService = cuaHangService;
         this.sauMua = sauMua;
+        this.anhTheSanPham = anhTheSanPham;
     }
 
     @GetMapping
@@ -56,6 +61,8 @@ class CuaHang_Controller {
             trang -> cuaHangService.timSanPham(tuKhoa, thuongHieu, danhMuc, loaiDa, thuTu, trang));
         model.addAttribute("ketQua", ketQua);
         var maSanPham = ketQua.getContent().stream().map(TheSanPham::getMaSanPham).toList();
+        var anh = anhTheSanPham.getIfAvailable();
+        model.addAttribute("anhTheSanPham", anh == null ? Map.of() : anh.anhThe(maSanPham));
         model.addAttribute("tomTatDanhGia", sauMua.tomTatDanhGia(maSanPham));
         if (phien != null && request.isUserInRole("CUSTOMER")) {
             model.addAttribute("wishlistSaved", sauMua.daYeuThich(phien.getMaNguoiDung(),

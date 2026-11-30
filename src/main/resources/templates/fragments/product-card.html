@@ -1,30 +1,58 @@
 <!DOCTYPE html>
+<!--
+From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/rude-shrimp-21
+MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson)
+-->
 <html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
-<article th:fragment="productCard(the, uuTienAnh)" class="product-tile"
+<article th:fragment="productCard(the, uuTienAnh)" class="product-tile bs-product-3d" data-bs-product-3d
+         th:id="${navOrigin != null and the.maSanPham != null ? navOrigin + '-product-' + the.maSanPham : null}" tabindex="-1"
          th:with="preview=${catalogPreviewMedia != null ? catalogPreviewMedia[the.duongDan] : null},
+                  boAnh=${preview == null and anhTheSanPham != null and the.maSanPham != null ? anhTheSanPham[the.maSanPham] : null},
                   thumbnail=${preview != null and preview['thumbnailUrl'] != null ? preview['thumbnailUrl'] :
-                    (preview != null and preview['videoPosterUrl'] != null ? preview['videoPosterUrl'] : the.urlHinhAnh)}">
-<a class="store-card"
-   th:id="${navOrigin != null and the.maSanPham != null ? navOrigin + '-product-' + the.maSanPham : null}"
-   th:href="${navOrigin == 'catalog'}
-     ? @{/products/{slug}(slug=${the.duongDan},from='catalog',q=${q},brand=${brand},category=${category},skinType=${skinType},sort=${sort},page=${ketQua.number},size=${ketQua.size},filterPanel=${filterPanel})}
-     : (${sapXepTrangChu == 'priceAsc' or sapXepTrangChu == 'priceDesc'}
-       ? @{/products/{slug}(slug=${the.duongDan},from=${navOrigin},sort=${sapXepTrangChu})}
-       : @{/products/{slug}(slug=${the.duongDan},from=${navOrigin})})">
-    <div class="store-card-media" th:with="coAnh=${!#strings.isEmpty(#strings.trim(thumbnail))}, anhMinhHoa=${thumbnail != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(thumbnail)}"
-         th:classappend="${anhMinhHoa ? 'ai-illustration' : ''}">
-        <img th:if="${coAnh}" data-catalog-image th:src="@{${thumbnail}}" alt="" width="400" th:height="${anhMinhHoa ? 400 : 500}"
+                    (preview != null and preview['videoPosterUrl'] != null ? preview['videoPosterUrl'] : the.urlHinhAnh)},
+                  coAnh=${boAnh != null or !#strings.isEmpty(#strings.trim(thumbnail))},
+                  coVideo=${preview != null and preview['previewVideoUrl'] != null},
+                  anhMinhHoa=${boAnh != null and !coVideo ? boAnh.coAnhMinhHoa(urlAnhMinhHoa) : (thumbnail != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(thumbnail))}">
+    <div class="bs-product-3d__surface">
+    <div class="store-card-media bs-product-3d__media" data-bs-product-accordion
+         th:classappend="${(anhMinhHoa ? ' ai-illustration' : '') + (coAnh and !coVideo ? ' bs-product-3d__media--panels' : '')}">
+        <fieldset th:if="${coAnh and !coVideo}" class="bs-product-3d__accordion" data-bs-accordion-panels>
+            <legend class="visually-hidden" th:text="|Xem ảnh ${the.tenSanPham}. ${boAnh != null ? boAnh.chuThich : '3 khung cắt từ cùng một ảnh'}|"></legend>
+            <label th:each="khung : ${#numbers.sequence(0, 2)}" class="bs-product-3d__panel"
+                   th:title="${boAnh != null ? boAnh.khungAnh[khung].moTa : null}"
+                   th:classappend="|bs-product-3d__panel--crop-${boAnh != null ? boAnh.khungAnh[khung].kieuCat : khung}|">
+                <input class="bs-product-3d__choice" type="radio"
+                       th:name="|bs-product-accordion-${navOrigin ?: 'card'}-${the.maSanPham}|"
+                       th:value="${khung}" th:checked="${khung == 0}">
+                <picture>
+                <source th:if="${boAnh != null and boAnh.anhChinh != null and khung > 0}" media="(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)" th:srcset="@{${boAnh.khungAnh[khung].url}}">
+                <img th:attr="data-main=${boAnh != null ? boAnh.anhChinh : null}" class="bs-product-3d__image" data-catalog-image th:src="@{${boAnh != null ? boAnh.khungAnh[boAnh.anhChinh != null ? 0 : khung].url : thumbnail}}" alt=""
+                     width="400" th:height="${anhMinhHoa ? 400 : 500}" th:loading="${uuTienAnh and khung == 0 ? 'eager' : 'lazy'}" decoding="async">
+                </picture>
+                <span class="bs-product-3d__label" th:text="${boAnh != null ? boAnh.khungAnh[khung].nhan : (khung == 0 ? 'Toàn ảnh' : (khung == 1 ? 'Cắt giữa' : 'Cắt phải'))}"></span>
+                <span th:if="${boAnh != null}" class="visually-hidden" th:text="| · ${boAnh.khungAnh[khung].moTa}|"></span>
+            </label>
+        </fieldset>
+        <p th:if="${coAnh and !coVideo}" class="bs-product-3d__note" data-bs-accordion-note
+           th:text="${boAnh != null ? boAnh.chuThich : '3 khung cắt từ cùng một ảnh'}">3 khung cắt từ cùng một ảnh</p>
+        <img th:if="${coAnh and coVideo}" data-catalog-image th:src="@{${thumbnail}}" alt="" width="400" th:height="${anhMinhHoa ? 400 : 500}"
              th:loading="${uuTienAnh ? 'eager' : 'lazy'}" decoding="async">
         <span class="image-illustration-badge" th:if="${anhMinhHoa}">Ảnh minh họa</span>
         <span class="store-card-fallback" data-catalog-placeholder th:hidden="${coAnh}">
             <span class="store-card-monogram" aria-hidden="true"><img th:src="@{/img/brand/beautyshop-mark.svg}" alt="" width="120" height="160" loading="lazy" decoding="async"></span>
             <span class="store-card-missing">Chưa có ảnh sản phẩm</span>
         </span>
-        <video th:if="${preview != null and preview['previewVideoUrl'] != null}" data-product-preview
+        <video th:if="${coVideo}" data-product-preview
                th:attr="data-video-src=${preview['previewVideoUrl']},data-video-poster=${preview['videoPosterUrl']}"
                muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     </div>
+<a class="store-card"
+   th:href="${navOrigin == 'catalog'}
+     ? @{/products/{slug}(slug=${the.duongDan},from='catalog',q=${q},brand=${brand},category=${category},skinType=${skinType},sort=${sort},page=${ketQua.number},size=${ketQua.size},filterPanel=${filterPanel})}
+     : (${sapXepTrangChu == 'priceAsc' or sapXepTrangChu == 'priceDesc'}
+       ? @{/products/{slug}(slug=${the.duongDan},from=${navOrigin},sort=${sapXepTrangChu})}
+       : @{/products/{slug}(slug=${the.duongDan},from=${navOrigin})})">
     <div class="store-card-body">
         <p class="store-card-brand" th:text="${the.tenThuongHieu}"></p>
         <h3 th:text="${the.tenSanPham}"></h3>
@@ -38,11 +66,13 @@
         </th:block>
         <span class="badge" th:classappend="${the.soLuongKhaDungLonNhat > 0 ? 'badge--success' : 'badge--error'}"
               th:text="${the.soLuongKhaDungLonNhat > 0 ? 'Còn hàng' : 'Hết hàng'}"></span>
+        <span class="bs-product-3d__details">Xem sản phẩm <span aria-hidden="true">→</span></span>
     </div>
 </a>
 <th:block th:replace="~{fragments/wishlist :: control(${the.maSanPham}, ${the.tenSanPham}, ${navOrigin}, true,
     ${wishlistSaved != null and wishlistSaved.contains(the.maSanPham)})}"></th:block>
 <button class="preview-toggle btn btn--secondary" type="button" data-preview-toggle hidden>Phát video xem trước</button>
+    </div>
 </article>
 </body>
 </html>

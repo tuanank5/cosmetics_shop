@@ -215,6 +215,7 @@ class TaiKhoan_Controller {
             Model model) {
 
         model.addAttribute("email", nguoiDung.getUsername());
+        model.addAttribute("daXacMinhEmail", nguoiDungService.daXacMinhEmail(nguoiDung.getMaNguoiDung()));
 
         model.addAttribute(
                 "hoSo",
@@ -249,6 +250,7 @@ class TaiKhoan_Controller {
         }
 
         model.addAttribute("email", nguoiDung.getUsername());
+        model.addAttribute("daXacMinhEmail", nguoiDungService.daXacMinhEmail(nguoiDung.getMaNguoiDung()));
 
         return "auth/account";
     }

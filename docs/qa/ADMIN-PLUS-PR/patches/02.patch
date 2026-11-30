@@ -1,0 +1,66 @@
+diff --git a/src/main/java/com/beautyshop/service/NguoiDung_Service.java b/src/main/java/com/beautyshop/service/NguoiDung_Service.java
+index bf17a1be8c7999bc5dc72d909f1848a5346af82b..406d9ba1f79c3925846a72f8a487ee29b15fb261 100644
+--- a/src/main/java/com/beautyshop/service/NguoiDung_Service.java
++++ b/src/main/java/com/beautyshop/service/NguoiDung_Service.java
+@@ -110,6 +110,9 @@ public class NguoiDung_Service {
+         }
+         if (maAdmin == maMucTieu && !kichHoat) return KetQua.TU_KHOA;
+         var mucTieu = dau.getMaNguoiDung() == maMucTieu ? dau : sau;
++        if (mucTieu.getVaiTro() != NguoiDung.VaiTro.CUSTOMER) {
++            throw new AccessDeniedException("Chỉ được thay đổi trạng thái tài khoản khách hàng.");
++        }
+         if (id == null || lyDo == null || lyDo.isMoKhoa() != kichHoat) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Hãy chọn lý do phù hợp.");
+         }
+diff --git a/src/main/resources/templates/admin/user/list.html b/src/main/resources/templates/admin/user/list.html
+index 1f67b55f62a8feb6a31c8b006263fa823003e307..d9fee43f9d8d9642320121e1b3572186bb5d3d54 100644
+--- a/src/main/resources/templates/admin/user/list.html
++++ b/src/main/resources/templates/admin/user/list.html
+@@ -49,7 +49,8 @@
+                     <td>
+                         <div class="catalog-actions">
+                             <a class="btn btn--secondary admin-button" data-admin-entry th:href="@{${'/admin/users/' + muc.maNguoiDung + userListQuery}}">Chi tiết</a>
+-                            <form th:if="${muc.maNguoiDung != maAdmin}" method="post"
++                            <details th:if="${muc.vaiTro.name() == 'CUSTOMER'}"><summary th:text="${muc.kichHoat ? 'Khóa' : 'Mở khóa'}"></summary>
++                            <form method="post"
+                                   th:action="@{/admin/users/{id}/status(id=${muc.maNguoiDung})}">
+                                 <input type="hidden" name="q" th:value="${q}">
+                                 <input type="hidden" name="page" th:value="${ketQua.number}">
+@@ -64,8 +65,8 @@
+                                                 th:value="${r.name()}" th:text="${r.nhan}"></option>
+                                     </select>
+                                 </label>
+-                                <button type="submit" class="btn btn--secondary admin-button admin-toggle-account" th:text="${muc.kichHoat ? 'Khóa' : 'Mở khóa'}"></button>
+-                            </form>
++                                <button type="submit" class="btn btn--secondary admin-button admin-toggle-account">Xác nhận</button>
++                            </form></details>
+                         </div>
+                     </td>
+                 </tr>
+diff --git a/src/test/java/com/beautyshop/service/ThuTaiKhoan_MariaDb_Test.java b/src/test/java/com/beautyshop/service/ThuTaiKhoan_MariaDb_Test.java
+index d23c93adf803876973b6495a369b8cb950a810be..317c3fff1e062789f21cfe39935b1233f069e39f 100644
+--- a/src/test/java/com/beautyshop/service/ThuTaiKhoan_MariaDb_Test.java
++++ b/src/test/java/com/beautyshop/service/ThuTaiKhoan_MariaDb_Test.java
+@@ -40,6 +40,22 @@ class ThuTaiKhoan_MariaDb_Test {
+                 verified ? LocalDateTime.now() : null).query(Long.class).single();
+     }
+ 
++    @Test
++    void chanThayDoiQuanTriVienDuoiKhoa() throws Exception {
++        long a=tao(true,true), b=tao(true,true);
++        for (long[] pair : List.of(new long[]{a,b},new long[]{b,a})) {
++            for (boolean mo : List.of(false,true)) {
++                UUID operation=UUID.randomUUID();
++                assertThatThrownBy(()->admin(pair[0],()->users.datTrangThai(pair[1],mo,0,operation,
++                    mo ? LyDoTaiKhoan.DA_XU_LY_RUI_RO : LyDoTaiKhoan.BAO_VE_TAI_KHOAN)))
++                    .isInstanceOf(org.springframework.security.access.AccessDeniedException.class);
++                assertThat(jdbc.sql("SELECT COUNT(*) FROM nhat_ky_quan_tri WHERE correlation_id=? AND ket_qua='SUCCESS'")
++                    .param(operation.toString()).query(Integer.class).single()).isZero();
++            }
++            assertThat(jdbc.sql("SELECT kich_hoat FROM nguoi_dung WHERE ma_nguoi_dung=?").param(pair[1]).query(Boolean.class).single()).isTrue();
++        }
++    }
++
+     private String email(long id) {
+         return jdbc.sql("SELECT email FROM nguoi_dung WHERE ma_nguoi_dung=?").param(id).query(String.class).single();
+     }

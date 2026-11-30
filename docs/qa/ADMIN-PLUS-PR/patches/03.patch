@@ -1,0 +1,963 @@
+diff --git a/src/main/java/com/beautyshop/controller/TuyChonThu_Controller.java b/src/main/java/com/beautyshop/controller/TuyChonThu_Controller.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..f807600c0ea80f1f0f3dc545f58501446866fe7f
+--- /dev/null
++++ b/src/main/java/com/beautyshop/controller/TuyChonThu_Controller.java
+@@ -0,0 +1,34 @@
++package com.beautyshop.controller;
++
++import com.beautyshop.security.PhienNguoiDung;
++import com.beautyshop.service.ThuQuangCao_Service;
++import org.springframework.security.core.annotation.AuthenticationPrincipal;
++import org.springframework.stereotype.Controller;
++import org.springframework.ui.Model;
++import org.springframework.web.bind.annotation.*;
++import org.springframework.web.servlet.mvc.support.RedirectAttributes;
++
++@Controller
++public class TuyChonThu_Controller {
++    private final ThuQuangCao_Service thu;
++    public TuyChonThu_Controller(ThuQuangCao_Service thu) { this.thu=thu; }
++    @GetMapping("/account/notification-preferences")
++    String xem(@AuthenticationPrincipal PhienNguoiDung user, Model model) {
++        model.addAttribute("pref",thu.tuyChon(user.getMaNguoiDung()));
++        return "notification/preferences";
++    }
++    @PostMapping("/account/notification-preferences")
++    String luu(@AuthenticationPrincipal PhienNguoiDung user,@RequestParam(defaultValue="false") boolean dongY, RedirectAttributes flash) {
++        thu.tuyChon(user.getMaNguoiDung(),dongY,"ACCOUNT");
++        flash.addFlashAttribute("message","Đã lưu tùy chọn nhận email.");
++        return "redirect:/account/notification-preferences";
++    }
++    @GetMapping("/promo/unsubscribe")
++    String huy() { return "notification/unsubscribe"; }
++    @PostMapping("/promo/unsubscribe")
++    String xacNhan(@RequestParam String token,Model model) {
++        thu.huy(token);
++        model.addAttribute("done",true);
++        return "notification/unsubscribe";
++    }
++}
+diff --git a/src/main/java/com/beautyshop/controller/admin/AdminThongBaoKhuyenMai_Controller.java b/src/main/java/com/beautyshop/controller/admin/AdminThongBaoKhuyenMai_Controller.java
+index 53cbc73a2d4b1b0a9878f763aaa98fd37cf0097e..6eedf64e6159e647b885d86ff4334b5047393194 100644
+--- a/src/main/java/com/beautyshop/controller/admin/AdminThongBaoKhuyenMai_Controller.java
++++ b/src/main/java/com/beautyshop/controller/admin/AdminThongBaoKhuyenMai_Controller.java
+@@ -18,18 +18,35 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+ class AdminThongBaoKhuyenMai_Controller {
+     private final ThongBaoKhuyenMai_Service thongBao;
+ 
+-    AdminThongBaoKhuyenMai_Controller(ThongBaoKhuyenMai_Service thongBao) {
++    private final com.beautyshop.service.ThuQuangCao_Service thu;
++    private final com.beautyshop.service.GuiThuQuangCao_Worker worker;
++    AdminThongBaoKhuyenMai_Controller(ThongBaoKhuyenMai_Service thongBao, com.beautyshop.service.ThuQuangCao_Service thu, com.beautyshop.service.GuiThuQuangCao_Worker worker) {
++        this.worker=worker;
+         this.thongBao = thongBao;
++        this.thu=thu;
+     }
+ 
++    @ModelAttribute("choPhepEmail")
++    boolean choPhepEmail() { return worker.sanSang(); }
++
+     @GetMapping
+-    String soan(Model model) {
+-        model.addAttribute("form", new ThongBaoKhuyenMai_Form("", "", "", Kieu.ALL_ACTIVE, ""));
++    String soan(@RequestParam(required=false) Long voucher, Model model) {
++        model.addAttribute("ganDay",thongBao.ganDay());
++        String tieuDe="";
++        try {
++            if (voucher!=null) tieuDe="Ưu đãi "+thu.voucher(voucher).get("ma_ap_dung");
++        } catch (IllegalArgumentException invalid) { model.addAttribute("error",invalid.getMessage()); voucher=null; }
++        model.addAttribute("form", new ThongBaoKhuyenMai_Form(tieuDe,"","",Kieu.ALL_ACTIVE,"",ThongBaoKhuyenMai_Form.Kenh.WEB,"Khuyến mãi",voucher,false,false,null,null));
+         return "notification/compose";
+     }
+ 
+     @PostMapping
+-    String tao(@Valid @ModelAttribute("form") ThongBaoKhuyenMai_Form form, BindingResult errors, Model model) {
++    String tao(@Valid @ModelAttribute("form") ThongBaoKhuyenMai_Form form, BindingResult errors, @RequestParam(required=false) String destinationMode, Model model) {
++        if (form==null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Thông tin chiến dịch không hợp lệ.");
++        if ("product".equals(destinationMode) && (form.duongDan() == null || !form.duongDan().startsWith("/products/"))) {
++            model.addAttribute("error", "Chọn một sản phẩm làm trang đích.");
++            return "notification/compose";
++        }
+         if (errors.hasErrors()) {
+             model.addAttribute("error", "Kiểm tra nhóm người nhận và giới hạn độ dài của nội dung.");
+             return "notification/compose";
+@@ -43,15 +60,35 @@ class AdminThongBaoKhuyenMai_Controller {
+     }
+ 
+     @GetMapping("/{ma}")
+-    String xemTruoc(@PathVariable UUID ma, Model model) {
+-        model.addAttribute("trang", thongBao.xemTruoc(ma));
++    String xemTruoc(@PathVariable UUID ma, Model model,jakarta.servlet.http.HttpSession session) {
++        var trang=thongBao.xemTruoc(ma);
++        session.setAttribute("preview-"+ma,trang.phienBan());
++        if (!trang.chienDich().kenh().equals("WEB") && trang.chienDich().ngayGui()==null) {
++            model.addAttribute("thongKe",thu.thongKe(trang.chienDich()));
++            try { model.addAttribute("thuMau",worker.xemTruoc(trang.chienDich(),thu.voucher(trang.chienDich().maPhieu()))); }
++            catch (IllegalArgumentException ex) { model.addAttribute("error",ex.getMessage()); }
++        }
++        model.addAttribute("trang", trang);
+         return "notification/preview";
+     }
+ 
++    @PostMapping("/{ma}/cancel-email")
++    String huyHang(@PathVariable UUID ma, @org.springframework.security.core.annotation.AuthenticationPrincipal
++                   com.beautyshop.security.PhienNguoiDung user, RedirectAttributes flash) {
++        thongBao.xemTruoc(ma);
++        flash.addFlashAttribute("message","Đã hủy "+thu.huyHang(ma.toString(),user.getMaNguoiDung())+" email đang chờ.");
++        return "redirect:/admin/notifications/"+ma;
++    }
++
+     @PostMapping("/{ma}/send")
+-    String gui(@PathVariable UUID ma, @RequestParam String phienBan, RedirectAttributes flash) {
++    String gui(@PathVariable UUID ma, @RequestParam String phienBan, @RequestParam(defaultValue="false") boolean tatCa, jakarta.servlet.http.HttpSession session, RedirectAttributes flash) {
+         try {
+-            flash.addFlashAttribute("message", "Đã gửi đến " + thongBao.gui(ma, phienBan) + " khách hàng.");
++            if (!phienBan.equals(session.getAttribute("preview-"+ma))) throw new IllegalArgumentException("Vui lòng xem trước chiến dịch.");
++            if (thongBao.xemTruoc(ma).chienDich().kieuNguoiNhan()==Kieu.ALL_ACTIVE && !tatCa)
++                throw new IllegalArgumentException("Xác nhận gửi đến toàn bộ nhóm đủ điều kiện.");
++            flash.addFlashAttribute("message", "Đã ghi nhận chiến dịch cho " + thongBao.gui(ma, phienBan) + " khách hàng.");
++        } catch (IllegalArgumentException e) {
++            flash.addFlashAttribute("error", e.getMessage());
+         } catch (ResponseStatusException e) {
+             if (e.getStatusCode() != HttpStatus.CONFLICT) throw e;
+             flash.addFlashAttribute("error", e.getReason());
+diff --git a/src/main/java/com/beautyshop/dto/ThongBaoKhuyenMai_Form.java b/src/main/java/com/beautyshop/dto/ThongBaoKhuyenMai_Form.java
+index 19f1ba7fe4ef1355237574f588bd4afabcd0f35b..86aab422b5aa0def63b04ca3cfb834851e72508d 100644
+--- a/src/main/java/com/beautyshop/dto/ThongBaoKhuyenMai_Form.java
++++ b/src/main/java/com/beautyshop/dto/ThongBaoKhuyenMai_Form.java
+@@ -9,7 +9,17 @@ public record ThongBaoKhuyenMai_Form(
+     @NotBlank @Size(max = 2000) String noiDung,
+     @Size(max = 160) String duongDan,
+     @NotNull Kieu kieuNguoiNhan,
+-    @Size(max = 6000) String danhSachMa
++    @Size(max = 6000) String danhSachMa,
++    Kenh kenh, @Size(max=40) String loai, Long maPhieu, Boolean locXacMinh, Boolean locDongY, java.time.LocalDateTime hieuLucTu, java.time.LocalDateTime hieuLucDen
+ ) {
++    public ThongBaoKhuyenMai_Form {
++        locXacMinh=Boolean.TRUE.equals(locXacMinh);
++        locDongY=Boolean.TRUE.equals(locDongY);
++        if (kenh==null) kenh=Kenh.WEB;
++    }
++    public ThongBaoKhuyenMai_Form(String tieuDe, String noiDung, String duongDan, Kieu kieu, String ds) {
++        this(tieuDe,noiDung,duongDan,kieu,ds,Kenh.WEB,"Khuyến mãi",null,false,false,null,null);
++    }
++    public enum Kenh { WEB, EMAIL, BOTH }
+     public enum Kieu { ALL_ACTIVE, SELECTED }
+ }
+diff --git a/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java b/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java
+index 6998b4c00886fec7aab03666fc660f361896e8be..389051f2aa048425f306669fe945c341e98c8b9f 100644
+--- a/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java
++++ b/src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java
+@@ -76,6 +76,7 @@ public class PhieuGiamGia_Repository {
+         return jdbc.sql("""
+             DELETE FROM phieu_giam_gia
+             WHERE ma_phieu_giam_gia = :ma AND so_luot_da_dung = 0 AND so_luot_tam_giu = 0
++              AND NOT EXISTS (SELECT 1 FROM chien_dich_thong_bao WHERE ma_phieu = :ma)
+               AND NOT EXISTS (SELECT 1 FROM don_hang WHERE ma_phieu_giam_gia = :ma)
+               AND NOT EXISTS (SELECT 1 FROM tam_giu_phieu_giam_gia WHERE ma_phieu_giam_gia = :ma)
+             """).param("ma", ma).update() == 1;
+diff --git a/src/main/java/com/beautyshop/repository/ThongBaoKhuyenMai_Repository.java b/src/main/java/com/beautyshop/repository/ThongBaoKhuyenMai_Repository.java
+index b85b7210ff1ffa4e2bcd84e3d54163763d21f61a..8ecdae40fd04ca52f01d2fcf9ee148e73cad7a90 100644
+--- a/src/main/java/com/beautyshop/repository/ThongBaoKhuyenMai_Repository.java
++++ b/src/main/java/com/beautyshop/repository/ThongBaoKhuyenMai_Repository.java
+@@ -36,19 +36,34 @@ public class ThongBaoKhuyenMai_Repository {
+     public void tao(String ma, long actor, ThongBaoKhuyenMai_Form form, String duongDan, List<Long> mucTieu) {
+         jdbc.sql("""
+             INSERT INTO chien_dich_thong_bao
+-                (ma_chien_dich, ma_admin, tieu_de, noi_dung, duong_dan, kieu_nguoi_nhan, ngay_tao)
+-            VALUES (?,?,?,?,?,?,UTC_TIMESTAMP(6))
+-            """).params(ma, actor, form.tieuDe().strip(), form.noiDung().strip(), duongDan, form.kieuNguoiNhan().name()).update();
++                (ma_chien_dich, ma_admin, tieu_de, noi_dung, duong_dan, kieu_nguoi_nhan, ngay_tao,kenh,loai,ma_phieu,loc_xac_minh,loc_dong_y,hieu_luc_tu,hieu_luc_den)
++            VALUES (?,?,?,?,?,?,UTC_TIMESTAMP(6),?,?,?,?,?,?,?)
++            """).params(ma, actor, form.tieuDe().strip(), form.noiDung().strip(), duongDan, form.kieuNguoiNhan().name(),
++                form.kenh()==null ? "WEB" : form.kenh().name(),form.loai()==null ? "Khuyến mãi" : form.loai(),
++                form.maPhieu(),form.locXacMinh(),form.locDongY(),form.hieuLucTu(),form.hieuLucDen()).update();
+         if (!mucTieu.isEmpty()) {
+             ghiBatch("INSERT INTO muc_tieu_thong_bao (ma_chien_dich, ma_nguoi_dung) VALUES (?,?)", ma, mucTieu);
+         }
+     }
+ 
++    public List<java.util.Map<String,Object>> chienDichGanDay(long admin) {
++        return jdbc.sql("""
++            SELECT ma_chien_dich,tieu_de,kenh,ngay_tao,ngay_gui FROM chien_dich_thong_bao
++            WHERE ma_admin=? ORDER BY ngay_tao DESC,ma_chien_dich DESC LIMIT 20
++            """).param(admin).query().listOfRows();
++    }
+     public record Khach(long maNguoiDung, String maHienThi) {}
+ 
++    public boolean sanPhamCongKhai(String slug) {
++        return jdbc.sql("""
++            SELECT EXISTS (SELECT 1 FROM san_pham s JOIN thuong_hieu t USING(ma_thuong_hieu)
++            JOIN danh_muc d USING(ma_danh_muc) WHERE s.duong_dan=:slug AND
++            """ + LuaChonQuanTri_Repository.PUBLIC_PRODUCT + ")").param("slug",slug).query(Boolean.class).single();
++    }
++
+     public List<Khach> customerTonTai(List<Long> ids, List<String> codes) {
+         return jdbc.sql("""
+-            SELECT ma_nguoi_dung, ma_hien_thi FROM nguoi_dung WHERE vai_tro='CUSTOMER'
++            SELECT ma_nguoi_dung, ma_hien_thi FROM nguoi_dung WHERE vai_tro='CUSTOMER' AND kich_hoat
+             AND (ma_nguoi_dung IN (:ids) OR ma_hien_thi IN (:codes))
+             """).param("ids", ids.isEmpty() ? List.of(0L) : ids)
+             .param("codes", codes.isEmpty() ? List.of("") : codes).query(Khach.class).list();
+@@ -56,7 +71,7 @@ public class ThongBaoKhuyenMai_Repository {
+ 
+     public Optional<ChienDich> chienDich(String ma, long actor, boolean khoa) {
+         return jdbc.sql("""
+-            SELECT ma_chien_dich, tieu_de, noi_dung, duong_dan, kieu_nguoi_nhan, ngay_gui, so_nguoi_nhan
++            SELECT ma_chien_dich, tieu_de, noi_dung, duong_dan, kieu_nguoi_nhan, ngay_gui, so_nguoi_nhan, kenh, loai, ma_phieu, loc_xac_minh, loc_dong_y, hieu_luc_tu, hieu_luc_den
+             FROM chien_dich_thong_bao WHERE ma_chien_dich=? AND ma_admin=?
+             """ + (khoa ? " FOR UPDATE" : "")).params(ma, actor).query(ChienDich.class).optional();
+     }
+@@ -64,17 +79,23 @@ public class ThongBaoKhuyenMai_Repository {
+     public List<Long> nguoiNhan(ChienDich chienDich, boolean khoa) {
+         var lenh = jdbc.sql("""
+             SELECT n.ma_nguoi_dung FROM nguoi_dung n WHERE n.vai_tro='CUSTOMER' AND n.kich_hoat
+-            """ + (chienDich.kieuNguoiNhan() == Kieu.SELECTED ? """
++            """ + (chienDich.maPhieu() == null ? "" : """
++            AND (NOT EXISTS(SELECT 1 FROM pham_vi_phieu_nguoi_dung p WHERE p.ma_phieu_giam_gia=:voucher)
++                OR EXISTS(SELECT 1 FROM pham_vi_phieu_nguoi_dung p WHERE p.ma_phieu_giam_gia=:voucher AND p.ma_nguoi_dung=n.ma_nguoi_dung))
++            """) + (chienDich.locXacMinh() ? " AND n.ngay_xac_minh_email IS NOT NULL " : "")
++            + (chienDich.locDongY() ? " AND EXISTS(SELECT 1 FROM tuy_chon_thu u WHERE u.ma_nguoi_dung=n.ma_nguoi_dung AND u.dong_y AND u.email_bam=SHA2(LOWER(n.email),256)) " : "")
++            + (chienDich.kieuNguoiNhan() == Kieu.SELECTED ? """
+             AND EXISTS (SELECT 1 FROM muc_tieu_thong_bao m WHERE m.ma_chien_dich=:ma AND m.ma_nguoi_dung=n.ma_nguoi_dung)
+             """ : "") + " ORDER BY n.ma_nguoi_dung" + (khoa ? " FOR UPDATE" : ""));
++        if (chienDich.maPhieu()!=null) lenh.param("voucher",chienDich.maPhieu());
+         if (chienDich.kieuNguoiNhan() == Kieu.SELECTED) lenh.param("ma", chienDich.maChienDich());
+         return lenh.query(Long.class).list();
+     }
+ 
+-    public void gui(String ma, List<Long> maNguoiNhan, String correlation) {
++    public void gui(String ma, List<Long> maNguoiNhan, String correlation, int tong) {
+         ghiBatch("INSERT INTO thong_bao_nguoi_dung (ma_chien_dich, ma_nguoi_dung) VALUES (?,?)", ma, maNguoiNhan);
+         jdbc.sql("UPDATE chien_dich_thong_bao SET ngay_gui=UTC_TIMESTAMP(6), so_nguoi_nhan=?, correlation_gui=? WHERE ma_chien_dich=?")
+-            .params(maNguoiNhan.size(), correlation, ma).update();
++            .params(tong, correlation, ma).update();
+     }
+ 
+     private void ghiBatch(String sql, String ma, List<Long> nguoiDung) {
+@@ -110,7 +131,7 @@ public class ThongBaoKhuyenMai_Repository {
+     }
+ 
+     public record ChienDich(String maChienDich, String tieuDe, String noiDung, String duongDan,
+-                           Kieu kieuNguoiNhan, LocalDateTime ngayGui, Long soNguoiNhan) {}
++                           Kieu kieuNguoiNhan, LocalDateTime ngayGui, Long soNguoiNhan, String kenh, String loai, Long maPhieu, boolean locXacMinh, boolean locDongY, LocalDateTime hieuLucTu, LocalDateTime hieuLucDen) {}
+     public record ThongBao(String maChienDich, String tieuDe, String noiDung, String duongDan,
+                           LocalDateTime ngayGui, LocalDateTime ngayDoc) {}
+ }
+diff --git a/src/main/java/com/beautyshop/security/Security_Config.java b/src/main/java/com/beautyshop/security/Security_Config.java
+index 7b8a0712b65582c7ee4ffcdd56345a8de28b1420..242aad7accdbbe35393c6889c2c068d4d9ed9158 100644
+--- a/src/main/java/com/beautyshop/security/Security_Config.java
++++ b/src/main/java/com/beautyshop/security/Security_Config.java
+@@ -73,7 +73,7 @@ public class Security_Config {
+         return http
+                 .addFilterBefore(new TrangThaiTaiKhoan_Filter(nguoiDungRepository), AuthorizationFilter.class)
+                 .authorizeHttpRequests(auth -> auth
+-                    .requestMatchers("/", "/products", "/products/**", "/login", "/register","/register/**","/oauth2/**",
++                    .requestMatchers("/", "/products", "/products/**", "/login", "/promo/unsubscribe","/register","/register/**","/oauth2/**",
+                             "/login/oauth2/**", "/forgot-password", "/reset-password",
+                             "/css/**", "/js/**", "/img/**", "/error", "/favicon.ico").permitAll()
+                     .requestMatchers(HttpMethod.GET, "/cart", "/cart/**", "/uploads/sku/*", "/product-images/*/main.png").permitAll()
+diff --git a/src/main/java/com/beautyshop/service/GuiThuQuangCao_Worker.java b/src/main/java/com/beautyshop/service/GuiThuQuangCao_Worker.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..f5f122cc0f3329cad0bcd345063627358bd22091
+--- /dev/null
++++ b/src/main/java/com/beautyshop/service/GuiThuQuangCao_Worker.java
+@@ -0,0 +1,175 @@
++package com.beautyshop.service;
++
++import jakarta.mail.Transport;
++import jakarta.mail.internet.InternetAddress;
++import java.net.URI;
++import java.security.SecureRandom;
++import java.util.Base64;
++import java.util.Map;
++import org.springframework.core.env.Environment;
++import org.springframework.jdbc.core.simple.JdbcClient;
++import org.springframework.mail.javamail.JavaMailSenderImpl;
++import org.springframework.mail.javamail.MimeMessageHelper;
++import org.springframework.scheduling.annotation.Scheduled;
++import org.springframework.stereotype.Component;
++import org.springframework.transaction.support.TransactionTemplate;
++import org.springframework.web.util.HtmlUtils;
++
++@Component
++public class GuiThuQuangCao_Worker {
++    private static final String FROM = "beautyshop.support@gmail.com";
++    private final JdbcClient jdbc;
++    private final TransactionTemplate tx;
++    private final Environment env;
++    private final ThuQuangCao_Service thu;
++    private final SecureRandom random = new SecureRandom();
++
++    public GuiThuQuangCao_Worker(JdbcClient jdbc,TransactionTemplate tx,Environment env,ThuQuangCao_Service thu) {
++        this.jdbc=jdbc; this.tx=tx; this.env=env; this.thu=thu;
++    }
++    private String setting(String name) { return env.getProperty("app.promo."+name,"").strip(); }
++    private int limit(String name,int max) { return Math.clamp(env.getProperty("app.promo."+name,Integer.class,max),0,max); }
++    private boolean local() { return env.matchesProfiles("test","qa") && setting("host").equals("127.0.0.1"); }
++    public boolean sanSang() {
++        if (!env.getProperty("app.promo.enabled",Boolean.class,false) || (!local() && (setting("sender-name").isEmpty() || setting("sender-address").isEmpty() || setting("sender-contact").isEmpty()))) return false;
++        try {
++            URI base = URI.create(setting("public-url"));
++            return base.getHost()!=null && base.getUserInfo()==null && base.getFragment()==null && base.getQuery()==null
++                && base.getPath().isEmpty() && (local() || ("https".equals(base.getScheme()) &&
++                setting("host").equals("smtp.gmail.com") && !setting("password").isBlank()));
++        } catch (IllegalArgumentException ex) { return false; }
++    }
++
++    private final java.util.concurrent.ExecutorService executor =
++        java.util.concurrent.Executors.newSingleThreadExecutor(Thread.ofPlatform().daemon().name("beautyshop-promo-mail").factory());
++    private final java.util.concurrent.atomic.AtomicBoolean dangChay = new java.util.concurrent.atomic.AtomicBoolean();
++
++    @jakarta.annotation.PreDestroy
++    void dongWorker() { executor.shutdownNow(); }
++
++    @Scheduled(initialDelayString="${app.promo.initial-delay-ms:15000}",fixedDelay=15000)
++    public void kichHoatWorker() {
++        if (!sanSang() || !dangChay.compareAndSet(false,true)) return;
++        executor.execute(()->{
++            try { xuLy(); }
++            finally { dangChay.set(false); }
++        });
++    }
++    public void xuLy() {
++        if (!sanSang()) return;
++        for (int i=0;i<limit("batch-size",10);i++) {
++            var lan=tx.execute(s->giuLuot());
++            if (lan==null) return;
++            tx.executeWithoutResult(s->gui(lan));
++        }
++    }
++    private record LanGui(long id,String token) {}
++
++    private LanGui giuLuot() {
++        jdbc.sql("SELECT ma FROM dieu_phoi_thu WHERE ma=1 FOR UPDATE").query(Integer.class).single();
++        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='UNKNOWN' WHERE trang_thai='PROCESSING' AND bat_dau<UTC_TIMESTAMP()-INTERVAL 5 MINUTE").update();
++        long day=jdbc.sql("SELECT COUNT(*) FROM lan_gui_quang_cao WHERE bat_dau>UTC_TIMESTAMP()-INTERVAL 1 DAY").query(Long.class).single();
++        long minute=jdbc.sql("SELECT COUNT(*) FROM lan_gui_quang_cao WHERE bat_dau>UTC_TIMESTAMP()-INTERVAL 1 MINUTE").query(Long.class).single();
++        if (day>=limit("daily-limit",50) || minute>=limit("rate-limit",5)) return null;
++        var id=jdbc.sql("""
++            SELECT t.ma FROM thu_quang_cao t WHERE t.trang_thai IN ('QUEUED','RETRY_PENDING') AND t.thu_lai<=UTC_TIMESTAMP(6)
++            AND NOT EXISTS (SELECT 1 FROM thu_quang_cao a WHERE a.email_bam=t.email_bam AND a.ma<>t.ma AND a.bat_dau>UTC_TIMESTAMP()-INTERVAL 1 DAY)
++            ORDER BY t.ma LIMIT 1 FOR UPDATE
++            """).query(Long.class).optional();
++        if (id.isEmpty()) return null;
++        long ma=id.get();
++        byte[] bytes=new byte[32]; random.nextBytes(bytes);
++        String token=Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
++        jdbc.sql("INSERT INTO lan_gui_quang_cao(ma_thu,bat_dau) VALUES(?,UTC_TIMESTAMP(6))").param(ma).update();
++        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='PROCESSING',bat_dau=UTC_TIMESTAMP(6),lan_thu=lan_thu+1,huy_bam=SHA2(?,256) WHERE ma=?")
++            .params(token,ma).update();
++        return new LanGui(ma,token);
++    }
++
++    private void gui(LanGui lan) {
++        long id=lan.id();
++        var row=jdbc.sql("""
++            SELECT n.email,c.tieu_de,c.noi_dung,c.duong_dan,c.ma_phieu,c.hieu_luc_tu,c.hieu_luc_den,t.lan_thu FROM thu_quang_cao t
++            JOIN chien_dich_thong_bao c USING(ma_chien_dich) JOIN nguoi_dung n USING(ma_nguoi_dung)
++            JOIN tuy_chon_thu u USING(ma_nguoi_dung) WHERE t.ma=? AND t.trang_thai='PROCESSING'
++            AND t.email_bam=u.email_bam AND
++            """ + ThuQuangCao_Service.DIEU_KIEN + """
++             AND (c.ma_phieu IS NOT NULL OR c.hieu_luc_den > TIMESTAMPADD(HOUR,7,UTC_TIMESTAMP()))
++             AND (c.duong_dan IN ('','/products') OR EXISTS (SELECT 1 FROM san_pham s
++               JOIN thuong_hieu h USING(ma_thuong_hieu) JOIN danh_muc d USING(ma_danh_muc)
++               WHERE CONCAT('/products/',s.duong_dan)=c.duong_dan AND h.dang_hoat_dong AND d.dang_hoat_dong
++               AND s.dang_hoat_dong AND EXISTS(SELECT 1 FROM bien_the_san_pham v WHERE v.ma_san_pham=s.ma_san_pham AND v.dang_hoat_dong)))
++             AND (c.ma_phieu IS NULL OR NOT EXISTS(SELECT 1 FROM pham_vi_phieu_nguoi_dung p WHERE p.ma_phieu_giam_gia=c.ma_phieu)
++               OR EXISTS(SELECT 1 FROM pham_vi_phieu_nguoi_dung p WHERE p.ma_phieu_giam_gia=c.ma_phieu AND p.ma_nguoi_dung=n.ma_nguoi_dung))
++             FOR UPDATE
++            """).param(id).query().listOfRows().stream().findFirst();
++        if (row.isEmpty()) { ketQua(id,"CANCELLED"); return; }
++        var r=row.get();
++        if (!ThuQuangCao_Service.emailHopLe((String)r.get("email"))) { ketQua(id,"CANCELLED"); return; }
++        Map<String,Object> voucher;
++        try { voucher=thu.voucher((Long)r.get("ma_phieu")); }
++        catch (IllegalArgumentException invalid) { ketQua(id,"CANCELLED"); return; }
++        boolean sending=false;
++        try {
++            var mail=new JavaMailSenderImpl();
++            mail.setHost(setting("host")); mail.setPort(env.getProperty("app.promo.port",Integer.class,587));
++            var props=mail.getJavaMailProperties();
++            for (String timeout:new String[]{"timeout","connectiontimeout","writetimeout"}) props.put("mail.smtp."+timeout,"5000");
++            boolean auth=!local() || env.getProperty("app.promo.qa-auth",Boolean.class,false);
++            if (auth) props.put("mail.smtp.auth","true");
++            if (!local()) {
++                props.put("mail.smtp.auth","true"); props.put("mail.smtp.starttls.enable","true");
++                props.put("mail.smtp.starttls.required","true"); props.put("mail.smtp.ssl.checkserveridentity","true");
++            }
++            var noiDung=noiDung(r.get("tieu_de").toString(),r.get("noi_dung").toString(),(String)r.get("duong_dan"),
++                voucher,r.get("hieu_luc_tu"),r.get("hieu_luc_den"),setting("public-url")+"/promo/unsubscribe#"+lan.token());
++            var message=mail.createMimeMessage();
++            var helper=new MimeMessageHelper(message,true,"UTF-8");
++            helper.setFrom(FROM); helper.setTo((String)r.get("email")); helper.setSubject(noiDung.subject());
++            helper.setText(noiDung.text(),noiDung.html());
++            message.saveChanges();
++            try (Transport smtp=mail.getSession().getTransport("smtp")) {
++                smtp.connect(mail.getHost(),mail.getPort(),auth?FROM:null,auth?setting("password"):null);
++                sending=true;
++                smtp.sendMessage(message,new InternetAddress[]{new InternetAddress((String)r.get("email"))});
++                ketQua(id,"ACCEPTED_BY_SMTP");
++            }
++        } catch (Exception failure) {
++            String state;
++            if (failure instanceof jakarta.mail.AuthenticationFailedException) state="FAILED";
++            else if (!sending) state="RETRY_PENDING";
++            else {
++                String known=GuiThuTaiKhoan_Job.phanLoai(new RuntimeException(failure));
++                state=known.equals("PENDING") ? "RETRY_PENDING" : known;
++                if (failure instanceof org.eclipse.angus.mail.smtp.SMTPAddressFailedException rejected && rejected.getReturnCode()==550) {
++                    jdbc.sql("INSERT IGNORE INTO chan_thu_quang_cao SELECT email_bam FROM thu_quang_cao WHERE ma=?").param(id).update();
++                }
++            }
++            if (state.equals("RETRY_PENDING") && ((Number)r.get("lan_thu")).intValue()>=4) state="FAILED";
++            ketQua(id,state);
++        }
++    }
++    public record NoiDung(String subject,String text,String html) {}
++
++    public NoiDung xemTruoc(com.beautyshop.repository.ThongBaoKhuyenMai_Repository.ChienDich cd,Map<String,Object> voucher) {
++        return noiDung(cd.tieuDe(),cd.noiDung(),cd.duongDan(),voucher,cd.hieuLucTu(),cd.hieuLucDen(),
++            setting("public-url")+"/account/notification-preferences");
++    }
++    private NoiDung noiDung(String tieuDe,String body,String dich,Map<String,Object> voucher,Object tu,Object den,String cancel) {
++        String title=tieuDe.replaceAll("[\r\n]"," ");
++        String code=voucher.isEmpty()?tu+" – "+den+" (giờ Việt Nam)":"Mã "+voucher.get("ma_ap_dung")+" · "
++            +voucher.get("bat_dau_luc")+" – "+voucher.get("ket_thuc_luc")+" (UTC)";
++        String link=setting("public-url")+ThongBaoKhuyenMai_Service.duongDan(dich.isBlank()?"/products":dich);
++        String footer=local()?setting("sender-info"):String.join(" · ",setting("sender-name"),setting("sender-address"),setting("sender-contact"));
++        String html="<div style='max-width:600px;background:#19191d;color:#faf7ef;padding:32px;font:16px/1.6 Georgia'>"
++            +"<b style='color:#dfc699'>B E A U T Y S H O P</b><h1>"+esc(title)+"</h1><p>"+esc(body).replace("\n","<br>")+"</p><p>"+esc(code)
++            +"</p><a style='color:#dfc699' href='"+esc(link)+"'>Xem ưu đãi</a><hr><p>"+esc(footer)
++            +"</p><a style='color:#dfc699' href='"+esc(cancel)+"'>Hủy nhận quảng cáo</a></div>";
++        return new NoiDung("[QC] "+title,String.join("\n",title,body,code,link,footer,"Hủy nhận: "+cancel),html);
++    }
++    private static String esc(String s) { return HtmlUtils.htmlEscape(s); }
++    private void ketQua(long id,String state) {
++        jdbc.sql("UPDATE thu_quang_cao SET trang_thai=?,thu_lai=TIMESTAMPADD(MINUTE,POW(2,lan_thu),UTC_TIMESTAMP()) WHERE ma=? AND trang_thai='PROCESSING'")
++            .params(state,id).update();
++    }
++}
+diff --git a/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java b/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java
+index 1d518582682faf8fcc8b337db0b668e57a913612..254e0061f57483948ebf6c5a064acae3eec54df4 100644
+--- a/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java
++++ b/src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java
+@@ -154,7 +154,7 @@ public class PhieuGiamGia_Service {
+         var truoc = timTheoMa(ma, true).cauHinh();
+         var event = audit.batDau(SuKienQuanTri_Service.HanhDong.VOUCHER_DELETE, "VOUCHER", ma);
+         if (!repository.xoaChuaSuDung(ma)) {
+-            throw new IllegalStateException("Mã giảm giá đã gắn với đơn hàng hoặc có lượt sử dụng. Hãy tắt mã này.");
++            throw new IllegalStateException("Mã giảm giá đã gắn với chiến dịch, đơn hàng hoặc có lượt sử dụng. Hãy tắt mã này.");
+         }
+         audit.thanhCong(event, ma, truoc.dangHoatDong(), null);
+     }
+diff --git a/src/main/java/com/beautyshop/service/ThongBaoKhuyenMai_Service.java b/src/main/java/com/beautyshop/service/ThongBaoKhuyenMai_Service.java
+index 26c797a24b6a96451a9b798f4bd268d6b0806a61..f3828eee5551b737cb7d1d8065a2a88ceb0cdd19 100644
+--- a/src/main/java/com/beautyshop/service/ThongBaoKhuyenMai_Service.java
++++ b/src/main/java/com/beautyshop/service/ThongBaoKhuyenMai_Service.java
+@@ -32,9 +32,13 @@ public class ThongBaoKhuyenMai_Service {
+     private final ThongBaoKhuyenMai_Repository repository;
+     private final SuKienQuanTri_Service audit;
+     private final boolean choPhepGui;
++    private final ThuQuangCao_Service email;
++    private final GuiThuQuangCao_Worker worker;
+ 
+     ThongBaoKhuyenMai_Service(ThongBaoKhuyenMai_Repository repository, SuKienQuanTri_Service audit,
+-                              @Value("${app.notify.sending-enabled:false}") boolean choPhepGui) {
++                              @Value("${app.notify.sending-enabled:false}") boolean choPhepGui, ThuQuangCao_Service email, GuiThuQuangCao_Worker worker) {
++        this.email=email;
++        this.worker=worker;
+         this.repository = repository;
+         this.audit = audit;
+         this.choPhepGui = choPhepGui;
+@@ -44,7 +48,16 @@ public class ThongBaoKhuyenMai_Service {
+     @Transactional
+     public UUID taoBanNhap(ThongBaoKhuyenMai_Form form) {
+         long actor = khoaAdmin();
++        email.voucher(form.maPhieu());
++        if (form.kenh()!=ThongBaoKhuyenMai_Form.Kenh.WEB && form.maPhieu()==null &&
++            (form.hieuLucTu()==null || form.hieuLucDen()==null || !form.hieuLucDen().isAfter(form.hieuLucTu())
++            || !form.hieuLucDen().isAfter(java.time.LocalDateTime.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"))))) {
++            throw new IllegalArgumentException("Chọn khoảng hiệu lực khuyến mãi hợp lệ theo giờ Việt Nam.");
++        }
++        if (form.kenh()!=null && form.kenh()!=ThongBaoKhuyenMai_Form.Kenh.WEB && !worker.sanSang())
++            throw new IllegalArgumentException("Kênh email quảng cáo chưa sẵn sàng.");
+         String dich = duongDan(form.duongDan());
++        kiemTraDich(dich);
+         String nhap = form.danhSachMa() == null ? "" : form.danhSachMa().strip();
+         List<Long> mucTieu = danhSachMa(form.kieuNguoiNhan(), nhap);
+         UUID ma = UUID.randomUUID();
+@@ -56,9 +69,12 @@ public class ThongBaoKhuyenMai_Service {
+     @Transactional(readOnly = true)
+     public XemTruoc xemTruoc(UUID ma) {
+         var cd = chienDich(ma, SuKienQuanTri_Service.phienAdmin().getMaNguoiDung(), false);
+-        if (cd.ngayGui() != null) return new XemTruoc(cd, cd.soNguoiNhan(), "", choPhepGui);
++        if (cd.ngayGui() != null) return new XemTruoc(cd, cd.soNguoiNhan(), "", false, 0, email.ketQua(cd.maChienDich()));
+         var nhan = repository.nguoiNhan(cd, false);
+-        return new XemTruoc(cd, nhan.size(), dauVanTay(nhan), choPhepGui);
++        var thu = cd.kenh().equals("WEB") ? List.<Long>of() : email.duDieuKien(nhan);
++        boolean chiThu = cd.kenh().equals("EMAIL");
++        return new XemTruoc(cd, chiThu ? thu.size() : nhan.size(), phienBan(cd,nhan,thu),
++            (chiThu || choPhepGui) && (cd.kenh().equals("WEB") || worker.sanSang()), thu.size(), List.of());
+     }
+ 
+     @PreAuthorize("hasRole('ADMIN')")
+@@ -67,14 +83,23 @@ public class ThongBaoKhuyenMai_Service {
+         long actor = khoaAdmin();
+         var cd = chienDich(ma, actor, true);
+         if (cd.ngayGui() != null) return cd.soNguoiNhan();
+-        if (!choPhepGui) throw xungDot("Gửi thông báo đang tắt.");
++        email.voucher(cd.maPhieu());
++        if (!cd.kenh().equals("WEB") && cd.maPhieu()==null && (cd.hieuLucDen()==null ||
++            !cd.hieuLucDen().isAfter(java.time.LocalDateTime.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"))))) throw xungDot("Ưu đãi đã hết hiệu lực.");
++        if (!cd.kenh().equals("WEB") && !worker.sanSang()) throw xungDot("Kênh email đang tắt.");
++        if (!cd.kenh().equals("EMAIL") && !choPhepGui) throw xungDot("Gửi thông báo đang tắt.");
++        kiemTraDich(cd.duongDan());
+         var nhan = repository.nguoiNhan(cd, true);
+-        if (!dauVanTay(nhan).equals(phienBan)) throw xungDot("Tập người nhận đã thay đổi. Xem lại trước khi gửi.");
+-        if (nhan.isEmpty()) throw xungDot("Chưa có Customer đủ điều kiện nhận.");
++        var thu = cd.kenh().equals("WEB") ? List.<Long>of() : email.duDieuKien(nhan);
++        var web = cd.kenh().equals("EMAIL") ? List.<Long>of() : nhan;
++        int tong = cd.kenh().equals("EMAIL") ? thu.size() : nhan.size();
++        if (!phienBan(cd,nhan,thu).equals(phienBan)) throw xungDot("Tập người nhận đã thay đổi. Xem lại trước khi gửi.");
++        if (tong == 0) throw xungDot("Chưa có Customer đủ điều kiện nhận.");
+         var suKien = audit.batDau(SuKienQuanTri_Service.HanhDong.NOTIFY_SEND, "ADMIN", actor);
+-        repository.gui(ma.toString(), nhan, suKien.correlation().toString());
+-        audit.thanhCong(suKien, actor, 0, nhan.size());
+-        return nhan.size();
++        email.xepHang(cd,thu);
++        repository.gui(ma.toString(), web, suKien.correlation().toString(),tong);
++        audit.thanhCong(suKien, actor, 0, tong);
++        return tong;
+     }
+ 
+     @PreAuthorize("hasRole('CUSTOMER')")
+@@ -110,6 +135,11 @@ public class ThongBaoKhuyenMai_Service {
+             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+     }
+ 
++    @PreAuthorize("hasRole('ADMIN')")
++    public List<java.util.Map<String,Object>> ganDay() {
++        return repository.chienDichGanDay(SuKienQuanTri_Service.phienAdmin().getMaNguoiDung());
++    }
++
+     private long khoaAdmin() {
+         var phien = SuKienQuanTri_Service.phienAdmin();
+         long actor = phien.getMaNguoiDung();
+@@ -117,6 +147,12 @@ public class ThongBaoKhuyenMai_Service {
+         return actor;
+     }
+ 
++    private void kiemTraDich(String dich) {
++        if (dich.startsWith("/products/") && !repository.sanPhamCongKhai(dich.substring("/products/".length()))) {
++            throw new IllegalArgumentException("Sản phẩm không còn hiển thị trong danh mục.");
++        }
++    }
++
+     public static String duongDan(String giaTri) {
+         String path = giaTri == null ? "" : giaTri.strip();
+         if (!path.isEmpty() && !path.matches("/products(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?")) {
+@@ -171,5 +207,8 @@ public class ThongBaoKhuyenMai_Service {
+         return new ResponseStatusException(HttpStatus.CONFLICT, lyDo);
+     }
+ 
+-    public record XemTruoc(ChienDich chienDich, long soNguoiNhan, String phienBan, boolean choPhepGui) {}
++    private static String phienBan(ChienDich cd,List<Long> nhan,List<Long> thu) {
++        return cd.kenh().equals("WEB") ? dauVanTay(nhan) : dauVanTay(nhan)+"."+dauVanTay(thu);
++    }
++    public record XemTruoc(ChienDich chienDich, long soNguoiNhan, String phienBan, boolean choPhepGui, int soEmail, List<java.util.Map<String,Object>> ketQua) {}
+ }
+diff --git a/src/main/java/com/beautyshop/service/ThuQuangCao_Service.java b/src/main/java/com/beautyshop/service/ThuQuangCao_Service.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..297d0408ddb9eee95714a585f70d52a0776039ea
+--- /dev/null
++++ b/src/main/java/com/beautyshop/service/ThuQuangCao_Service.java
+@@ -0,0 +1,112 @@
++package com.beautyshop.service;
++
++import com.beautyshop.repository.ThongBaoKhuyenMai_Repository.ChienDich;
++import jakarta.mail.internet.InternetAddress;
++import org.springframework.jdbc.core.simple.JdbcClient;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Transactional;
++import java.util.*;
++
++@Service
++public class ThuQuangCao_Service {
++    private final JdbcClient jdbc;
++    public ThuQuangCao_Service(JdbcClient jdbc) { this.jdbc = jdbc; }
++
++    public Map<String,Object> tuyChon(long chu) {
++        return jdbc.sql("SELECT dong_y,ngay_doi FROM tuy_chon_thu WHERE ma_nguoi_dung=?")
++            .param(chu).query().listOfRows().stream().findFirst().orElse(Map.of());
++    }
++
++    @Transactional
++    public void tuyChon(long chu, boolean dongY, String nguon) {
++        String bam = jdbc.sql("SELECT SHA2(LOWER(email),256) FROM nguoi_dung WHERE ma_nguoi_dung=? AND vai_tro='CUSTOMER' FOR UPDATE")
++            .param(chu).query(String.class).single();
++        jdbc.sql("""
++            INSERT INTO tuy_chon_thu VALUES(?,?,?,UTC_TIMESTAMP(6),?,'2026-11')
++            ON DUPLICATE KEY UPDATE dong_y=VALUES(dong_y), email_bam=VALUES(email_bam),
++            ngay_doi=VALUES(ngay_doi), nguon=VALUES(nguon), chinh_sach=VALUES(chinh_sach)
++            """).params(chu,dongY,bam,nguon).update();
++        jdbc.sql("""
++            INSERT INTO lich_su_dong_y(ma_nguoi_dung,dong_y,email_bam,ngay_doi,nguon,chinh_sach)
++            VALUES(?,?,?,UTC_TIMESTAMP(6),?,'2026-11')
++            """).params(chu,dongY,bam,nguon).update();
++        if (!dongY) jdbc.sql("UPDATE thu_quang_cao SET trang_thai='CANCELLED' WHERE ma_nguoi_dung=? AND trang_thai IN ('QUEUED','RETRY_PENDING','PROCESSING')")
++            .param(chu).update();
++    }
++
++    @Transactional
++    public void huy(String token) {
++        if (!token.matches("[A-Za-z0-9_-]{43}")) return;
++        jdbc.sql("""
++            SELECT n.ma_nguoi_dung FROM thu_quang_cao t JOIN nguoi_dung n USING(ma_nguoi_dung)
++            WHERE t.huy_bam=SHA2(?,256) AND t.email_bam=SHA2(LOWER(n.email),256) FOR UPDATE
++            """).param(token).query(Long.class).optional().ifPresent(chu -> tuyChon(chu,false,"EMAIL"));
++    }
++
++    public static boolean emailHopLe(String email) {
++        try {
++            var diaChi = new InternetAddress(email,true);
++            diaChi.validate();
++            return email.equals(diaChi.getAddress()) && email.contains("@") && !email.contains(" ");
++        } catch (Exception ex) { return false; }
++    }
++
++    public static final String DIEU_KIEN = """
++        n.vai_tro='CUSTOMER' AND n.kich_hoat AND n.ngay_xac_minh_email IS NOT NULL
++        AND u.dong_y AND u.email_bam=SHA2(LOWER(n.email),256)
++        AND NOT EXISTS(SELECT 1 FROM chan_thu_quang_cao b WHERE b.email_bam=u.email_bam)
++        """;
++
++    public List<Long> duDieuKien(List<Long> ids) {
++        if (ids.isEmpty()) return List.of();
++        return jdbc.sql("""
++            SELECT n.ma_nguoi_dung,n.email FROM nguoi_dung n JOIN tuy_chon_thu u USING(ma_nguoi_dung)
++            WHERE n.ma_nguoi_dung IN (:ids) AND
++            """ + DIEU_KIEN + """
++             AND NOT EXISTS (SELECT 1 FROM thu_quang_cao t WHERE t.email_bam=u.email_bam
++                AND t.bat_dau > UTC_TIMESTAMP(6)-INTERVAL 1 DAY)
++             ORDER BY n.ma_nguoi_dung
++            """).param("ids",ids).query((r,i)->emailHopLe(r.getString(2)) ? r.getLong(1) : 0L)
++            .list().stream().filter(id->id>0).toList();
++    }
++
++    public void xepHang(ChienDich cd, List<Long> nhan) {
++        if (!nhan.isEmpty()) jdbc.sql("""
++            INSERT INTO thu_quang_cao(ma_chien_dich,ma_nguoi_dung,email_bam,thu_lai)
++            SELECT :cd,ma_nguoi_dung,SHA2(LOWER(email),256),UTC_TIMESTAMP(6) FROM nguoi_dung WHERE ma_nguoi_dung IN (:nhan)
++            """).param("cd",cd.maChienDich()).param("nhan",nhan).update();
++    }
++
++    public Map<String,Object> voucher(Long ma) {
++        if (ma==null) return Map.of();
++        return jdbc.sql("""
++            SELECT ma_ap_dung,bat_dau_luc,ket_thuc_luc FROM phieu_giam_gia
++            WHERE ma_phieu_giam_gia=? AND dang_hoat_dong AND ket_thuc_luc>UTC_TIMESTAMP()
++            """).param(ma).query().listOfRows().stream().findFirst().orElseThrow(()->new IllegalArgumentException("Mã giảm giá đã hết hạn, bị tắt hoặc không tồn tại."));
++    }
++    public Map<String,Object> thongKe(ChienDich cd) {
++        return jdbc.sql("""
++            SELECT COUNT(*) tong, COUNT(IF(n.kich_hoat,1,NULL)) hoat_dong,
++              COUNT(IF(n.ngay_xac_minh_email IS NOT NULL,1,NULL)) xac_minh,
++              COUNT(IF(u.dong_y AND u.email_bam=SHA2(LOWER(n.email),256),1,NULL)) dong_y,
++              COUNT(IF(NOT n.kich_hoat,1,NULL)) khoa,
++              COUNT(IF(n.kich_hoat AND n.ngay_xac_minh_email IS NULL,1,NULL)) thieu_xac_minh,
++              COUNT(IF(n.kich_hoat AND n.ngay_xac_minh_email IS NOT NULL AND
++                NOT COALESCE(u.dong_y AND u.email_bam=SHA2(LOWER(n.email),256),FALSE),1,NULL)) thieu_dong_y,
++              COUNT(IF(n.kich_hoat AND n.ngay_xac_minh_email IS NOT NULL AND u.dong_y AND
++                EXISTS(SELECT 1 FROM thu_quang_cao t WHERE t.email_bam=u.email_bam AND t.bat_dau>UTC_TIMESTAMP()-INTERVAL 1 DAY),1,NULL)) gioi_han
++            FROM nguoi_dung n LEFT JOIN tuy_chon_thu u USING(ma_nguoi_dung) WHERE n.vai_tro='CUSTOMER'
++            AND (:allCustomers OR EXISTS(SELECT 1 FROM muc_tieu_thong_bao m WHERE m.ma_chien_dich=:ma AND m.ma_nguoi_dung=n.ma_nguoi_dung))
++            """).param("allCustomers",cd.kieuNguoiNhan().name().equals("ALL_ACTIVE")).param("ma",cd.maChienDich()).query().singleRow();
++    }
++    public int huyHang(String ma,long actor) {
++        return jdbc.sql("""
++            UPDATE thu_quang_cao t JOIN chien_dich_thong_bao c USING(ma_chien_dich)
++            SET t.trang_thai='CANCELLED' WHERE t.ma_chien_dich=? AND c.ma_admin=? AND t.trang_thai IN ('QUEUED','RETRY_PENDING','PROCESSING')
++            """).params(ma,actor).update();
++    }
++    public List<Map<String,Object>> ketQua(String cd) {
++        return jdbc.sql("SELECT trang_thai,COUNT(*) tong FROM thu_quang_cao WHERE ma_chien_dich=? GROUP BY trang_thai")
++            .param(cd).query().listOfRows();
++    }
++}
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+index 792c6664387f77d85309c892e53128ff6f3b5063..5e71d6603c74e7e1d4e37736554b33124f643e9f 100644
+--- a/src/main/resources/application.properties
++++ b/src/main/resources/application.properties
+@@ -45,3 +45,16 @@ app.history.cleanup-enabled=${AI_HISTORY_CLEANUP_ENABLED:false}
+ app.history.ledger-db=${APP_HISTORY_LEDGER_DB:}
+ app.history.ledger-uuid=${APP_HISTORY_LEDGER_UUID:}
+ beautyshop.product-images.directory=${BEAUTYSHOP_PRODUCT_IMAGES_DIR:./assets-raw/products}
++
++app.promo.enabled=${APP_PROMO_EMAIL_ENABLED:false}
++app.promo.host=${PROMO_MAIL_HOST:smtp.gmail.com}
++app.promo.port=${PROMO_MAIL_PORT:587}
++app.promo.password=${PROMO_MAIL_PASSWORD:}
++app.promo.public-url=${PROMO_PUBLIC_URL:}
++app.promo.sender-info=${PROMO_SENDER_INFO:}
++app.promo.daily-limit=${PROMO_MAIL_DAILY_LIMIT:30}
++app.promo.rate-limit=${PROMO_MAIL_RATE_LIMIT:2}
++app.promo.batch-size=${PROMO_MAIL_BATCH_SIZE:5}
++app.promo.sender-name=${PROMO_SENDER_NAME:}
++app.promo.sender-address=${PROMO_SENDER_ADDRESS:}
++app.promo.sender-contact=${PROMO_SENDER_CONTACT:}
+diff --git a/src/main/resources/static/css/admin.css b/src/main/resources/static/css/admin.css
+index 3eab085f1001f8da7fe36a6705aa1e2ee1c6183d..54bce2d3af99db4ff2d0801a86157e8e222ec33e 100644
+--- a/src/main/resources/static/css/admin.css
++++ b/src/main/resources/static/css/admin.css
+@@ -307,3 +307,7 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
+ .admin-picker-panel [aria-selected=true]::before { content: "✓ "; }
+ .admin-picker-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+ .admin-picker :focus-visible { outline: 2px solid #705524; outline-offset: 1px; }
++
++.promo-mail-body { max-width: 600px; overflow-wrap: anywhere; }
++.promo-mobile:has(:checked) + .promo-mail-body { max-width: 360px; }
++.promo-mail-body h1 { color: #faf7ef; }
+diff --git a/src/main/resources/static/js/promo-unsubscribe.js b/src/main/resources/static/js/promo-unsubscribe.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..58585a46b7b4dacee2b148a9b73af95f8244ab53
+--- /dev/null
++++ b/src/main/resources/static/js/promo-unsubscribe.js
+@@ -0,0 +1,6 @@
++const field = document.querySelector('input[name=token]');
++if (field && /^[A-Za-z0-9_-]{43}$/.test(location.hash.slice(1))) {
++    field.value = location.hash.slice(1);
++    history.replaceState(null,'',location.pathname);
++    field.form.querySelector('button').disabled = false;
++}
+diff --git a/src/main/resources/templates/admin/voucher/list.html b/src/main/resources/templates/admin/voucher/list.html
+index 42ac1a75d3a9604d42ae363a8fba516ee831100e..893514023bc9061137ac3edf945c4e1a8448fd40 100644
+--- a/src/main/resources/templates/admin/voucher/list.html
++++ b/src/main/resources/templates/admin/voucher/list.html
+@@ -31,6 +31,7 @@
+             </div>
+             <div class="catalog-actions voucher-row-actions">
+                 <a class="btn btn--secondary" data-admin-entry th:href="@{${listSource.vao('/admin/vouchers/' + phieu.maPhieuGiamGia + '/edit')}}">Sửa</a>
++                <a class="text-link" th:href="@{/admin/notifications(voucher=${phieu.maPhieuGiamGia})}">Tạo thông báo cho mã giảm giá</a>
+                 <form method="post" th:action="@{/admin/vouchers/{id}/delete(id=${phieu.maPhieuGiamGia})}">
+                     <th:block th:replace="~{fragments/admin-table :: listSource(${listSource.truongAn()})}"></th:block>
+                     <button class="btn btn--secondary" type="submit" th:aria-label="|Xóa mã giảm giá ${cauHinh.maApDung}|">Xóa nếu chưa sử dụng</button>
+diff --git a/src/main/resources/templates/auth/account.html b/src/main/resources/templates/auth/account.html
+index 59c014d3c6553b13fcc5e78249131498a041058b..c5b777cd03e6dec03c014ca38b3a1d3dd86751d9 100644
+--- a/src/main/resources/templates/auth/account.html
++++ b/src/main/resources/templates/auth/account.html
+@@ -20,5 +20,6 @@
+     <p><a class="text-link" th:href="@{/account/addresses}">Quản lý địa chỉ giao hàng</a></p>
+     <p><a class="text-link" th:href="@{/account/wishlist}">Sản phẩm yêu thích</a></p>
+     <p><a class="text-link" th:href="@{/account/returns}">Yêu cầu đổi trả</a></p>
++    <a class="text-link" th:href="@{/account/notifications}">Thông báo</a>
+ </main>
+ <div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>
+diff --git a/src/main/resources/templates/notification/compose.html b/src/main/resources/templates/notification/compose.html
+index 5f8b98da9ede1a8284f53abcd7c419f0858f5a9f..3321bfe9a77738ce4509916633cea65e4337e883 100644
+--- a/src/main/resources/templates/notification/compose.html
++++ b/src/main/resources/templates/notification/compose.html
+@@ -7,22 +7,48 @@
+     <h1>Soạn thông báo khuyến mãi</h1>
+     <div th:replace="~{fragments/ui :: notices(${null}, ${error})}"></div>
+     <form method="post" th:action="@{/admin/notifications}" class="admin-panel catalog-form">
++        <h2>Nội dung thông báo</h2>
+         <label>Tiêu đề <input name="tieuDe" maxlength="120" required th:value="${form.tieuDe}"></label>
+         <label>Nội dung <textarea name="noiDung" rows="5" maxlength="2000" required th:text="${form.noiDung}"></textarea></label>
+-        <label>Đường dẫn sản phẩm <input name="duongDan" maxlength="160" placeholder="/products" th:value="${form.duongDan}"></label>
++        <label>Trang đích khi nhấn thông báo
++            <select name="destinationMode">
++                <option value="catalog">Danh mục sản phẩm</option>
++                <option value="product" th:selected="${#strings.startsWith(form.duongDan,'/products/')}">Một sản phẩm cụ thể</option>
++            </select>
++        </label>
++        <fieldset data-picker="dich" th:data-url="@{/admin/options/dich}"><legend>Chọn sản phẩm</legend>
++            <input type="hidden" name="duongDan" th:value="${#strings.isEmpty(form.duongDan) ? '/products' : form.duongDan}">
++        </fieldset>
++        <label>Loại khuyến mãi <input name="loai" maxlength="40" th:value="${form.loai}"></label>
++        <input type="hidden" name="maPhieu" th:value="${form.maPhieu}">
++        <label>Kênh gửi <select name="kenh"><option value="WEB">Thông báo trong website</option>
++        <option value="EMAIL" th:disabled="${!choPhepEmail}" th:selected="${form.kenh?.name() == 'EMAIL'}">Email</option>
++        <option value="BOTH" th:disabled="${!choPhepEmail}" th:selected="${form.kenh?.name() == 'BOTH'}">Website và email</option></select></label>
++        <small th:unless="${choPhepEmail}">Kênh email quảng cáo đang tắt hoặc thiếu cấu hình.</small>
++        <fieldset><legend>Hiệu lực ưu đãi theo giờ Việt Nam</legend><small>Chiến dịch email có mã giảm giá dùng thời gian của mã.</small>
++        <label>Từ ngày giờ <input type="datetime-local" name="hieuLucTu" th:value="${form.hieuLucTu}"></label>
++        <label>Đến ngày giờ <input type="datetime-local" name="hieuLucDen" th:value="${form.hieuLucDen}"></label></fieldset>
++        <h2>Đối tượng nhận</h2>
++        <label><input type="checkbox" name="locXacMinh" value="true" th:checked="${form.locXacMinh}"> Email đã xác minh</label>
++        <label><input type="checkbox" name="locDongY" value="true" th:checked="${form.locDongY}"> Đã đồng ý nhận email khuyến mãi</label>
+         <label>Nhóm người nhận
+             <select name="kieuNguoiNhan">
+-                <option value="ALL_ACTIVE" th:selected="${form.kieuNguoiNhan?.name() == 'ALL_ACTIVE'}">Tất cả Customer đang hoạt động</option>
+-                <option value="SELECTED" th:selected="${form.kieuNguoiNhan?.name() == 'SELECTED'}">Customer được chọn</option>
++                <option value="ALL_ACTIVE" th:selected="${form.kieuNguoiNhan?.name() == 'ALL_ACTIVE'}">Tất cả khách hàng đang hoạt động</option>
++                <option value="SELECTED" th:selected="${form.kieuNguoiNhan?.name() == 'SELECTED'}">Khách hàng được chọn</option>
+             </select>
+         </label>
+-        <label>Mã Customer được chọn
+-            <textarea name="danhSachMa" rows="3" maxlength="6000" th:text="${form.danhSachMa}" aria-describedby="notify-ids"></textarea>
+-        </label>
+-        <p id="notify-ids">Chỉ điền khi chọn Customer theo danh sách. Tách mã bằng dấu phẩy hoặc xuống dòng.</p>
++        <p data-all-active-note th:hidden="${form.kieuNguoiNhan?.name() == 'SELECTED'}">Thông báo sẽ được gửi đến tất cả khách hàng đủ điều kiện sau khi bạn xác nhận.</p>
++        <fieldset data-picker="khach" th:data-url="@{/admin/options/khach}"><legend>Chọn khách hàng nhận thông báo</legend>
++            <input type="hidden" name="danhSachMa" th:value="${form.danhSachMa}">
++        </fieldset>
+         <button class="btn btn--primary" type="submit">Xem trước thông báo</button>
+     </form>
++    <section th:if="${ganDay != null and !ganDay.isEmpty()}"><h2>Chiến dịch gần đây của bạn</h2>
++        <ul><li th:each="cd : ${ganDay}"><a class="text-link" th:href="@{/admin/notifications/{id}(id=${cd.ma_chien_dich})}" th:text="${cd.tieu_de}"></a>
++        <small th:text="${cd.ngay_gui == null ? 'Bản nháp' : 'Đã xác nhận'}"></small></li></ul>
++    </section>
+ </main>
+ <div th:replace="~{fragments/footer :: siteFooter}"></div>
++<script defer th:src="@{/js/admin-picker.js}"></script>
+ </body>
+ </html>
+diff --git a/src/main/resources/templates/notification/inbox.html b/src/main/resources/templates/notification/inbox.html
+index ea4b5114ea72419fd613f6aa248db980e20e0ffa..1a083fc790c3043232204c9ecf75994c5d500901 100644
+--- a/src/main/resources/templates/notification/inbox.html
++++ b/src/main/resources/templates/notification/inbox.html
+@@ -5,10 +5,13 @@
+ <div th:replace="~{fragments/header :: siteHeader}"></div>
+ <main id="main" class="page-content" tabindex="-1">
+     <h1>Thông báo</h1>
++    <a class="text-link" th:href="@{/account/notification-preferences}">Cài đặt nhận email khuyến mãi</a>
+     <p th:if="${#lists.isEmpty(cacThongBao)}">Bạn chưa có thông báo.</p>
+     <ul th:unless="${#lists.isEmpty(cacThongBao)}" class="commerce-stack">
+         <li th:each="tin : ${cacThongBao}" class="card">
+-            <span th:if="${tin.ngayDoc == null}">Chưa đọc</span>
++            <span th:text="${tin.ngayDoc == null ? 'Chưa đọc' : 'Đã đọc'}"></span>
++            <time th:text="${#temporals.format(tin.ngayGui.plusHours(7),'dd/MM/yyyy HH:mm')}"></time>
++            <p th:text="${#strings.abbreviate(tin.noiDung,120)}"></p>
+             <a class="text-link" th:href="@{/account/notifications/{ma}(ma=${tin.maChienDich})}" th:text="${tin.tieuDe}"></a>
+         </li>
+     </ul>
+diff --git a/src/main/resources/templates/notification/preferences.html b/src/main/resources/templates/notification/preferences.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..e50c95d889649b25c535acd7c0b80d4bbbcb4bb4
+--- /dev/null
++++ b/src/main/resources/templates/notification/preferences.html
+@@ -0,0 +1,8 @@
++<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/head :: head('Cài đặt thông báo')}"></head>
++<body><div th:replace="~{fragments/header :: siteHeader}"></div><main class="page-content" id="main"><h1>Cài đặt thông báo</h1>
++<p th:if="${message}" role="status" th:text="${message}"></p>
++<form class="login-card" method="post" th:action="@{/account/notification-preferences}">
++<label><input type="checkbox" name="dongY" value="true" th:checked="${pref['dong_y'] == true}"> Nhận email khuyến mãi</label>
++<p>BeautyShop gửi ưu đãi và mã giảm giá tới email đã xác minh, tối đa một thư trong 24 giờ. Bạn có thể hủy bất cứ lúc nào.</p>
++<p th:if="${pref['ngay_doi'] != null}" th:text="|${pref['dong_y'] == true ? 'Đã đồng ý' : 'Đã hủy'} · ${pref['ngay_doi']} UTC|"></p>
++<button class="btn btn--primary">Lưu tùy chọn</button></form></main><div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>
+\ No newline at end of file
+diff --git a/src/main/resources/templates/notification/preview.html b/src/main/resources/templates/notification/preview.html
+index 5b0cf21b249e438991dc0ca8a6497bfb1010f1a3..bdd84e7427e307486a6e28a45c2605c76ef30a19 100644
+--- a/src/main/resources/templates/notification/preview.html
++++ b/src/main/resources/templates/notification/preview.html
+@@ -10,12 +10,28 @@
+     <section class="admin-panel">
+         <h2 th:text="${cd.tieuDe}"></h2>
+         <p th:text="${cd.noiDung}"></p>
+-        <p th:unless="${cd.duongDan.isEmpty()}" th:text="|Đường dẫn ${cd.duongDan}|"></p>
++        <p th:unless="${cd.duongDan.isEmpty()}">Trang đích khi nhấn thông báo
++            <a class="text-link" th:href="@{${cd.duongDan}}" th:text="${cd.duongDan}"></a>
++        </p>
++        <p th:text="${cd.kieuNguoiNhan.name() == 'SELECTED' ? 'Nhóm khách hàng đã chọn' : 'Tất cả khách hàng đủ điều kiện'}"></p>
+         <p th:text="|${trang.soNguoiNhan} khách hàng|"></p>
++        <p th:if="${cd.kenh != 'WEB' and cd.ngayGui == null}" th:text="|Kênh email · ${trang.soEmail} người đủ điều kiện tại thời điểm xem trước|"></p>
++        <section th:if="${thongKe != null}"><h3>Đối tượng email trước khi áp dụng phạm vi voucher</h3>
++        <p th:text="|Tổng ${thongKe.tong} · Đã xác minh ${thongKe.xac_minh} · Đã đồng ý ${thongKe.dong_y}|"></p>
++        <p th:text="|Không hoạt động ${thongKe.khoa} · Thiếu xác minh ${thongKe.thieu_xac_minh} · Thiếu đồng ý ${thongKe.thieu_dong_y} · Giới hạn 24 giờ ${thongKe.gioi_han}|"></p>
++        <p>Hàng đợi kiểm tra lại điều kiện ngay trước khi gửi. Hạn mức toàn hệ thống có thể làm chậm thời điểm gửi.</p>
++        <details th:if="${thuMau != null}" open><summary>Xem trước email</summary>
++        <p th:text="${thuMau.subject}"></p>
++        <label class="promo-mobile"><input type="checkbox"> Xem ở chiều rộng điện thoại</label>
++        <div class="promo-mail-body" th:utext="${thuMau.html}"></div>
++        </details></section>
++        <form method="post" th:if="${cd.ngayGui != null and cd.kenh != 'WEB'}" th:action="@{/admin/notifications/{ma}/cancel-email(ma=${cd.maChienDich})}"><button>Hủy email đang chờ</button></form>
++        <ul th:if="${cd.ngayGui != null}"><li th:each="m : ${trang.ketQua}" th:text="|${m.trang_thai} · ${m.tong}|"></li></ul>
+         <p th:if="${cd.ngayGui == null and !trang.choPhepGui}">Gửi thông báo đang tắt.</p>
+         <form th:if="${cd.ngayGui == null and trang.choPhepGui and trang.soNguoiNhan > 0}" method="post"
+               th:action="@{/admin/notifications/{ma}/send(ma=${cd.maChienDich})}">
+             <input type="hidden" name="phienBan" th:value="${trang.phienBan}">
++            <label th:if="${cd.kieuNguoiNhan.name() == 'ALL_ACTIVE'}"><input type="checkbox" required name="tatCa" value="true"> Tôi xác nhận gửi tới tất cả khách hàng đủ điều kiện.</label>
+             <button class="btn btn--primary" type="submit">Xác nhận gửi</button>
+         </form>
+     </section>
+diff --git a/src/main/resources/templates/notification/unsubscribe.html b/src/main/resources/templates/notification/unsubscribe.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb7ca5b287c67d41446747301f9ad5ddb39c697d
+--- /dev/null
++++ b/src/main/resources/templates/notification/unsubscribe.html
+@@ -0,0 +1,6 @@
++<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/head :: head('Hủy nhận email khuyến mãi')}"></head>
++<body><div th:replace="~{fragments/header :: siteHeader}"></div><main class="page-content" id="main"><h1>Hủy nhận email khuyến mãi</h1>
++<p th:if="${done}" role="status">Đã xử lý yêu cầu hủy nhận email.</p>
++<form th:unless="${done}" method="post" th:action="@{/promo/unsubscribe}">
++<input type="hidden" name="token"><button class="btn btn--primary" disabled>Xác nhận hủy nhận</button></form>
++<script defer th:src="@{/js/promo-unsubscribe.js}"></script></main><div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>
+\ No newline at end of file
+diff --git a/src/test/java/com/beautyshop/integration/ThongBaoKhuyenMai_MariaDb_Test.java b/src/test/java/com/beautyshop/integration/ThongBaoKhuyenMai_MariaDb_Test.java
+index 477d19f5ad7974998f3182a31885c95bb83978f7..0bbaeffd2f2399f4e300f27cf7d0824af87c32f4 100644
+--- a/src/test/java/com/beautyshop/integration/ThongBaoKhuyenMai_MariaDb_Test.java
++++ b/src/test/java/com/beautyshop/integration/ThongBaoKhuyenMai_MariaDb_Test.java
+@@ -35,6 +35,51 @@ class ThongBaoKhuyenMai_MariaDb_Test extends DoiTraFixture {
+     @Autowired TransactionTemplate tx;
+     @LocalServerPort int port;
+ 
++    @Test
++    void luaChonTuCatalogVaCacTrangTaiKhoan() throws Exception {
++        var admin = taiKhoan("ADMIN");
++        var khach = taiKhoan("CUSTOMER");
++        var sku = taoSku();
++        for (var path : java.util.List.of("/account", "/orders", "/account/security", "/account/addresses",
++                "/account/returns", "/account/wishlist")) {
++            mvc.perform(get(path).session(khach.session())).andExpect(status().isOk());
++        }
++        mvc.perform(post("/account").session(khach.session()).with(csrf()).param("hoTen","Profile QA"))
++            .andExpect(status().is3xxRedirection());
++        mvc.perform(get("/account").session(khach.session())).andExpect(content().string(containsString("Profile QA")));
++        mvc.perform(post("/account").session(khach.session()).param("hoTen","Test")).andExpect(status().isForbidden());
++        mvc.perform(get("/orders").session(khach.session()).param("q","EMPTY"))
++            .andExpect(content().string(containsString("Chưa có đơn hàng phù hợp")));
++        mvc.perform(get("/admin/vouchers/new").session(admin.session())).andExpect(content().string(containsString("data-picker=")));
++        mvc.perform(get("/admin/notifications").session(admin.session())).andExpect(content().string(containsString("data-picker=")));
++        for (var kind : java.util.List.of("danhMuc","thuongHieu","sanPham","khach","dich")) {
++            mvc.perform(post("/admin/options/"+kind).session(admin.session()).with(csrf()))
++                .andExpect(status().isOk()).andExpect(jsonPath("$[0].label").exists());
++        }
++        mvc.perform(post("/admin/options/dich").session(admin.session()).with(csrf()).param("q",sku.slug()))
++            .andExpect(jsonPath("$[0].value").value("/products/"+sku.slug()));
++        mvc.perform(post("/admin/options/sanPham").session(admin.session()).with(csrf()).param("selected",Long.toString(sku.sanPham())))
++            .andExpect(jsonPath("$[0].value").value(Long.toString(sku.sanPham())));
++        mvc.perform(post("/admin/options/khach").session(khach.session()).with(csrf())).andExpect(status().isForbidden());
++    }
++
++    @Test
++    void chanSanPhamNgungBanTruocKhiGui() throws Exception {
++        var admin = taiKhoan("ADMIN");
++        var customer = taiKhoan("CUSTOMER");
++        var sku = taoSku();
++        var form = post("/admin/notifications").session(admin.session()).with(csrf())
++            .param("tieuDe","QA").param("noiDung","QA").param("duongDan","/products/"+sku.slug())
++            .param("kieuNguoiNhan","SELECTED").param("danhSachMa",Long.toString(customer.id()));
++        String draft = mvc.perform(form).andExpect(status().is3xxRedirection())
++            .andReturn().getResponse().getRedirectedUrl();
++        var preview = xem(admin,draft);
++        jdbc.sql("UPDATE san_pham SET dang_hoat_dong=FALSE WHERE ma_san_pham=?").param(sku.sanPham()).update();
++        mvc.perform(post(draft+"/send").session(admin.session()).with(csrf()).param("phienBan",preview.phienBan()))
++            .andExpect(flash().attributeExists("error"));
++        mvc.perform(form).andExpect(model().attributeExists("error"));
++    }
++
+     @Test
+     void thayDoiNguoiNhanVaQuyenDocHaiTab() throws Exception {
+         var admin = taiKhoan("ADMIN");
+@@ -120,6 +165,9 @@ class ThongBaoKhuyenMai_MariaDb_Test extends DoiTraFixture {
+     void webKitSoanGuiVaDocHaiTabKhongJs() throws Exception {
+         var admin = taiKhoan("ADMIN");
+         var chu = taiKhoan("CUSTOMER");
++        // The voucher browser scenario selects two distinct products on a fresh database.
++        taoSku();
++        taoSku();
+         var runner = new ProcessBuilder("node", System.getenv("NOTIFY_BROWSER_SCRIPT"),
+             "http://127.0.0.1:" + port, Long.toString(chu.id()));
+         for (var acc : Map.of("NOTIFY_ADMIN", admin.id(), "NOTIFY_CUSTOMER", chu.id()).entrySet()) {

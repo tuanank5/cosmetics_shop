@@ -77,6 +77,11 @@ public class NguoiDung_Service {
         return form;
     }
 
+    @Transactional(readOnly = true)
+    public boolean daXacMinhEmail(long maNguoiDung) {
+        return repository.docBaoMat(maNguoiDung).orElseThrow(NguoiDung_Service::khongTimThay).getDaXacMinhEmail();
+    }
+
     @Transactional
     public void capNhatHoSo(long maNguoiDung, HoSo_Form form) {
         var nguoiDung = repository.khoa(maNguoiDung).orElseThrow(NguoiDung_Service::khongTimThay);

@@ -32,11 +32,12 @@ class AnhSanPham_Controller {
         }
     }
 
-    @GetMapping(value = "/product-images/{sku}/main.png", produces = MediaType.IMAGE_PNG_VALUE)
-    ResponseEntity<Resource> image(@PathVariable String sku) {
+    @GetMapping(value = "/product-images/{sku}/{filename:.+}", produces = MediaType.IMAGE_PNG_VALUE)
+    ResponseEntity<Resource> image(@PathVariable String sku, @PathVariable String filename) {
         if (!SKU_DEMO.matcher(sku).matches()) throw new ResponseStatusException(NOT_FOUND);
+        if (!filename.matches("(?:main|front|side|detail)\\.png")) throw new ResponseStatusException(NOT_FOUND);
         try {
-            Path candidate = imageRoot.resolve(sku).resolve("main.png").normalize();
+            Path candidate = imageRoot.resolve(sku).resolve(filename).normalize();
             if (!candidate.startsWith(imageRoot) || !Files.isRegularFile(candidate)) throw new ResponseStatusException(NOT_FOUND);
             Path realFile = candidate.toRealPath();
             if (!realFile.startsWith(imageRoot) || !Files.isRegularFile(realFile)) throw new ResponseStatusException(NOT_FOUND);
