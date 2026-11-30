@@ -38,7 +38,8 @@
             </tr></thead>
             <tbody>
                 <tr th:each="muc : ${ketQua.content}" th:id="|admin-row-${muc.maNguoiDung}|" tabindex="-1">
-                    <th scope="row" th:text="${muc.hoTen}"></th>
+                    <th scope="row"><span th:text="${muc.hoTen}"></span>
+                        <small th:if="${muc.vaiTro.name() == 'CUSTOMER'}" th:text="${muc.maHienThi ?: muc.maNguoiDung}"></small></th>
                     <td th:text="${muc.email}"></td>
                     <td th:text="${muc.vaiTro.name() == 'ADMIN' ? 'Quản trị' : 'Khách hàng'}"></td>
                     <td><span class="admin-badge" th:attr="data-status=${muc.kichHoat ? 'ACTIVE' : 'LOCKED'}"

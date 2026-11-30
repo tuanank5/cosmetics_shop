@@ -27,16 +27,16 @@ public interface NguoiDung_Repository extends JpaRepository<NguoiDung, Long> {
     Optional<TrangThaiPhien> findTrangThai(@Param("id") long id);
 
     @Query(value = """
-        select n.maNguoiDung as maNguoiDung, n.hoTen as hoTen, n.email as email,
+        select n.maNguoiDung as maNguoiDung, n.maHienThi as maHienThi, n.hoTen as hoTen, n.email as email,
                n.kichHoat as kichHoat, n.vaiTro as vaiTro, n.phienBanXacThuc as phienBanXacThuc
         from NguoiDung n
-        where (:q = '' or lower(n.hoTen) like :q escape '!' or lower(n.email) like :q escape '!')
+        where (:q = '' or lower(n.hoTen) like :q escape '!' or lower(n.maHienThi) like :q escape '!' or lower(n.email) like :q escape '!')
           and (:kichHoat is null or n.kichHoat = :kichHoat)
           and (:vaiTro is null or n.vaiTro = :vaiTro)
         order by n.maNguoiDung desc
         """, countQuery = """
         select count(n) from NguoiDung n
-        where (:q = '' or lower(n.hoTen) like :q escape '!' or lower(n.email) like :q escape '!')
+        where (:q = '' or lower(n.hoTen) like :q escape '!' or lower(n.maHienThi) like :q escape '!' or lower(n.email) like :q escape '!')
           and (:kichHoat is null or n.kichHoat = :kichHoat)
           and (:vaiTro is null or n.vaiTro = :vaiTro)
         """)
@@ -52,7 +52,7 @@ public interface NguoiDung_Repository extends JpaRepository<NguoiDung, Long> {
 
     @Query("""
         select n.email as email, (n.matKhauBam is not null) as coMatKhau,
-               (n.ngayXacMinhEmail is not null) as daXacMinhEmail, n.hoTen as hoTen,
+               (n.ngayXacMinhEmail is not null) as daXacMinhEmail, n.maHienThi as maHienThi, n.hoTen as hoTen,
                n.kichHoat as kichHoat, n.vaiTro as vaiTro
         from NguoiDung n where n.maNguoiDung = :id
         """)
@@ -65,6 +65,7 @@ public interface NguoiDung_Repository extends JpaRepository<NguoiDung, Long> {
     }
 
     interface BaoMatAdmin extends BaoMatTomTat, TrangThai {
+        String getMaHienThi();
         String getHoTen();
     }
 
@@ -79,6 +80,7 @@ public interface NguoiDung_Repository extends JpaRepository<NguoiDung, Long> {
 
     interface TomTat extends TrangThaiPhien {
         long getMaNguoiDung();
+        String getMaHienThi();
         String getHoTen();
         String getEmail();
     }

@@ -67,7 +67,7 @@ public class DoiTra_Repository {
 
     private List<YeuCau> docYeuCau(Long maNguoiDung, Long maDon, Pageable pageable) {
         var query = jdbc.sql("""
-            SELECT yc.ma_yeu_cau_doi_tra, yc.ma_don_hang, d.ma_don_hang_hien_thi, yc.trang_thai
+            SELECT yc.ma_yeu_cau_doi_tra, yc.ma_don_hang, d.ma_don_hang_hien_thi, yc.trang_thai, yc.ma_hien_thi
             FROM yeu_cau_doi_tra yc JOIN don_hang d ON d.ma_don_hang = yc.ma_don_hang
             WHERE 1 = 1
             """ + (maNguoiDung == null ? "" : " AND yc.ma_nguoi_dung = :nguoiDung")
@@ -82,12 +82,12 @@ public class DoiTra_Repository {
         }
         if (pageable.isPaged()) query.param("size", pageable.getPageSize()).param("offset", pageable.getOffset());
         return query.query((rs, row) -> new YeuCau(rs.getLong(1), rs.getLong(2), rs.getString(3),
-            ReturnStatus.valueOf(rs.getString(4)))).list();
+            ReturnStatus.valueOf(rs.getString(4)), rs.getString(5))).list();
     }
 
     public Optional<ChiTiet> chiTiet(long maYeuCau, Long maNguoiDung) {
         var query = jdbc.sql("""
-            SELECT yc.ma_yeu_cau_doi_tra, yc.ma_don_hang, d.ma_don_hang_hien_thi, yc.trang_thai, yc.ly_do, yc.phien_ban_kiem
+            SELECT yc.ma_yeu_cau_doi_tra, yc.ma_don_hang, d.ma_don_hang_hien_thi, yc.trang_thai, yc.ly_do, yc.phien_ban_kiem, yc.ma_hien_thi
             FROM yeu_cau_doi_tra yc JOIN don_hang d ON d.ma_don_hang = yc.ma_don_hang
             WHERE yc.ma_yeu_cau_doi_tra = ?
             """ + (maNguoiDung == null ? "" : " AND yc.ma_nguoi_dung = ?")).param(maYeuCau);
@@ -95,7 +95,7 @@ public class DoiTra_Repository {
             query.param(maNguoiDung);
         }
         return query.query((rs, row) -> new ChiTiet(new YeuCau(rs.getLong(1), rs.getLong(2), rs.getString(3),
-            ReturnStatus.valueOf(rs.getString(4))), rs.getString(5), rs.getObject(6, Long.class))).optional();
+            ReturnStatus.valueOf(rs.getString(4)), rs.getString(7)), rs.getString(5), rs.getObject(6, Long.class))).optional();
     }
 
     public List<MucTra> mucDaYeuCau(long maYeuCau) {
@@ -140,7 +140,7 @@ public class DoiTra_Repository {
 
     public record Don(long maDon, String maHienThi, boolean conHan) {}
     public record Muc(long maMuc, String tenSanPham, String tenBienThe, int daMua, int conLai) {}
-    public record YeuCau(long ma, long maDon, String maHienThi, ReturnStatus trangThai) {}
+    public record YeuCau(long ma, long maDon, String maHienThi, ReturnStatus trangThai, String maHoSo) {}
     public record ChiTiet(YeuCau yeuCau, String lyDo, Long phienBan) {}
     public record MucTra(long ma, String tenSanPham, String tenBienThe, int soLuong, int thucNhan, int duBan, int khongDu) {
         public int chuaNhan() { return soLuong - thucNhan; }

@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 
 public record LanThanhToan_Dto(Long maLan, String cong, BigDecimal soTien, String trangThai,
                                LocalDateTime ngayTao, LocalDateTime ngayThanhToan,
-                               String maYeuCau, String maGiaoDich) {
+                               String maYeuCau, String maGiaoDich, String maHienThi) {
     private static final String THIEU = "Chưa ghi nhận";
     private static final DateTimeFormatter GIO_VN = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 

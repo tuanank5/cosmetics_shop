@@ -12,7 +12,7 @@
         <h1>Chi tiết đơn hàng</h1>
         <p class="muted">Theo dõi trạng thái và thông tin chi tiết về đơn hàng của bạn tại BeautyShop.</p>
     </header>
-    <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
+    <div th:replace="~{fragments/ui :: notices(${message == null ? null : don.maHienThi + ' · ' + message}, ${error == null ? null : don.maHienThi + ' · ' + error})}"></div>
     <form method="post" th:action="@{/orders/{id}/reorder(id=${don.maDonHang})}">
         <input type="hidden" name="proof" th:value="${chuKyMuaLai}">
         <input type="hidden" name="requestId" th:value="${maMuaLai}">
@@ -105,7 +105,7 @@
                 <ul>
                     <li th:each="yeuCau : ${yeuCauDoiTra}">
                         <a class="text-link" th:href="@{/account/returns/{id}(id=${yeuCau.ma})}"
-                           th:text="|Yêu cầu #${yeuCau.ma}|"></a>
+                           th:text="|Yêu cầu ${yeuCau.maHoSo ?: '#' + yeuCau.ma}|"></a>
                         <span class="badge" th:text="${yeuCau.trangThai.label}"></span>
                     </li>
                 </ul>

@@ -113,7 +113,7 @@ public class DonHang_Service {
             throw new IllegalArgumentException("MoMo ở chế độ thử nghiệm chỉ hỗ trợ đơn từ 1.000 ₫ đến 50.000.000 ₫.");
         }
 
-        long maDon = donHangRepository.tao("BS-" + UUID.randomUUID(), maNguoiDung, giam.maVoucher(),
+        long maDon = donHangRepository.tao(maNguoiDung, giam.maVoucher(),
             diaChi.getTenNguoiNhan(), diaChi.getSoDienThoai(), diaChi.getDiaChiChiTiet(), tamTinh, giam.soTien(), phi, tong, online);
         donHangRepository.ghiPhi(maDon, gia.phiChuan(), gia.ship().soTien());
         voucher.ghiLuot(maDon, gia, online);

@@ -223,7 +223,7 @@ public class HoanTien_Service {
     public record Trang(String maDon, List<HienThi> yeuCau, List<Lan> coTheTao, boolean coHoSoTra,
                         List<DongKiemDaChot> doiChieuDoiTra, BaoPhuHoanTien.KetQua baoPhu, boolean xacMinhCod) {}
 
-    public record HienThi(String maYeuCau, String phuongThuc, String trangThai, boolean mock,
+    public record HienThi(String maYeuCau, String maHienThi, String phuongThuc, String trangThai, boolean mock,
                           BigDecimal yeuCau, BigDecimal dangGiu, BigDecimal daHoan, boolean codDangCho) {
         static HienThi tu(YeuCau h) {
             String phuongThuc = "COD".equals(h.congThanhToan()) ? "COD" : "MoMo";
@@ -232,7 +232,7 @@ public class HoanTien_Service {
                 case SUCCEEDED -> "Đã hoàn tiền";
                 case FAILED -> "Hoàn tiền thất bại";
             };
-            return new HienThi(h.maYeuCauHoan(), phuongThuc, trangThai, h.nguonThucThu() == MOCK,
+            return new HienThi(h.maYeuCauHoan(), h.maHienThi(), phuongThuc, trangThai, h.nguonThucThu() == MOCK,
                 h.soTienYeuCau(), h.dangGiu(), h.daHoan(), "COD".equals(phuongThuc) && h.trangThai() == TrangThai.PENDING);
         }
     }

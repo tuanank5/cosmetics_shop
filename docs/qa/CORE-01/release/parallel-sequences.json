@@ -1,0 +1,50 @@
+{
+  "DH": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 100002,
+    "last": 100049
+  },
+  "SP": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 1,
+    "last": 48
+  },
+  "DM": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 2,
+    "last": 49
+  },
+  "TH": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 1,
+    "last": 48
+  },
+  "KH": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 1,
+    "last": 48
+  },
+  "DT": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 1,
+    "last": 48
+  },
+  "TT": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 1,
+    "last": 48
+  },
+  "HT": {
+    "allocated": 48,
+    "distinct": 48,
+    "first": 1,
+    "last": 48
+  }
+}

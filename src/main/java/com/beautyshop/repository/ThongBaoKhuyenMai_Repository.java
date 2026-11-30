@@ -44,9 +44,14 @@ public class ThongBaoKhuyenMai_Repository {
         }
     }
 
-    public List<Long> customerTonTai(List<Long> ma) {
-        return jdbc.sql("SELECT ma_nguoi_dung FROM nguoi_dung WHERE vai_tro='CUSTOMER' AND ma_nguoi_dung IN (:ma)")
-            .param("ma", ma).query(Long.class).list();
+    public record Khach(long maNguoiDung, String maHienThi) {}
+
+    public List<Khach> customerTonTai(List<Long> ids, List<String> codes) {
+        return jdbc.sql("""
+            SELECT ma_nguoi_dung, ma_hien_thi FROM nguoi_dung WHERE vai_tro='CUSTOMER'
+            AND (ma_nguoi_dung IN (:ids) OR ma_hien_thi IN (:codes))
+            """).param("ids", ids.isEmpty() ? List.of(0L) : ids)
+            .param("codes", codes.isEmpty() ? List.of("") : codes).query(Khach.class).list();
     }
 
     public Optional<ChienDich> chienDich(String ma, long actor, boolean khoa) {

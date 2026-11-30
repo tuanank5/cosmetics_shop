@@ -23,15 +23,15 @@ public class DonHang_Repository {
 
     DonHang_Repository(JdbcClient jdbc) { this.jdbc = jdbc; }
 
-    public long tao(String maHienThi, long maNguoiDung, Long maVoucher, String ten, String sdt, String diaChi,
+    public long tao(long maNguoiDung, Long maVoucher, String ten, String sdt, String diaChi,
                     BigDecimal tamTinh, BigDecimal giam, BigDecimal phi, BigDecimal tong, boolean online) {
         return jdbc.sql("""
             INSERT INTO don_hang (ma_don_hang_hien_thi, ma_nguoi_dung, ma_phieu_giam_gia,
                 ten_nguoi_nhan, sdt_nguoi_nhan, dia_chi_khi_dat, tam_tinh, so_tien_giam, phi_van_chuyen,
                 tong_thanh_toan, trang_thai, phuong_thuc_thanh_toan, ngay_tao)
-            VALUES (:code, :user, :voucher, :ten, :sdt, :diaChi, :tamTinh, :giam, :phi, :tong,
+            VALUES ('', :user, :voucher, :ten, :sdt, :diaChi, :tamTinh, :giam, :phi, :tong,
                 :trangThai, :phuongThuc, UTC_TIMESTAMP(6)) RETURNING ma_don_hang
-            """).param("code", maHienThi).param("user", maNguoiDung).param("voucher", maVoucher, java.sql.Types.BIGINT)
+            """).param("user", maNguoiDung).param("voucher", maVoucher, java.sql.Types.BIGINT)
             .param("ten", ten).param("sdt", sdt).param("diaChi", diaChi).param("tamTinh", tamTinh)
             .param("giam", giam).param("phi", phi).param("tong", tong)
             .param("trangThai", online ? OrderStatus.PENDING_PAYMENT.name() : OrderStatus.PENDING_CONFIRMATION.name())
