@@ -249,3 +249,9 @@ V10 tạo `thu_trang_thai_tai_khoan`. Hai FK trỏ về Admin và tài khoản �
 ## V11 · Kiểm định hàng trả
 
 `yeu_cau_doi_tra.phien_ban_kiem` xác định phiên bản form. NULL đánh dấu hồ sơ cũ. Mỗi `thao_tac_doi_tra` tham chiếu hồ sơ và Admin, lưu UUID duy nhất, thời điểm UTC và dấu kiểm đầu vào cho replay. `kien_doi_tra` liên kết thao tác nhận/xác nhận và có mã kiện vật lý duy nhất. `dong_nhan_doi_tra` nối kiện với dòng trả, unique (kiện, dòng trả). `ket_qua_kiem_doi_tra` giữ lịch sử kết luận của từng dòng nhận; FK ghép trên dòng nhận ràng buộc kết luận đang chọn thuộc đúng dòng. `nhap_kho_doi_tra` dùng dòng nhận làm PK, tham chiếu SKU và thao tác xác nhận. `ket_thuc_doi_tra` giữ mã chứng từ giải quyết nghĩa vụ cùng tham chiếu xử lý thiếu nếu có. [Migration](../../src/main/resources/db/migration/V11__kiem_dinh_hang_tra.sql)
+
+## V17 · Consent, chiến dịch và sao lưu
+
+Một người dùng có tối đa một tuy_chon_thu và nhiều bản ghi lich_su_dong_y. Consent gắn với băm địa chỉ. chan_thu_quang_cao dùng băm địa chỉ làm khóa. chien_dich_thong_bao thêm kênh, loại ưu đãi, thời gian, bộ lọc và FK voucher tùy chọn. Mỗi cặp chiến dịch/người dùng chỉ có một thu_quang_cao. lan_gui_quang_cao ghi lượt để tính quota. dieu_phoi_thu tuần tự hóa việc nhận lượt. Hộp thư trên website tiếp tục dùng thong_bao_nguoi_dung.
+
+tac_vu_sao_luu thuộc Admin, lưu sha256 của archive mã hóa bên ngoài. nhat_ky_sao_luu liên kết tới tác vụ. dieu_phoi_sao_luu tuần tự hóa tạo/claim tác vụ. [Migration V17](../../src/main/resources/db/migration/V17__kenh_khuyen_mai_va_sao_luu.sql)

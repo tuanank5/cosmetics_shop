@@ -44,3 +44,7 @@ VND sử dụng BigDecimal/DECIMAL(15,0). Không suy đoán fee do gateway hoặ
 - Trễ IPN sau khi giữ hàng hết hạn phải qua đối soát; reservation chưa xác minh không được tự release chỉ do timer.
 
 **Khóa/mở tài khoản.** Admin chọn mã lý do theo chiều thao tác. Một form gắn với phiên, Admin, đích, trạng thái và phiên bản lúc đọc. Request lặp lại thao tác đã commit chỉ trả biên nhận. Giao dịch ghi thay đổi, audit SUCCESS và một event thư. Chỉ gửi sau commit đến địa chỉ đã xác minh tại thời điểm đổi. UNKNOWN dừng retry tự động. Mở khóa yêu cầu đăng nhập mới. [ACCOUNT-1–5](../DECISIONS.md#account--quyết-định-owner-ngày-28112026)
+
+## ADMIN-PLUS · Chiến dịch khuyến mãi
+
+Chỉ tài khoản đích CUSTOMER được quản trị viên khóa/mở. Phạm vi voucher chọn khách quyết định quyền áp dụng mã. Việc lưu voucher độc lập với thao tác xác nhận chiến dịch. Email quảng cáo yêu cầu đồng thời CUSTOMER hoạt động, địa chỉ hợp lệ đã xác minh, đồng ý cho đúng địa chỉ, còn đăng ký, không bị suppression và trong hạn mức. Worker kiểm tra lại trước khi gửi. Hủy quảng cáo giữ nguyên hộp thư website và email giao dịch.

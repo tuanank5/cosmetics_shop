@@ -71,3 +71,7 @@ Merchant Sandbox, endpoint HTTPS công khai phù hợp IPN, host free-tier thự
 **11-REFUND.** Admin ghi nhận yêu cầu hoàn toàn phần khi đủ hàng đúng SKU đã kiểm định trong hồ sơ hợp lệ. Số hoàn gồm phí giao thực trả sau voucher SHIP. Khi chưa đủ, chuyển đổi hàng hoặc hỗ trợ. Admin đang hiệu lực có quyền xác minh COD qua chứng từ độc lập khớp giao dịch. Có thể là người đã lập yêu cầu. Kết quả chưa rõ giữ PENDING. [Quyết định REFUND](../DECISIONS.md#refund--quyết-định-owner-ngày-29112026)
 
 **14-NOTIFY.** Admin soạn, xem trước số người nhận và chủ động xác nhận phát thông báo trong website. Customer xem và đánh dấu đã đọc thông báo của mình. Quyết định 11 về đối tượng phát production còn chờ owner. [Phạm vi fixture](../reviews/NOTIFY-ket-qua.md)
+
+## Phần bổ sung ADMIN-PLUS
+
+Customer quản lý đồng ý nhận email trong tài khoản và hủy qua liên kết riêng. Admin soạn, xem trước, xác nhận kênh website/email và theo dõi trạng thái SMTP theo chiến dịch. Admin được phân công tạo và kiểm tra archive tại trang sao lưu. Khôi phục chạy ngoại tuyến trên đích độc lập. [Quyết định ADMIN-PLUS](../DECISIONS.md#admin-plus--30112026)
