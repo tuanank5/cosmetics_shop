@@ -307,3 +307,7 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .admin-picker-panel [aria-selected=true]::before { content: "✓ "; }
 .admin-picker-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .admin-picker :focus-visible { outline: 2px solid #705524; outline-offset: 1px; }
+
+.promo-mail-body { max-width: 600px; overflow-wrap: anywhere; }
+.promo-mobile:has(:checked) + .promo-mail-body { max-width: 360px; }
+.promo-mail-body h1 { color: #faf7ef; }

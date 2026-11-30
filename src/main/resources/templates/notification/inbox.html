@@ -5,10 +5,13 @@
 <div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" class="page-content" tabindex="-1">
     <h1>Thông báo</h1>
+    <a class="text-link" th:href="@{/account/notification-preferences}">Cài đặt nhận email khuyến mãi</a>
     <p th:if="${#lists.isEmpty(cacThongBao)}">Bạn chưa có thông báo.</p>
     <ul th:unless="${#lists.isEmpty(cacThongBao)}" class="commerce-stack">
         <li th:each="tin : ${cacThongBao}" class="card">
-            <span th:if="${tin.ngayDoc == null}">Chưa đọc</span>
+            <span th:text="${tin.ngayDoc == null ? 'Chưa đọc' : 'Đã đọc'}"></span>
+            <time th:text="${#temporals.format(tin.ngayGui.plusHours(7),'dd/MM/yyyy HH:mm')}"></time>
+            <p th:text="${#strings.abbreviate(tin.noiDung,120)}"></p>
             <a class="text-link" th:href="@{/account/notifications/{ma}(ma=${tin.maChienDich})}" th:text="${tin.tieuDe}"></a>
         </li>
     </ul>

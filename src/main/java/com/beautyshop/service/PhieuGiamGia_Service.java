@@ -154,7 +154,7 @@ public class PhieuGiamGia_Service {
         var truoc = timTheoMa(ma, true).cauHinh();
         var event = audit.batDau(SuKienQuanTri_Service.HanhDong.VOUCHER_DELETE, "VOUCHER", ma);
         if (!repository.xoaChuaSuDung(ma)) {
-            throw new IllegalStateException("Mã giảm giá đã gắn với đơn hàng hoặc có lượt sử dụng. Hãy tắt mã này.");
+            throw new IllegalStateException("Mã giảm giá đã gắn với chiến dịch, đơn hàng hoặc có lượt sử dụng. Hãy tắt mã này.");
         }
         audit.thanhCong(event, ma, truoc.dangHoatDong(), null);
     }

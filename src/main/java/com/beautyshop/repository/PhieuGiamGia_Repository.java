@@ -76,6 +76,7 @@ public class PhieuGiamGia_Repository {
         return jdbc.sql("""
             DELETE FROM phieu_giam_gia
             WHERE ma_phieu_giam_gia = :ma AND so_luot_da_dung = 0 AND so_luot_tam_giu = 0
+              AND NOT EXISTS (SELECT 1 FROM chien_dich_thong_bao WHERE ma_phieu = :ma)
               AND NOT EXISTS (SELECT 1 FROM don_hang WHERE ma_phieu_giam_gia = :ma)
               AND NOT EXISTS (SELECT 1 FROM tam_giu_phieu_giam_gia WHERE ma_phieu_giam_gia = :ma)
             """).param("ma", ma).update() == 1;
