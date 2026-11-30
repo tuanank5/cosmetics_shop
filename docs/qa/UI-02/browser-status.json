@@ -1,0 +1,13 @@
+{
+  "status": "NOT_RUN",
+  "requestedBrowser": "Chrome",
+  "selectionError": "Browser is not available: chrome",
+  "connectedBrowsers": [],
+  "unverified": [
+    "desktop/tablet/mobile rendering",
+    "hover smoothness and carousel clipping",
+    "keyboard focus and touch",
+    "reduced motion and image fallback runtime",
+    "authenticated wishlist actions"
+  ]
+}

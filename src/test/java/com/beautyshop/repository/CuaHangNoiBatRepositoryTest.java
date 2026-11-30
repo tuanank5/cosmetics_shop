@@ -18,6 +18,28 @@ class CuaHangNoiBatRepositoryTest {
     @Autowired JdbcClient jdbc;
 
     @Test
+    void anhTheChiDocSkuVaCayDanhMucDangHoatDongTheoThuTuOnDinh() {
+        thuongHieu(1, true);
+        thuongHieu(2, false);
+        danhMuc(1, true);
+        danhMuc(2, false);
+        sanPham(1, 1, 1, "co-anh", true, 1);
+        sanPham(2, 1, 1, "san-pham-an", false, 1);
+        sanPham(3, 2, 1, "hang-an", true, 1);
+        sanPham(4, 1, 2, "danh-muc-an", true, 1);
+        bienThe(1, 1, 100000, 0, 0, true, "/img/products/a.webp");
+        bienThe(2, 1, 90000, 0, 0, true, "/img/products/b.webp");
+        bienThe(3, 1, 80000, 1, 0, false, "/img/products/sku-an.webp");
+        bienThe(4, 2, 10000, 1, 0, true, "/img/products/san-pham-an.webp");
+        bienThe(5, 3, 10000, 1, 0, true, "/img/products/hang-an.webp");
+        bienThe(6, 4, 10000, 1, 0, true, "/img/products/danh-muc-an.webp");
+        var anh = cuaHangRepository.timAnhThe(java.util.List.of(1L, 2L, 3L, 4L));
+        assertThat(anh).extracting(CuaHang_Repository.AnhThe::getUrlHinhAnh)
+            .containsExactly("/img/products/b.webp", "/img/products/a.webp");
+        assertThat(anh).extracting(CuaHang_Repository.AnhThe::getMaSanPham).containsOnly(1L);
+    }
+
+    @Test
     void chiLaySanPhamActiveConHangMoiNhatVaGioiHanSoLuong() {
         thuongHieu(1, true);
         thuongHieu(2, false);

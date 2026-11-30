@@ -1,0 +1,538 @@
+diff --git a/scripts/backup/.gitignore b/scripts/backup/.gitignore
+new file mode 100644
+index 0000000000000000000000000000000000000000..c18dd8d83ceed1806b50b0aaa46beb7e335fff13
+--- /dev/null
++++ b/scripts/backup/.gitignore
+@@ -0,0 +1 @@
++__pycache__/
+diff --git a/scripts/backup/archive.py b/scripts/backup/archive.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..23f7b08ca226777d0d735dda3c1ac8c2ea5091e0
+--- /dev/null
++++ b/scripts/backup/archive.py
+@@ -0,0 +1,217 @@
++"""Dump to an encrypted stream. Only the server operator supplies the configuration."""
++import argparse
++import threading
++import hashlib
++import json
++import os
++import re
++import shutil
++import subprocess
++import sys
++import uuid
++from urllib.parse import urlsplit
++import zipfile
++from datetime import datetime, timezone
++from pathlib import Path
++
++PROJECT = Path(__file__).resolve().parents[2]
++BLOCK = 1024 * 1024
++
++def digest(source, target=None):
++    sha = hashlib.sha256()
++    length = 0
++    while chunk := source.read(BLOCK):
++        sha.update(chunk)
++        length += len(chunk)
++        if target is not None:
++            target.write(chunk)
++    return {"bytes": length, "sha256": sha.hexdigest()}
++
++def files(roots):
++    found = {}
++    for prefix, directory in roots.items():
++        root = Path(directory).resolve(strict=True)
++        for path in root.rglob("*"):
++            if path.is_symlink() or path.is_junction() or not path.resolve().is_relative_to(root):
++                raise ValueError("linked file")
++            if path.is_file():
++                stat = path.stat()
++                found[prefix + "/" + path.relative_to(root).as_posix()] = (path, stat.st_size, stat.st_mtime_ns)
++    return found
++
++def metadata(config):
++    sql = [config["mariadb"], "--defaults-file="+config["sql_options"],*config.get("sql_endpoint",[]), "--batch", "--skip-column-names",
++           "--database="+config["schema"], "-e",
++           "SELECT DATABASE(),(SELECT version FROM flyway_schema_history WHERE success ORDER BY installed_rank DESC LIMIT 1)"]
++    db, version = subprocess.check_output(sql, stderr=subprocess.DEVNULL, timeout=20).decode().strip().split("\t")
++    if db != config["schema"] or not version.isdecimal():
++        raise ValueError("source mismatch")
++    return version
++
++def sql_inventory(config):
++    base = [config["mariadb"], "--defaults-file="+config["sql_options"],*config.get("sql_endpoint",[]), "--batch", "--skip-column-names",
++            "--database="+config["schema"], "-e"]
++    def query(sql):
++        return subprocess.check_output(base+[sql], stderr=subprocess.DEVNULL, timeout=90).decode("utf-8").splitlines()
++    tables = query("SELECT table_name FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='BASE TABLE' ORDER BY table_name")
++    if not tables or any(not re.fullmatch(r"[A-Za-z0-9_]+",t) for t in tables): raise ValueError("schema inventory")
++    counts = query(" UNION ALL ".join("SELECT '"+t+"',COUNT(*) FROM `"+t+"`" for t in tables))
++    indices = query("SELECT table_name,index_name,non_unique,seq_in_index,column_name FROM information_schema.statistics WHERE table_schema=DATABASE() ORDER BY table_name,index_name,seq_in_index")
++    triggers = query("SELECT trigger_name,event_object_table,action_timing,event_manipulation,SHA2(REPLACE(action_statement,CHAR(13),''),256) FROM information_schema.triggers WHERE trigger_schema=DATABASE() ORDER BY trigger_name")
++    sequences = query("SELECT table_name FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='SEQUENCE' ORDER BY table_name")
++    if any(not re.fullmatch(r"[A-Za-z0-9_]+",t) for t in sequences): raise ValueError("sequence inventory")
++    positions = query(" UNION ALL ".join("SELECT '"+t+"',next_not_cached_value FROM `"+t+"`" for t in sequences)) if sequences else []
++    return dict(counts=counts,indices=indices,triggers=triggers,sequences=positions)
++
++def dump(zipout, name, args):
++    with subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as child:
++        try:
++            with zipout.open(name, "w", force_zip64=True) as entry:
++                result = digest(child.stdout, entry)
++        finally:
++            child.stdout.close()
++            if child.poll() is None and sys.exc_info()[0]:
++                child.kill()
++        if child.wait() or not result["bytes"]:
++            raise ValueError("incomplete source")
++        return result
++
++class StreamingZipSink:
++    # Some Windows pipe handles claim to seek. ZIP must emit data descriptors.
++    def __init__(self, pipe):
++        self.write = pipe.write
++        self.flush = pipe.flush
++
++def create(config, folder, job):
++    destination = folder / (job+".cms")
++    with Path(config["certificate"]).open("rb") as cert:
++        fingerprint = digest(cert)["sha256"]
++    if destination.exists() or fingerprint != config["certificate_sha256"]:
++        raise ValueError("archive configuration")
++    minimum = int(config["reserve_bytes"])
++    quota = int(config["quota_bytes"])
++    used = sum(p.stat().st_size for p in folder.iterdir() if p.is_file())
++    if shutil.disk_usage(folder).free <= minimum or used >= quota:
++        raise OSError("storage limit")
++    version = metadata(config)
++    sql_state = sql_inventory(config)
++    stamp = datetime.now(timezone.utc).isoformat()
++    roots = {key:config[key] for key in ("uploads","products")}
++    inventory = files(roots)
++    partial = folder / (job+".partial")
++    with partial.open("xb") as output:
++        try:
++            args = [config["openssl"],"cms","-encrypt","-binary","-stream","-outform","DER",
++                    "-aes-256-gcm",config["certificate"]]
++            with subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as encrypt:
++                failures = []
++                def save_encrypted():
++                    total = used
++                    try:
++                        while chunk := encrypt.stdout.read(BLOCK):
++                            total += len(chunk)
++                            if total > quota or shutil.disk_usage(folder).free-len(chunk)<minimum:
++                                raise OSError("storage limit")
++                            output.write(chunk)
++                    except OSError as exc:
++                        failures.append(exc)
++                        encrypt.kill()
++                writer=threading.Thread(target=save_encrypted)
++                writer.start()
++                try:
++                    with zipfile.ZipFile(StreamingZipSink(encrypt.stdin),"w",zipfile.ZIP_DEFLATED,allowZip64=True) as archive:
++                        entries = {}
++                        entries["database.sql"] = dump(archive,"database.sql",[config["dump"],
++                            "--defaults-file="+config["sql_options"],*config.get("sql_endpoint",[]),"--single-transaction","--quick",
++                            "--routines","--events","--triggers","--hex-blob",config["schema"]])
++                        entries["mongo.archive"] = dump(archive,"mongo.archive",[config["mongodump"],
++                            "--config="+config["mongo_options"],"--db="+config["mongo_db"],"--archive"])
++                        if config.get("ledger_db"):
++                            entries["mongo-ledger.archive"] = dump(archive,"mongo-ledger.archive",[config["mongodump"],
++                                "--config="+config["ledger_options"],"--db="+config["ledger_db"],"--archive"])
++                        for name,(path,size,_) in inventory.items():
++                            with path.open("rb") as source, archive.open(name,"w",force_zip64=True) as entry:
++                                entries[name] = digest(source,entry)
++                            if size != entries[name]["bytes"]:
++                                raise ValueError("storage or input changed")
++                        if files(roots)!=inventory or metadata(config)!=version:
++                            raise ValueError("source changed")
++                        manifest = dict(schema=config["schema"],mongo=config["mongo_db"],flyway=version,
++                                        utc=stamp,entries=entries,ledger=config.get("ledger_db"),sql_inventory=sql_state,consistency="PER_SOURCE")
++                        archive.writestr("manifest.json",json.dumps(manifest,ensure_ascii=False).encode())
++                    encrypt.stdin.close()
++                    if encrypt.wait(): raise ValueError("encryption")
++                finally:
++                    if encrypt.poll() is None: encrypt.kill()
++                    writer.join()
++                    if failures: raise failures[0]
++            output.flush()
++            os.fsync(output.fileno())
++            if output.tell()+used>quota or shutil.disk_usage(folder).free<minimum: raise OSError("storage limit")
++        except BaseException:
++            output.close()
++            partial.unlink(missing_ok=True)
++            raise
++    partial.rename(destination)
++    with destination.open("rb") as source: result=digest(source)
++    result.update(flyway=version,sources="MariaDB, MongoDB, uploads, products",status="PARTIAL")
++    return result
++
++def attestation(config,folder,job,sha):
++    receipt=folder/(job+".receipt")
++    if not receipt.exists(): return "PARTIAL"
++    signer=Path(config["receipt_signer"])
++    with signer.open("rb") as cert:
++        if digest(cert)["sha256"]!=config["receipt_signer_sha256"]: raise ValueError("signer")
++    if receipt.stat().st_size>32768: raise ValueError("receipt length")
++    raw=subprocess.check_output([config["openssl"],"cms","-verify","-inform","DER","-binary","-nointern","-noverify",
++        "-certfile",str(signer),"-in",str(receipt)],stderr=subprocess.DEVNULL,timeout=15)
++    data=json.loads(raw)
++    if data["job"]!=job or data["sha256"]!=sha or data["reconciled"] is not True:
++        raise ValueError("receipt mismatch")
++    if data.get("restored") is True and re.fullmatch("[0-9a-f]{64}",data["evidence_sha256"]):
++        return "VERIFIED"
++    return "READY"
++
++def main():
++    parser=argparse.ArgumentParser()
++    parser.add_argument("action",choices=["create","verify"])
++    parser.add_argument("job",type=uuid.UUID)
++    args=parser.parse_args()
++    config_file=Path(os.environ["BEAUTYSHOP_BACKUP_CONFIG"]).resolve(strict=True)
++    if config_file.is_relative_to(PROJECT): raise ValueError("configuration location")
++    config=json.loads(config_file.read_text(encoding="utf-8-sig"))
++    folder=Path(config["output"]).resolve(strict=True)
++    if folder.is_relative_to(PROJECT) or not folder.is_dir(): raise ValueError("storage location")
++    roots=[Path(config[name]).resolve(strict=True) for name in ("uploads","products")]
++    protected=[folder,config_file]+[Path(config[k]).resolve(strict=True) for k in ("sql_options","mongo_options")]
++    if any(path.is_relative_to(root) for root in roots for path in protected):
++        raise ValueError("archive or configuration within published sources")
++    job=str(args.job)
++    if args.action=="create":
++        if config["schema"]!=os.environ["BACKUP_EXPECT_SCHEMA"] or config["mongo_db"]!=os.environ["BACKUP_EXPECT_MONGO"]:
++            raise ValueError("unexpected source")
++        if Path(config["products"]).resolve()!=Path(os.environ["BACKUP_EXPECT_PRODUCTS"]).resolve():
++            raise ValueError("product directory mismatch")
++        if Path(config["uploads"]).resolve() not in Path(os.environ["BACKUP_EXPECT_SKU"]).resolve().parents:
++            raise ValueError("upload directory mismatch")
++        if Path(config["uploads"]).resolve()!=Path(os.environ["BACKUP_EXPECT_SKU"]).resolve().parent:
++            raise ValueError("upload root mismatch")
++        uri=urlsplit(json.loads(Path(config["mongo_options"]).read_text(encoding="utf-8-sig"))["uri"])
++        hosts=uri.netloc.rsplit("@",1)[-1]
++        if hosts!=os.environ["BACKUP_EXPECT_MONGO_HOSTS"] or uri.path.strip("/")!=config["mongo_db"]:
++            raise ValueError("mongo endpoint mismatch")
++        if os.environ.get("BACKUP_EXPECT_LEDGER"):
++            ledger=urlsplit(json.loads(Path(config["ledger_options"]).read_text(encoding="utf-8-sig"))["uri"])
++            if config["ledger_db"]!=os.environ["BACKUP_EXPECT_LEDGER"] or ledger.path.strip("/")!=config["ledger_db"] or ledger.netloc.rsplit("@",1)[-1]!=hosts:
++                raise ValueError("ledger endpoint mismatch")
++        config["sql_endpoint"]=["--protocol=tcp","--host="+os.environ["BACKUP_EXPECT_SQL_HOST"],"--port="+os.environ["BACKUP_EXPECT_SQL_PORT"]]
++        result=create(config,folder,job)
++    else:
++        with (folder/(job+".cms")).open("rb") as stream: result=digest(stream)
++        result["status"]=attestation(config,folder,job,result["sha256"])
++    print(json.dumps(result))
++if __name__=="__main__":
++    try: main()
++    except Exception:
++        sys.exit("Backup operation failed")
+diff --git a/scripts/backup/verify_restore.py b/scripts/backup/verify_restore.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..34238ac6fe3bef473605bd1f371461e29bebad5e
+--- /dev/null
++++ b/scripts/backup/verify_restore.py
+@@ -0,0 +1,35 @@
++"""Offline: inspect and unpack a decrypted archive into a new QA staging directory."""
++import argparse
++import json
++import re
++import zipfile
++from pathlib import Path, PurePosixPath
++from archive import PROJECT, digest
++
++def unpack(archive, target):
++    target.mkdir(parents=False,exist_ok=False)
++    with zipfile.ZipFile(archive) as z:
++        manifest=json.loads(z.read("manifest.json"))
++        entries=manifest["entries"]
++        if sorted(z.namelist())!=sorted([*entries,"manifest.json"]):
++            raise ValueError("manifest inventory mismatch")
++        if not {"database.sql","mongo.archive"}<=entries.keys(): raise ValueError("missing database")
++        for name,expected in entries.items():
++            parts=PurePosixPath(name).parts
++            if not parts or any(p in {".",".."} or p.endswith(("."," ")) or ":" in p or "\\" in p or Path(p).is_reserved() for p in parts):
++                raise ValueError("unsafe archive name")
++            dest=target.joinpath(*parts)
++            if not dest.resolve().is_relative_to(target.resolve()): raise ValueError("outside staging")
++            dest.parent.mkdir(parents=True,exist_ok=True)
++            with z.open(name) as source,dest.open("xb") as out:
++                if digest(source,out)!=expected: raise ValueError("component checksum mismatch")
++        (target/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False),encoding="utf-8")
++    return manifest
++
++if __name__=="__main__":
++    cli=argparse.ArgumentParser()
++    cli.add_argument("archive",type=Path)
++    cli.add_argument("new_staging",type=Path)
++    args=cli.parse_args()
++    if args.new_staging.resolve().is_relative_to(PROJECT): cli.error("Use protected staging outside the project")
++    unpack(args.archive,args.new_staging)
+diff --git a/src/main/java/com/beautyshop/backup/QuanLySaoLuu_Service.java b/src/main/java/com/beautyshop/backup/QuanLySaoLuu_Service.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..797e487d58e3f56113bf79ed5f43c0d700cd6b0e
+--- /dev/null
++++ b/src/main/java/com/beautyshop/backup/QuanLySaoLuu_Service.java
+@@ -0,0 +1,164 @@
++package com.beautyshop.backup;
++
++import com.beautyshop.security.PhienNguoiDung;
++import com.fasterxml.jackson.databind.ObjectMapper;
++import org.springframework.core.env.Environment;
++import org.springframework.jdbc.core.simple.JdbcClient;
++import org.springframework.scheduling.annotation.Scheduled;
++import org.springframework.security.access.AccessDeniedException;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.support.TransactionTemplate;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.util.*;
++import java.util.concurrent.TimeUnit;
++
++@Service
++public class QuanLySaoLuu_Service {
++    private final Environment env;
++    private final JdbcClient jdbc;
++    private final TransactionTemplate tx;
++    private final ObjectMapper json;
++    public QuanLySaoLuu_Service(Environment env,JdbcClient jdbc,TransactionTemplate tx,ObjectMapper json) {
++        this.env=env; this.jdbc=jdbc; this.tx=tx; this.json=json;
++    }
++    private String config() { return env.getProperty("BEAUTYSHOP_BACKUP_CONFIG",""); }
++    public boolean duocPhep(PhienNguoiDung user) {
++        return user!=null && Arrays.stream(env.getProperty("BACKUP_OPERATOR_IDS","").split(","))
++            .map(String::strip).anyMatch(Long.toString(user.getMaNguoiDung())::equals)
++            && user.getAuthorities().stream().anyMatch(a->a.getAuthority().equals("ROLE_ADMIN"));
++    }
++    public boolean sanSang() {
++        if (config().isBlank()) return false;
++        try {
++            Path external=Path.of(config()).toRealPath();
++            Path python=Path.of(env.getProperty("BACKUP_PYTHON",""));
++            return !external.startsWith(Path.of("").toRealPath()) && Files.isRegularFile(external)
++                && python.isAbsolute() && Files.isRegularFile(python);
++        } catch (java.io.IOException | java.nio.file.InvalidPathException invalid) { return false; }
++    }
++    public List<Map<String,Object>> danhSach() {
++        return jdbc.sql("SELECT * FROM tac_vu_sao_luu ORDER BY ngay_tao DESC LIMIT 50").query().listOfRows();
++    }
++    public List<Map<String,Object>> nhatKy() {
++        return jdbc.sql("SELECT tac_vu,ma_admin,ngay,thao_tac FROM nhat_ky_sao_luu ORDER BY ma DESC LIMIT 50").query().listOfRows();
++    }
++    private void kiemTra(PhienNguoiDung user) {
++        if (!duocPhep(user)) throw new AccessDeniedException("Chưa được phân công vận hành backup.");
++        if (!sanSang()) throw new IllegalStateException("Kho sao lưu chưa được cấu hình.");
++    }
++    public void tao(PhienNguoiDung user) {
++        kiemTra(user);
++        tx.executeWithoutResult(s->{
++            jdbc.sql("SELECT ma FROM dieu_phoi_sao_luu WHERE ma=1 FOR UPDATE").query(Integer.class).single();
++            if (jdbc.sql("SELECT COUNT(*) FROM tac_vu_sao_luu WHERE trang_thai IN ('RUNNING','PENDING') OR ngay_tao>UTC_TIMESTAMP()-INTERVAL 5 MINUTE").query(Long.class).single()>0)
++                throw new IllegalStateException("Đã có yêu cầu gần đây hoặc tác vụ đang chạy.");
++            String id=UUID.randomUUID().toString();
++            jdbc.sql("INSERT INTO tac_vu_sao_luu(ma,ma_admin,ngay_tao,cap_nhat,trang_thai) VALUES(?,?,UTC_TIMESTAMP(),UTC_TIMESTAMP(),'PENDING')")
++                .params(id,user.getMaNguoiDung()).update();
++            ghi(id,user.getMaNguoiDung(),"CREATE");
++        });
++    }
++    private void ghi(String id,long actor,String action) {
++        jdbc.sql("INSERT INTO nhat_ky_sao_luu(tac_vu,ma_admin,thao_tac,ngay) VALUES(?,?,?,UTC_TIMESTAMP())").params(id,actor,action).update();
++    }
++    private final java.util.concurrent.ExecutorService executor =
++        java.util.concurrent.Executors.newSingleThreadExecutor(Thread.ofPlatform().daemon().name("beautyshop-backup").factory());
++    private final java.util.concurrent.atomic.AtomicBoolean dangChay = new java.util.concurrent.atomic.AtomicBoolean();
++
++    @jakarta.annotation.PreDestroy
++    void dongWorker() { executor.shutdownNow(); }
++
++    @Scheduled(initialDelay=30000,fixedDelay=15000)
++    public void kichHoatWorker() {
++        if (!sanSang() || !dangChay.compareAndSet(false,true)) return;
++        executor.execute(()->{
++            try { xuLy(); }
++            finally { dangChay.set(false); }
++        });
++    }
++    public void xuLy() {
++        if (!sanSang()) return;
++        var id=tx.execute(s->{
++            jdbc.sql("SELECT ma FROM dieu_phoi_sao_luu WHERE ma=1 FOR UPDATE").query(Integer.class).single();
++            ghiNhanGianDoan();
++            var pending=jdbc.sql("SELECT ma FROM tac_vu_sao_luu WHERE trang_thai='PENDING' ORDER BY ngay_tao LIMIT 1 FOR UPDATE").query(String.class).optional();
++            pending.ifPresent(ma->jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='RUNNING',cap_nhat=UTC_TIMESTAMP() WHERE ma=?").param(ma).update());
++            return pending.orElse(null);
++        });
++        if (id==null) return;
++        try {
++            long admin=jdbc.sql("SELECT t.ma_admin FROM tac_vu_sao_luu t JOIN nguoi_dung n ON n.ma_nguoi_dung=t.ma_admin WHERE t.ma=? AND n.kich_hoat AND n.vai_tro='ADMIN'")
++                .param(id).query(Long.class).single();
++            if (Arrays.stream(env.getProperty("BACKUP_OPERATOR_IDS","").split(",")).map(String::strip).noneMatch(Long.toString(admin)::equals))
++                throw new AccessDeniedException("Quyền backup đã thay đổi.");
++            var result=chay("create",id);
++            jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='PARTIAL',dung_luong=?,flyway=?,nguon=?,sha256=?,ghi_chu='Chờ đối soát liên kho và diễn tập restore',cap_nhat=UTC_TIMESTAMP() WHERE ma=? AND trang_thai='RUNNING'")
++                .params(result.required("bytes").asLong(),result.required("flyway").asText(),result.required("sources").asText(),result.required("sha256").asText(),id).update();
++        } catch (Exception ex) {
++            jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Kiểm tra kho lưu, quyền đọc và công cụ dump',cap_nhat=UTC_TIMESTAMP() WHERE ma=?").param(id).update();
++        }
++    }
++    public int ghiNhanGianDoan() {
++        return jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Tác vụ gián đoạn',cap_nhat=UTC_TIMESTAMP() WHERE trang_thai='RUNNING' AND cap_nhat<UTC_TIMESTAMP()-INTERVAL 31 MINUTE").update();
++    }
++    public void kiemTraTep(PhienNguoiDung user,UUID id) {
++        kiemTra(user);
++        String expected=jdbc.sql("SELECT sha256 FROM tac_vu_sao_luu WHERE ma=? AND trang_thai IN ('PARTIAL','READY','VERIFIED')").param(id.toString())
++            .query(String.class).optional().orElseThrow(()->new IllegalStateException("Tác vụ chưa có archive."));
++        tx.executeWithoutResult(s->{
++            jdbc.sql("SELECT ma FROM tac_vu_sao_luu WHERE ma=? FOR UPDATE").param(id.toString()).query(String.class).single();
++            int active=jdbc.sql("""
++                SELECT COUNT(*) FROM nhat_ky_sao_luu n WHERE n.tac_vu=? AND n.thao_tac='VERIFY_START'
++                  AND n.ngay>UTC_TIMESTAMP()-INTERVAL 31 MINUTE AND NOT EXISTS(SELECT 1 FROM nhat_ky_sao_luu f
++                    WHERE f.tac_vu=n.tac_vu AND f.ma>n.ma AND f.thao_tac IN ('HASH_OK','HASH_FAILED'))
++                """).param(id.toString()).query(Integer.class).single();
++            if (active>0) throw new IllegalStateException("Tác vụ đang được kiểm tra.");
++            ghi(id.toString(),user.getMaNguoiDung(),"VERIFY_START");
++        });
++        boolean ok=false;
++        String state="PARTIAL";
++        try {
++            var result=chay("verify",id.toString());
++            state=result.required("status").asText();
++            ok=Set.of("READY","VERIFIED","PARTIAL").contains(state) && expected.equals(result.required("sha256").asText());
++        }
++        catch (Exception ignored) { /* Report failure without exposing filesystem details. */ }
++        ghi(id.toString(),user.getMaNguoiDung(),ok?"HASH_OK":"HASH_FAILED");
++        if (!ok) {
++            jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Tệp thiếu hoặc sai SHA-256' WHERE ma=?").param(id.toString()).update();
++            throw new IllegalStateException("Không xác minh được tính toàn vẹn.");
++        }
++        jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai=?,ghi_chu=?,cap_nhat=UTC_TIMESTAMP() WHERE ma=?")
++            .params(state,state.equals("PARTIAL")?"Chờ biên bản đối soát":"Đã xác minh biên bản vận hành",id.toString()).update();
++    }
++    private com.fasterxml.jackson.databind.JsonNode chay(String action,String id) throws Exception {
++        ProcessBuilder b=new ProcessBuilder(env.getRequiredProperty("BACKUP_PYTHON"),"-I",
++            Path.of("scripts/backup/archive.py").toAbsolutePath().toString(),action,id);
++        b.environment().put("BEAUTYSHOP_BACKUP_CONFIG",config());
++        if (action.equals("create")) {
++            var sql=java.net.URI.create(env.getRequiredProperty("spring.datasource.url").substring(5));
++            b.environment().put("BACKUP_EXPECT_SCHEMA",sql.getPath().substring(1));
++            b.environment().put("BACKUP_EXPECT_SQL_HOST",sql.getHost());
++            b.environment().put("BACKUP_EXPECT_SQL_PORT",Integer.toString(sql.getPort()<0?3306:sql.getPort()));
++            var mongo=new com.mongodb.ConnectionString(env.getRequiredProperty("spring.data.mongodb.uri"));
++            b.environment().put("BACKUP_EXPECT_MONGO",Objects.requireNonNull(mongo.getDatabase()));
++            b.environment().put("BACKUP_EXPECT_MONGO_HOSTS",String.join(",",mongo.getHosts()));
++            b.environment().put("BACKUP_EXPECT_PRODUCTS",env.getProperty("beautyshop.product-images.directory","assets-raw/products"));
++            b.environment().put("BACKUP_EXPECT_SKU",env.getProperty("app.uploads.sku-dir","uploads/sku"));
++            if (env.getProperty("app.history.enabled",Boolean.class,false)) {
++                String ledger=env.getProperty("app.history.ledger-db","");
++                if (ledger.isBlank()) throw new IllegalStateException("Thiếu namespace ledger AI.");
++                b.environment().put("BACKUP_EXPECT_LEDGER",ledger);
++            }
++        }
++        b.redirectError(ProcessBuilder.Redirect.DISCARD);
++        Process process=b.start();
++        try {
++            if (!process.waitFor(30,TimeUnit.MINUTES) || process.exitValue()!=0) throw new java.io.IOException();
++            return json.readTree(process.getInputStream().readNBytes(4096));
++        } finally {
++            if (process.isAlive()) { process.descendants().forEach(ProcessHandle::destroyForcibly); process.destroyForcibly(); }
++        }
++    }
++}
+diff --git a/src/main/java/com/beautyshop/controller/admin/AdminSaoLuu_Controller.java b/src/main/java/com/beautyshop/controller/admin/AdminSaoLuu_Controller.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..46f72e658f4a86e0492250cce6ed7c8d69e55c85
+--- /dev/null
++++ b/src/main/java/com/beautyshop/controller/admin/AdminSaoLuu_Controller.java
+@@ -0,0 +1,36 @@
++package com.beautyshop.controller.admin;
++
++import com.beautyshop.backup.QuanLySaoLuu_Service;
++import com.beautyshop.security.PhienNguoiDung;
++import org.springframework.security.core.annotation.AuthenticationPrincipal;
++import org.springframework.stereotype.Controller;
++import org.springframework.ui.Model;
++import org.springframework.web.bind.annotation.*;
++import org.springframework.web.servlet.mvc.support.RedirectAttributes;
++import java.util.UUID;
++
++@Controller
++@RequestMapping("/admin/backups")
++public class AdminSaoLuu_Controller {
++    private final QuanLySaoLuu_Service backups;
++    public AdminSaoLuu_Controller(QuanLySaoLuu_Service backups) { this.backups=backups; }
++    @GetMapping
++    String trang(@AuthenticationPrincipal PhienNguoiDung user,Model model) {
++        model.addAttribute("allowed",backups.duocPhep(user) && backups.sanSang());
++        model.addAttribute("jobs",backups.danhSach());
++        model.addAttribute("log",backups.nhatKy());
++        return "admin/backups";
++    }
++    @PostMapping
++    String tao(@AuthenticationPrincipal PhienNguoiDung user, RedirectAttributes flash) {
++        try { backups.tao(user); flash.addFlashAttribute("message","Đã xếp hàng sao lưu."); }
++        catch (IllegalStateException ex) { flash.addFlashAttribute("error",ex.getMessage()); }
++        return "redirect:/admin/backups";
++    }
++    @PostMapping("/{id}/verify")
++    String kiemTra(@AuthenticationPrincipal PhienNguoiDung user,@PathVariable UUID id,RedirectAttributes flash) {
++        try { backups.kiemTraTep(user,id); flash.addFlashAttribute("message","SHA-256 khớp bản ghi tạo archive."); }
++        catch (IllegalStateException ex) { flash.addFlashAttribute("error",ex.getMessage()); }
++        return "redirect:/admin/backups";
++    }
++}
+diff --git a/src/main/resources/templates/admin/backups.html b/src/main/resources/templates/admin/backups.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..8e8392eac19ebaddd439bd3a00fe36b9633484e0
+--- /dev/null
++++ b/src/main/resources/templates/admin/backups.html
+@@ -0,0 +1,11 @@
++<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/head :: head('Sao lưu dữ liệu')}"></head>
++<body><div th:replace="~{fragments/header :: siteHeader}"></div><main id="main" class="page-content admin-workspace">
++<h1>Sao lưu dữ liệu</h1><div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
++<form method="post" th:action="@{/admin/backups}"><button class="btn btn--primary" th:disabled="${!allowed}">Tạo bản sao lưu</button></form>
++<p th:unless="${allowed}">Cần có quyền vận hành và kho sao lưu đã cấu hình.</p>
++<p th:if="${#lists.isEmpty(jobs)}">Chưa có bản sao lưu.</p>
++<article class="admin-panel" th:each="j : ${jobs}"><h2 th:text="${j.trang_thai}"></h2>
++<p th:text="|${j.ngay_tao} UTC · ${j.ma}|"></p><p th:if="${j.nguon}" th:text="|${j.nguon} · ${j.dung_luong} byte · Flyway V${j.flyway}|"></p>
++<p th:text="${j.ghi_chu}"></p><form th:if="${allowed and j.sha256 != null}" method="post" th:action="@{/admin/backups/{id}/verify(id=${j.ma})}"><button>Kiểm tra tính toàn vẹn</button></form></article>
++<h2>Nhật ký thao tác</h2><ul><li th:each="e : ${log}" th:text="|${e.ngay} UTC · Admin #${e.ma_admin} · ${e.thao_tac} · ${e.tac_vu}|"></li></ul>
++</main><div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>
+\ No newline at end of file
+diff --git a/src/main/resources/templates/fragments/admin-nav.html b/src/main/resources/templates/fragments/admin-nav.html
+index 0065374534805b18730e5041b8ecd7d91784fff6..820ac79ae42fafa500f5d70a27a1c5b11d1a722e 100644
+--- a/src/main/resources/templates/fragments/admin-nav.html
++++ b/src/main/resources/templates/fragments/admin-nav.html
+@@ -19,6 +19,7 @@
+     <span>Thương hiệu</span>
+   </a>
+   <a th:href="@{/admin/audit}" th:attr="aria-current=${#strings.startsWith(path, '/admin/audit') ? 'page' : null}">Nhật ký quản trị</a>
++  <a th:href="@{/admin/backups}" th:attr="aria-current=${path == '/admin/backups' ? 'page' : null}">Sao lưu dữ liệu</a>
+   <a th:href="@{/admin/notifications}" th:attr="aria-current=${#strings.startsWith(path, '/admin/notifications') ? 'page' : null}">Thông báo khuyến mãi</a>
+   <a th:href="@{/admin/orders}" th:attr="aria-current=${(path == '/admin/orders' or #strings.startsWith(path, '/admin/orders/')) ? 'page' : null}">
+     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/></svg>
+diff --git a/src/test/java/com/beautyshop/integration/BanSaoFixture_MariaDb_Test.java b/src/test/java/com/beautyshop/integration/BanSaoFixture_MariaDb_Test.java
+index 749bb0a5d3e0cd9d6abc7bde2051ad8e29ce3cad..506a810fad0e68c702879d77e2b75da220754381 100644
+--- a/src/test/java/com/beautyshop/integration/BanSaoFixture_MariaDb_Test.java
++++ b/src/test/java/com/beautyshop/integration/BanSaoFixture_MariaDb_Test.java
+@@ -116,6 +116,20 @@ class BanSaoFixture_MariaDb_Test {
+                     assertThat(col.find().first()).isEqualTo(source.getCollection(collection).find().first());
+                     assertThat(col.listIndexes()).containsExactlyInAnyOrderElementsOf(source.getCollection(collection).listIndexes());
+                 }
++                if ("true".equals(System.getenv("ADMIN_PLUS_ARCHIVE_TEST"))) {
++                    var process=new ProcessBuilder("python","docs/qa/ADMIN-PLUS/archive_fixture.py",work.toString(),
++                        nguon.uri(),nguon.db,dich.uri(),dich.db).redirectErrorStream(true)
++                        .redirectOutput(work.resolve("encrypted-restore.log").toFile()).start();
++                    try {
++                        assertThat(process.waitFor(150,TimeUnit.SECONDS)).isTrue();
++                        assertThat(process.exitValue()).as("encrypted-restore.log").isZero();
++                    } finally { process.destroyForcibly(); }
++                    for (String collection:COLLECTIONS) {
++                        var col=mongoDich.getDatabase("encrypted_qa").getCollection(collection);
++                        assertThat(col.find().first()).isEqualTo(source.getCollection(collection).find().first());
++                        assertThat(col.listIndexes()).containsExactlyInAnyOrderElementsOf(source.getCollection(collection).listIndexes());
++                    }
++                }
+                 Path anhDich = Files.createDirectory(work.resolve("uploads-khoi-phuc")).resolve(ANH);
+                 Files.copy(uploads.resolve(ANH), anhDich);
+                 assertThat(Files.mismatch(uploads.resolve(ANH), anhDich)).isEqualTo(-1);

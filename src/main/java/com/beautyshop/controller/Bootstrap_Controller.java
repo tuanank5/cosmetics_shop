@@ -2,6 +2,7 @@ package com.beautyshop.controller;
 
 import com.beautyshop.repository.CuaHang_Repository;
 import com.beautyshop.service.CuaHang_Service;
+import com.beautyshop.service.AnhTheSanPham_Service;
 import com.beautyshop.service.TrangChu_Service;
 import java.util.Collection;
 import java.util.List;
@@ -39,16 +40,19 @@ public class Bootstrap_Controller {
     private final ObjectProvider<GoiYSanPham_Service> goiYService;
     private final ObjectProvider<SauMua_Service> sauMuaService;
     private final ObjectProvider<ClientRegistrationRepository> oauthClients;
+    private final ObjectProvider<AnhTheSanPham_Service> anhTheSanPham;
 
     public Bootstrap_Controller(ObjectProvider<CuaHang_Service> cuaHangService,
             ObjectProvider<TrangChu_Service> trangChuService, ObjectProvider<GoiYSanPham_Service> goiYService,
             ObjectProvider<SauMua_Service> sauMuaService,
-            ObjectProvider<ClientRegistrationRepository> oauthClients) {
+            ObjectProvider<ClientRegistrationRepository> oauthClients,
+            ObjectProvider<AnhTheSanPham_Service> anhTheSanPham) {
         this.cuaHangService = cuaHangService;
         this.trangChuService = trangChuService;
         this.goiYService = goiYService;
         this.sauMuaService = sauMuaService;
         this.oauthClients = oauthClients;
+        this.anhTheSanPham = anhTheSanPham;
     }
 
     @GetMapping("/")
@@ -82,6 +86,8 @@ public class Bootstrap_Controller {
         model.addAttribute("tomTatDanhGia", doc(sauMuaService, "tom tat danh gia", service -> service.tomTatDanhGia(maThe),
             new SauMua_Service.TomTatTheSanPham(java.util.Map.of(), true)));
         maThe.remove(null);
+        model.addAttribute("anhTheSanPham", doc(anhTheSanPham, "anh the san pham",
+            service -> service.anhThe(maThe), java.util.Map.of()));
         if (phien != null && phien.getAuthorities().stream().anyMatch(quyen -> quyen.getAuthority().equals("ROLE_CUSTOMER"))) {
             model.addAttribute("wishlistSaved", doc(sauMuaService, "yeu thich",
                 service -> service.daYeuThich(phien.getMaNguoiDung(), maThe), java.util.Set.of()));

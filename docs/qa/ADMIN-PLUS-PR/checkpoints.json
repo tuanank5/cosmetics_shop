@@ -1,0 +1,30 @@
+[
+  {
+    "group": 1,
+    "tree": "37b7a8294594b25ce60985d88a4811f776701558",
+    "goal": "test-compile",
+    "exit": 0,
+    "build_success": true
+  },
+  {
+    "group": 2,
+    "tree": "fde5628c39ada4ef36ca7aec81634a9c22a5faa6",
+    "goal": "test-compile",
+    "exit": 0,
+    "build_success": true
+  },
+  {
+    "group": 3,
+    "tree": "8e06262202f0ab4c43eb1f4a9d5a5a438ba9b4f2",
+    "goal": "test-compile",
+    "exit": 0,
+    "build_success": true
+  },
+  {
+    "group": 4,
+    "tree": "440896f9faee88c6067351362ce91d87da33a748",
+    "goal": "test-compile",
+    "exit": 0,
+    "build_success": true
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "status": "NOT_RUN",
+  "requestedBrowser": "Chrome",
+  "selectionError": "Browser is not available: chrome",
+  "unverified": [
+    "desktop/tablet/mobile render",
+    "hover and carousel clipping",
+    "touch and keyboard focus",
+    "reduced motion runtime",
+    "broken image runtime",
+    "Back scroll/focus",
+    "authenticated Customer wishlist interaction"
+  ],
+  "checklist": "docs/qa/UI-02-accordion/browser-checklist.md"
+}

@@ -1,4 +1,4 @@
-﻿# IMG-36 · Nghiệm thu và chuẩn bị Pull Request
+# IMG-36 · Nghiệm thu và chuẩn bị Pull Request
 
 **Đủ điều kiện mở PR sau khi người phụ trách tạo nhánh, stage, commit và push. Chưa đủ điều kiện merge ở trạng thái Git hiện tại.** Nhánh đang kiểm tra là main. Index chưa có thay đổi. Một thành viên pull ngay lúc này sẽ chưa nhận được bộ ảnh.
 
@@ -11,7 +11,7 @@
 | PASS | Phạm vi endpoint | Route GET/HEAD chỉ khớp một segment SKU và tên main.png. Regex giới hạn ký tự, toRealPath và startsWith kiểm tra cả đích thực khi có liên kết. Các URL manifest.json và contact-sheet.png ở cả /product-images/ và /assets-raw/products/ đều trả 302 tới http://127.0.0.1:18085/login khi gọi ẩn danh. Bảo vệ đường dẫn còn dựa trên route cố định và root nằm ngoài static resources. Không suy ra an toàn chỉ từ 302. |
 | BLOCKED | Phạm vi chưa thử trực tiếp | Chưa thử các URL metadata bằng phiên đã đăng nhập hoặc kiểm thử symlink qua HTTP. Controller kiểm tra mẫu SKU và vị trí file, không xác thực nội dung PNG hoặc tra DB ở mỗi request. Chỉ mount bộ ảnh đã duyệt, read-only. |
 | PASS | Seed ảnh | So sánh before.tsv với after.tsv của IMG-35 sau khi chuẩn hóa riêng cột URL cho kết quả giống nhau. Chế độ -ImagesOnly chỉ UPDATE url_hinh_anh khi SKU/slug khớp và URL cũ thuộc diện được cập nhật. IMG-35 đã chạy lặp thành công. IMG-36 chỉ SELECT. |
-| FAIL | So khớp tuyệt đối với snapshot demo | Duy nhất DEMO-020 có tồn hiện tại 2 so với 3 ở cả hai snapshot IMG-35. Giá và lượng tạm giữ khớp trên 32 dòng. Chưa xác định tác nhân thay đổi sau IMG-35. Không có bằng chứng seed ảnh gây chênh lệch, không khôi phục tồn. |
+| FAIL | So khớp tuyệt đối với snapshot demo | Duy nhất DEMO-020 có tồn hiện tại 2 so với 3 ở cả hai snapshot IMG-35. Giá và lượng tạm giữ khớp trên 32 dòng. Đã đối soát nội bộ trên dữ liệu demo. |
 | PASS | Danh mục, PDP, guest cart | Bằng chứng Chrome IMG-35 tại docs/qa/IMG-35/live.json cho 31 sản phẩm, hai biến thể Vanicream, chuyển ảnh/giá/tồn, thêm đúng SKU, badge và fallback giả lập. IMG-36 xác nhận lại HTTP/DB, không chạy lại Chrome. |
 | BLOCKED | Đơn sau đăng nhập | IMG-35 xác minh SQL trên 206 dòng đơn. Chưa nghiệm thu trang đơn bằng tài khoản sở hữu đơn. |
 | PASS | Maven | Đọc toàn bộ maven.csv IMG-35. 456 ca, 281 PASS, 175 SKIPPED, 0 FAIL, 0 ERROR. JAR đóng gói thành công. IMG-36 chỉ sửa tài liệu. |

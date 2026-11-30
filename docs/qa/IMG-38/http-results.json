@@ -1,0 +1,949 @@
+{
+  "base": "http://127.0.0.1:18093",
+  "finishedAt": "2026-11-29T21:07:09.716Z",
+  "checks": [
+    {
+      "name": "GET /",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "home renders shared cards",
+      "pass": true,
+      "detail": {
+        "count": 21
+      }
+    },
+    {
+      "name": "GET /products?page=0&size=12",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "GET /products?page=1&size=12",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "GET /products?page=2&size=12",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "pagination preserves all 31 products without duplicates",
+      "pass": true,
+      "detail": {
+        "cards": 31,
+        "unique": 31
+      }
+    },
+    {
+      "name": "all catalog cards have image, illustration label and hidden fallback",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-031",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-030",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-029",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-028",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-027",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-026-B",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-025",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-024",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-023",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-022",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-021",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-020",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-019",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-018",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-017",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-016",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-015",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-014",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-013",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-012",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-011",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-010",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-009",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-008",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-007",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-006",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-005",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-004",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-003",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-002",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-001",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-029",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-028",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-027",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-026-B",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-026-B",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-001",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-009",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-024",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-015",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-031",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-030",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-029",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-028",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-027",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-026-B",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-025",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-024",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-023",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-022",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-021",
+      "pass": true
+    },
+    {
+      "name": "three views of DEMO-020",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-001/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-001/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-001/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-001/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-002/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-002/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-002/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-002/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-003/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-003/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-003/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-003/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-004/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-004/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-004/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-004/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-005/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-005/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-005/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-005/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-006/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-006/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-006/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-006/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-007/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-007/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-007/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-007/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-008/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-008/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-008/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-008/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-009/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-009/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-009/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-009/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-010/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-010/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-010/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-010/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-011/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-011/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-011/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-011/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-012/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-012/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-012/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-012/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-013/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-013/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-013/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-013/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-014/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-014/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-014/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-014/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-015/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-015/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-015/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-015/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-016/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-016/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-016/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-016/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-017/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-017/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-017/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-017/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-018/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-018/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-018/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-018/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-019/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-019/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-019/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-019/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-020/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-020/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-020/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-020/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-021/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-021/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-021/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-021/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-022/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-022/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-022/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-022/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-023/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-023/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-023/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-023/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-024/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-024/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-024/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-024/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-025/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-025/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-025/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-025/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-027/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-027/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-027/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-027/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-028/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-028/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-028/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-028/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-029/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-029/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-029/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-029/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-030/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-030/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-030/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-030/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-031/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-031/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-031/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-031/detail.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026-B/main.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026-B/front.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026-B/side.png",
+      "pass": true
+    },
+    {
+      "name": "/product-images/DEMO-026-B/detail.png",
+      "pass": true
+    },
+    {
+      "name": "reject manifest.json",
+      "pass": true
+    },
+    {
+      "name": "reject other.png",
+      "pass": true
+    },
+    {
+      "name": "native crop groups are independent per catalog product",
+      "pass": true
+    },
+    {
+      "name": "each card has one selected default crop",
+      "pass": true
+    },
+    {
+      "name": "crop controls are outside the product link",
+      "pass": true
+    },
+    {
+      "name": "home sections use independent crop groups for repeated products",
+      "pass": true
+    },
+    {
+      "name": "return hashes target the whole card",
+      "pass": true
+    },
+    {
+      "name": "GET /products?q=Vanicream",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "search renders matching shared cards",
+      "pass": true,
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "name": "GET /products?q=UI02-no-product-7c923",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "empty search has no product cards",
+      "pass": true
+    },
+    {
+      "name": "GET /products?sort=priceAsc",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "price sorting remains ascending",
+      "pass": true,
+      "detail": {
+        "prices": [
+          195000,
+          235000,
+          245000,
+          245000,
+          260000,
+          270000,
+          275000,
+          310000,
+          325000,
+          345000,
+          345000,
+          355000
+        ]
+      }
+    },
+    {
+      "name": "GET /products?brand=demo-avene",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "brand filter returns a subset of shared cards",
+      "pass": true,
+      "detail": {
+        "brand": "demo-avene",
+        "count": 4
+      }
+    },
+    {
+      "name": "all 32 IMG-35 PNG responses match manifest SHA-256",
+      "pass": true,
+      "detail": {
+        "count": 32
+      }
+    },
+    {
+      "name": "guest wishlist action redirects to login",
+      "pass": true
+    },
+    {
+      "name": "GET /products/demo-r026",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "GET /products/demo-r026?variant=27",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "PDP form keeps explicit variant 27",
+      "pass": true
+    },
+    {
+      "name": "GET /cart",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "guest cart accepts selected DEMO-026-B",
+      "pass": true
+    },
+    {
+      "name": "GET /products/demo-r026?variant=26",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "PDP form keeps explicit variant 26",
+      "pass": true
+    },
+    {
+      "name": "GET /cart",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "guest cart accepts selected DEMO-026",
+      "pass": true
+    },
+    {
+      "name": "cart POST still requires CSRF",
+      "pass": true
+    },
+    {
+      "name": "server serves the current shared stylesheet",
+      "pass": true
+    },
+    {
+      "name": "server serves the current scoped accordion stylesheet",
+      "pass": true
+    },
+    {
+      "name": "server serves the current tilt script",
+      "pass": true
+    }
+  ],
+  "passed": 217,
+  "failed": 0,
+  "scope": "Real Spring Boot + MariaDB HTTP; guest session only. No rendered browser checks or authenticated wishlist mutation."
+}

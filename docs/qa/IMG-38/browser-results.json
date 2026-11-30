@@ -1,0 +1,19 @@
+{
+  "base": "http://127.0.0.1:18093",
+  "checks": [
+    {
+      "name": "browser QA completes",
+      "pass": false,
+      "detail": "Page.enable timed out"
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "screenshots": [],
+  "browser": "Chrome/158.0.8127.37",
+  "blocked": "Page.enable timed out",
+  "passed": 0,
+  "failed": 1,
+  "status": "BLOCKED_ENVIRONMENT",
+  "finishedAt": "2026-11-29T21:06:38.512Z"
+}

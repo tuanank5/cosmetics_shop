@@ -1,0 +1,21 @@
+{
+  "finishedAt": "2026-11-29T19:05:56.526230+00:00",
+  "java": "21.0.13",
+  "maven": "3.9.11",
+  "cache": "target/core01-m2",
+  "buildDirectory": "target/ui02-build",
+  "commands": [
+    "mvn -o -f .ui02-verification-pom.xml -Dmaven.repo.local=target/core01-m2 test",
+    "mvn -o -f .ui02-verification-pom.xml -Dmaven.repo.local=target/core01-m2 -DskipTests package"
+  ],
+  "test": {
+    "status": "PASS",
+    "tests": 457,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 176,
+    "passed": 281
+  },
+  "package": "PASS",
+  "note": "POM generated from pom.xml with isolated output; temporary POM removed. Skipped fixtures were not executed."
+}

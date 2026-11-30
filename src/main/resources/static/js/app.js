@@ -95,13 +95,30 @@
   }
 
   document.querySelectorAll('[data-catalog-image]').forEach((image) => {
-    const placeholder = image.parentElement.querySelector('[data-catalog-placeholder]');
+    const media = image.closest('[data-bs-product-accordion]') || image.parentElement;
+    const placeholder = media.querySelector('[data-catalog-placeholder]');
     if (!placeholder) return;
     const showPlaceholder = () => {
-      image.hidden = true;
+      if (image.dataset.main) {
+        const main = image.dataset.main;
+        delete image.dataset.main;
+        image.closest('picture')?.querySelector('source')?.remove();
+        image.src = main;
+        image.closest('label')?.querySelector('.bs-product-3d__label')?.replaceChildren('Ảnh chính');
+        return;
+      }
+      const panels = media.querySelector('[data-bs-accordion-panels]');
+      if (panels) {
+        if (panels.contains(document.activeElement)) media.closest('.product-tile')?.querySelector('.store-card')?.focus();
+        panels.hidden = true;
+        media.querySelector('[data-bs-accordion-note]').hidden = true;
+        media.classList.add('bs-product-3d__media--unavailable');
+      } else {
+        image.hidden = true;
+      }
       placeholder.hidden = false;
     };
-    image.addEventListener('error', showPlaceholder, { once: true });
+    image.addEventListener('error', showPlaceholder);
     if (image.complete && image.naturalWidth === 0) showPlaceholder();
   });
 
@@ -276,4 +293,15 @@
       if (!window.matchMedia('(min-width: 1100px)').matches) menu.open = false;
     }
   });
+})();
+
+(() => {
+  const header = document.querySelector('.site-header[data-storefront]');
+  if (!header) return;
+  const measure = () => document.documentElement.style.setProperty('--store-header-height', header.offsetHeight + 'px');
+  measure();
+  new ResizeObserver(measure).observe(header);
+  const scroll = () => header.classList.toggle('is-scrolled', window.scrollY > 1);
+  scroll();
+  window.addEventListener('scroll', scroll, { passive: true });
 })();
