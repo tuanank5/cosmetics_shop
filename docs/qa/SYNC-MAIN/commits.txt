@@ -1,0 +1,25 @@
+d0f3a00 feat(ui): redesign admin order detail
+bacae81 feat(ui): redesign payment history as a table
+9cc1287 Merge remote-tracking branch 'origin/main' into fix/hide-demo-batch-fields
+b4691cd fix(inventory): hide demo batch fields in variant form
+9199e6d fix(admin): verify review purchase order links
+c38002b feat(admin): redesign voucher list as a table
+bf9fe46 feat(admin): redesign user detail page
+e46ae7f Generate variant SKUs from parent product codes
+80f4984 Support representative images for parent products
+32bbe4c Generate voucher codes per Vietnam calendar day
+677369f Merge pull request #30 from tuanank5/fix/flyway-v17
+6ea7b07 docs: fix Flyway V17 MariaDB collation setup
+5123bf1 Merge pull request #29 from tuanank5/integrate/handoff-20261130
+ff65790 Merge BeautyShop handoff into integration branch
+d8b64cc docs: record BeautyShop handoff and new-machine setup
+e51b1fc WIP: preserve BeautyShop workspace, SKU images and reviewed QA for handoff
+b5d48c0 Merge pull request #28 from tuanank5/feat/admin-plus
+025d683 Merge pull request #27 from tuanank5/feat/core-01-business-codes
+1ba4a49 feat(db): add V17 and ADMIN-PLUS release evidence
+1d54805 feat(backup): manage encrypted backups and restore verification
+acda7f4 feat(notify): integrate consent and promotional email outbox
+819aaae fix(admin): restrict account status changes to customers
+62ee7fe feat(core): assign persistent business codes with V15 and V16
+b622666 feat(voucher): add searchable scope and customer selectors
+63f5888 Merge pull request #26 from tuanank5/feat/img-product-images

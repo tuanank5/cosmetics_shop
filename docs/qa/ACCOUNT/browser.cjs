@@ -34,7 +34,9 @@ async function main() {
     }
     async function change(reason) {
       await admin.goto('/admin/users?q=' + encodeURIComponent(customer));
-      const form = admin.locator('form[action$="/status"]');
+      const details = admin.locator('details').filter({ has: admin.locator('form[action$="/status"]') });
+      await details.locator('summary').click();
+      const form = details.locator('form');
       await form.locator('select').selectOption(reason);
       await Promise.all([admin.waitForNavigation(), form.evaluate(f => f.requestSubmit())]);
       assert.equal(new URL(admin.url()).searchParams.get('q'), customer);

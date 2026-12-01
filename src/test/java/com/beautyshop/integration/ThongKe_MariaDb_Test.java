@@ -94,7 +94,7 @@ class ThongKe_MariaDb_Test {
             """).params(don4, bienThe).update();
         jdbc.sql("""
             INSERT INTO yeu_cau_doi_tra (ma_don_hang, ma_nguoi_dung, trang_thai, ly_do, ngay_yeu_cau)
-            VALUES (?, ?, 'PENDING', 'Lý do QA', '2020-03-14 09:00:00')
+            VALUES (?, ?, 'PENDING', 'Lý do QA', UTC_TIMESTAMP(6))
             """).params(don3, khach).update();
         jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung,
