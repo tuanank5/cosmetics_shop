@@ -1,29 +1,66 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <body>
-<section th:fragment="lichSu(quanTri)" class="card" aria-labelledby="lich-su-thanh-toan">
+<section th:fragment="lichSu(quanTri)" class="payment-history" th:classappend="${quanTri ? 'admin-panel' : 'card'}"
+         aria-labelledby="lich-su-thanh-toan">
     <h2 id="lich-su-thanh-toan">Lịch sử thanh toán</h2>
-    <p th:if="${#lists.isEmpty(chiTiet.lichSu)}">Đơn chưa có lần thanh toán nào được ghi nhận.</p>
-    <ol>
-        <li th:each="lan, st : ${chiTiet.lichSu}">
-            <strong th:text="|Lần ${st.count} · ${lan.phuongThuc()}|"></strong>
-            <span th:text="${lan.nhanTrangThai()}"></span>
-            <span th:replace="~{fragments/ui :: money(${lan.soTien})}"></span>
-            <dl>
-                <dt>Thời điểm tạo (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayTao)}"></dd>
-                <dt>Thời điểm thanh toán (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayThanhToan)}"></dd>
-                <th:block th:if="${quanTri or lan.maHienThi != null}">
-                    <dt>Mã lần thanh toán</dt><dd th:text="${lan.maHienThi ?: lan.maLan}"></dd>
-                </th:block>
-                <th:block th:if="${quanTri}">
-                    <dt>Mã yêu cầu</dt><dd th:text="${lan.maYeuCau ?: 'Chưa ghi nhận'}"></dd>
-                    <dt>Mã giao dịch cổng</dt><dd th:text="${lan.maGiaoDich ?: 'Chưa ghi nhận'}"></dd>
-                </th:block>
-            </dl>
-        </li>
-    </ol>
-    <p><a class="text-link" th:if="${quanTri}" th:href="@{/admin/orders/{id}/refunds(id=${chiTiet.don.maDonHang})}">Yêu cầu hoàn tiền</a>
-        <a class="text-link" th:unless="${quanTri}" th:href="@{/orders/{id}/refunds(id=${chiTiet.don.maDonHang})}">Yêu cầu hoàn tiền</a></p>
+    <p class="payment-history__empty" th:if="${#lists.isEmpty(chiTiet.lichSu)}">Đơn chưa có lần thanh toán nào được ghi nhận.</p>
+    <th:block th:unless="${#lists.isEmpty(chiTiet.lichSu)}">
+        <p id="payment-history-timezone" class="payment-history__hint">Thời gian theo giờ Việt Nam (UTC+7).
+            <span class="payment-history__scroll-hint">Cuộn ngang để xem các cột còn lại.</span>
+        </p>
+        <div class="admin-table-scroll payment-history__scroll" tabindex="0" role="region"
+             aria-labelledby="lich-su-thanh-toan" aria-describedby="payment-history-timezone">
+            <table class="admin-table payment-history__table">
+                <thead>
+                    <tr>
+                        <th scope="col">Lần</th>
+                        <th scope="col">Mã thanh toán</th>
+                        <th scope="col">Phương thức</th>
+                        <th scope="col" class="num">Số tiền</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col">Ngày tạo</th>
+                        <th scope="col">Ngày thanh toán</th>
+                        <th scope="col" th:if="${quanTri}">Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="lan, st : ${chiTiet.lichSu}"
+                        th:with="coNgayThanhToan=${lan.ngayThanhToan != null and (quanTri or lan.trangThai == 'PAID' or lan.trangThai == 'REFUND_PENDING' or lan.trangThai == 'REFUNDED')}">
+                        <th scope="row" th:text="${st.count}"></th>
+                        <td class="payment-history__code" th:text="${lan.maHienThi ?: (quanTri ? lan.maLan : '—')}"></td>
+                        <td th:text="${lan.phuongThuc()}"></td>
+                        <td class="num"><span th:replace="~{fragments/ui :: money(${lan.soTien})}"></span></td>
+                        <td><span class="admin-badge payment-history__badge" th:attr="data-status=${lan.trangThai}"
+                                  th:text="${lan.nhanTrangThai()}"></span></td>
+                        <td class="payment-history__date">
+                            <time th:if="${lan.ngayTao != null}" th:datetime="|${lan.ngayTao}Z|"
+                                  th:text="${lan.gioVietNam(lan.ngayTao)}"></time>
+                            <span th:unless="${lan.ngayTao != null}">Chưa ghi nhận</span>
+                        </td>
+                        <td class="payment-history__date">
+                            <time th:if="${coNgayThanhToan}" th:datetime="|${lan.ngayThanhToan}Z|"
+                                  th:text="${lan.gioVietNam(lan.ngayThanhToan)}"></time>
+                            <span th:unless="${coNgayThanhToan}">Chưa ghi nhận</span>
+                        </td>
+                        <td th:if="${quanTri}">
+                            <details class="payment-history__details">
+                                <summary th:aria-label="|Chi tiết lần thanh toán ${st.count}|">Chi tiết</summary>
+                                <dl>
+                                    <div><dt>Mã yêu cầu</dt><dd th:text="${lan.maYeuCau ?: 'Chưa ghi nhận'}"></dd></div>
+                                    <div><dt>Mã giao dịch cổng</dt><dd th:text="${lan.maGiaoDich ?: 'Chưa ghi nhận'}"></dd></div>
+                                </dl>
+                            </details>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </th:block>
+    <p class="payment-history__footer">
+        <a class="text-link" th:if="${quanTri}" th:href="@{/admin/orders/{id}/refunds(id=${chiTiet.don.maDonHang})}">Yêu cầu hoàn tiền</a>
+        <a class="text-link" th:unless="${quanTri}" th:href="@{/orders/{id}/refunds(id=${chiTiet.don.maDonHang})}">Yêu cầu hoàn tiền</a>
+    </p>
 </section>
 </body>
 </html>

@@ -1,0 +1,17 @@
+mvn test
+[INFO] Tests run: 503, Failures: 0, Errors: 0, Skipped: 203
+[INFO] BUILD SUCCESS
+[INFO] Total time:  05:06 min
+[INFO] Finished at: 2026-12-02T00:39:26+07:00
+
+P01_MARIADB_TEST=true mvn -Dspring.profiles.active=dev -Dtest=DonHangCOD_MariaDb_Test test
+2026-12-02T00:41:03.526+07:00  INFO 16624 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 20 migrations to schema `ui_payment_01`, now at version v20 (execution time 00:10.455s)
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:17 min
+[INFO] Finished at: 2026-12-02T00:41:53+07:00
+
+mvn -DskipTests package
+[INFO] BUILD SUCCESS
+[INFO] Total time:  14.764 s
+[INFO] Finished at: 2026-12-02T00:43:21+07:00

@@ -22,11 +22,11 @@ async function check(browser, baseURL, role, width) {
       return;
     }
     assert.equal(response.status(), 200);
-    const rows = history.locator('li');
+    const rows = history.locator('tbody tr');
     assert.equal(await rows.count(), 2);
-    assert.match(await rows.first().innerText(), /Lần 1 · MoMo mô phỏng[\s\S]*Thanh toán thất bại/);
+    assert.match(await rows.first().innerText(), /1[\s\S]*MoMo mô phỏng[\s\S]*Thanh toán thất bại/);
     assert.match(await rows.first().innerText(), /Chưa ghi nhận/);
-    assert.match(await rows.last().innerText(), /Lần 2 · MoMo mô phỏng[\s\S]*Đã thanh toán/);
+    assert.match(await rows.last().innerText(), /2[\s\S]*MoMo mô phỏng[\s\S]*Đã thanh toán/);
     assert.match(await rows.last().innerText(), /28\/11\/2026 03:05:00/);
     assert.match(await rows.last().innerText(), /100[.,\s]000/);
     assert.equal((await page.content()).includes('00000000-0000-4000-8000-000000000002'), role === 'admin');

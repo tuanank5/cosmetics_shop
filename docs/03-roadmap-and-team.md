@@ -222,3 +222,7 @@ Trang duyệt đối chiếu tham chiếu MongoDB với dòng đơn MariaDB trư
 ## INVENTORY-UI-01 · Form biến thể
 
 Đã bỏ phần nhập lô minh họa khỏi form tạo/sửa biến thể. Mã lô và hạn sử dụng đã lưu được giữ để tham khảo. [Báo cáo và bằng chứng](reviews/INVENTORY-UI-01-an-lo-minh-hoa.md).
+
+## UI-PAYMENT-01 · Bảng lịch sử thanh toán
+
+Chi tiết đơn hàng quản trị và khách hàng dùng chung bảng lịch sử thanh toán. Admin mở chi tiết từng lần để xem tham chiếu cổng, còn khách hàng xem mã thanh toán công khai. [Báo cáo và bằng chứng](reviews/UI-PAYMENT-01-bang-lich-su-thanh-toan.md).

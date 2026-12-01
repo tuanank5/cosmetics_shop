@@ -114,6 +114,34 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .admin-table tbody tr:last-child > * { border-bottom: 0; }
 .admin-table th[scope="row"] { max-width: 16rem; }
 .admin-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.payment-history {
+    min-inline-size: 0;
+    margin-block: 0 clamp(16px, 2vw, 24px);
+    container: payment-history / inline-size;
+}
+.payment-history .payment-history__table { min-inline-size: 54rem; }
+.payment-history__table tbody tr { height: auto; }
+.payment-history__table tbody :is(td, th) { vertical-align: top; }
+.payment-history__table :is(th[scope="col"], .payment-history__code, time) { white-space: nowrap; }
+.payment-history__code, .payment-history__date { font-variant-numeric: tabular-nums; }
+.payment-history__code { font-weight: 600; }
+.payment-history__hint, .payment-history__empty { margin: 0 0 .7rem; color: var(--color-muted); }
+.payment-history__hint { font-size: .875rem; }
+.payment-history__scroll-hint { display: none; }
+@container payment-history (width < 54rem) {
+    .payment-history__scroll-hint { display: inline; }
+}
+.admin-panel .payment-history__badge[data-status="REFUND_PENDING"] { background: #f1e8f7; color: #633b75; }
+.admin-panel .payment-history__badge[data-status="REFUNDED"] { background: #e8edf8; color: #304b77; }
+.payment-history__details { inline-size: 9rem; }
+.payment-history__details summary {
+    min-block-size: 44px; align-content: center; cursor: pointer;
+    color: var(--color-primary); font-weight: 650; white-space: nowrap;
+}
+.payment-history__details dl { display: grid; gap: .6rem; margin: 0; font-size: .8125rem; }
+.payment-history__details dt { color: var(--color-muted); }
+.payment-history__details dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.payment-history__footer { margin: .65rem 0 0; }
 .admin-table .order-row-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 13rem; }
 .admin-table .admin-inline { gap: .35rem; }
 .admin-button { min-width: 44px; min-height: 44px; padding: .375rem .6rem; font-size: .8125rem; white-space: nowrap; }

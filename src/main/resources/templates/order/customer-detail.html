@@ -57,34 +57,9 @@
         </ol>
     </section>
 
+    <div th:replace="~{fragments/lich-su-thanh-toan :: lichSu(false)}"></div>
     <div class="order-detail-layout">
         <div class="commerce-stack">
-            <section class="card payment-history" aria-labelledby="lich-su-thanh-toan">
-                <h2 id="lich-su-thanh-toan">Lịch sử thanh toán</h2>
-                <p th:if="${#lists.isEmpty(chiTiet.lichSu)}">Đơn chưa có lần thanh toán nào được ghi nhận.</p>
-                <ol th:unless="${#lists.isEmpty(chiTiet.lichSu)}">
-                    <li th:each="lan, st : ${chiTiet.lichSu}">
-                        <header>
-                            <strong th:text="|Lần thanh toán ${st.count}|"></strong>
-                            <span class="payment-state" th:attr="data-state=${lan.trangThai}" th:text="${lan.nhanTrangThai()}"></span>
-                        </header>
-                        <div class="payment-amount">
-                            <span th:text="${lan.phuongThuc()}"></span>
-                            <span th:replace="~{fragments/ui :: money(${lan.soTien})}"></span>
-                        </div>
-                        <dl>
-                            <th:block th:if="${lan.maHienThi != null}">
-                                <dt>Mã thanh toán</dt><dd th:text="${lan.maHienThi}"></dd>
-                            </th:block>
-                            <dt>Khởi tạo (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayTao)}"></dd>
-                            <th:block th:if="${lan.ngayThanhToan != null and (lan.trangThai == 'PAID' or lan.trangThai == 'REFUND_PENDING' or lan.trangThai == 'REFUNDED')}">
-                                <dt>Đã thanh toán (giờ Việt Nam)</dt><dd th:text="${lan.gioVietNam(lan.ngayThanhToan)}"></dd>
-                            </th:block>
-                        </dl>
-                    </li>
-                </ol>
-                <a class="text-link" th:href="@{/orders/{id}/refunds(id=${don.maDonHang})}">Yêu cầu hoàn tiền</a>
-            </section>
             <section class="card" aria-labelledby="order-delivery-title">
                 <div class="reference-card-title"><svg th:replace="~{fragments/commerce :: icon('pin')}"></svg><h2 id="order-delivery-title">Thông tin giao hàng</h2></div>
                 <dl class="order-delivery-grid">

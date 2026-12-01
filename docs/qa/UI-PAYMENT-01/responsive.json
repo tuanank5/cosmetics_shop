@@ -1,0 +1,256 @@
+{
+  "results": [
+    {
+      "role": "admin",
+      "viewport": 375,
+      "pageFits": true,
+      "tableScrolls": true,
+      "regionNamed": true,
+      "scrollHint": true,
+      "columns": [
+        "Lần",
+        "Mã thanh toán",
+        "Phương thức",
+        "Số tiền",
+        "Trạng thái",
+        "Ngày tạo",
+        "Ngày thanh toán",
+        "Chi tiết"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "statuses": [
+        "FAILED",
+        "PAID",
+        "REFUND_PENDING",
+        "REFUNDED",
+        "UNPAID"
+      ],
+      "badgeColors": 5,
+      "amount": "150.000 ₫",
+      "amountAlign": "right",
+      "date": "28/11/2026 03:05:00",
+      "refundPath": "/admin/orders/301/refunds",
+      "gatewayRefInHtml": true,
+      "details": 5,
+      "expanded": {
+        "open": true,
+        "hasReference": true,
+        "fits": true,
+        "pageFits": true
+      }
+    },
+    {
+      "role": "admin",
+      "viewport": 768,
+      "pageFits": true,
+      "tableScrolls": true,
+      "regionNamed": true,
+      "scrollHint": true,
+      "columns": [
+        "Lần",
+        "Mã thanh toán",
+        "Phương thức",
+        "Số tiền",
+        "Trạng thái",
+        "Ngày tạo",
+        "Ngày thanh toán",
+        "Chi tiết"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "statuses": [
+        "FAILED",
+        "PAID",
+        "REFUND_PENDING",
+        "REFUNDED",
+        "UNPAID"
+      ],
+      "badgeColors": 5,
+      "amount": "150.000 ₫",
+      "amountAlign": "right",
+      "date": "28/11/2026 03:05:00",
+      "refundPath": "/admin/orders/301/refunds",
+      "gatewayRefInHtml": true,
+      "details": 5,
+      "expanded": {
+        "open": true,
+        "hasReference": true,
+        "fits": true,
+        "pageFits": true
+      }
+    },
+    {
+      "role": "admin",
+      "viewport": 1440,
+      "pageFits": true,
+      "tableScrolls": false,
+      "regionNamed": true,
+      "scrollHint": false,
+      "columns": [
+        "Lần",
+        "Mã thanh toán",
+        "Phương thức",
+        "Số tiền",
+        "Trạng thái",
+        "Ngày tạo",
+        "Ngày thanh toán",
+        "Chi tiết"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "statuses": [
+        "FAILED",
+        "PAID",
+        "REFUND_PENDING",
+        "REFUNDED",
+        "UNPAID"
+      ],
+      "badgeColors": 5,
+      "amount": "150.000 ₫",
+      "amountAlign": "right",
+      "date": "28/11/2026 03:05:00",
+      "refundPath": "/admin/orders/301/refunds",
+      "gatewayRefInHtml": true,
+      "details": 5,
+      "expanded": {
+        "open": true,
+        "hasReference": true,
+        "fits": true,
+        "pageFits": true
+      }
+    },
+    {
+      "role": "buyer",
+      "viewport": 375,
+      "pageFits": true,
+      "tableScrolls": true,
+      "regionNamed": true,
+      "scrollHint": true,
+      "columns": [
+        "Lần",
+        "Mã thanh toán",
+        "Phương thức",
+        "Số tiền",
+        "Trạng thái",
+        "Ngày tạo",
+        "Ngày thanh toán"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "statuses": [
+        "FAILED",
+        "PAID",
+        "REFUND_PENDING",
+        "REFUNDED",
+        "UNPAID"
+      ],
+      "badgeColors": 5,
+      "amount": "150.000 ₫",
+      "amountAlign": "right",
+      "date": "28/11/2026 03:05:00",
+      "refundPath": "/orders/301/refunds",
+      "gatewayRefInHtml": false,
+      "details": 0
+    },
+    {
+      "role": "buyer",
+      "viewport": 768,
+      "pageFits": true,
+      "tableScrolls": true,
+      "regionNamed": true,
+      "scrollHint": true,
+      "columns": [
+        "Lần",
+        "Mã thanh toán",
+        "Phương thức",
+        "Số tiền",
+        "Trạng thái",
+        "Ngày tạo",
+        "Ngày thanh toán"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "statuses": [
+        "FAILED",
+        "PAID",
+        "REFUND_PENDING",
+        "REFUNDED",
+        "UNPAID"
+      ],
+      "badgeColors": 5,
+      "amount": "150.000 ₫",
+      "amountAlign": "right",
+      "date": "28/11/2026 03:05:00",
+      "refundPath": "/orders/301/refunds",
+      "gatewayRefInHtml": false,
+      "details": 0
+    },
+    {
+      "role": "buyer",
+      "viewport": 1440,
+      "pageFits": true,
+      "tableScrolls": false,
+      "regionNamed": true,
+      "scrollHint": false,
+      "columns": [
+        "Lần",
+        "Mã thanh toán",
+        "Phương thức",
+        "Số tiền",
+        "Trạng thái",
+        "Ngày tạo",
+        "Ngày thanh toán"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "statuses": [
+        "FAILED",
+        "PAID",
+        "REFUND_PENDING",
+        "REFUNDED",
+        "UNPAID"
+      ],
+      "badgeColors": 5,
+      "amount": "150.000 ₫",
+      "amountAlign": "right",
+      "date": "28/11/2026 03:05:00",
+      "refundPath": "/orders/301/refunds",
+      "gatewayRefInHtml": false,
+      "details": 0
+    }
+  ],
+  "emptyState": true,
+  "otherCustomer": 404,
+  "consoleErrors": []
+}

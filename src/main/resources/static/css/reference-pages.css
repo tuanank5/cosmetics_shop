@@ -477,22 +477,18 @@
     .checkout-hero .checkout-steps li:not(:last-child)::after { top: 14px; }
 }
 
-/* Customer order: payment attempts and the amount column share a numeric baseline. */
-.customer-order .payment-history ol { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .65rem; }
-.payment-history li { padding: .9rem 1rem; background: #202020; color: #f5efe3; border: 1px solid #494139; border-radius: .65rem; }
-.payment-history li header, .payment-amount { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .35rem 1rem; }
-.payment-history li header { color: #e4cda6; }
-.payment-history .payment-amount { margin-block: .55rem; }
-.payment-history dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 11rem),1fr)); gap: .25rem .6rem; margin: 0; padding-top: .55rem; border-top: 1px solid #464039; font-size: .85rem; }
-.payment-history dt { grid-column: 1; color: #c8bfb2; }
-.payment-history dd { margin: 0; font-variant-numeric: tabular-nums; }
-.payment-state { padding: .22rem .55rem; border-radius: .35rem; background: #373431; font-size: .8rem; }
-.payment-state:is([data-state="PENDING"],[data-state="UNPAID"]) { background: #453a28; color: #f0dba9; }
-.payment-state[data-state="PAID"] { background: #243d32; color: #c4e7cd; }
-.payment-state[data-state="FAILED"] { background: #492d30; color: #ffcbd0; }
-.payment-state:is([data-state="REFUND_PENDING"],[data-state="REFUNDED"]) { background: #383348; color: #e3d5fa; }
+.customer-order .payment-history__scroll { background: #19191d; border-color: #645848; color-scheme: dark; }
+.customer-order .payment-history__table :is(th, td) { border-color: #494346; }
+.customer-order .payment-history__table thead th { background: #242327; color: #dfc699; }
+.customer-order .payment-history__table tbody tr:hover { background: #242327; }
+.customer-order .payment-history__badge { background: #373431; color: #f5efe3; }
+.customer-order .payment-history__badge:is([data-status="PENDING"], [data-status="UNPAID"]) { background: #453a28; color: #f0dba9; }
+.customer-order .payment-history__badge[data-status="PAID"] { background: #243d32; color: #c4e7cd; }
+.customer-order .payment-history__badge[data-status="FAILED"] { background: #492d30; color: #ffcbd0; }
+.customer-order .payment-history__badge[data-status="REFUND_PENDING"] { background: #383348; color: #e3d5fa; }
+.customer-order .payment-history__badge[data-status="REFUNDED"] { background: #29394b; color: #d0e3fa; }
 .customer-order .checkout-totals { grid-template-columns: minmax(0,1fr) max-content; align-items: baseline; }
-.customer-order .checkout-totals dd, .customer-order .checkout-totals .money, .payment-history .money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.customer-order .checkout-totals dd, .customer-order .checkout-totals .money { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .customer-order .checkout-totals dd.checkout-total { font-size: clamp(1.1rem, 1.7vw, 1.55rem); }
 
 .customer-orders .order-filter, .customer-orders .customer-list-table {

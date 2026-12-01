@@ -47,6 +47,49 @@ class DonHangCOD_MariaDb_Test {
     private final String matKhau = UUID.randomUUID().toString();
 
     @Test
+    void bangLichSuThanhToanGiuQuyenHienThiVaLienKetHoanTien() throws Exception {
+        var khach = taiKhoan(false);
+        var phienKhach = login(khach.email(), new MockHttpSession());
+        var phienAdmin = login(taiKhoan(true).email(), new MockHttpSession());
+        long don = jdbc.sql("""
+            INSERT INTO don_hang (ma_don_hang_hien_thi, ma_nguoi_dung, ten_nguoi_nhan, sdt_nguoi_nhan,
+                dia_chi_khi_dat, tam_tinh, tong_thanh_toan, trang_thai, phuong_thuc_thanh_toan)
+            VALUES (?, ?, 'Fixture', '0000000000', 'Fixture', 150000, 150000, 'PENDING_CONFIRMATION', 'MOMO')
+            RETURNING ma_don_hang
+            """).params(UUID.randomUUID().toString(), khach.id()).query(Long.class).single();
+        String adminUrl = "/admin/orders/" + don;
+        String customerUrl = "/orders/" + don;
+        mvc.perform(get(adminUrl).session(phienAdmin)).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Đơn chưa có lần thanh toán nào được ghi nhận.")))
+            .andExpect(content().string(not(containsString("payment-history__table"))));
+
+        String maYeuCau = UUID.randomUUID().toString();
+        String maGiaoDich = Long.toUnsignedString(UUID.randomUUID().getLeastSignificantBits());
+        jdbc.sql("""
+            INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, ma_giao_dich_cong, cong_thanh_toan,
+                so_tien, trang_thai, ngay_tao, ngay_thanh_toan)
+            VALUES (?, ?, ?, 'MOMO_MOCK', 150000, 'PAID', '2026-11-27 20:01:02', '2026-11-27 20:05:00')
+            """).params(don, maYeuCau, maGiaoDich).update();
+        String maHienThi = jdbc.sql("SELECT ma_hien_thi FROM lan_thanh_toan WHERE ma_yeu_cau=?")
+            .param(maYeuCau).query(String.class).single();
+
+        for (String path : List.of(adminUrl, customerUrl)) {
+            boolean admin = path.equals(adminUrl);
+            String html = mvc.perform(get(path).session(admin ? phienAdmin : phienKhach)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+            assertThat(html).contains("<table class=\"admin-table payment-history__table\">",
+                "<th scope=\"col\">Ngày thanh toán</th>", "<th scope=\"row\">1</th>", maHienThi,
+                "150.000 ₫", "Đã thanh toán", "28/11/2026 03:01:02", "28/11/2026 03:05:00",
+                "href=\"" + path + "/refunds\"");
+            if (admin) {
+                assertThat(html).contains("<details class=\"payment-history__details\">", maYeuCau, maGiaoDich);
+            } else {
+                assertThat(html).doesNotContain("payment-history__details", "Mã giao dịch cổng", maYeuCau, maGiaoDich);
+            }
+        }
+    }
+
+    @Test
     void skuMoiVaDemoGiuMaQuaGioVaDatCod() throws Exception {
         var khach = taiKhoan(false);
         var phienKhach = login(khach.email(), new MockHttpSession());
