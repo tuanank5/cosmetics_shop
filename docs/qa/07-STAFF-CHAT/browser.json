@@ -1,0 +1,9 @@
+{
+  "customerAdmin": true,
+  "stomp": true,
+  "ownership": true,
+  "durable": true,
+  "csrf": true,
+  "idempotency": true,
+  "reconnect": true
+}

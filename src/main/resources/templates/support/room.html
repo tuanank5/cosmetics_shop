@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Hỗ trợ khách hàng · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" class="page-content" tabindex="-1">
+  <h1>Hỗ trợ khách hàng</h1>
+  <div class="support-layout" th:classappend="${adminSupport ? 'support-layout--admin' : ''}">
+    <aside th:if="${adminSupport}" class="card">
+      <h2>Hộp thư đổi hàng</h2>
+      <form method="get" th:action="@{/admin/support}">
+        <label for="support-search">Mã hồ sơ</label>
+        <input id="support-search" name="q" th:value="${q}" maxlength="80">
+        <button type="submit" class="btn">Tìm</button>
+      </form>
+      <p th:if="${#lists.isEmpty(inbox)}">Chưa có cuộc hỗ trợ.</p>
+      <ul>
+        <li th:each="room : ${inbox}">
+          <a th:href="@{/admin/support/{id}(id=${room.id})}" th:text="|${room.ma} · ${room.ten}|" th:attr="aria-current=${phong == room.id ? 'page' : null}"></a>
+          <p th:text="|${room.trangThai} · ${room.chuaDoc} chưa đọc|"></p>
+        </li>
+      </ul>
+    </aside>
+    <section th:if="${phong != null}" class="card" data-support-room th:attr="data-socket=@{/support-socket},data-id=${phong},data-read=@{/support/{id}/read(id=${phong})},data-admin=${adminSupport}">
+      <h2 th:text="|Hồ sơ ${hoSo}|"></h2>
+      <p><a th:href="@{__${adminSupport ? '/admin/returns' : '/account/returns'}__/{id}(id=${phong})}">Xem hồ sơ đổi hàng</a></p>
+      <p role="status" data-support-status>Đang kết nối…</p>
+      <button type="button" class="btn" data-support-older hidden>Xem tin cũ</button>
+      <ol class="support-feed" role="log" tabindex="0" aria-label="Tin nhắn hỗ trợ"></ol>
+      <p data-support-empty>Chưa có tin nhắn.</p>
+      <form method="post" th:action="@{/support/{id}/messages(id=${phong})}" data-support-form>
+        <label for="support-text">Tin nhắn</label>
+        <textarea id="support-text" name="text" maxlength="1000" rows="3" required></textarea>
+        <input type="hidden" name="requestId">
+        <button type="submit" class="btn btn--primary">Gửi tin</button>
+      </form>
+      <p role="alert" data-support-error></p>
+      <form th:if="${adminSupport}" method="post" th:action="@{/admin/support/{id}/resolve(id=${phong})}">
+        <button type="submit" class="btn btn--secondary">Đánh dấu đã xử lý</button>
+      </form>
+    </section>
+  </div>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+<script defer th:src="@{/js/support.js}"></script>
+</body>
+</html>

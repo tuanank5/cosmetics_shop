@@ -19,6 +19,7 @@
     <span>Thương hiệu</span>
   </a>
   <a th:href="@{/admin/audit}" th:attr="aria-current=${#strings.startsWith(path, '/admin/audit') ? 'page' : null}">Nhật ký quản trị</a>
+  <a th:href="@{/admin/support}" th:attr="aria-current=${#strings.startsWith(path, '/admin/support') ? 'page' : null}">Hỗ trợ khách hàng</a>
   <a th:href="@{/admin/backups}" th:attr="aria-current=${path == '/admin/backups' ? 'page' : null}">Sao lưu dữ liệu</a>
   <a th:href="@{/admin/notifications}" th:attr="aria-current=${#strings.startsWith(path, '/admin/notifications') ? 'page' : null}">Thông báo khuyến mãi</a>
   <a th:href="@{/admin/orders}" th:attr="aria-current=${(path == '/admin/orders' or #strings.startsWith(path, '/admin/orders/')) ? 'page' : null}">

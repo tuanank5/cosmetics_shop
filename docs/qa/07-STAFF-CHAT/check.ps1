@@ -1,0 +1,3 @@
+﻿& "$maria/mariadb.exe" @sql cart_01_test --execute="INSERT INTO nguoi_dung(email,mat_khau_bam,ho_ten,vai_tro) SELECT 'admin@example.invalid',mat_khau_bam,'Fixture Admin','ADMIN' FROM nguoi_dung WHERE ma_nguoi_dung=1; INSERT INTO don_hang (ma_don_hang_hien_thi,ma_nguoi_dung,ten_nguoi_nhan,sdt_nguoi_nhan,dia_chi_khi_dat,tam_tinh,tong_thanh_toan,trang_thai,phuong_thuc_thanh_toan) VALUES('QA-STAFF',1,'Fixture','0000000000','Fixture',100000,125000,'DELIVERED','COD'); INSERT INTO yeu_cau_doi_tra(ma_don_hang,ma_nguoi_dung,trang_thai,ly_do,loai_yeu_cau) VALUES(1,1,'PENDING','Fixture','DOI_HANG');"
+if ($LASTEXITCODE) {throw 'Support fixture seed failed'}
+& node docs/qa/07-STAFF-CHAT/browser.mjs $site
