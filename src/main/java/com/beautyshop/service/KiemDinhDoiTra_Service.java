@@ -69,13 +69,73 @@ public class KiemDinhDoiTra_Service {
     }
 
     public void duyet(Lenh lenh, ReturnStatus dich) {
-        can(dich == ReturnStatus.APPROVED || dich == ReturnStatus.REJECTED,
+        duyet(lenh,dich,"");
+    }
+
+    public void duyet(Lenh lenh, ReturnStatus dich,String ghiChu) {
+        can(dich == ReturnStatus.NEED_INFO || dich == ReturnStatus.APPROVED || dich == ReturnStatus.REJECTED,
             "Hãy dùng phiếu tiếp nhận hoặc chứng từ đóng hồ sơ.");
-        ghi(lenh, dich == ReturnStatus.APPROVED ? HanhDong.RETURN_APPROVE : HanhDong.RETURN_REJECT,
-            dich.name(), trangThai -> {
-                chuyen(lenh.hoSo(), ReturnStatus.PENDING, dich);
+        ghi(lenh, dich == ReturnStatus.APPROVED ? HanhDong.RETURN_APPROVE : dich == ReturnStatus.NEED_INFO ? HanhDong.RETURN_INFO : HanhDong.RETURN_REJECT,
+            dich.name()+"/"+ghiChu, trangThai -> {
+                can(trangThai == ReturnStatus.PENDING || trangThai == ReturnStatus.NEED_INFO,"Hồ sơ không còn chờ duyệt.");
+                if (dich != ReturnStatus.APPROVED && !loai(lenh).isEmpty()) ghiChu(lenh,ghiChu);
+                chuyen(lenh.hoSo(), trangThai, dich);
                 return new ThayDoi(trangThai, dich);
             });
+    }
+
+    private String loai(Lenh lenh) {
+        return jdbc.sql("SELECT COALESCE(loai_yeu_cau,'') FROM yeu_cau_doi_tra WHERE ma_yeu_cau_doi_tra=?")
+            .param(lenh.hoSo()).query(String.class).single();
+    }
+
+    private void ghiChu(Lenh lenh,String noiDung) {
+        can(noiDung != null && !noiDung.isBlank() && noiDung.length() <= 500,"Vui lòng ghi căn cứ xử lý, tối đa 500 ký tự.");
+        jdbc.sql("INSERT INTO nhat_ky_xu_ly_doi_tra(ma_thao_tac,ghi_chu) VALUES (?,?)")
+            .params(lenh.ma().toString(),noiDung.strip()).update();
+    }
+
+    public void doiHang(Lenh lenh,ReturnStatus dich,String bangChung) {
+        var tu = switch (dich) {
+            case CONTACTED -> ReturnStatus.APPROVED;
+            case RECEIVED -> ReturnStatus.CONTACTED;
+            case EXCHANGED -> ReturnStatus.RECEIVED;
+            case COMPLETED -> ReturnStatus.EXCHANGED;
+            default -> throw new IllegalStateException("Bước đổi hàng không hợp lệ.");
+        };
+        var action = switch(dich) {
+            case CONTACTED -> HanhDong.RETURN_CONTACT;
+            case RECEIVED -> HanhDong.RETURN_RECEIVE;
+            case EXCHANGED -> HanhDong.RETURN_EXCHANGE;
+            default -> HanhDong.RETURN_CLOSE;
+        };
+        ghi(lenh,action,dich+"/"+bangChung,tt -> {
+            can("DOI_HANG".equals(loai(lenh)) && tt==tu,"Không đúng bước đổi hàng.");
+            ghiChu(lenh,bangChung);
+            chuyen(lenh.hoSo(),tu,dich);
+            return new ThayDoi(tu,dich);
+        });
+    }
+
+    public void dieuChinhKho(Lenh lenh,long muc,int delta,String lyDo) {
+        ghi(lenh,HanhDong.RETURN_STOCK,muc+"/"+delta+"/"+lyDo,tt -> {
+            can(!loai(lenh).isEmpty() && (tt==ReturnStatus.RECEIVED || tt==ReturnStatus.EXCHANGED || tt==ReturnStatus.COMPLETED)
+                && delta!=0,"Chỉ điều chỉnh kho sau khi đã nhận hàng.");
+            var sku = jdbc.sql("""
+                SELECT c.ma_bien_the FROM chi_tiet_doi_tra d JOIN chi_tiet_don_hang c USING(ma_chi_tiet_don_hang)
+                WHERE d.ma_yeu_cau_doi_tra=? AND d.ma_chi_tiet_doi_tra=?
+                """).params(lenh.hoSo(),muc).query(Long.class).optional().orElseThrow(() -> new IllegalStateException("Sai dòng SKU."));
+            var truoc = jdbc.sql("SELECT so_luong_trong_kho FROM bien_the_san_pham WHERE ma_bien_the=? FOR UPDATE")
+                .param(sku).query(Integer.class).single();
+            long sau = (long)truoc+delta;
+            can(sau>=0 && sau<=Integer.MAX_VALUE,"Tồn sau điều chỉnh vượt giới hạn.");
+            can(jdbc.sql("UPDATE bien_the_san_pham SET so_luong_trong_kho=? WHERE ma_bien_the=? AND so_luong_tam_giu<=?")
+                .params(sau,sku,sau).update()==1,"Không đủ tồn khả dụng.");
+            ghiChu(lenh,lyDo);
+            jdbc.sql("UPDATE nhat_ky_xu_ly_doi_tra SET ma_bien_the=?,ton_truoc=?,ton_sau=? WHERE ma_thao_tac=?")
+                .params(sku,truoc,sau,lenh.ma().toString()).update();
+            return new ThayDoi(truoc,sau);
+        });
     }
 
     public record KienLech(long ma, String thamChieu, int luongLech, LyDoLech lyDo, String chungTu, int khopBoSung) {}
@@ -102,6 +162,7 @@ public class KiemDinhDoiTra_Service {
         can(lech >= 0 && (lech == 0 || lyDo != null), "Ghi số lượng cách ly và lý do sai lệch.");
         can(!luong.isEmpty() || lech > 0, "Chọn ít nhất một đơn vị thực nhận hoặc cách ly.");
         ghi(lenh, HanhDong.RETURN_RECEIVE, kien + "|" + luong + "|" + lech + "|" + lyDo, trangThai -> {
+            can(!"DOI_HANG".equals(loai(lenh)), "Dùng quy trình đổi hàng.");
             can(trangThai == ReturnStatus.APPROVED || trangThai == ReturnStatus.RECEIVED, "Hồ sơ chưa thể nhận kiện.");
             can(jdbc.sql("SELECT COUNT(*) FROM kien_doi_tra WHERE tham_chieu=?").param(kien)
                 .query(Integer.class).single() == 0, "Mã kiện đã được tiếp nhận.");
@@ -111,6 +172,24 @@ public class KiemDinhDoiTra_Service {
                 """).params(kien,lenh.ma().toString(),lech,lech == 0 ? "" : lyDo.name()).query(Long.class).single();
             return ghiLuongKhop(lenh, trangThai, id, luong);
         });
+    }
+
+    public void nhanDu(Lenh lenh,String thamChieu,Map<Long,Integer> soLuong,boolean daMo) {
+        can("TRA_TOAN_BO".equals(loai(lenh)), "Chỉ dùng cho hồ sơ trả toàn bộ.");
+        var muc = doiTra.mucDaYeuCau(lenh.hoSo());
+        can(!muc.isEmpty() && muc.size()==soLuong.size() && muc.stream().allMatch(m ->
+            java.util.Objects.equals(soLuong.get(m.ma()),m.soLuong())), "Số lượng thực nhận phải khớp từng dòng.");
+        nhan(lenh,thamChieu,soLuong,0,null);
+        var kien = jdbc.sql("SELECT ma_kien FROM kien_doi_tra WHERE ma_nhan=?").param(lenh.ma().toString()).query(Long.class).single();
+        long phienBan = lenh.phienBan();
+        for (var dong : dongNhan(lenh.hoSo()).stream().filter(d -> d.maKien()==kien)
+                .sorted(java.util.Comparator.comparingLong(DongNhan::maDong)).toList()) {
+            UUID thaoTac = UUID.nameUUIDFromBytes((lenh.ma()+"/"+dong.maDong()).getBytes(StandardCharsets.UTF_8));
+            kiem(new Lenh(lenh.hoSo(),thaoTac,++phienBan),dong.maDong(),new Kiem(0,daMo?dong.nhan():0,
+                daMo?0:dong.nhan(),0,"",false));
+        }
+        UUID chot = UUID.nameUUIDFromBytes((lenh.ma()+"/confirm").getBytes(StandardCharsets.UTF_8));
+        xacNhan(new Lenh(lenh.hoSo(),chot,++phienBan),kien);
     }
 
     public void doiChieu(Lenh lenh,long kien,String thamChieu, Map<Long,Integer> khop) {
@@ -192,8 +271,10 @@ public class KiemDinhDoiTra_Service {
                 """).params(lenh.hoSo(),kien).query(DongKho.class).list();
             can(!muc.isEmpty(), "Kiện không thuộc hồ sơ, còn sai lệch hoặc đã xác nhận.");
             can(muc.stream().allMatch(d -> d.duBan() != null), "Còn dòng chưa kiểm định trong kiện.");
+            boolean hoSoCu = jdbc.sql("SELECT loai_yeu_cau IS NULL FROM yeu_cau_doi_tra WHERE ma_yeu_cau_doi_tra=?")
+                .param(lenh.hoSo()).query(Boolean.class).single();
             for (var d : muc) {
-                if (d.duBan() == 0) continue;
+                if (!hoSoCu || d.duBan() == 0) continue;
                 boolean banDuoc = jdbc.sql("""
                     SELECT b.dang_hoat_dong AND s.dang_hoat_dong AND h.dang_hoat_dong AND dm.dang_hoat_dong
                     FROM bien_the_san_pham b JOIN san_pham s USING(ma_san_pham)
@@ -218,6 +299,7 @@ public class KiemDinhDoiTra_Service {
         String chungTu = chungTu(nghiaVu);
         String xuLyThieu = thieu == null || thieu.isBlank() ? "" : chungTu(thieu);
         ghi(lenh, HanhDong.RETURN_CLOSE, chungTu + "|" + xuLyThieu, trangThai -> {
+            can(!"DOI_HANG".equals(loai(lenh)),"Hãy xác nhận đổi hàng thực tế trước khi hoàn tất.");
             can(trangThai == ReturnStatus.RECEIVED, "Chỉ đóng hồ sơ đã thực nhận.");
             can(kienLech(lenh.hoSo()).stream().allMatch(k -> k.chungTu() != null), "Còn kiện cách ly chờ đối chiếu.");
             var muc = doiTra.mucDaYeuCau(lenh.hoSo());
@@ -227,7 +309,12 @@ public class KiemDinhDoiTra_Service {
             can(jdbc.sql("""
                 SELECT COUNT(*) FROM yeu_cau_doi_tra y JOIN don_hang d USING(ma_don_hang)
                 WHERE y.ma_yeu_cau_doi_tra=? AND (
-                    d.trang_thai <> 'DELIVERED' OR NOT EXISTS (
+                    d.trang_thai <> 'DELIVERED'
+                    OR (y.loai_yeu_cau='TRA_TOAN_BO' AND NOT EXISTS (
+                        SELECT 1 FROM so_hoan_tien h JOIN lan_thanh_toan t USING(ma_lan_thanh_toan)
+                        WHERE t.ma_don_hang=d.ma_don_hang AND h.trang_thai='SUCCEEDED'
+                        AND h.so_tien_yeu_cau=d.tong_thanh_toan))
+                    OR NOT EXISTS (
                         SELECT 1 FROM lan_thanh_toan t WHERE t.ma_don_hang=d.ma_don_hang
                         AND t.trang_thai IN ('PAID','REFUNDED') AND t.so_tien=d.tong_thanh_toan
                         AND ((d.phuong_thuc_thanh_toan='COD' AND t.cong_thanh_toan='COD')

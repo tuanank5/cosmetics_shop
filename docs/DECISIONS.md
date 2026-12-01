@@ -203,3 +203,7 @@ Theo yêu cầu ADMIN-PLUS, owner mở rộng D47 cho phép email khuyến mãi 
 ## INVENTORY-UI-01
 
 Form tạo và sửa biến thể bỏ hai trường nhập mã lô và hạn sử dụng minh họa. Dữ liệu cũ tiếp tục được lưu trên SKU và hiển thị để tham khảo tại danh sách SKU quản trị và trang chi tiết sản phẩm. SKU mới để trống hai cột. Tồn và giữ hàng tiếp tục theo SKU theo D13 và D23. [Kết quả kiểm chứng](reviews/INVENTORY-UI-01-an-lo-minh-hoa.md)
+
+## RETURN · Phạm vi mới ngày 02/12/2026
+
+Theo prompt 01, hồ sơ mới phân biệt đổi hàng thực tế và trả toàn bộ. Admin điều chỉnh kho bằng lệnh riêng có audit; xác nhận kiện của hồ sơ mới không tự nhập kho. RETURN-4 tiếp tục áp dụng với hồ sơ V11 đã tạo trước V21. Hồ sơ đổi hàng không cung cấp lượng đối chiếu cho sổ hoàn. Trả toàn bộ cần đối chiếu đủ hàng và chứng từ của giao dịch thực thu. Video mở hộp là bằng chứng ưu tiên, khách có thể gửi yêu cầu khi thiếu video.

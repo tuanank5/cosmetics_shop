@@ -126,9 +126,9 @@ class LichSuTuVan_Mongo_Test {
             WHERE success = 1 AND version IS NOT NULL ORDER BY installed_rank
             """).query(String.class).list();
         assertThat(versions).containsExactlyElementsOf(
-            java.util.stream.IntStream.rangeClosed(1, 20).mapToObj(Integer::toString).toList());
+            java.util.stream.IntStream.rangeClosed(1, 21).mapToObj(Integer::toString).toList());
         assertThat(entityManagerFactory.getProperties().get("hibernate.hbm2ddl.auto")).isEqualTo("validate");
-        System.out.println("[AI-HISTORY Schema] PASS standalone 6.0.8, Flyway V1-V20, Hibernate validate");
+        System.out.println("[AI-HISTORY Schema] PASS standalone 6.0.8, Flyway V1-V21, Hibernate validate");
     }
     @Test void ownerGuardProviderAndCsrf() throws Exception {
         long owner=a.getMaNguoiDung();

@@ -36,11 +36,11 @@ public class DoiTra_Repository {
                 rs.getInt(4), rs.getInt(5))).list();
     }
 
-    public long tao(long maDon, long maNguoiDung, String lyDo) {
+    public long tao(long maDon, long maNguoiDung, String lyDo, com.beautyshop.dto.DoiTra_Form.Loai loai) {
         return jdbc.sql("""
-            INSERT INTO yeu_cau_doi_tra (ma_don_hang, ma_nguoi_dung, trang_thai, ly_do, ngay_yeu_cau, phien_ban_kiem)
-            VALUES (?, ?, 'PENDING', ?, UTC_TIMESTAMP(6), 0) RETURNING ma_yeu_cau_doi_tra
-            """).params(maDon, maNguoiDung, lyDo).query(Long.class).single();
+            INSERT INTO yeu_cau_doi_tra (ma_don_hang, ma_nguoi_dung, trang_thai, ly_do, ngay_yeu_cau, phien_ban_kiem, loai_yeu_cau)
+            VALUES (?, ?, 'PENDING', ?, UTC_TIMESTAMP(6), 0, ?) RETURNING ma_yeu_cau_doi_tra
+            """).params(maDon, maNguoiDung, lyDo, loai.name()).query(Long.class).single();
     }
 
     public void themMuc(long maYeuCau, long maMuc, int soLuong) {
@@ -87,7 +87,9 @@ public class DoiTra_Repository {
 
     public Optional<ChiTiet> chiTiet(long maYeuCau, Long maNguoiDung) {
         var query = jdbc.sql("""
-            SELECT yc.ma_yeu_cau_doi_tra, yc.ma_don_hang, d.ma_don_hang_hien_thi, yc.trang_thai, yc.ly_do, yc.phien_ban_kiem, yc.ma_hien_thi
+            SELECT yc.ma_yeu_cau_doi_tra, yc.ma_don_hang, d.ma_don_hang_hien_thi, yc.trang_thai, yc.ly_do, yc.phien_ban_kiem, yc.ma_hien_thi, yc.loai_yeu_cau,
+                   (SELECT t.trang_thai FROM lan_thanh_toan t WHERE t.ma_don_hang=d.ma_don_hang
+                    ORDER BY t.ma_lan_thanh_toan DESC LIMIT 1) AS thanh_toan
             FROM yeu_cau_doi_tra yc JOIN don_hang d ON d.ma_don_hang = yc.ma_don_hang
             WHERE yc.ma_yeu_cau_doi_tra = ?
             """ + (maNguoiDung == null ? "" : " AND yc.ma_nguoi_dung = ?")).param(maYeuCau);
@@ -95,7 +97,7 @@ public class DoiTra_Repository {
             query.param(maNguoiDung);
         }
         return query.query((rs, row) -> new ChiTiet(new YeuCau(rs.getLong(1), rs.getLong(2), rs.getString(3),
-            ReturnStatus.valueOf(rs.getString(4)), rs.getString(7)), rs.getString(5), rs.getObject(6, Long.class))).optional();
+            ReturnStatus.valueOf(rs.getString(4)), rs.getString(7)), rs.getString(5), rs.getObject(6, Long.class),rs.getString(8),rs.getString(9))).optional();
     }
 
     public List<MucTra> mucDaYeuCau(long maYeuCau) {
@@ -132,6 +134,32 @@ public class DoiTra_Repository {
             """).params(maYeuCau,maNguoiDung).query(DotNhan.class).list();
     }
 
+    public record Moc(String hanhDong, String ghiChu, java.time.LocalDateTime luc) {
+        public String nhan() {
+            return switch (hanhDong) {
+                case "RETURN_APPROVE" -> "Đã duyệt";
+                case "RETURN_REJECT" -> "Từ chối";
+                case "RETURN_INFO" -> "Yêu cầu bổ sung";
+                case "RETURN_CONTACT" -> "Đã trao đổi";
+                case "RETURN_RECEIVE" -> "Nhận hàng";
+                case "RETURN_EXCHANGE" -> "Đã đổi hàng";
+                case "RETURN_CLOSE" -> "Hoàn tất";
+                case "RETURN_STOCK" -> "Điều chỉnh kho";
+                case "RETURN_CONFIRM" -> "Xác nhận kết quả";
+                case "RETURN_INSPECT" -> "Kiểm định";
+                case "RETURN_RECONCILE" -> "Đối chiếu";
+                default -> hanhDong;
+            };
+        }
+    }
+    public List<Moc> tienTrinh(long ma, boolean admin) {
+        return jdbc.sql("""
+            SELECT t.hanh_dong, CASE WHEN ? OR t.hanh_dong IN ('RETURN_INFO','RETURN_REJECT') THEN j.ghi_chu END AS ghi_chu,t.luc_ghi AS luc FROM thao_tac_doi_tra t
+            LEFT JOIN nhat_ky_xu_ly_doi_tra j USING(ma_thao_tac)
+            WHERE t.ma_yeu_cau=? AND (? OR t.hanh_dong <> 'RETURN_STOCK') ORDER BY t.luc_ghi,t.ma_thao_tac
+            """).params(admin,ma,admin).query(Moc.class).list();
+    }
+
     public boolean chuyen(long maYeuCau, ReturnStatus hienTai, ReturnStatus dich) {
         return jdbc.sql("""
             UPDATE yeu_cau_doi_tra SET trang_thai = ? WHERE ma_yeu_cau_doi_tra = ? AND trang_thai = ?
@@ -141,7 +169,7 @@ public class DoiTra_Repository {
     public record Don(long maDon, String maHienThi, boolean conHan) {}
     public record Muc(long maMuc, String tenSanPham, String tenBienThe, int daMua, int conLai) {}
     public record YeuCau(long ma, long maDon, String maHienThi, ReturnStatus trangThai, String maHoSo) {}
-    public record ChiTiet(YeuCau yeuCau, String lyDo, Long phienBan) {}
+    public record ChiTiet(YeuCau yeuCau, String lyDo, Long phienBan, String loai, String thanhToan) {}
     public record MucTra(long ma, String tenSanPham, String tenBienThe, int soLuong, int thucNhan, int duBan, int khongDu) {
         public int chuaNhan() { return soLuong - thucNhan; }
         public int choKiem() { return thucNhan - duBan - khongDu; }

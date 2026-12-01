@@ -46,6 +46,7 @@ public class HoanTien_Repository {
             JOIN kien_doi_tra k ON k.ma_kien = n.ma_kien
             JOIN ket_qua_kiem_doi_tra q ON q.ma_kiem = n.ma_kiem AND q.ma_dong_nhan = n.ma_dong_nhan
             WHERE y.ma_don_hang = ? AND k.ma_xac_nhan IS NOT NULL
+                AND (y.loai_yeu_cau IS NULL OR y.loai_yeu_cau = 'TRA_TOAN_BO')
                 AND y.trang_thai IN ('RECEIVED', 'COMPLETED') AND y.phien_ban_kiem IS NOT NULL
                 AND y.ngay_yeu_cau BETWEEN dh.ngay_giao_thanh_cong AND TIMESTAMPADD(DAY, 7, dh.ngay_giao_thanh_cong)
             ORDER BY c.ma_chi_tiet_don_hang, y.ma_yeu_cau_doi_tra, k.ma_kien, n.ma_dong_nhan

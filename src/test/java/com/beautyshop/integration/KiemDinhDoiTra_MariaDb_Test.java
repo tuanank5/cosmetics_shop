@@ -1,6 +1,7 @@
 package com.beautyshop.integration;
 
 import java.util.UUID;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -23,6 +24,78 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
     @LocalServerPort int port;
 
     @Test
+    void bangChungRiengTuCoGioiHanVaKiemNoiDung() throws Exception {
+        var chu=taiKhoan("CUSTOMER"); var khac=taiKhoan("CUSTOMER"); var admin=taiKhoan("ADMIN");
+        long don=taoDon(chu.id(),"DELIVERED",1);
+        var form=doiTra(themMuc(don,taoSku().id()),1);
+        var anh=new org.springframework.mock.web.MockMultipartFile("tep","qa.jpg","image/jpeg",
+            java.util.HexFormat.of().parseHex("ffd8ffe000104a4649460001"));
+        var sai=new org.springframework.mock.web.MockMultipartFile("tep","qa.jpg","image/jpeg",new byte[]{1,2,3});
+        form.setTep(List.of(sai));
+        org.assertj.core.api.Assertions.assertThatThrownBy(()->sauMua.yeuCau(chu.id(),don,form)).isInstanceOf(IllegalArgumentException.class);
+        form.setTep(List.of(anh));
+        long id=sauMua.yeuCau(chu.id(),don,form);
+        var chiTiet=sauMua.chiTiet(id,chu.id());
+        assertThat(chiTiet.bangChung()).hasSize(1);
+        String root="/account/returns/"+id+"/evidence";
+        String path=root+"/"+chiTiet.bangChung().getFirst().ma();
+        mvc.perform(get(path).session(chu.session())).andExpect(status().isOk());
+        mvc.perform(get(path).session(khac.session())).andExpect(status().isNotFound());
+        mvc.perform(get(path.replace("/account/","/admin/")).session(admin.session())).andExpect(status().isOk());
+        mvc.perform(multipart(root).file(anh).session(chu.session())).andExpect(status().isForbidden());
+        mvc.perform(multipart(root).file(anh).file(anh).file(anh).session(chu.session()).with(
+            org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf()))
+            .andExpect(flash().attributeExists("error"));
+        assertThat(sauMua.chiTiet(id,chu.id()).bangChung()).hasSize(1);
+        mvc.perform(get("/account/returns/"+id).session(chu.session())).andExpect(status().isOk())
+            .andExpect(content().string(org.hamcrest.Matchers.containsString(path)));
+    }
+
+    @Test
+    void doiHangMoiChiChinhKhoBangLenhRieng() throws Exception {
+        var chu=taiKhoan("CUSTOMER");
+        var admin=taiKhoan("ADMIN");
+        long don=taoDon(chu.id(),"DELIVERED",1),sku=taoSku().id();
+        long id=sauMua.yeuCau(chu.id(),don,doiTra(themMuc(don,sku),1));
+        String url="/admin/returns/"+id;
+        mvc.perform(lenh(url+"/status",admin,0).param("status","REJECTED")).andExpect(flash().attributeExists("error"));
+        mvc.perform(lenh(url+"/status",admin,0).param("status","NEED_INFO").param("ghiChu","Xin bổ sung ảnh"))
+            .andExpect(flash().attributeExists("message"));
+        mvc.perform(lenh(url+"/status",admin,1).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
+        int v=2;
+        for(String status : java.util.List.of("CONTACTED","RECEIVED","EXCHANGED","COMPLETED")) {
+            mvc.perform(lenh(url+"/exchange",admin,v++).param("status",status).param("ghiChu","Đã đối chiếu thực tế"))
+                .andExpect(flash().attributeExists("message"));
+        }
+        assertThat(ton(sku)).isEqualTo(10);
+        long muc=sauMua.chiTiet(id,chu.id()).muc().getFirst().ma();
+        var sua=lenh(url+"/stock",admin,v).param("muc",""+muc).param("delta","-1").param("lyDo","Xuất hàng đổi");
+        mvc.perform(sua).andExpect(flash().attributeExists("message"));
+        mvc.perform(sua).andExpect(flash().attributeExists("message"));
+        assertThat(ton(sku)).isEqualTo(9);
+    }
+
+    @Test
+    void traDuChiDoiChieuKhongNhapKho() throws Exception {
+        var chu=taiKhoan("CUSTOMER"); var admin=taiKhoan("ADMIN");
+        long don=taoDon(chu.id(),"DELIVERED",1),sku=taoSku().id(),muc=themMuc(don,sku);
+        var form=doiTra(muc,1);
+        form.setLoai(com.beautyshop.dto.DoiTra_Form.Loai.TRA_TOAN_BO);
+        org.assertj.core.api.Assertions.assertThatThrownBy(()->sauMua.yeuCau(chu.id(),don,form)).isInstanceOf(IllegalArgumentException.class);
+        form.getSoLuong().put(muc,2);
+        long id=sauMua.yeuCau(chu.id(),don,form);
+        String url="/admin/returns/"+id;
+        mvc.perform(lenh(url+"/status",admin,0).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
+        long dong=sauMua.chiTiet(id,chu.id()).muc().getFirst().ma();
+        var nhan=lenh(url+"/receive-all",admin,1).param("thamChieu",UUID.randomUUID().toString())
+            .param("daMo","true").param("soLuong["+dong+"]","2");
+        mvc.perform(nhan).andExpect(flash().attributeExists("message"));
+        mvc.perform(nhan).andExpect(flash().attributeExists("message"));
+        assertThat(ton(sku)).isEqualTo(10);
+        mvc.perform(lenh(url+"/close",admin,4).param("nghiaVu","QA-CLOSE")).andExpect(flash().attributeExists("error"));
+    }
+
+    @Test
     void haiAdminVaRollbackGiuaHaiDong() throws Exception {
         var chu = taiKhoan("CUSTOMER");
         var a = taiKhoan("ADMIN");
@@ -31,7 +104,7 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
         long sku1 = taoSku().id(), sku2 = taoSku().id();
         var form = doiTra(themMuc(don,sku1),1);
         form.getSoLuong().put(themMuc(don,sku2),1);
-        long id = sauMua.yeuCau(chu.id(),don,form);
+        long id = yeuCauV20(chu.id(),don,form);
         String url = "/admin/returns/" + id;
         mvc.perform(lenh(url+"/status",a,0).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
         var muc = sauMua.chiTiet(id,chu.id()).muc();
@@ -111,7 +184,7 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
         var admin = taiKhoan("ADMIN");
         long sku = taoSku().id();
         long don = taoDon(customer.id(),"DELIVERED",1);
-        long id = sauMua.yeuCau(customer.id(),don,doiTra(themMuc(don,sku),1));
+        long id = yeuCauV20(customer.id(),don,doiTra(themMuc(don,sku),1));
         String url = "/admin/returns/"+id;
         mvc.perform(post(url+"/status").session(admin.session()).param("status","APPROVED")).andExpect(status().isForbidden());
         mvc.perform(lenh(url+"/status",admin,0).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
@@ -238,7 +311,7 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
         }
         var truoc=anhChup(don);
         var giuTruoc=anhChup(donGiu);
-        long id=sauMua.yeuCau(chu.id(),don,doiTra(muc,1));
+        long id=yeuCauV20(chu.id(),don,doiTra(muc,1));
         String url="/admin/returns/"+id;
         mvc.perform(lenh(url+"/status",admin,0).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
         var dong=sauMua.chiTiet(id,chu.id()).muc().getFirst();
@@ -271,7 +344,7 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
         var admin = taiKhoan("ADMIN");
         long sku = taoSku().id();
         long don = taoDon(chu.id(),"DELIVERED",1);
-        long id = sauMua.yeuCau(chu.id(),don,doiTra(themMuc(don,sku),2));
+        long id = yeuCauV20(chu.id(),don,doiTra(themMuc(don,sku),2));
         String url = "/admin/returns/" + id;
         var dong = sauMua.chiTiet(id,chu.id()).muc().getFirst();
         mvc.perform(lenh(url+"/status",admin,0).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
@@ -290,7 +363,7 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
                 mvc.perform(lenh(url+"/receive",admin,version+1).param("thamChieu",code+i)
                     .param("soLuong["+dong.ma()+"]","1")).andExpect(flash().attributeExists("error"));
                 long donKhac = taoDon(chu.id(),"DELIVERED",1);
-                long hoSoKhac = sauMua.yeuCau(chu.id(),donKhac,doiTra(themMuc(donKhac,taoSku().id()),1));
+                long hoSoKhac = yeuCauV20(chu.id(),donKhac,doiTra(themMuc(donKhac,taoSku().id()),1));
                 String urlKhac = "/admin/returns/"+hoSoKhac;
                 mvc.perform(lenh(urlKhac+"/status",admin,0).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
                 long mucKhac = sauMua.chiTiet(hoSoKhac,chu.id()).muc().getFirst().ma();

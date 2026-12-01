@@ -200,8 +200,8 @@ class HoanTien_MariaDb_Test extends DoiTraFixture {
         ghiPhiGiaoMau(don);
         var sku = taoSku();
         var muc = themMuc(don, sku.id());
-        long a = sauMua.yeuCau(chu.id(), don, doiTra(muc, 1));
-        long b = sauMua.yeuCau(chu.id(), don, doiTra(muc, 1));
+        long a = yeuCauV20(chu.id(), don, doiTra(muc, 1));
+        long b = yeuCauV20(chu.id(), don, doiTra(muc, 1));
         String urlA = nhanVaKiem(a, admin, true);
         String urlB = nhanVaKiem(b, admin, false);
         String hoan = "/admin/orders/" + don + "/refunds";
@@ -460,8 +460,8 @@ class HoanTien_MariaDb_Test extends DoiTraFixture {
         long donXemThu = daThu(chu);
         ghiPhiGiaoMau(donXemThu);
         long muc = themMuc(donXemThu, taoSku().id());
-        long a = sauMua.yeuCau(chu.id(), donXemThu, doiTra(muc, 1));
-        long b = sauMua.yeuCau(chu.id(), donXemThu, doiTra(muc, 1));
+        long a = yeuCauV20(chu.id(), donXemThu, doiTra(muc, 1));
+        long b = yeuCauV20(chu.id(), donXemThu, doiTra(muc, 1));
         chotKien(a, nhanVaKiem(a, admin, true), admin);
         chotKien(b, nhanVaKiem(b, admin, false), admin);
         long lanXem = lan(donXemThu);

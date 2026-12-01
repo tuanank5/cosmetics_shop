@@ -72,6 +72,7 @@ abstract class DoiTraFixture {
         mvc.perform(get(redirect).session(chu.session())).andExpect(status().isOk());
         mvc.perform(get(redirect).session(khac.session())).andExpect(status().isNotFound());
         mvc.perform(tra(url, chu).param("soLuong[" + mucA + "]", "1")).andExpect(model().attributeHasErrors("doiTra"));
+        jdbc.sql("UPDATE yeu_cau_doi_tra SET loai_yeu_cau=NULL WHERE ma_yeu_cau_doi_tra=?").param(ma).update();
         String adminUrl = "/admin/returns/" + ma;
         mvc.perform(get(adminUrl).session(admin.session())).andExpect(status().isOk());
         mvc.perform(post(adminUrl + "/status").session(chu.session()).with(csrf()).param("status", "APPROVED"))
@@ -103,7 +104,7 @@ abstract class DoiTraFixture {
             .andExpect(content().string(containsString("Đã hoàn tất")));
         mvc.perform(tra(url, chu).param("soLuong[" + mucA + "]", "1")).andExpect(model().attributeHasErrors("doiTra"));
         long maTuChoi = sauMua.yeuCau(chu.id(), maDon, doiTra(mucB, 1));
-        mvc.perform(lenh("/admin/returns/" + maTuChoi + "/status", admin, 0).param("status", "REJECTED"))
+        mvc.perform(lenh("/admin/returns/" + maTuChoi + "/status", admin, 0).param("status", "REJECTED").param("ghiChu","Đã kiểm tra thực tế"))
             .andExpect(flash().attributeExists("message"));
         assertThat(sauMua.yeuCau(chu.id(), maDon, doiTra(mucB, 1))).isPositive();
 
@@ -138,6 +139,13 @@ abstract class DoiTraFixture {
         } catch (IllegalArgumentException exception) {
             return false;
         }
+    }
+
+    // Các bài hồi quy V11 mô phỏng hồ sơ đã tồn tại trước migration V21.
+    long yeuCauV20(long khach,long don,DoiTra_Form form) {
+        long id=sauMua.yeuCau(khach,don,form);
+        jdbc.sql("UPDATE yeu_cau_doi_tra SET loai_yeu_cau=NULL WHERE ma_yeu_cau_doi_tra=?").param(id).update();
+        return id;
     }
 
     DoiTra_Form doiTra(long muc, int soLuong) {

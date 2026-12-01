@@ -7,9 +7,15 @@
     <h1>Yêu cầu đổi trả</h1>
     <p th:text="${trang.don.maHienThi}"></p>
     <p th:unless="${trang.don.conHan}" class="notice">Chỉ nhận yêu cầu trong 7 ngày kể từ khi giao thành công.</p>
-    <form th:if="${trang.don.conHan}" class="catalog-form" method="post"
+    <form th:if="${trang.don.conHan}" class="catalog-form" method="post" enctype="multipart/form-data"
           th:action="@{/orders/{id}/returns/new(id=${trang.don.maDon})}" th:object="${doiTra}">
         <p class="form-error" role="alert" th:each="loi : ${#fields.allErrors()}" th:text="${loi}"></p>
+        <fieldset>
+            <legend>Loại yêu cầu</legend>
+            <label><input type="radio" th:field="*{loai}" value="DOI_HANG" required> Đổi hàng theo số lượng đã chọn</label>
+            <label><input type="radio" th:field="*{loai}" value="TRA_TOAN_BO" required> Trả toàn bộ đơn</label>
+            <p>Khi trả toàn bộ, chọn đủ số lượng đã mua của từng mặt hàng. Cửa hàng đối chiếu hàng thực nhận và khoản tiền đã thu trước khi xét hoàn.</p>
+        </fieldset>
         <div th:each="muc : ${trang.muc}">
             <label th:if="${muc.conLai > 0}">
                 <span th:text="|${muc.tenSanPham} · ${muc.tenBienThe} (tối đa ${muc.conLai})|"></span>
@@ -18,7 +24,9 @@
             <p th:if="${muc.conLai == 0}" th:text="|${muc.tenSanPham} · Đã hết số lượng có thể yêu cầu|"></p>
         </div>
         <label>Lý do <textarea th:field="*{lyDo}" rows="4" maxlength="2000" required></textarea></label>
+        <label>Bằng chứng (tùy chọn)<input type="file" name="tep" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.webm"></label>
+        <p>Có thể gửi tối đa 3 ảnh và 1 video mở hộp. Nếu chưa có video, bạn vẫn có thể gửi yêu cầu.</p>
         <button class="btn btn--primary" type="submit">Gửi yêu cầu</button>
     </form>
 </main>
-<div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>
+<div th:replace="~{fragments/footer :: siteFooter}"></div><script defer th:src="@{/js/return-evidence.js}"></script></body></html>

@@ -26,3 +26,5 @@ Thumbs.db
 !/assets-raw/products/DEMO-*/side.png
 !/assets-raw/products/DEMO-*/detail.png
 !/assets-raw/products/manifest.json
+
+/runtime-private/

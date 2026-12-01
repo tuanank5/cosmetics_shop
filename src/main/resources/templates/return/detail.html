@@ -19,6 +19,22 @@
         <p><span th:text="${yc.maHienThi}"></span> <strong class="badge" th:text="${yc.trangThai.label}"></strong></p>
         <p th:text="${trang.chiTiet.lyDo}"></p>
         <p th:if="${trang.chiTiet.phienBan == null}">Hồ sơ cũ · Chưa ghi nhận chứng cứ kiểm định.</p>
+        <p th:if="${trang.chiTiet.loai != null}" th:text="${trang.chiTiet.loai == 'DOI_HANG' ? 'Đổi hàng thực tế' : 'Trả toàn bộ đơn'}"></p>
+        <p>Thanh toán · <span th:text="${trang.chiTiet.thanhToan ?: 'Chưa có lượt thanh toán'}"></span></p>
+        <p th:if="${base == '/account/returns' and trang.chiTiet.loai == 'DOI_HANG'}"><a href="tel:0345749384">Liên hệ cửa hàng về việc đổi hàng</a></p>
+        <details><summary>Tiến trình xử lý</summary><ol><li th:each="m : ${trang.tienTrinh}">
+            <time th:text="${m.luc}"></time> UTC · <span th:text="${m.nhan()}"></span> <span th:text="${m.ghiChu}"></span>
+        </li></ol></details>
+        <section><h2>Bằng chứng</h2>
+            <p th:if="${#lists.isEmpty(trang.bangChung)}">Chưa có tệp đính kèm.</p>
+            <ul><li th:each="tep,it : ${trang.bangChung}"><a th:href="@{__${base}__/{id}/evidence/{ma}(id=${yc.ma},ma=${tep.ma})}"
+                th:text="|${#strings.startsWith(tep.mime,'video') ? 'Video' : 'Ảnh'} · Tệp ${it.count}|"></a></li></ul>
+            <form th:if="${base == '/account/returns' and (yc.trangThai.name() == 'PENDING' or yc.trangThai.name() == 'NEED_INFO')}" method="post"
+                enctype="multipart/form-data" th:action="@{/account/returns/{id}/evidence(id=${yc.ma})}">
+                <label>Bổ sung bằng chứng <input type="file" name="tep" multiple required accept=".jpg,.jpeg,.png,.webp,.mp4,.webm"></label>
+                <button class="btn">Gửi bằng chứng</button>
+            </form>
+        </section>
         <ul class="catalog-list">
             <li th:each="muc : ${trang.muc}">
                 <strong th:text="|${muc.tenSanPham} · ${muc.tenBienThe} × ${muc.soLuong}|"></strong>
@@ -35,10 +51,42 @@
             </li></ul>
         </section>
         <section th:if="${base == '/admin/returns' and (trang.chiTiet.phienBan != null or yc.trangThai.name() == 'PENDING')}">
-            <form th:if="${yc.trangThai.name() == 'PENDING'}" method="post" th:action="@{/admin/returns/{id}/status(id=${yc.ma})}">
+            <form th:if="${yc.trangThai.name() == 'PENDING' or yc.trangThai.name() == 'NEED_INFO'}" method="post" th:action="@{/admin/returns/{id}/status(id=${yc.ma})}">
                 <th:block th:replace="~{return/fields :: lenh}"></th:block>
-                <button th:each="dich : ${yc.trangThai.buocTiepTheo()}" class="btn" name="status" th:value="${dich.name()}" th:text="${dich.label}"></button>
+                <label>Căn cứ khi từ chối hoặc yêu cầu bổ sung <textarea name="ghiChu" maxlength="500"></textarea></label>
+                <button class="btn" name="status" value="APPROVED">Duyệt</button>
+                <button class="btn" name="status" value="REJECTED">Từ chối</button>
+                <button th:if="${trang.chiTiet.loai != null and yc.trangThai.name() == 'PENDING'}" class="btn" name="status" value="NEED_INFO">Yêu cầu bổ sung</button>
             </form>
+            <form th:if="${trang.chiTiet.loai == 'DOI_HANG' and #lists.contains({'APPROVED','CONTACTED','RECEIVED','EXCHANGED'},yc.trangThai.name())}"
+                  method="post" th:action="@{/admin/returns/{id}/exchange(id=${yc.ma})}">
+                <th:block th:replace="~{return/fields :: lenh}"></th:block>
+                <label>Ghi nhận thực tế <textarea name="ghiChu" maxlength="500" required></textarea></label>
+                <button th:if="${yc.trangThai.name() == 'APPROVED'}" name="status" value="CONTACTED">Đã trao đổi với khách</button>
+                <button th:if="${yc.trangThai.name() == 'CONTACTED'}" name="status" value="RECEIVED">Đã nhận hàng lỗi</button>
+                <button th:if="${yc.trangThai.name() == 'RECEIVED'}" name="status" value="EXCHANGED">Đã đổi hàng thực tế</button>
+                <button th:if="${yc.trangThai.name() == 'EXCHANGED'}" name="status" value="COMPLETED">Hoàn tất</button>
+            </form>
+            <details th:if="${trang.chiTiet.loai != null and #lists.contains({'RECEIVED','EXCHANGED','COMPLETED'},yc.trangThai.name())}">
+                <summary>Điều chỉnh kho thủ công</summary>
+                <form method="post" th:action="@{/admin/returns/{id}/stock(id=${yc.ma})}">
+                    <th:block th:replace="~{return/fields :: lenh}"></th:block>
+                    <label>SKU <select name="muc"><option th:each="m : ${trang.muc}" th:value="${m.ma}" th:text="|${m.tenSanPham} · ${m.tenBienThe}|"></option></select></label>
+                    <label>Số lượng điều chỉnh (+ nhập, − xuất) <input type="number" name="delta" required></label>
+                    <label>Lý do <input name="lyDo" required maxlength="500"></label><button>Ghi điều chỉnh kho</button>
+                </form>
+            </details>
+            <form th:if="${trang.chiTiet.loai == 'TRA_TOAN_BO' and yc.trangThai.name() == 'APPROVED'}" method="post"
+                  th:action="@{/admin/returns/{id}/receive-all(id=${yc.ma})}">
+                <th:block th:replace="~{return/fields :: lenh}"></th:block>
+                <label th:each="m : ${trang.muc}"><span th:text="|${m.tenSanPham} · ${m.tenBienThe} (cần ${m.soLuong})|"></span>
+                    <input type="number" min="0" name="soLuong" th:name="|soLuong[${m.ma}]|" required></label>
+                <label>Kết quả kiểm tra toàn kiện <select name="daMo" required><option value="">Chọn kết quả thực tế</option>
+                    <option value="true">Tất cả đúng SKU và đã mở</option><option value="false">Tất cả đúng SKU và bị hỏng</option></select></label>
+                <label>Mã chứng từ <input name="thamChieu" required maxlength="80"></label>
+                <button>Xác nhận đủ hàng đã đối chiếu</button>
+            </form>
+            <details th:if="${trang.chiTiet.loai != 'DOI_HANG'}" th:open="${trang.chiTiet.loai == null}"><summary>Kiểm định từng dòng hoặc xử lý kiện ngoại lệ</summary>
             <form th:if="${yc.trangThai.name() == 'APPROVED' or yc.trangThai.name() == 'RECEIVED'}" method="post" th:action="@{/admin/returns/{id}/receive(id=${yc.ma})}">
                 <fieldset><legend>Nhận kiện thực tế</legend>
                     <label>Mã kiện đối chiếu (gồm mã đơn vị vận chuyển nếu có) <input name="thamChieu" required maxlength="80"></label>
@@ -96,7 +144,8 @@
                     <button class="btn">Xác nhận cả kiện và nhập phần đủ bán</button>
                 </form>
             </div>
-            <form th:if="${yc.trangThai.name() == 'RECEIVED'}" method="post" th:action="@{/admin/returns/{id}/close(id=${yc.ma})}">
+            </details>
+            <form th:if="${trang.chiTiet.loai != 'DOI_HANG' and yc.trangThai.name() == 'RECEIVED'}" method="post" th:action="@{/admin/returns/{id}/close(id=${yc.ma})}">
                 <fieldset><legend>Đóng hồ sơ sau đối chiếu</legend>
                     <label>Mã chứng từ xác nhận mọi nghĩa vụ đã giải quyết <input name="nghiaVu" maxlength="80" required></label>
                     <label>Mã chứng từ giải quyết toàn bộ phần thiếu (nếu có) <input name="thieu" maxlength="80"></label>
@@ -107,4 +156,4 @@
         </section>
     </article>
 </main>
-<div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>
+<div th:replace="~{fragments/footer :: siteFooter}"></div><script defer th:src="@{/js/return-evidence.js}"></script></body></html>

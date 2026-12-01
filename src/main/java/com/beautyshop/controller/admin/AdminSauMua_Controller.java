@@ -137,9 +137,28 @@ class AdminSauMua_Controller {
     }
 
     @PostMapping("/admin/returns/{id}/status")
-    String trangThai(@PathVariable long id, @RequestParam ReturnStatus status, @RequestParam UUID thaoTac,
+    String trangThai(@PathVariable long id, @RequestParam ReturnStatus status, @RequestParam(defaultValue="") String ghiChu, @RequestParam UUID thaoTac,
                      @RequestParam long phienBan, @RequestParam Map<String, String> thamSo, RedirectAttributes flash) {
-        return xuLy(id, thamSo, flash, () -> kiemDinh.duyet(new Lenh(id, thaoTac, phienBan), status));
+        return xuLy(id, thamSo, flash, () -> kiemDinh.duyet(new Lenh(id, thaoTac, phienBan), status,ghiChu));
+    }
+
+    @PostMapping("/admin/returns/{id}/exchange")
+    String doiHang(@PathVariable long id,@RequestParam UUID thaoTac,@RequestParam long phienBan,
+                   @RequestParam ReturnStatus status,@RequestParam String ghiChu,@RequestParam Map<String,String> thamSo,RedirectAttributes flash) {
+        return xuLy(id,thamSo,flash,() -> kiemDinh.doiHang(new Lenh(id,thaoTac,phienBan),status,ghiChu));
+    }
+
+    @PostMapping("/admin/returns/{id}/stock")
+    String dieuChinh(@PathVariable long id,@RequestParam UUID thaoTac,@RequestParam long phienBan,
+                   @RequestParam long muc,@RequestParam int delta,@RequestParam String lyDo,@RequestParam Map<String,String> thamSo,RedirectAttributes flash) {
+        return xuLy(id,thamSo,flash,() -> kiemDinh.dieuChinhKho(new Lenh(id,thaoTac,phienBan),muc,delta,lyDo));
+    }
+
+    @PostMapping("/admin/returns/{id}/receive-all")
+    String nhanDu(@PathVariable long id,@RequestParam UUID thaoTac,@RequestParam long phienBan,
+                   @RequestParam String thamChieu,@RequestParam boolean daMo,@ModelAttribute("dongTra") DoiTra_Form form,
+                   @RequestParam Map<String,String> thamSo,RedirectAttributes flash) {
+        return xuLy(id,thamSo,flash,() -> kiemDinh.nhanDu(new Lenh(id,thaoTac,phienBan),thamChieu,form.getSoLuong(),daMo));
     }
 
     @InitBinder("dongTra")

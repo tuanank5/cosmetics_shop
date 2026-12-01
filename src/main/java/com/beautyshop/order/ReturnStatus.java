@@ -3,7 +3,7 @@ package com.beautyshop.order;
 import java.util.List;
 
 public enum ReturnStatus {
-    PENDING("Chờ duyệt"), APPROVED("Đã duyệt"), REJECTED("Đã từ chối"),
+    PENDING("Chờ duyệt"), NEED_INFO("Cần bổ sung"), CONTACTED("Đã trao đổi"), EXCHANGED("Đã đổi hàng thực tế"), APPROVED("Đã duyệt"), REJECTED("Đã từ chối"),
     RECEIVED("Đã nhận hàng"), COMPLETED("Đã hoàn tất");
 
     private final String label;

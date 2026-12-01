@@ -34,7 +34,7 @@ class SauMua_Controller {
 
     @InitBinder("doiTra")
     void bindDoiTra(WebDataBinder binder) {
-        binder.setAllowedFields("lyDo", "soLuong[*]");
+        binder.setAllowedFields("lyDo", "loai", "tep", "soLuong[*]");
     }
 
     @GetMapping("/orders/items/{id}/review")

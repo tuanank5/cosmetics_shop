@@ -55,9 +55,11 @@ public class SauMua_Service {
     private final DanhGia_Repository danhGia;
     private final DanhGia_Store kho;
     private final DoiTra_Repository doiTra;
+    private final BangChungDoiTra_Service bangChung;
     private final YeuThich_Repository yeuThich;
 
-    SauMua_Service(DanhGia_Repository danhGia, DanhGia_Store kho, DoiTra_Repository doiTra, YeuThich_Repository yeuThich) {
+    SauMua_Service(DanhGia_Repository danhGia, DanhGia_Store kho, DoiTra_Repository doiTra, YeuThich_Repository yeuThich, BangChungDoiTra_Service bangChung) {
+        this.bangChung = bangChung;
         this.danhGia = danhGia;
         this.kho = kho;
         this.doiTra = doiTra;
@@ -235,7 +237,8 @@ public class SauMua_Service {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Đơn chỉ được yêu cầu đổi trả trong 7 ngày sau giao.");
         }
         Map<Long, Integer> conLai = new LinkedHashMap<>();
-        doiTra.cacMuc(maDon).forEach(muc -> conLai.put(muc.maMuc(), muc.conLai()));
+        var cacMuc = doiTra.cacMuc(maDon);
+        cacMuc.forEach(muc -> conLai.put(muc.maMuc(), muc.conLai()));
         Map<Long, Integer> daChon = new LinkedHashMap<>();
         for (var muc : form.getSoLuong().entrySet()) {
             Integer khaDung = conLai.get(muc.getKey());
@@ -250,8 +253,14 @@ public class SauMua_Service {
         if (daChon.isEmpty()) {
             throw new IllegalArgumentException("Chọn ít nhất một mặt hàng để đổi trả.");
         }
-        long maYeuCau = doiTra.tao(maDon, maNguoiDung, form.getLyDo());
+        if (form.getLoai() == null) throw new IllegalArgumentException("Vui lòng chọn loại yêu cầu.");
+        if (form.getLoai() == DoiTra_Form.Loai.TRA_TOAN_BO && cacMuc.stream()
+                .anyMatch(muc -> daChon.getOrDefault(muc.maMuc(), 0) != muc.daMua())) {
+            throw new IllegalArgumentException("Trả toàn bộ cần đủ số lượng của từng mặt hàng trong đơn.");
+        }
+        long maYeuCau = doiTra.tao(maDon, maNguoiDung, form.getLyDo(), form.getLoai());
         daChon.forEach((maMuc, soLuong) -> doiTra.themMuc(maYeuCau, maMuc, soLuong));
+        if (!form.getTep().isEmpty()) bangChung.them(maYeuCau, maNguoiDung, form.getTep());
         return maYeuCau;
     }
 
@@ -259,7 +268,7 @@ public class SauMua_Service {
         var chiTiet = doiTra.chiTiet(maYeuCau, maNguoiDung).orElseThrow(SauMua_Service::khongTimThay);
         var dotNhan = maNguoiDung == null ? List.<DoiTra_Repository.DotNhan>of()
             : doiTra.dotNhanCuaKhach(maYeuCau, maNguoiDung);
-        return new ChiTietDoiTra(chiTiet, doiTra.mucDaYeuCau(maYeuCau), dotNhan);
+        return new ChiTietDoiTra(chiTiet, doiTra.mucDaYeuCau(maYeuCau), dotNhan, bangChung.danhSach(maYeuCau),doiTra.tienTrinh(maYeuCau,maNguoiDung == null));
     }
 
     private static ResponseStatusException khongTimThay() {
@@ -272,5 +281,5 @@ public class SauMua_Service {
     public record TrangDanhGiaAdmin(Page<DanhGiaAdmin> danhSach, List<SanPhamLoc> sanPham, boolean khongTaiDuoc,
                                   Set<String> danhGiaCoDon) {}
     public record TrangDoiTra(Don don, List<Muc> muc) {}
-    public record ChiTietDoiTra(ChiTiet chiTiet, List<MucTra> muc, List<DoiTra_Repository.DotNhan> dotNhan) {}
+    public record ChiTietDoiTra(ChiTiet chiTiet, List<MucTra> muc, List<DoiTra_Repository.DotNhan> dotNhan, List<BangChungDoiTra_Service.Tep> bangChung, List<DoiTra_Repository.Moc> tienTrinh) {}
 }

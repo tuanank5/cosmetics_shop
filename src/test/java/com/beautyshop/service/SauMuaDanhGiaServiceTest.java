@@ -44,7 +44,7 @@ class SauMuaDanhGiaServiceTest {
     private final DanhGia_Repository danhGia = mock(DanhGia_Repository.class);
     private final KhoGia kho = new KhoGia();
     private final SauMua_Service service = new SauMua_Service(danhGia, kho, mock(DoiTra_Repository.class),
-        mock(YeuThich_Repository.class));
+        mock(YeuThich_Repository.class), mock(BangChungDoiTra_Service.class));
 
     @BeforeEach
     void mucMua() {
@@ -66,7 +66,7 @@ class SauMuaDanhGiaServiceTest {
     @Test
     void danhGiaCongKhaiChiDocLaiMotLanVaPhanBietLoiKho() {
         var store = mock(DanhGia_Store.class);
-        var doc = new SauMua_Service(danhGia, store, mock(DoiTra_Repository.class), mock(YeuThich_Repository.class));
+        var doc = new SauMua_Service(danhGia, store, mock(DoiTra_Repository.class), mock(YeuThich_Repository.class), mock(BangChungDoiTra_Service.class));
         var trangYeuCau = PageRequest.of(9, 10);
         var trangCuoi = PageRequest.of(2, 10);
         when(store.congKhai(30, trangYeuCau)).thenReturn(new PageImpl<>(List.of(), trangYeuCau, 21));
