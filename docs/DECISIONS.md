@@ -211,3 +211,7 @@ Theo prompt 01, hồ sơ mới phân biệt đổi hàng thực tế và trả t
 ## REFUND · Báo cáo dòng tiền ngày 02/12/2026
 
 Khoản thu theo ngày ghi nhận thanh toán; khoản hoàn thành công có chứng từ theo ngày thực chi. Cùng một giao dịch vẫn có doanh thu gốc khi đổi trạng thái sang REFUND_PENDING hoặc REFUNDED. Dòng tiền tổng hợp theo ngày Việt Nam; loại chứng từ mock. Đơn đã hủy/hết hạn vẫn có thể có tiền thực nhận được xác minh. Doanh số SKU và giá trị đơn bình quân tiếp tục dùng tập đơn đủ điều kiện theo định nghĩa vận hành. Sổ V12–V13 và luồng xác minh độc lập được giữ nguyên.
+
+## 04-AI · Provider và chỉ mục tư vấn
+
+Theo prompt 04, OpenAI Responses API thay Ollama làm provider mặc định khi bật AI. Ollama vẫn khả dụng khi chọn rõ để chạy fixture cũ. Thiếu key dùng FAQ/catalog. D20 và D30 được mở rộng cho phép chỉ mục MariaDB native tùy chọn, lịch sử trò chuyện vẫn ngoài nguồn embedding. Admin nạp thay đổi bằng thao tác reindex có audit.

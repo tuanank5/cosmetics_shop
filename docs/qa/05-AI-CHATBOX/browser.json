@@ -1,0 +1,37 @@
+{
+  "widths": [
+    320,
+    360,
+    390,
+    768,
+    1280,
+    1440
+  ],
+  "results": [
+    {
+      "role": "guest",
+      "priceVnd": 100000,
+      "id": 1,
+      "url": "/products/fixture-a?variant=1",
+      "image": "/product-images/DEMO-026-B/main.png",
+      "canAdd": true
+    },
+    {
+      "role": "buyer",
+      "priceVnd": 100000,
+      "id": 1,
+      "url": "/products/fixture-a?variant=1",
+      "image": "/product-images/DEMO-026-B/main.png",
+      "canAdd": true
+    },
+    {
+      "role": "admin",
+      "priceVnd": 100000,
+      "id": 1,
+      "url": "/products/fixture-a?variant=1",
+      "image": "/product-images/DEMO-026-B/main.png",
+      "canAdd": false
+    }
+  ],
+  "fullPage": true
+}

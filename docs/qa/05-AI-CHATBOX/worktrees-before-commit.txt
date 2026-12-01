@@ -1,0 +1,40 @@
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop
+HEAD 074c0406b56561ba3ca8c78b82abb378172397dc
+branch refs/heads/main
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop/logs/sync-integration
+HEAD fd31e859e62fc239368a4e55a5377127c9871992
+branch refs/heads/integrate/sync-main-resume
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-ai
+HEAD 2081bab8aef712380a1e273a3449a9c53cf11ef3
+branch refs/heads/feat/ai-openai-rag-vector
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-chatbox
+HEAD 2081bab8aef712380a1e273a3449a9c53cf11ef3
+branch refs/heads/feat/ai-chatbox-product-cards
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-final-base
+HEAD 7e0c7dbbbed4c5c6db8a0a29f97d89e985c8b2e2
+branch refs/heads/feature/beautyshop-final-base
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-refund
+HEAD ce041775b668be31b1d8741d459785c4548d848f
+branch refs/heads/feat/refund-ledger-net-revenue
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-reorder
+HEAD bf21476b9a217f6d83a24158743b32cfdf3e2cec
+branch refs/heads/feat/reorder-price-guard
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-return
+HEAD 4c07a8bb7b1b85a49868fe8979d8110fcefc0298
+branch refs/heads/feat/return-simplified-evidence
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-ui02
+HEAD 63f5888773bafc23dd8a294117871a9e460cc570
+branch refs/heads/feat/ui02-uiverse-product-card
+prunable gitdir file points to non-existent location
+
+worktree E:/Nam 4 HK 1/WWW/cosmetics_shop-voucher-scope
+HEAD 5382afc301fdb7f1ecdea97bd783c020b33c82be
+branch refs/heads/feat/voucher-scope-preview

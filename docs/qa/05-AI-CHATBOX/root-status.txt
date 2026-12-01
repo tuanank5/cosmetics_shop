@@ -1,0 +1,3 @@
+## main...origin/main
+?? .v17-checkout/
+?? docs/prompts/NangCap/
