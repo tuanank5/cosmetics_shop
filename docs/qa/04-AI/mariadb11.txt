@@ -1,0 +1,5 @@
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 10.40 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 17.88 s -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.707 s -- in com.beautyshop.service.VectorMariaDbTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 2
+[INFO] BUILD SUCCESS

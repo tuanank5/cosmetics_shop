@@ -27,9 +27,9 @@ class NoiDungTuVanTest {
             new TriThuc_Repository.Faq(2,"Phí ship","25.000 ₫",trusted+"/other",null),
             new TriThuc_Repository.Faq(3,"Phí ship","25.000 ₫",trusted+"?private=1",null),
             new TriThuc_Repository.Faq(4,"Nguồn","a".repeat(8193),"/products",null)));
-        when(repo.sanPhamCongKhai()).thenReturn(List.of(
-            new TriThuc_Repository.SanPham("serum","Serum","Hãng","Dưỡng da"),
-            new TriThuc_Repository.SanPham("serum-2","Serum","OTP 123456","Dưỡng da")));
+        when(repo.theCongKhai()).thenReturn(List.of(
+            new TriThuc_Repository.TheSanPham(1,"A","Serum","Hãng",null,java.math.BigDecimal.TEN,1,"serum",1,"A","Dưỡng da"),
+            new TriThuc_Repository.TheSanPham(2,"B","Serum","OTP 123456",null,java.math.BigDecimal.TEN,1,"serum-2",2,"B","Dưỡng da")));
         assertThat(kho.tatCa()).extracting(KhoTriThuc_Service.Nguon::ma).containsExactly("faq:1","product:serum");
     }
 }

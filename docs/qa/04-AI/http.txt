@@ -1,0 +1,1 @@
+﻿PASS GET /chat, POST /chat, FAQ 7 ngày khi thiếu key

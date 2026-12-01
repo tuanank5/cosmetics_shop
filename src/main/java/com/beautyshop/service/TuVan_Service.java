@@ -44,6 +44,9 @@ public class TuVan_Service {
     private static final Set<String> TU_DEM = Set.of("toi", "ban", "cho", "the", "nao", "sao", "gi", "bao", "nhieu",
         "o", "dau", "cua", "co", "va", "la", "duoc", "mot", "cach", "nhu", "hay", "ve", "coi", "xem", "shop");
 
+    private final ChiMucVector_Repository vector;
+    private final com.beautyshop.repository.TriThuc_Repository catalog;
+    private final com.beautyshop.repository.DanhGia_Store reviews;
     private final AiMetrics metrics;
     private final SuKienQuanTri_Service audit;
     private final boolean enabled;
@@ -55,8 +58,12 @@ public class TuVan_Service {
     private volatile ChiMuc chiMuc;
 
     TuVan_Service(KhoTriThuc_Service kho, CuaHang_Service cuaHang, ObjectProvider<RagProvider> provider,
-                  AiMetrics metrics, SuKienQuanTri_Service audit,
+                  AiMetrics metrics, SuKienQuanTri_Service audit, ChiMucVector_Repository vector,
+                  com.beautyshop.repository.TriThuc_Repository catalog, com.beautyshop.repository.DanhGia_Store reviews,
                   @Value("${app.ai.enabled:false}") boolean enabled) {
+        this.vector = vector;
+        this.catalog = catalog;
+        this.reviews = reviews;
         this.metrics = metrics;
         this.audit = audit;
         this.enabled = enabled;
@@ -90,6 +97,7 @@ public class TuVan_Service {
             var previous = chiMuc;
             var nguon = kho.tatCa();
             var moi = gioiHan(() -> metrics.duringIndex(() -> taoChiMuc(ai, nguon)), 30);
+            if (vector.hoatDong()) vector.apply(moi.thayDoi());
             audit.thanhCong(event, 1L, previous == null ? 0 : previous.fragments().size(), moi.fragments().size());
             TransactionSynchronizationManager.registerSynchronization(
                 new TransactionSynchronization() {
@@ -105,21 +113,24 @@ public class TuVan_Service {
             return new TraLoi("Hướng dẫn", "Chỉ hỗ trợ câu hỏi chung về sản phẩm và mua sắm. "
                 + "Vui lòng bỏ dữ liệu cá nhân. BeautyShop không tư vấn chẩn đoán hoặc điều trị.", null, null, null, null, true);
         }
+        var q = NoiDungTuVan.chuanHoa(cauHoi);
+        if (q.contains("ban chay") || q.contains("yeu thich nhat") || q.contains("danh gia cao")) return xepHang(q);
         var hienTai = chiMuc;
         var ai = provider.getIfAvailable();
-        if (ai == null || hienTai == null) {
-            return timFaq(cauHoi).voiAiKhongKhaDung();
+        if (ai == null || hienTai == null && !vector.hoatDong()) {
+            return duPhong(cauHoi);
         }
         try {
             return gioiHan(() -> tuVan(ai, hienTai, cauHoi), 12);
         } catch (KhongKhaDung exception) {
-            return timFaq(cauHoi).voiAiKhongKhaDung();
+            return duPhong(cauHoi);
         }
     }
 
     private ChiMuc taoChiMuc(RagProvider ai, List<Nguon> nguon) {
         var fragments = new LinkedHashMap<String, Doan>();
         var documents = new ArrayList<Document>();
+        var cards = catalog.theCongKhai().stream().collect(Collectors.toMap(p -> p.slug(), p -> p));
         for (var muc : nguon) {
             int index = 0;
             for (String doan : chiaDoan(muc.noiDung())) {
@@ -127,6 +138,13 @@ public class TuVan_Service {
                 fragments.put(id, new Doan(muc, doan));
                 var metadata = new LinkedHashMap<String, Object>();
                 metadata.put("source", muc.url());
+                if (muc.slug() != null) {
+                    var card = cards.get(muc.slug());
+                    if (card == null) continue;
+                    metadata.put("slug", muc.slug());
+                    metadata.put("sku", card.sku());
+                    metadata.put("price", card.priceVnd().toPlainString());
+                }
                 if (muc.capNhat() != null) {
                     metadata.put("updated_at", muc.capNhat().toString());
                 }
@@ -134,23 +152,37 @@ public class TuVan_Service {
             }
         }
         var store = SimpleVectorStore.builder(ai.embedding()).build();
-        if (!documents.isEmpty()) {
+        ChiMucVector_Repository.ThayDoi thayDoi = null;
+        if (vector.hoatDong()) {
+            thayDoi = vector.prepare(documents, ai.embedding());
+        } else if (!documents.isEmpty()) {
             store.add(documents);
         }
-        return new ChiMuc(store, Map.copyOf(fragments), Instant.now());
+        return new ChiMuc(store, Map.copyOf(fragments), Instant.now(),thayDoi);
     }
 
     private TraLoi tuVan(RagProvider ai, ChiMuc index, String cauHoi) {
-        var ketQua = index.store().similaritySearch(SearchRequest.builder().query(cauHoi).topK(6)
-            .similarityThreshold(0.55).build());
-        if (ketQua.isEmpty()) {
-            return thieuNguon(RAG_LABEL);
-        }
         var hienHanh = kho.tatCa().stream().collect(Collectors.toMap(Nguon::ma, muc -> muc));
         var tuHoi = tuKhoa(cauHoi);
-        var doan = ketQua.stream().map(doc -> index.fragments().get(doc.getId()))
-            .filter(muc -> muc != null && muc.nguon().equals(hienHanh.get(muc.nguon().ma())))
-            .filter(muc -> diemTuKhoa(tuHoi, muc.nguon().tieuDe()) >= nguongTuKhoa(tuHoi)).limit(4).toList();
+        List<Doan> doan;
+        if (vector.hoatDong()) {
+            var ids = vector.search(ai.embedding().embed(cauHoi));
+            var taiLieu = new ArrayList<Doan>();
+            for (String id : ids) {
+                int pos = id.lastIndexOf(':');
+                var nguon = hienHanh.get(id.substring(0,pos));
+                if (nguon == null) continue;
+                var chunks = chiaDoan(nguon.noiDung());
+                int i = Integer.parseInt(id.substring(pos+1));
+                if (i < chunks.size()) taiLieu.add(new Doan(nguon,chunks.get(i)));
+            }
+            doan = taiLieu.stream().limit(4).toList();
+        } else {
+            doan = index.store().similaritySearch(SearchRequest.builder().query(cauHoi).topK(6)
+                .similarityThreshold(0.55).build()).stream().map(doc -> index.fragments().get(doc.getId()))
+                .filter(muc -> muc != null && muc.nguon().equals(hienHanh.get(muc.nguon().ma())))
+                .filter(muc -> diemTuKhoa(tuHoi, muc.nguon().tieuDe()) >= nguongTuKhoa(tuHoi)).limit(4).toList();
+        }
         if (doan.isEmpty()) {
             return thieuNguon(RAG_LABEL);
         }
@@ -179,11 +211,48 @@ public class TuVan_Service {
         }
         try {
             var sku = cuaHang.chiTiet(nguon.slug(), null).dangChon();
+            var slugs = doan.stream().map(d -> d.nguon().slug()).filter(java.util.Objects::nonNull).distinct().toList();
+            var cards = catalog.theCongKhai().stream().filter(p -> slugs.contains(p.slug())).limit(5).toList();
             return new TraLoi(RAG_LABEL, chon.noiDung(), nguon.tieuDe(),
-                nguon.url() + "?variant=" + sku.getMaBienThe(), sku.getGiaBan(), sku.getSoLuongKhaDung());
+                nguon.url() + "?variant=" + sku.getMaBienThe(), sku.getGiaBan(), sku.getSoLuongKhaDung()).voiThe(chon.noiDung(),cards,null);
         } catch (ResponseStatusException exception) {
             return thieuNguon(RAG_LABEL);
         }
+    }
+
+    private TraLoi duPhong(String question) {
+        var faq = timFaq(question).voiAiKhongKhaDung();
+        if (faq.url() != null) return faq;
+        var words = tuKhoa(question);
+        if (words.isEmpty()) return faq;
+        var cards = catalog.theCongKhai().stream().filter(p -> diemTuKhoa(words, p.name() + " " + p.brand()
+            + " " + java.util.Objects.toString(p.skin(),"")) >= nguongTuKhoa(words)).limit(5).toList();
+        return cards.isEmpty() ? faq : faq.voiThe("Sản phẩm phù hợp trong danh mục hiện tại.",cards,null);
+    }
+
+    private TraLoi xepHang(String question) {
+        var all = catalog.theCongKhai();
+        var byId = all.stream().collect(Collectors.toMap(p -> p.id(), p -> p));
+        List<Long> ids;
+        String criteria;
+        if (question.contains("ban chay")) {
+            criteria = "Số lượng bán trong đơn đã thu tiền trong 30 ngày qua";
+            ids = catalog.banChay();
+        } else if (question.contains("yeu thich nhat")) {
+            criteria = "Số lượt trong danh sách yêu thích hiện tại";
+            ids = catalog.yeuThich();
+        } else {
+            criteria = "Điểm trung bình từ ít nhất 3 đánh giá đã duyệt";
+            try {
+                ids = reviews.tomTatNhieu(byId.keySet(),null).entrySet().stream()
+                    .filter(e -> e.getValue().soLuong() >= 3)
+                    .sorted(java.util.Comparator.<Map.Entry<Long,com.beautyshop.repository.DanhGia_Store.TomTatDanhGia>>
+                        comparingDouble(e -> (double)e.getValue().tongSao()/e.getValue().soLuong()).reversed()
+                        .thenComparingLong(Map.Entry::getKey)).map(Map.Entry::getKey).toList();
+            } catch (org.springframework.dao.DataAccessException unavailable) { ids = List.of(); }
+        }
+        var cards = ids.stream().map(byId::get).filter(java.util.Objects::nonNull).limit(5).toList();
+        return thieuNguon(FAQ_LABEL).voiThe(cards.isEmpty() ? "Chưa đủ dữ liệu để xếp hạng. " + criteria : criteria, cards, criteria);
     }
 
     private TraLoi timFaq(String cauHoi) {
@@ -285,7 +354,22 @@ public class TuVan_Service {
     }
 
     public record TraLoi(String nhan, String noiDung, String tieuDeNguon, String url, BigDecimal gia, Integer khaDung,
-                         boolean tuChoi, boolean aiKhongKhaDung) {
+                         boolean tuChoi, boolean aiKhongKhaDung,
+                         List<com.beautyshop.repository.TriThuc_Repository.TheSanPham> products, String rankingCriteria,
+                         Instant rankingDate) {
+        public String getMode() { return RAG_LABEL.equals(nhan) ? "RAG" : "FAQ"; }
+        public List<String> getCitations() {
+            if (url != null) return List.of(url);
+            return products.stream().map(p -> p.getProductUrl()).toList();
+        }
+        public TraLoi(String nhan,String noiDung,String tieuDeNguon,String url,BigDecimal gia,Integer khaDung,
+                      boolean tuChoi,boolean aiKhongKhaDung) {
+            this(nhan,noiDung,tieuDeNguon,url,gia,khaDung,tuChoi,aiKhongKhaDung,List.of(),null,null);
+        }
+        TraLoi voiThe(String text,List<com.beautyshop.repository.TriThuc_Repository.TheSanPham> cards,String criteria) {
+            return new TraLoi(nhan,text,tieuDeNguon,url,gia,khaDung,tuChoi,aiKhongKhaDung,cards,criteria,
+                criteria == null ? null : Instant.now());
+        }
         public TraLoi(String nhan, String noiDung, String tieuDeNguon, String url, BigDecimal gia, Integer khaDung) {
             this(nhan, noiDung, tieuDeNguon, url, gia, khaDung, false);
         }
@@ -302,6 +386,6 @@ public class TuVan_Service {
     public record TrangThai(boolean aiEnabled, boolean coProvider, int soDoan, Instant capNhat, boolean dangNap,
                             AiMetrics.Snapshot metrics) {}
     private record Doan(Nguon nguon, String noiDung) {}
-    private record ChiMuc(SimpleVectorStore store, Map<String, Doan> fragments, Instant capNhat) {}
+    private record ChiMuc(SimpleVectorStore store, Map<String, Doan> fragments, Instant capNhat, ChiMucVector_Repository.ThayDoi thayDoi) {}
     private static final class KhongKhaDung extends RuntimeException {}
 }

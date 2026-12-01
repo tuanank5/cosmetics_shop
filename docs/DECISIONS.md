@@ -203,3 +203,7 @@ Theo yêu cầu ADMIN-PLUS, owner mở rộng D47 cho phép email khuyến mãi 
 ## INVENTORY-UI-01
 
 Form tạo và sửa biến thể bỏ hai trường nhập mã lô và hạn sử dụng minh họa. Dữ liệu cũ tiếp tục được lưu trên SKU và hiển thị để tham khảo tại danh sách SKU quản trị và trang chi tiết sản phẩm. SKU mới để trống hai cột. Tồn và giữ hàng tiếp tục theo SKU theo D13 và D23. [Kết quả kiểm chứng](reviews/INVENTORY-UI-01-an-lo-minh-hoa.md)
+
+## 04-AI · Provider và chỉ mục tư vấn
+
+Theo prompt 04, OpenAI Responses API thay Ollama làm provider mặc định khi bật AI. Ollama vẫn khả dụng khi chọn rõ để chạy fixture cũ. Thiếu key dùng FAQ/catalog. D20 và D30 được mở rộng cho phép chỉ mục MariaDB native tùy chọn, lịch sử trò chuyện vẫn ngoài nguồn embedding. Admin nạp thay đổi bằng thao tác reindex có audit.
