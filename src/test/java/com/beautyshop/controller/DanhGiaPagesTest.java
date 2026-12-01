@@ -58,7 +58,7 @@ class DanhGiaPagesTest {
     @MockitoBean NguoiDung_Repository users;
     @MockitoBean org.springframework.security.core.userdetails.UserDetailsService userDetails;
     PhienNguoiDung khach;
-    private final MucMua muc = new MucMua(30, "Serum <b>", "30 ml", 9, "DELIVERED", 300, "Thịnh P.");
+    private final MucMua muc = new MucMua(30, "Serum <b>", "30 ml", 9, "DELIVERED", 300, "Thịnh P.", "dau-vet-don");
 
     @BeforeEach
     void setup() {

@@ -122,6 +122,7 @@ public class MongoDanhGia_Store implements DanhGia_Store {
         Instant now = clock.instant();
         var update = new Update()
             .setOnInsert("maDonHang", moi.maDonHang()).setOnInsert("maNguoiDung", moi.maNguoiDung())
+            .setOnInsert("dauVetDon", moi.dauVetDon())
             .setOnInsert("maSanPham", moi.maSanPham()).setOnInsert("maBienThe", moi.maBienThe())
             .setOnInsert("tenHienThi", moi.tenHienThi()).setOnInsert("soSao", moi.soSao())
             .setOnInsert("noiDung", moi.noiDung() == null ? "" : moi.noiDung()).setOnInsert("hienThi", false)
@@ -269,9 +270,9 @@ public class MongoDanhGia_Store implements DanhGia_Store {
     }
 
     private static DanhGiaAdmin admin(DanhGia_Document d) {
-        return new DanhGiaAdmin(d.getId(), d.getMaSanPham(), null, d.getMaDonHang(), d.getTenHienThi(), d.getSoSao(),
+        return new DanhGiaAdmin(d.getId(), d.getMaSanPham() == null ? 0L : d.getMaSanPham(), null, d.getMaDonHang(), d.getTenHienThi(), d.getSoSao(),
             d.getNoiDung(), Boolean.TRUE.equals(d.getHienThi()), d.getNgayDuyet() != null, String.valueOf(d.getPhienBan()),
-            d.getNgayTao());
+            d.getNgayTao(), d.getMaChiTietDonHang(), d.getMaNguoiDung(), d.getMaBienThe(), d.getDauVetDon());
     }
 
     private <T> T goi(Supplier<T> truyVan) {

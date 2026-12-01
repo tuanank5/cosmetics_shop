@@ -214,3 +214,7 @@ Voucher, quyền khóa tài khoản, chiến dịch email và quản trị sao l
 ## UI-VOUCHER-01 · Bảng quản lý mã giảm giá · 01/12/2026
 
 Đã chuyển danh sách voucher sang bảng Admin với hiệu lực UTC, trạng thái theo thời gian và xác nhận xóa. Kiểm tra MVC, MariaDB và Chrome ở 375, 768 và 1440 px đã chạy local. [Báo cáo và bằng chứng](reviews/UI-VOUCHER-01-bang-quan-ly-ma-giam-gia.md).
+
+## BUG-REVIEW-01 · Liên kết đơn mua của đánh giá · 02/12/2026
+
+Trang duyệt đối chiếu tham chiếu MongoDB với dòng đơn MariaDB trước khi hiển thị liên kết. HTTP trên fixture riêng xác nhận đơn hợp lệ mở được và đánh giá mồ côi giữ thông tin truy vết. [Nguyên nhân và bằng chứng](reviews/BUG-REVIEW-01-lien-ket-don-mua-danh-gia.md).

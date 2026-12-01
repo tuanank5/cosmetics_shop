@@ -51,7 +51,15 @@
                 </p>
                 <p th:unless="${#strings.isEmpty(dg.noiDung)}" th:text="${dg.noiDung}"></p>
                 <p class="muted" th:if="${#strings.isEmpty(dg.noiDung)}">(Không có nhận xét)</p>
-                <a class="text-link" th:href="@{/admin/orders/{id}(id=${dg.maDonHang},review=${dg.ma},reviewStatus=${locTrangThai},reviewStars=${locSao},reviewProduct=${locSanPham},reviewPage=${trang.danhSach.number})}">Xem đơn mua</a>
+                <a class="text-link" th:if="${trang.danhGiaCoDon.contains(dg.ma)}" th:href="@{/admin/orders/{id}(id=${dg.maDonHang},review=${dg.ma},reviewStatus=${locTrangThai},reviewStars=${locSao},reviewProduct=${locSanPham},reviewPage=${trang.danhSach.number})}">Xem đơn mua</a>
+                <details th:unless="${trang.danhGiaCoDon.contains(dg.ma)}">
+                    <summary>Không tìm thấy đơn mua trong database hiện tại</summary>
+                    <p>Mã tham chiếu từ đánh giá
+                        <span th:if="${dg.maDonHang != null and dg.maDonHang > 0}" th:text="|Đơn #${dg.maDonHang}|"></span>
+                        <span th:if="${dg.maChiTietDonHang != null and dg.maChiTietDonHang > 0}" th:text="|· Dòng đơn #${dg.maChiTietDonHang}|"></span>
+                        <span th:text="|· Đánh giá ${dg.ma}|"></span>
+                    </p>
+                </details>
                 <span class="badge" th:classappend="${dg.hienThi ? 'badge--success' : ''}"
                       th:text="${dg.hienThi ? 'Đang hiện' : (dg.daDuyet ? 'Đã ẩn' : 'Chờ duyệt')}"></span>
             </div>
