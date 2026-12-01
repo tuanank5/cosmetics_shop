@@ -55,13 +55,20 @@ class DonHangCOD_MariaDb_Test {
         long cha = jdbc.sql("SELECT ma_san_pham FROM bien_the_san_pham WHERE ma_bien_the=?").param(cu).query(Long.class).single();
         String maCha = jdbc.sql("SELECT ma_hien_thi FROM san_pham WHERE ma_san_pham=?").param(cha).query(String.class).single();
         String anh = "/product-images/DEMO-026-B/main.png";
-        jdbc.sql("UPDATE bien_the_san_pham SET sku='DEMO-026-B',url_hinh_anh=? WHERE ma_bien_the=?")
+        jdbc.sql("""
+            UPDATE bien_the_san_pham SET sku='DEMO-026-B', url_hinh_anh=?,
+                ma_lo_minh_hoa='LOT-COD', han_su_dung_minh_hoa='2027-01-02'
+            WHERE ma_bien_the=?
+            """)
             .params(anh, cu).update();
+        String sqlLo = "SELECT ma_lo_minh_hoa, han_su_dung_minh_hoa FROM bien_the_san_pham WHERE ma_bien_the=?";
+        var loCu = jdbc.sql(sqlLo).param(cu).query().singleRow();
         String base = "/admin/catalog/products/" + cha + "/variants";
         mvc.perform(multipart(base + "/" + cu + "/edit").session(phienAdmin).with(csrf())
                 .param("sku", "TAMPERED").param("tenBienThe", "Phiên bản cũ").param("giaBan", "130000")
                 .param("soLuongTrongKho", "6").param("dangHoatDong", "true"))
             .andExpect(redirectedUrl(base));
+        assertThat(jdbc.sql(sqlLo).param(cu).query().singleRow()).isEqualTo(loCu);
         mvc.perform(get(base + "/" + cu + "/edit").session(phienAdmin))
             .andExpect(content().string(containsString("value=\"DEMO-026-B\" readonly")))
             .andExpect(content().string(containsString(anh)));
@@ -72,6 +79,8 @@ class DonHangCOD_MariaDb_Test {
             .andExpect(redirectedUrl(base));
         String skuMoi = maCha + "-BT001";
         long moi = jdbc.sql("SELECT ma_bien_the FROM bien_the_san_pham WHERE sku=?").param(skuMoi).query(Long.class).single();
+        assertThat(jdbc.sql(sqlLo).param(moi).query().singleRow())
+            .containsEntry("ma_lo_minh_hoa", null).containsEntry("han_su_dung_minh_hoa", null);
         for (long id : List.of(cu, moi)) {
             mvc.perform(post("/cart/items").session(phienKhach).with(csrf()).param("variant", Long.toString(id)))
                 .andExpect(redirectedUrl("/cart"));
@@ -86,6 +95,7 @@ class DonHangCOD_MariaDb_Test {
             .param(don).query(String.class).list()).containsExactlyInAnyOrder("DEMO-026-B", skuMoi);
         assertThat(ton(cu)).isEqualTo(5);
         assertThat(ton(moi)).isEqualTo(4);
+        assertThat(jdbc.sql(sqlLo).param(cu).query().singleRow()).isEqualTo(loCu);
     }
 
     @Test

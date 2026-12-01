@@ -51,14 +51,11 @@ public class BienTheSanPham {
         this.sku = sku;
     }
 
-    public void capNhat(String tenBienThe, BigDecimal giaBan, int soLuongTrongKho,
-                        String maLoMinhHoa, LocalDate hanSuDungMinhHoa, boolean dangHoatDong) {
+    public void capNhat(String tenBienThe, BigDecimal giaBan, int soLuongTrongKho, boolean dangHoatDong) {
         InventoryRules.available(soLuongTrongKho, soLuongTamGiu);
         this.tenBienThe = tenBienThe;
         this.giaBan = giaBan;
         this.soLuongTrongKho = soLuongTrongKho;
-        this.maLoMinhHoa = maLoMinhHoa;
-        this.hanSuDungMinhHoa = hanSuDungMinhHoa;
         this.dangHoatDong = dangHoatDong;
     }
 

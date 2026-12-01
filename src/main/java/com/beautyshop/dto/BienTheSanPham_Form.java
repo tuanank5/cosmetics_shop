@@ -3,8 +3,6 @@ package com.beautyshop.dto;
 import com.beautyshop.model.BienTheSanPham;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.multipart.MultipartFile;
 
 public class BienTheSanPham_Form {
@@ -21,12 +19,6 @@ public class BienTheSanPham_Form {
     @PositiveOrZero(message = "Số lượng trong kho không được âm.")
     private Integer soLuongTrongKho;
 
-    @Size(max = 100, message = "Mã lô tối đa 100 ký tự.")
-    private String maLoMinhHoa;
-
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    private LocalDate hanSuDungMinhHoa;
-
     private boolean dangHoatDong = true;
     private MultipartFile hinhAnh;
     private boolean xoaHinhAnh;
@@ -36,8 +28,6 @@ public class BienTheSanPham_Form {
         form.tenBienThe = bienThe.getTenBienThe();
         form.giaBan = bienThe.getGiaBan();
         form.soLuongTrongKho = bienThe.getSoLuongTrongKho();
-        form.maLoMinhHoa = bienThe.getMaLoMinhHoa();
-        form.hanSuDungMinhHoa = bienThe.getHanSuDungMinhHoa();
         form.dangHoatDong = bienThe.isDangHoatDong();
         return form;
     }
@@ -48,10 +38,6 @@ public class BienTheSanPham_Form {
     public void setGiaBan(BigDecimal giaBan) { this.giaBan = giaBan; }
     public Integer getSoLuongTrongKho() { return soLuongTrongKho; }
     public void setSoLuongTrongKho(Integer soLuongTrongKho) { this.soLuongTrongKho = soLuongTrongKho; }
-    public String getMaLoMinhHoa() { return maLoMinhHoa; }
-    public void setMaLoMinhHoa(String maLoMinhHoa) { this.maLoMinhHoa = maLoMinhHoa; }
-    public LocalDate getHanSuDungMinhHoa() { return hanSuDungMinhHoa; }
-    public void setHanSuDungMinhHoa(LocalDate hanSuDungMinhHoa) { this.hanSuDungMinhHoa = hanSuDungMinhHoa; }
     public boolean isDangHoatDong() { return dangHoatDong; }
     public void setDangHoatDong(boolean dangHoatDong) { this.dangHoatDong = dangHoatDong; }
     public MultipartFile getHinhAnh() { return hinhAnh; }

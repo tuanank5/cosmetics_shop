@@ -44,14 +44,6 @@
             <img class="admin-sku-preview" alt="Ảnh mới chọn" width="80" height="80" data-sku-preview hidden>
         </fieldset>
         <fieldset>
-            <legend>Thông tin lô hàng tham khảo (tùy chọn)</legend>
-            <p>Thông tin tham khảo. Tồn và giữ hàng được quản lý theo SKU.</p>
-            <label>Mã lô <input th:field="*{maLoMinhHoa}" th:attr="aria-invalid=${#fields.hasErrors('maLoMinhHoa') ? 'true' : null},aria-describedby=${#fields.hasErrors('maLoMinhHoa') ? 'sku-lot-error' : null}" maxlength="100"></label>
-            <small id="sku-lot-error" class="catalog-error" th:errors="*{maLoMinhHoa}"></small>
-            <label>Hạn sử dụng <input type="date" th:field="*{hanSuDungMinhHoa}" th:attr="aria-invalid=${#fields.hasErrors('hanSuDungMinhHoa') ? 'true' : null},aria-describedby=${#fields.hasErrors('hanSuDungMinhHoa') ? 'sku-expiry-error' : null}"></label>
-            <small id="sku-expiry-error" class="catalog-error" th:errors="*{hanSuDungMinhHoa}"></small>
-        </fieldset>
-        <fieldset>
             <legend>Trạng thái hoạt động</legend>
             <label class="catalog-checkbox" th:unless="${soDonDangXuLy != null and soDonDangXuLy > 0}">
                 <input type="checkbox" th:field="*{dangHoatDong}"> Đang hoạt động

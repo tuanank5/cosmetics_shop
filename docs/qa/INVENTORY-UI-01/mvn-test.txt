@@ -1,0 +1,7 @@
+mvn test (selected Maven output)
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.570 s -- in com.beautyshop.controller.CheckoutPagesTest
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.80 s -- in com.beautyshop.controller.GiaoDienPagesTest
+[INFO] Tests run: 501, Failures: 0, Errors: 0, Skipped: 201
+[INFO] BUILD SUCCESS
+[INFO] Total time:  04:01 min
+[INFO] Finished at: 2026-12-02T00:16:36+07:00

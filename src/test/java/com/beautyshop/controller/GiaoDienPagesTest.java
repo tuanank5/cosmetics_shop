@@ -428,10 +428,11 @@ class GiaoDienPagesTest {
         when(thuongHieu.getTenThuongHieu()).thenReturn("Thương hiệu kiểm thử");
         var conHang = spy(new BienTheSanPham(sanPham, "QA-11"));
         doReturn(11L).when(conHang).getMaBienThe();
-        conHang.capNhat("30 ml", new BigDecimal("125000"), 4, null, null, true);
+        conHang.capNhat("30 ml", new BigDecimal("125000"), 4, true);
         var hetHang = spy(new BienTheSanPham(sanPham, "QA-22"));
         doReturn(22L).when(hetHang).getMaBienThe();
-        hetHang.capNhat("50 ml", new BigDecimal("185000"), 0, "QA-LOT", null, true);
+        doReturn("QA-LOT").when(hetHang).getMaLoMinhHoa();
+        hetHang.capNhat("50 ml", new BigDecimal("185000"), 0, true);
         hetHang.doiAnh("/uploads/sku/fixture.png");
         var cacBienThe = List.of(conHang, hetHang);
         when(cuaHangService.chiTiet("kiem-thu", null)).thenReturn(new CuaHang_Service.ChiTiet(sanPham, cacBienThe, conHang));

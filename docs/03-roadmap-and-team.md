@@ -214,3 +214,7 @@ Voucher, quyền khóa tài khoản, chiến dịch email và quản trị sao l
 ## UI-VOUCHER-01 · Bảng quản lý mã giảm giá · 01/12/2026
 
 Đã chuyển danh sách voucher sang bảng Admin với hiệu lực UTC, trạng thái theo thời gian và xác nhận xóa. Kiểm tra MVC, MariaDB và Chrome ở 375, 768 và 1440 px đã chạy local. [Báo cáo và bằng chứng](reviews/UI-VOUCHER-01-bang-quan-ly-ma-giam-gia.md).
+
+## INVENTORY-UI-01 · Form biến thể
+
+Đã bỏ phần nhập lô minh họa khỏi form tạo/sửa biến thể. Mã lô và hạn sử dụng đã lưu được giữ để tham khảo. [Báo cáo và bằng chứng](reviews/INVENTORY-UI-01-an-lo-minh-hoa.md).

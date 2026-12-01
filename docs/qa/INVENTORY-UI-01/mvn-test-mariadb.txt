@@ -1,0 +1,11 @@
+P01_MARIADB_TEST=true mvn -Dspring.profiles.active=dev -Dtest=BienTheSanPham_MariaDb_Test,DonHangCOD_MariaDb_Test test (selected Maven output)
+MariaDB 12.2.2, freshly initialized fixture schema using utf8mb4_uca1400_ai_ci.
+[INFO] Running com.beautyshop.integration.BienTheSanPham_MariaDb_Test
+2026-12-02T00:20:10.335+07:00  INFO 13156 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 20 migrations to schema `inventory_ui_01_dev`, now at version v20 (execution time 00:02.171s)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.20 s -- in com.beautyshop.integration.BienTheSanPham_MariaDb_Test
+[INFO] Running com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.53 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:18 min
+[INFO] Finished at: 2026-12-02T00:21:26+07:00

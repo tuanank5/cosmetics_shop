@@ -199,3 +199,7 @@ Theo yêu cầu CORE-01, mỗi loại đối tượng có sequence MariaDB riên
 ## ADMIN-PLUS · 30/11/2026
 
 Theo yêu cầu ADMIN-PLUS, owner mở rộng D47 cho phép email khuyến mãi qua kênh bật riêng, chỉ tới Customer hoạt động đã xác minh và chủ động đăng ký. Hủy quảng cáo độc lập với thư giao dịch và hộp thư trong website. Quyền đổi trạng thái tài khoản giới hạn ở đích Customer. Admin vận hành backup cần allowlist phía server. Quyền tải bản sao, retention vận hành và khôi phục production còn chờ quyết định.
+
+## INVENTORY-UI-01
+
+Form tạo và sửa biến thể bỏ hai trường nhập mã lô và hạn sử dụng minh họa. Dữ liệu cũ tiếp tục được lưu trên SKU và hiển thị để tham khảo tại danh sách SKU quản trị và trang chi tiết sản phẩm. SKU mới để trống hai cột. Tồn và giữ hàng tiếp tục theo SKU theo D13 và D23. [Kết quả kiểm chứng](reviews/INVENTORY-UI-01-an-lo-minh-hoa.md)

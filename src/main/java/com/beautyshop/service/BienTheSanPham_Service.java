@@ -90,14 +90,10 @@ public class BienTheSanPham_Service {
         var suKien = !taoMoi && tonCu != form.getSoLuongTrongKho()
             ? audit.batDau(SuKienQuanTri_Service.HanhDong.SKU_STOCK, "SKU", maBienThe) : null;
         String ten = form.getTenBienThe().strip();
-        String maLo = form.getMaLoMinhHoa();
-        maLo = maLo == null || maLo.isBlank() ? null : maLo.strip();
         boolean coAnhMoi = form.getHinhAnh() != null && !form.getHinhAnh().isEmpty();
         boolean doiCatalog = taoMoi || activeCu != form.isDangHoatDong()
             || !ten.equals(bienThe.getTenBienThe())
             || form.getGiaBan().compareTo(bienThe.getGiaBan()) != 0
-            || !java.util.Objects.equals(maLo,bienThe.getMaLoMinhHoa())
-            || !java.util.Objects.equals(form.getHanSuDungMinhHoa(),bienThe.getHanSuDungMinhHoa())
             || coAnhMoi || (form.isXoaHinhAnh() && bienThe.getUrlHinhAnh() != null);
         var catalog = !doiCatalog ? null :
             audit.batDau(maBienThe == null ? SuKienQuanTri_Service.HanhDong.CATALOG_CREATE
@@ -139,9 +135,7 @@ public class BienTheSanPham_Service {
         if (doiAnh) {
             bienThe.doiAnh(urlMoi);
         }
-        bienThe.capNhat(ten, form.getGiaBan(),
-            form.getSoLuongTrongKho(), maLo,
-            form.getHanSuDungMinhHoa(), form.isDangHoatDong());
+        bienThe.capNhat(ten, form.getGiaBan(), form.getSoLuongTrongKho(), form.isDangHoatDong());
         bienTheRepository.saveAndFlush(bienThe);
         if (catalog != null) audit.thanhCong(catalog, bienThe.getMaBienThe(), activeCu, bienThe.isDangHoatDong());
         if (suKien != null) audit.thanhCong(suKien, maBienThe, tonCu, bienThe.getSoLuongTrongKho());

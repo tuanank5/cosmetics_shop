@@ -153,6 +153,9 @@ class BienTheSanPham_MariaDb_Test {
 
         mvc.perform(get(base + "/new")).andExpect(status().isOk())
             .andExpect(content().string(not(containsString("name=\"sku\""))))
+            .andExpect(content().string(not(containsString("Thông tin lô hàng tham khảo"))))
+            .andExpect(content().string(not(containsString("name=\"maLoMinhHoa\""))))
+            .andExpect(content().string(not(containsString("name=\"hanSuDungMinhHoa\""))))
             .andExpect(content().string(containsString("Hệ thống sẽ cấp mã biến thể")));
         mvc.perform(form(base + "/new", sku, 2, sai).with(csrf()))
             .andExpect(model().attributeHasFieldErrors("form", "hinhAnh"));
@@ -172,6 +175,13 @@ class BienTheSanPham_MariaDb_Test {
         var bienThe = danhSach.getFirst();
         long maBienThe = bienThe.getMaBienThe();
         String urlAnh = bienThe.getUrlHinhAnh();
+        assertThat(duLieuLo(maBienThe)).containsEntry("ma_lo_minh_hoa", null)
+            .containsEntry("han_su_dung_minh_hoa", null);
+        jdbc.sql("UPDATE bien_the_san_pham SET ma_lo_minh_hoa=?, han_su_dung_minh_hoa=? WHERE ma_bien_the=?")
+            .params("LOT-DEMO", java.sql.Date.valueOf("2027-01-02"), maBienThe).update();
+        var loCu = duLieuLo(maBienThe);
+        assertThat(loCu).containsEntry("ma_lo_minh_hoa", "LOT-DEMO")
+            .containsEntry("han_su_dung_minh_hoa", java.sql.Date.valueOf("2027-01-02"));
         mvc.perform(get(urlAnh)).andExpect(status().isOk()).andExpect(content().contentTypeCompatibleWith("image/png"))
             .andExpect(header().string("X-Content-Type-Options", "nosniff"));
         mvc.perform(get("/uploads/sku/unknown.png")).andExpect(status().isNotFound());
@@ -195,14 +205,23 @@ class BienTheSanPham_MariaDb_Test {
         long donMomo = taoDon("MOMO");
         tonKho.reserveAtomically(donMomo, maBienThe, 1);
         String edit = base + "/" + maBienThe + "/edit";
-        mvc.perform(get(edit)).andExpect(content().string(containsString("value=\"" + maCha + "-BT001\" readonly")));
+        mvc.perform(get(edit)).andExpect(status().isOk())
+            .andExpect(content().string(containsString("value=\"" + maCha + "-BT001\" readonly")))
+            .andExpect(content().string(not(containsString("Thông tin lô hàng tham khảo"))))
+            .andExpect(content().string(not(containsString("name=\"maLoMinhHoa\""))))
+            .andExpect(content().string(not(containsString("name=\"hanSuDungMinhHoa\""))));
         mvc.perform(form(edit, sku, 0).with(csrf()))
             .andExpect(model().attributeHasFieldErrors("form", "soLuongTrongKho"));
         mvc.perform(form(edit, sku, 4).with(csrf())).andExpect(redirectedUrl(base));
-        mvc.perform(form(edit, sku, 4).with(csrf())).andExpect(redirectedUrl(base));
+        assertThat(duLieuLo(maBienThe)).isEqualTo(loCu);
+        mvc.perform(form(edit, sku, 4).param("maLoMinhHoa", "LOT-KHAC")
+            .param("hanSuDungMinhHoa", "2028-03-04").with(csrf())).andExpect(redirectedUrl(base));
+        assertThat(duLieuLo(maBienThe)).isEqualTo(loCu);
         assertThat(jdbc.sql("SELECT COUNT(*) FROM nhat_ky_quan_tri WHERE hanh_dong='CATALOG_UPDATE' AND loai_doi_tuong='SKU' AND ma_doi_tuong=?")
             .param(maBienThe).query(Long.class).single()).isZero();
         assertThat(ton(maBienThe).getSoLuongKhaDung()).isEqualTo(3);
+        assertThat(ton(maBienThe).getSoLuongTamGiu()).isEqualTo(1);
+        assertThat(ton(maBienThe).getGiaBan()).isEqualByComparingTo("150000");
         assertThat(ton(maBienThe).getSku()).isEqualTo(maCha + "-BT001");
         assertThat(ton(maBienThe).getUrlHinhAnh()).isEqualTo(urlAnh);
         mvc.perform(form(edit, sku, 4).param("xoaHinhAnh", "true").with(csrf())).andExpect(redirectedUrl(base));
@@ -290,8 +309,7 @@ class BienTheSanPham_MariaDb_Test {
             builder.file(file);
         }
         builder.param("sku", sku).param("tenBienThe", "30 ml").param("giaBan", "150000")
-            .param("soLuongTrongKho", Integer.toString(stock)).param("dangHoatDong", "true")
-            .param("maLoMinhHoa", "LOT-DEMO").param("hanSuDungMinhHoa", "2027-01-02");
+            .param("soLuongTrongKho", Integer.toString(stock)).param("dangHoatDong", "true");
         return builder;
     }
 
@@ -321,6 +339,11 @@ class BienTheSanPham_MariaDb_Test {
 
     private BienTheSanPham ton(long maBienThe) {
         return bienTheRepository.findById(maBienThe).orElseThrow();
+    }
+
+    private java.util.Map<String, Object> duLieuLo(long maBienThe) {
+        return jdbc.sql("SELECT ma_lo_minh_hoa, han_su_dung_minh_hoa FROM bien_the_san_pham WHERE ma_bien_the=?")
+            .param(maBienThe).query().singleRow();
     }
 
     private long taoBienThe(long maSanPham, int ton) {

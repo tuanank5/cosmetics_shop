@@ -1,0 +1,17 @@
+MariaDB 12.2.2 - COD test fixture after checkout
+
+SELECT sku, ma_lo_minh_hoa, han_su_dung_minh_hoa, gia_ban, so_luong_trong_kho, so_luong_tam_giu, dang_hoat_dong
+FROM bien_the_san_pham
+WHERE ma_san_pham = (SELECT ma_san_pham FROM bien_the_san_pham WHERE sku = 'DEMO-026-B')
+ORDER BY sku;
+SELECT trang_thai, phuong_thuc_thanh_toan, sku_khi_dat, so_luong
+FROM chi_tiet_don_hang JOIN don_hang USING (ma_don_hang)
+WHERE ma_don_hang = (SELECT ma_don_hang FROM chi_tiet_don_hang WHERE sku_khi_dat = 'DEMO-026-B')
+ORDER BY sku_khi_dat;
+
+sku	ma_lo_minh_hoa	han_su_dung_minh_hoa	gia_ban	so_luong_trong_kho	so_luong_tam_giu	dang_hoat_dong
+DEMO-026-B	LOT-COD	2027-01-02	130000	5	0	1
+SP02122026-00022-BT001	NULL	NULL	150000	4	0	1
+trang_thai	phuong_thuc_thanh_toan	sku_khi_dat	so_luong
+PENDING_CONFIRMATION	COD	DEMO-026-B	1
+PENDING_CONFIRMATION	COD	SP02122026-00022-BT001	1
