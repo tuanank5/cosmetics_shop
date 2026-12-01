@@ -14,7 +14,7 @@
         <nav class="footer-social" aria-label="Mạng xã hội BeautyShop"
              th:if="${lienHe != null and (lienHe.zalo != null or lienHe.facebook != null or lienHe.instagram != null)}">
           <a th:if="${lienHe.zalo}" th:href="${lienHe.zalo}" target="_blank" rel="noopener noreferrer" aria-label="Zalo BeautyShop (mở tab mới)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-6 4V4zm4 4h8l-8 5h8"/></svg>
+            <span class="contact-zalo" aria-hidden="true">Zalo</span>
           </a>
           <a th:if="${lienHe.facebook}" th:href="${lienHe.facebook}" target="_blank" rel="noopener noreferrer" aria-label="Facebook BeautyShop (mở tab mới)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21V12h3l.5-3H14V7c0-1 .5-2 2-2h2V2h-3a4 4 0 0 0-4 4v3H8v3h3v9"/></svg>
@@ -49,39 +49,32 @@
           <a th:href="@{/admin/catalog/brands}">Quản lý thương hiệu</a>
         </th:block>
         <details th:if="${uiShopPreview}" data-shop-links>
-          <summary>Thông tin cửa hàng</summary>
+          <summary>Hướng dẫn mua hàng</summary>
           <a th:href="@{/shop/about}">Giới thiệu</a>
           <a th:href="@{/shop/contact}">Liên hệ</a>
           <a th:href="@{/shop/buying}">Hướng dẫn mua hàng</a>
-          <a th:href="@{/shop/payment}">Thanh toán</a>
+          <a th:href="@{/shop/payment}">Chính sách mua hàng và thanh toán</a>
+          <a th:href="@{/shop/warranty}">Chính sách bảo hành</a>
           <a th:href="@{/shop/shipping}">Vận chuyển</a>
-          <a th:href="@{/shop/returns}">Đổi trả</a>
-          <a th:href="@{/shop/privacy}">Bảo mật</a>
+          <a th:href="@{/shop/returns}">Chính sách đổi trả và hoàn tiền</a>
+          <a th:href="@{/shop/privacy}">Chính sách bảo mật thông tin</a>
           <a th:href="@{/shop/terms}">Điều khoản</a>
           <a th:href="@{/shop/faq}">Câu hỏi thường gặp</a>
         </details>
       </nav>
       <section class="footer-contact" aria-labelledby="footer-contact">
-        <h2 id="footer-contact">Địa chỉ liên hệ</h2>
+        <h2 id="footer-contact">Liên hệ</h2>
         <address>
-          <p>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span>12 Nguyễn Văn Bảo, Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam.</span>
-          </p>
+          <p th:if="${lienHe?.diaChi}" th:text="${lienHe.diaChi}"></p>
           <a th:if="${lienHe?.dienThoai}" th:href="${lienHe.goiDien()}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4c0 2-2 3-4 3C9 20 4 15 3 7c0-2 1-4 3-4Z"/></svg>
-            <span th:text="${lienHe.dienThoai}"></span>
+            <span th:text="|Gọi ${lienHe.dienThoai}|"></span>
           </a>
           <a th:if="${lienHe?.email}" th:href="${lienHe.guiEmail()}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             <span th:text="${lienHe.email}"></span>
           </a>
         </address>
-        <iframe src="https://www.google.com/maps?hl=vi&amp;output=embed&amp;q=12%20Nguy%E1%BB%85n%20V%C4%83n%20B%E1%BA%A3o%2C%20G%C3%B2%20V%E1%BA%A5p%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%20Vi%E1%BB%87t%20Nam"
-                title="Google Maps – 12 Nguyễn Văn Bảo, Gò Vấp" loading="lazy" width="480" height="240"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=12%20Nguy%E1%BB%85n%20V%C4%83n%20B%E1%BA%A3o%2C%20G%C3%B2%20V%E1%BA%A5p%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%20Vi%E1%BB%87t%20Nam"
-           target="_blank" rel="noopener noreferrer">Xem trên Google Maps <span aria-hidden="true">↗</span><span class="visually-hidden"> (mở tab mới)</span></a>
       </section>
     </div>
     <div class="footer-bottom">
@@ -89,6 +82,7 @@
       <p>Công dụng sản phẩm có thể khác nhau tùy đặc điểm và tình trạng da.</p>
     </div>
   </footer>
+  <th:block th:replace="~{fragments/contact :: widget(${admin})}"></th:block>
   <div th:replace="~{fragments/ui :: confirmDialog}"></div>
 </th:block>
 
