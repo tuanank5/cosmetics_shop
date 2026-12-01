@@ -1,0 +1,26 @@
+{
+  "customerAdmin": true,
+  "stomp": true,
+  "ownership": true,
+  "durable": true,
+  "csrf": true,
+  "idempotency": true,
+  "reconnect": true,
+  "policyLinks": 200,
+  "checkoutQuote": true,
+  "launcherWidths": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "backupRoute": 200,
+  "mailpitOtp": true,
+  "mailpitAdminReset": true,
+  "oldSessionRevoked": true,
+  "resetReplayRejected": true
+}

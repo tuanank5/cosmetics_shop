@@ -31,7 +31,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class AnhBienTheSanPham_Service {
     public static final String URL_PREFIX = "/uploads/sku/";
     private static final Pattern TEN_ANH = Pattern.compile("[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\\.(jpg|png)");
-    private static final long GIOI_HAN_BYTE = 2L * 1024 * 1024;
+    public static final long GIOI_HAN_BYTE = 2L * 1024 * 1024;
     private static final int GIOI_HAN_CHIEU = 2048;
     private static final Logger logger = LoggerFactory.getLogger(AnhBienTheSanPham_Service.class);
     private final Path thuMuc;

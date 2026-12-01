@@ -1,0 +1,29 @@
+{
+  "clean-test": {
+    "total": 511,
+    "passed": 302,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 209,
+    "suitesWithMatchingSurefireXml": 62,
+    "reportedSuites": 91
+  },
+  "integration-db": {
+    "total": 221,
+    "passed": 180,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 41,
+    "suitesWithMatchingSurefireXml": 33,
+    "reportedSuites": 34
+  },
+  "upgrade": {
+    "total": 22,
+    "passed": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suitesWithMatchingSurefireXml": 1,
+    "reportedSuites": 1
+  }
+}

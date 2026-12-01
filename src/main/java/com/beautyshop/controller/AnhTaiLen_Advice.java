@@ -29,6 +29,13 @@ public class AnhTaiLen_Advice {
         this.bienTheService = bienTheService;
     }
 
+    public static void kiemTraDungLuong(org.springframework.web.multipart.MultipartFile anh) {
+        long gioiHan = com.beautyshop.service.AnhBienTheSanPham_Service.GIOI_HAN_BYTE;
+        if (anh != null && anh.getSize() > gioiHan) {
+            throw new MaxUploadSizeExceededException(gioiHan);
+        }
+    }
+
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ModelAndView quaDungLuong(HttpServletRequest request) {
         var view = new ModelAndView("error/413", HttpStatus.PAYLOAD_TOO_LARGE);

@@ -111,15 +111,16 @@ public class HoTro_Service {
         return maTin;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public void daDoc(PhienNguoiDung phien, long id, long tin) {
         kiemPhien(phien,true);
         hoSoDaKiemPhien(phien,id);
+        if (jdbc.sql("SELECT ma_tin FROM tin_ho_tro WHERE ma_tin=? AND ma_yeu_cau=?")
+            .params(tin,id).query(Long.class).optional().isEmpty()) return;
         jdbc.sql("""
-            INSERT INTO doc_tin_ho_tro(ma_yeu_cau,ma_nguoi_doc,ma_tin_cuoi)
-            SELECT ma_yeu_cau,?,ma_tin FROM tin_ho_tro WHERE ma_tin=? AND ma_yeu_cau=?
+            INSERT INTO doc_tin_ho_tro(ma_yeu_cau,ma_nguoi_doc,ma_tin_cuoi) VALUES(?,?,?)
             ON DUPLICATE KEY UPDATE ma_tin_cuoi=GREATEST(ma_tin_cuoi,VALUES(ma_tin_cuoi))
-            """).params(phien.getMaNguoiDung(),tin,id).update();
+            """).params(id,phien.getMaNguoiDung(),tin).update();
     }
 
     @Transactional

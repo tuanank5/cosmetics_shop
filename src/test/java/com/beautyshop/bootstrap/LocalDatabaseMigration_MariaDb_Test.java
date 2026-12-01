@@ -18,7 +18,7 @@ class LocalDatabaseMigration_MariaDb_Test {
     private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
     @ParameterizedTest
-    @ValueSource(ints = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15})
+    @ValueSource(ints = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21})
     void nangCapVaGiuNguoiDungTuLichSuChinhThuc(int version) throws Exception {
         String url = fixtureUrl("v" + version);
         Flyway.configure().dataSource(url, USER, PASSWORD).target(Integer.toString(version)).load().migrate();
@@ -48,8 +48,8 @@ class LocalDatabaseMigration_MariaDb_Test {
             assertThat(users.next()).isFalse();
         }
         var info = Flyway.configure().dataSource(url, USER, PASSWORD).load().info();
-        assertThat(info.current().getVersion().toString()).isEqualTo("21");
-        assertThat(info.applied()).hasSize(21);
+        assertThat(info.current().getVersion().toString()).isEqualTo("23");
+        assertThat(info.applied()).hasSize(22);
         try (var c = DriverManager.getConnection(url, USER, PASSWORD); var st = c.createStatement();
              var rows = st.executeQuery("SELECT COUNT(*) FROM thu_trang_thai_tai_khoan")) {
             assertThat(rows.next()).isTrue();
@@ -89,7 +89,7 @@ class LocalDatabaseMigration_MariaDb_Test {
                 SELECT ma_san_pham,CONCAT(ma_hien_thi,'-BT009'),'Fixture',100,FALSE FROM san_pham WHERE ma_san_pham=2
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isOne();
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(3);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT s.ma_hien_thi,s.so_thu_tu_bien_the,b.sku,b.url_hinh_anh
@@ -126,7 +126,7 @@ class LocalDatabaseMigration_MariaDb_Test {
                 VALUES (1,'DEMO-001','Fixture',100,'/product-images/DEMO-001/main.png')
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isEqualTo(2);
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(4);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT s.url_anh_dai_dien,b.url_hinh_anh FROM san_pham s JOIN bien_the_san_pham b USING(ma_san_pham)
@@ -165,7 +165,7 @@ class LocalDatabaseMigration_MariaDb_Test {
                 VALUES(1,1,'HANG','CONSUMED',5000)
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isEqualTo(3);
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(5);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT p.ma_ap_dung,p.gia_tri_giam,p.so_luot_da_dung,d.tong_thanh_toan,g.trang_thai,g.so_tien_giam
@@ -200,9 +200,9 @@ class LocalDatabaseMigration_MariaDb_Test {
                 INSERT INTO chi_tiet_don_hang(ma_don_hang,ma_bien_the,sku_khi_dat,ten_san_pham_khi_dat,
                   ten_bien_the_khi_dat,don_gia,so_luong) VALUES(1,1,'A','Test','A',100,5)
                 """);
-            for (var trangThai : com.beautyshop.order.ReturnStatus.values()) {
+            for (String trangThai : java.util.List.of("PENDING", "APPROVED", "REJECTED", "RECEIVED", "COMPLETED")) {
                 st.executeUpdate("INSERT INTO yeu_cau_doi_tra(ma_don_hang,ma_nguoi_dung,trang_thai,ly_do) VALUES(1,500,'"
-                    + trangThai.name() + "','Fixture')");
+                    + trangThai + "','Fixture')");
                 st.executeUpdate("INSERT INTO chi_tiet_doi_tra(ma_yeu_cau_doi_tra,ma_chi_tiet_don_hang,so_luong) VALUES(LAST_INSERT_ID(),1,1)");
             }
         }
@@ -214,7 +214,7 @@ class LocalDatabaseMigration_MariaDb_Test {
                 SELECT COUNT(DISTINCT y.trang_thai),SUM(d.so_luong),
                     (SELECT COUNT(*) FROM nhap_kho_doi_tra),(SELECT so_luong_trong_kho FROM bien_the_san_pham WHERE ma_bien_the=1)
                 FROM yeu_cau_doi_tra y JOIN chi_tiet_doi_tra d USING(ma_yeu_cau_doi_tra)
-                WHERE y.phien_ban_kiem IS NULL
+                WHERE y.phien_ban_kiem IS NULL AND y.loai_yeu_cau IS NULL
                 """)) {
             assertThat(rows.next()).isTrue();
             assertThat(rows.getInt(1)).isEqualTo(5);

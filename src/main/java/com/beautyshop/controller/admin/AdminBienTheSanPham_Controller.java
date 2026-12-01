@@ -52,6 +52,7 @@ class AdminBienTheSanPham_Controller {
     String luu(@PathVariable long productId, @PathVariable(required = false) Long variantId,
                @Valid @ModelAttribute("form") BienTheSanPham_Form form, BindingResult errors,
                @RequestParam Map<String, String> thamSo, Model model, RedirectAttributes flash) {
+        com.beautyshop.controller.AnhTaiLen_Advice.kiemTraDungLuong(form.getHinhAnh());
         if (!errors.hasErrors()) {
             try {
                 bienTheService.luu(productId, variantId, form, errors);
