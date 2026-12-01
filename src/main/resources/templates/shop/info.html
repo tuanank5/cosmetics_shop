@@ -5,8 +5,11 @@
 <div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content reference-page">
     <header class="reference-hero">
+        <nav th:replace="~{fragments/ui :: breadcrumb(${tieuDe}, ~{:: .shop-crumb})}">
+            <li class="shop-crumb"><a th:href="@{/products}">Cửa hàng</a></li>
+        </nav>
         <h1 th:text="${tieuDe}"></h1>
-        <p>Bản xem trước, chờ duyệt nội dung công bố.</p>
+        <p th:unless="${uiShopApproved}">Bản xem trước, chờ duyệt nội dung công bố.</p>
     </header>
     <article class="card" th:switch="${trang}">
         <th:block th:case="'about'">
@@ -33,6 +36,10 @@
             <a class="text-link" th:href="@{/products}">Tìm sản phẩm</a>
         </th:block>
         <th:block th:case="'payment'">
+            <h2>Đặt hàng và thanh toán</h2>
+            <p>Chọn biến thể, thêm vào giỏ, đăng nhập và chọn địa chỉ. Kiểm tra tổng tiền trước khi đặt. Sau khi tạo đơn, xem trạng thái xác nhận trong mục Đơn hàng.</p>
+            <p>Khi mua lại, giỏ áp dụng giá và số lượng đang bán. Nếu báo giá thay đổi, hãy kiểm tra và xác nhận lại trước khi đặt.</p>
+            <p>Phí giao tiêu chuẩn <strong th:replace="~{fragments/ui :: money(${phiGiaoHang})}"></strong>; miễn phí từ <strong th:replace="~{fragments/ui :: money(${nguongMienPhi})}"></strong> tiền hàng sau giảm.</p>
             <p>Với COD, bạn thanh toán khi nhận hàng. Các phương thức khả dụng được hiển thị lúc đặt hàng.</p>
             <a class="text-link" th:href="@{/cart}">Xem giỏ hàng</a>
         </th:block>
@@ -42,11 +49,21 @@
                 <strong th:replace="~{fragments/ui :: money(${nguongMienPhi})}"></strong>.</p>
             <p>Bạn có thể kiểm tra phí thực trả trước khi đặt hàng.</p>
         </th:block>
+        <th:block th:case="'warranty'">
+            <h2>Phản ánh lỗi sản phẩm</h2>
+            <p>Với mỹ phẩm có dấu hiệu lỗi, giao nhầm hoặc bao bì hỏng, hãy liên hệ và cung cấp mã đơn, biến thể, tình trạng sản phẩm và ảnh nếu có. Cửa hàng xem xét theo tình trạng thực tế và hồ sơ mua hàng.</p>
+        </th:block>
         <th:block th:case="'returns'">
+            <h2>Yêu cầu đổi hàng hoặc trả hàng</h2>
+            <p>Đổi một phần được xử lý qua hỗ trợ đổi hàng. Khi trả đủ các dòng và số lượng của toàn đơn, cửa hàng xét hoàn toàn bộ khoản đã thu sau khi đối chiếu hàng nhận và giao dịch.</p>
+            <p>Ảnh hoặc video mở hộp giúp xác minh. Cửa hàng có thể yêu cầu bổ sung thông tin và xem xét các chứng cứ phù hợp khác.</p>
             <p>Bạn có thể gửi yêu cầu đổi trả trong 7 ngày kể từ khi giao thành công. Cửa hàng duyệt yêu cầu và kiểm tra sản phẩm nhận lại.</p>
             <a class="text-link" th:href="@{/account/returns}">Xem yêu cầu đổi trả của tôi</a>
         </th:block>
         <th:block th:case="'privacy'">
+            <h2>Dữ liệu dùng để xử lý yêu cầu</h2>
+            <p>Thông tin tài khoản phục vụ đăng nhập và xác minh bằng OTP. Hệ thống lưu thông tin đơn và giao dịch để theo dõi, giao hàng và đối soát. Ảnh và video cung cấp khi đổi trả phục vụ kiểm tra hồ sơ.</p>
+            <p>Khi tính năng lịch sử tư vấn được bật, khách có thể chọn tạo cuộc để lưu. Tin đã lưu hết hạn sau 90 ngày. Hãy tránh nhập thông tin riêng tư vào câu hỏi tư vấn sản phẩm.</p>
             <p>BeautyShop dùng thông tin người nhận và địa chỉ bạn nhập để xử lý giao hàng. Đăng nhập để xem và quản lý địa chỉ đã lưu trong tài khoản.</p>
             <a class="text-link" th:href="@{/account/addresses}">Quản lý địa chỉ giao hàng</a>
         </th:block>
@@ -55,7 +72,7 @@
             <a class="text-link" th:href="@{/orders}">Theo dõi đơn hàng</a>
         </th:block>
     </article>
-    <p><a class="text-link" th:href="@{/shop/faq}">Tra cứu câu hỏi thường gặp</a></p>
+    <p><a class="text-link" th:href="@{/shop/faq}">Tra cứu câu hỏi thường gặp</a> · <a class="text-link" th:href="@{/shop/contact}">Liên hệ BeautyShop</a></p>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
 </body>
