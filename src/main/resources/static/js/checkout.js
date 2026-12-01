@@ -75,6 +75,7 @@
       region = next;
       errors.replaceChildren(...nextErrors.childNodes);
       showFieldErrors(source);
+      order.elements.maBaoGia.value = nextOrder.elements.maBaoGia.value;
       order.elements.addressId.value = nextOrder.elements.addressId.value;
       order.elements.voucher.value = nextOrder.elements.voucher.value;
       order.elements.ship.value = nextOrder.elements.ship.value;

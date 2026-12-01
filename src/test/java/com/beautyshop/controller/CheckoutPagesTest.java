@@ -125,6 +125,15 @@ class CheckoutPagesTest {
         verifyNoInteractions(orders);
     }
 
+    private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder datDon(String voucher) throws Exception {
+        var result = mvc.perform(post("/checkout/quote").with(user(customer)).with(csrf())
+            .param("addressId", "1").param("voucher", voucher)).andExpect(status().isOk()).andReturn();
+        var session = (org.springframework.mock.web.MockHttpSession) result.getRequest().getSession();
+        var gia = (BaoGiaXacNhan) session.getAttribute("baoGiaCheckout");
+        return post("/checkout").session(session).with(user(customer)).with(csrf())
+            .param("addressId", "1").param("voucher", voucher).param("maBaoGia", gia.ma().toString());
+    }
+
     @ParameterizedTest @ValueSource(strings={"conflict","state"})
     void quoteFailuresRequireARefresh(String type) throws Exception {
         when(vouchers.xemGio(any(),any(),eq(7L),anyList())).thenThrow(type.equals("conflict")?new ConcurrencyFailureException("fixture"):new IllegalStateException("fixture"));
@@ -163,19 +172,21 @@ class CheckoutPagesTest {
     void failedSubmitAfterValidQuoteKeepsCodeAndInvalidatesAllDerivedAmounts(String type) throws Exception {
         assertThat(quote("SAVE50")).contains("465.000 ₫");
         RuntimeException failure=switch(type){case "conflict"->new ConcurrencyFailureException("fixture");case "stock"->new IllegalStateException("Không đủ tồn.");default->new IllegalArgumentException("Voucher hết lượt.");};
-        when(orders.datCOD(7L,1L,"SAVE50",null)).thenThrow(failure);
-        String html=mvc.perform(post("/checkout").with(user(customer)).with(csrf()).param("addressId","1").param("voucher","SAVE50"))
+        when(orders.datTheoBaoGia(eq(7L),eq(1L),eq("SAVE50"),isNull(),eq("COD"),any())).thenThrow(failure);
+        String html=mvc.perform(datDon("SAVE50"))
             .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        unconfirmed(html);assertThat(html).contains("value=\"SAVE50\"", "role=\"alert\"").doesNotContain("515.000 ₫");
+        if (type.equals("conflict")) unconfirmed(html);
+        else assertThat(html).contains("Xác nhận giá mới");
+        assertThat(html).contains("value=\"SAVE50\"", "role=\"alert\"").doesNotContain("515.000 ₫");
         assertThat(quote("SAVE50")).contains("465.000 ₫");
     }
 
     @Test void codStillSubmitsDirectlyAndIgnoresClientPriceOrQuoteFlags() throws Exception {
-        when(orders.datCOD(7L,1L,"SAVE50",null)).thenReturn(901L);
-        mvc.perform(post("/checkout").with(user(customer)).with(csrf()).param("addressId","1").param("voucher","SAVE50")
+        when(orders.datTheoBaoGia(eq(7L),eq(1L),eq("SAVE50"),isNull(),eq("COD"),any())).thenReturn(901L);
+        mvc.perform(datDon("SAVE50")
                 .param("price","1").param("tong","1").param("baoGiaHopLe","true"))
             .andExpect(redirectedUrl("/orders/901")).andExpect(flash().attribute("message","Đã đặt đơn COD."));
-        verify(orders).datCOD(7L,1L,"SAVE50",null);verifyNoInteractions(vouchers);
+        verify(orders).datTheoBaoGia(eq(7L),eq(1L),eq("SAVE50"),isNull(),eq("COD"),any());
     }
 
     @ParameterizedTest @ValueSource(strings={"abc", "0", ""})
@@ -195,29 +206,29 @@ class CheckoutPagesTest {
     }
 
     @Test void momoOffDirectSubmitReliesOnExistingServiceGuard() throws Exception {
-        when(orders.datMomo(7L,1L,"",null)).thenThrow(new IllegalStateException("MoMo chưa khả dụng."));
-        String html=mvc.perform(post("/checkout").with(user(customer)).with(csrf()).param("addressId","1").param("voucher","").param("payment","MOMO"))
+        when(orders.datTheoBaoGia(eq(7L),eq(1L),eq(""),isNull(),eq("MOMO"),any())).thenThrow(new IllegalStateException("MoMo chưa khả dụng."));
+        String html=mvc.perform(datDon("").param("payment","MOMO"))
             .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        unconfirmed(html);assertThat(html).contains("MoMo chưa khả dụng.").doesNotContain("value=\"MOMO\"");verify(momo,never()).batDau(anyLong());
+        assertThat(html).contains("MoMo chưa khả dụng.").doesNotContain("value=\"MOMO\"");verify(momo,never()).batDau(anyLong());
     }
 
     @ParameterizedTest @ValueSource(booleans={true,false})
     void momoOnRendersCorrectLabelAndPreservesSubmitter(boolean mockMode) throws Exception {
         when(momo.enabled()).thenReturn(true);when(momo.mock()).thenReturn(mockMode);
         assertThat(quote("SAVE50")).contains("name=\"payment\" value=\"MOMO\"",mockMode?"MÔ PHỎNG - KHÔNG THU TIỀN":"MoMo (chế độ thử nghiệm)");
-        when(orders.datMomo(7L,1L,"SAVE50",null)).thenReturn(902L);
+        when(orders.datTheoBaoGia(eq(7L),eq(1L),eq("SAVE50"),isNull(),eq("MOMO"),any())).thenReturn(902L);
         when(momo.batDau(902L)).thenReturn(Optional.of(URI.create(mockMode?"/payment/momo/mock/902":"https://sandbox.example.invalid/fixture")));
-        mvc.perform(post("/checkout").with(user(customer)).with(csrf()).param("addressId","1").param("voucher","SAVE50").param("payment","MOMO"))
+        mvc.perform(datDon("SAVE50").param("payment","MOMO"))
             .andExpect(redirectedUrl(mockMode?"/payment/momo/mock/902":"https://sandbox.example.invalid/fixture"));
-        verify(orders).datMomo(7L,1L,"SAVE50",null);verify(orders,never()).datCOD(anyLong(),anyLong(),any());
+        verify(orders).datTheoBaoGia(eq(7L),eq(1L),eq("SAVE50"),isNull(),eq("MOMO"),any());verify(orders,never()).datCOD(anyLong(),anyLong(),any());
     }
 
     @ParameterizedTest @ValueSource(booleans={true,false})
     void momoCommittedButGatewayUnclearReturnsPendingOrder(boolean throwsError) throws Exception {
-        when(orders.datMomo(7L,1L,"SAVE50",null)).thenReturn(902L);
+        when(orders.datTheoBaoGia(eq(7L),eq(1L),eq("SAVE50"),isNull(),eq("MOMO"),any())).thenReturn(902L);
         if(throwsError)when(momo.batDau(902L)).thenThrow(new IllegalStateException("fixture gateway"));
         else when(momo.batDau(902L)).thenReturn(Optional.empty());
-        mvc.perform(post("/checkout").with(user(customer)).with(csrf()).param("addressId","1").param("voucher","SAVE50").param("payment","MOMO"))
+        mvc.perform(datDon("SAVE50").param("payment","MOMO"))
             .andExpect(redirectedUrl("/orders/902")).andExpect(flash().attributeExists("error")).andExpect(flash().attributeCount(1));
     }
 }

@@ -16,6 +16,7 @@
     <form method="post" th:action="@{/orders/{id}/reorder(id=${don.maDonHang})}">
         <input type="hidden" name="proof" th:value="${chuKyMuaLai}">
         <input type="hidden" name="requestId" th:value="${maMuaLai}">
+        <p>Giỏ hàng áp dụng giá và số lượng còn bán hiện tại.</p>
         <button class="btn btn--secondary" type="submit">Mua lại</button>
     </form>
     <p class="notice" th:if="${chiTiet.mock}">MÔ PHỎNG - KHÔNG THU TIỀN</p>

@@ -403,7 +403,11 @@ class Momo_MariaDb_Test {
         gioHang.themGioCustomer(user.id(), sku);
         mvc.perform(get("/checkout").session(session)).andExpect(status().isOk())
             .andExpect(content().string(containsString("MÔ PHỎNG - KHÔNG THU TIỀN")));
+        var quote = mvc.perform(post("/checkout/quote").session(session).with(csrf())
+                .param("addressId", Long.toString(diaChi)).param("voucher", ma).param("ship", ship))
+            .andExpect(model().attribute("baoGiaHopLe", true)).andReturn().getModelAndView();
         String redirect = mvc.perform(post("/checkout").session(session).with(csrf())
+                .param("maBaoGia", quote.getModel().get("maBaoGia").toString())
                 .param("payment", "MOMO").param("addressId", Long.toString(diaChi)).param("voucher", ma).param("ship",ship))
             .andExpect(status().is3xxRedirection()).andReturn().getResponse().getRedirectedUrl();
         assertThat(redirect).startsWith("/payment/momo/mock/");
