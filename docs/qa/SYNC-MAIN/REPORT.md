@@ -358,3 +358,23 @@ added	docs/ui/screenshots/UI-05/home-top-1440.png
 added	docs/ui/screenshots/UI-ORDER-01/da-giao-1440.webp
 added	docs/ui/screenshots/UI-ORDER-01/da-giao-375.webp
 ```
+
+## SYNC-MAIN-PUBLISH ngày 02/12/2026 — chưa publish
+
+Nhánh publish `integrate/beautyshop-sync-20261202` được tạo từ fd31e85 trong clone độc lập dưới logs/publish-sync-20261202. Checkout phụ gặp lỗi hết dung lượng khi giải nén, chỉ dùng ref Git để push. Checkout chính có .git chỉ đọc. Fetch lỗi quyền ghi FETCH_HEAD. Push HTTPS và ls-remote sau push đều lỗi kết nối github.com:443. GitHub API cũng bị chặn. Chưa xác minh tip main hiện tại hoặc ref publish trên GitHub, chưa có PR.
+
+So với ref main local d0f3a00, c9aca11 có một parent d0f3a00, fd31e85 ghi nhận fast-forward. Phạm vi gồm bằng chứng QA, ảnh chụp, hai xóa đã đối chiếu ở trên và bốn thay đổi kiểm thử. Không có thay đổi production mới. Danh sách tree ứng viên không có .v17-checkout/, logs/, checkpoint.git, .env, ZIP hay dump theo các mẫu đã soát. TSV thanh toán DEMO-020 gồm một dòng dữ liệu demo nghiệp vụ. Có rà từ khóa trong file thêm/sửa; log supplemental chỉ nhắc tên kịch bản mật khẩu và authorization. Rà mẫu không bảo đảm phát hiện mọi secret hoặc PII trong hình. Không truy cập DB dev/demo.
+
+Đối chiếu integration-final.txt với điều kiện JUnit cho 34 skipped:
+
+| Số | Điều kiện ở lượt tổng |
+|---:|---|
+| 8 | Script trình duyệt riêng cho refund, return, auth, account, notify, shop, FAQ, RAG |
+| 8 | KhuyenMaiEmail yêu cầu JDBC loopback đúng schema account_app |
+| 13 | LichSuTuVan yêu cầu AI_HISTORY_IT |
+| 1 | Backup yêu cầu BACKUP_SYNTHETIC_FIXTURE |
+| 1 | Nâng cấp xác thực yêu cầu AUTH_02_MIGRATION_FIXTURE |
+| 2 | Mongo review yêu cầu data01.backup hoặc DATA_01_MONGOD tùy phương thức |
+| 1 | BSON yêu cầu ARCH_01_BSON_PHASE |
+
+Lịch sử bổ sung và giới hạn binary legacy, SMTP, OAuth, MoMo nằm ở đầu báo cáo. Không cộng dồn các lượt chạy. Đối chiếu diff test: Flyway kiểm tra chính xác thứ tự V1–V20; timestamp mới chỉ dùng cho fixture yêu cầu đổi trả lọt top 5; luồng khóa tài khoản mở form qua summary; luồng thông báo chọn người nhận qua picker và xác nhận ID trước preview. Không thấy bỏ assertion nghiệp vụ trong bốn file. Phiên publish chỉ sửa báo cáo, không chạy lại Maven/Node. Kết quả phiên tích hợp là 511 đạt, 34 bỏ qua, 0 lỗi; Node 11/11; 96/96 ảnh khớp SHA-256.
