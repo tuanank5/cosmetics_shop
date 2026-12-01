@@ -28,6 +28,7 @@ public abstract class MucDanhMucSanPhamThuongHieu {
     protected abstract void ganTen(String ten);
     public abstract Long getMa();
     public abstract String getTen();
+    public String getMaHienThi() { return maHienThi; }
     public String getDuongDan() { return duongDan; }
     public boolean isDangHoatDong() { return dangHoatDong; }
 }

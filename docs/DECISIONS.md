@@ -122,6 +122,10 @@ Mã áp dụng mới có dạng `GGddMMyyyy-00001`, lấy ngày `Asia/Ho_Chi_Min
 
 Admin quản lý ảnh tùy chọn trên form sản phẩm. Card và trang chi tiết khi mở lần đầu ưu tiên ảnh cha. Khi chọn biến thể, trang chi tiết ưu tiên ảnh riêng của biến thể rồi đến ảnh cha và khung giữ chỗ. Ảnh tải lên dùng chung kho với ảnh SKU. Hệ thống dọn ảnh đã thay hoặc xóa sau khi xác nhận cả hai bảng đã hết tham chiếu. [Kết quả PRODUCT-IMAGE-01](reviews/PRODUCT-IMAGE-01-anh-dai-dien.md)
 
+## SKU-01 · Mã biến thể theo sản phẩm cha
+
+SKU mới dùng mã V15 của sản phẩm cha và hậu tố `-BT` theo bộ đếm riêng. Form sửa hiển thị SKU chỉ đọc. V20 cấp mã cho sản phẩm cũ thiếu mã từ ngày tạo đã lưu và sequence V15. Giao dịch tạo biến thể khóa hàng sản phẩm và bỏ qua mã đã có. Xóa hoặc ngừng bán biến thể giữ mốc cấp số. [Kết quả SKU-01](reviews/SKU-01-ma-bien-the-tu-dong.md)
+
 MoMo Sandbox thật và manual UAT vẫn NOT RUN. Các phương thức ngoài gate chưa chạy giữ nguyên NOT RUN theo từng hồ sơ. Tải production chưa được kiểm chứng. Chính sách retention biên nhận V3 chưa được nghiệm thu. AUTH-LIVE, PAY-LIVE và AUDIT PURGE tiếp tục BLOCKED_EXTERNAL.
 
 ## ACCOUNT · Quyết định owner ngày 28/11/2026

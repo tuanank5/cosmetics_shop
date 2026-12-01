@@ -1,0 +1,12 @@
+﻿mariadb from 11.4.14-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+22:53:16.125 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `beautyshop_demo_setup_v19_sku`, now at version v20 (execution time 00:00.020s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.739 s -- in com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test
+2026-12-01T22:53:20.746+07:00  INFO 23072 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 20 migrations to schema `beautyshop_demo_setup`, now at version v20 (execution time 00:01.562s)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.86 s -- in com.beautyshop.integration.BienTheSanPham_MariaDb_Test
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.22 s -- in com.beautyshop.integration.CatalogDonHang_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.582 s -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.35 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+2026-12-01T22:53:56.147+07:00  INFO 23072 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `core01_qa_01`, now at version v20 (execution time 00:00.300s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.108 s -- in com.beautyshop.integration.MaNghiepVu_MariaDb_Test
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

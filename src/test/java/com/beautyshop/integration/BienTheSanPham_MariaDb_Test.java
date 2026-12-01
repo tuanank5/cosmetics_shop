@@ -10,6 +10,7 @@ import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.IntStream;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -20,6 +21,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
@@ -30,6 +32,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -135,7 +139,8 @@ class BienTheSanPham_MariaDb_Test {
     void crudSkuVaAnhKiemTraQuyenSoHuuBienTheVaTonDangGiu() throws Exception {
         long maSanPham = taoSanPham();
         String base = "/admin/catalog/products/" + maSanPham + "/variants";
-        String sku = UUID.randomUUID().toString().toUpperCase(java.util.Locale.ROOT);
+        String sku = "SKU-CLIENT-IGNORED";
+        String maCha = maSanPhamHienThi(maSanPham);
         byte[] png;
         try (var bytes = new ByteArrayOutputStream()) {
             ImageIO.write(new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB), "png", bytes);
@@ -146,21 +151,22 @@ class BienTheSanPham_MariaDb_Test {
             "<html>Not a PNG</html>".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         var saiPhanMoRong = new MockMultipartFile("hinhAnh", "sku.html", "image/png", png);
 
-        mvc.perform(get(base + "/new")).andExpect(status().isOk());
+        mvc.perform(get(base + "/new")).andExpect(status().isOk())
+            .andExpect(content().string(not(containsString("name=\"sku\""))))
+            .andExpect(content().string(containsString("Hệ thống sẽ cấp mã biến thể")));
         mvc.perform(form(base + "/new", sku, 2, sai).with(csrf()))
             .andExpect(model().attributeHasFieldErrors("form", "hinhAnh"));
         mvc.perform(form(base + "/new", sku, 2, saiPhanMoRong).with(csrf()))
             .andExpect(model().attributeHasFieldErrors("form", "hinhAnh"));
         mvc.perform(form(base + "/new", sku, 2, anh)).andExpect(status().isForbidden());
         mvc.perform(form(base + "/new", sku, 2, anh).with(csrf())).andExpect(redirectedUrl(base));
-        String skuKhac = sku + "-B";
-        mvc.perform(form(base + "/new", skuKhac, 7).with(request -> {
+        mvc.perform(form(base + "/new", sku, 7).with(request -> {
             request.setParameter("giaBan", "200000");
             return request;
         }).with(csrf()))
             .andExpect(redirectedUrl(base));
         var danhSach = bienTheRepository.findAllBySanPhamMaSanPhamOrderBySkuAsc(maSanPham);
-        assertThat(danhSach).hasSize(2);
+        assertThat(danhSach).extracting(BienTheSanPham::getSku).containsExactly(maCha + "-BT001", maCha + "-BT002");
         assertThat(danhSach.getLast().getGiaBan()).isEqualByComparingTo("200000");
         assertThat(danhSach.getLast().getSoLuongTrongKho()).isEqualTo(7);
         var bienThe = danhSach.getFirst();
@@ -173,13 +179,23 @@ class BienTheSanPham_MariaDb_Test {
             .andExpect(content().string(containsString("Mã lô / HSD tham khảo")))
             .andExpect(content().string(containsString("LOT-DEMO")));
         mvc.perform(form(base + "/new", sku, 2).with(csrf()))
-            .andExpect(model().attributeHasFieldErrors("form", "sku"));
-        mvc.perform(get("/admin/catalog/products/" + taoSanPham() + "/variants/" + maBienThe + "/edit"))
+            .andExpect(redirectedUrl(base));
+        assertThat(bienTheRepository.findAllBySanPhamMaSanPhamOrderBySkuAsc(maSanPham))
+            .extracting(BienTheSanPham::getSku).containsExactly(maCha + "-BT001", maCha + "-BT002", maCha + "-BT003");
+        long chaKhac = taoSanPham();
+        String baseKhac = "/admin/catalog/products/" + chaKhac + "/variants";
+        mvc.perform(form(baseKhac + "/new", sku, 2).with(csrf())).andExpect(redirectedUrl(baseKhac));
+        assertThat(bienTheRepository.findAllBySanPhamMaSanPhamOrderBySkuAsc(chaKhac))
+            .extracting(BienTheSanPham::getSku).containsExactly(maSanPhamHienThi(chaKhac) + "-BT001");
+        mvc.perform(get(baseKhac + "/" + maBienThe + "/edit"))
+            .andExpect(status().isNotFound());
+        mvc.perform(form(baseKhac + "/" + maBienThe + "/edit", sku, 2).with(csrf()))
             .andExpect(status().isNotFound());
 
         long donMomo = taoDon("MOMO");
         tonKho.reserveAtomically(donMomo, maBienThe, 1);
         String edit = base + "/" + maBienThe + "/edit";
+        mvc.perform(get(edit)).andExpect(content().string(containsString("value=\"" + maCha + "-BT001\" readonly")));
         mvc.perform(form(edit, sku, 0).with(csrf()))
             .andExpect(model().attributeHasFieldErrors("form", "soLuongTrongKho"));
         mvc.perform(form(edit, sku, 4).with(csrf())).andExpect(redirectedUrl(base));
@@ -187,6 +203,7 @@ class BienTheSanPham_MariaDb_Test {
         assertThat(jdbc.sql("SELECT COUNT(*) FROM nhat_ky_quan_tri WHERE hanh_dong='CATALOG_UPDATE' AND loai_doi_tuong='SKU' AND ma_doi_tuong=?")
             .param(maBienThe).query(Long.class).single()).isZero();
         assertThat(ton(maBienThe).getSoLuongKhaDung()).isEqualTo(3);
+        assertThat(ton(maBienThe).getSku()).isEqualTo(maCha + "-BT001");
         assertThat(ton(maBienThe).getUrlHinhAnh()).isEqualTo(urlAnh);
         mvc.perform(form(edit, sku, 4).param("xoaHinhAnh", "true").with(csrf())).andExpect(redirectedUrl(base));
         assertThat(ton(maBienThe).getUrlHinhAnh()).isNull();
@@ -198,6 +215,12 @@ class BienTheSanPham_MariaDb_Test {
         mvc.perform(post(base + "/" + maBienThe + "/delete").with(csrf())).andExpect(redirectedUrl(base))
             .andExpect(flash().attributeExists("message"));
         assertThat(ton(maBienThe).isDangHoatDong()).isFalse();
+        // Chỉ thao tác trực tiếp trong fixture để xác minh cả trường hợp dòng cũ bị xóa vật lý.
+        jdbc.sql("DELETE FROM bien_the_san_pham WHERE ma_san_pham=? AND sku=?")
+            .params(maSanPham, maCha + "-BT003").update();
+        mvc.perform(form(base + "/new", sku, 2).with(csrf())).andExpect(redirectedUrl(base));
+        assertThat(bienTheRepository.findAllBySanPhamMaSanPhamOrderBySkuAsc(maSanPham))
+            .extracting(BienTheSanPham::getSku).containsExactly(maCha + "-BT001", maCha + "-BT002", maCha + "-BT004");
         assertThat(jdbc.sql("""
             SELECT ket_qua FROM nhat_ky_quan_tri WHERE loai_doi_tuong='SKU' AND ma_doi_tuong=?
             AND hanh_dong='SKU_STOCK' ORDER BY ma_nhat_ky
@@ -206,6 +229,53 @@ class BienTheSanPham_MariaDb_Test {
             SELECT ket_qua FROM nhat_ky_quan_tri WHERE loai_doi_tuong='SKU' AND ma_doi_tuong=?
             AND hanh_dong='CATALOG_ACTIVE' ORDER BY ma_nhat_ky
             """).param(maBienThe).query(String.class).list()).containsExactly("FAILED","SUCCESS");
+    }
+
+    @Test
+    @QuanTriFixture
+    void haiMuoiYeuCauDongThoiCapLienTiepTheoCungSanPham() throws Exception {
+        long ma = taoSanPham();
+        String maCha = maSanPhamHienThi(ma);
+        String base = "/admin/catalog/products/" + ma + "/variants";
+        var admin = SecurityContextHolder.getContext().getAuthentication();
+        var sanSang = new CountDownLatch(20);
+        var batDau = new CountDownLatch(1);
+        try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            var cacYeuCau = IntStream.range(0, 20).mapToObj(i -> pool.submit(() -> {
+                sanSang.countDown();
+                assertThat(batDau.await(10, TimeUnit.SECONDS)).isTrue();
+                mvc.perform(multipart(base + "/new").with(authentication(admin)).with(csrf())
+                    .param("tenBienThe", "Fixture " + i).param("giaBan", "150000").param("soLuongTrongKho", "2"))
+                    .andExpect(redirectedUrl(base));
+                return null;
+            })).toList();
+            assertThat(sanSang.await(10, TimeUnit.SECONDS)).isTrue();
+            batDau.countDown();
+            for (var ketQua : cacYeuCau) ketQua.get(30, TimeUnit.SECONDS);
+        }
+        assertThat(bienTheRepository.findAllBySanPhamMaSanPhamOrderBySkuAsc(ma))
+            .extracting(BienTheSanPham::getSku)
+            .containsExactlyElementsOf(IntStream.rangeClosed(1, 20).mapToObj(i -> "%s-BT%03d".formatted(maCha, i)).toList());
+    }
+
+    @Test
+    @QuanTriFixture
+    void maDaBiChiemVaSanPhamThieuMaDuocXuLyAnToan() throws Exception {
+        long ma = taoSanPham();
+        String maCha = maSanPhamHienThi(ma);
+        jdbc.sql("UPDATE bien_the_san_pham SET sku=? WHERE ma_bien_the=?")
+            .params(maCha + "-BT001", taoBienThe(taoSanPham(), 1)).update();
+        String base = "/admin/catalog/products/" + ma + "/variants";
+        mvc.perform(form(base + "/new", "ignored", 2).with(csrf())).andExpect(redirectedUrl(base));
+        assertThat(bienTheRepository.findAllBySanPhamMaSanPhamOrderBySkuAsc(ma))
+            .extracting(BienTheSanPham::getSku).containsExactly(maCha + "-BT002");
+        jdbc.sql("UPDATE san_pham SET ma_hien_thi=NULL WHERE ma_san_pham=?").param(ma).update();
+        mvc.perform(form(base + "/new", "ignored", 2).with(csrf())).andExpect(model().attributeHasErrors("form"))
+            .andExpect(content().string(containsString("Sản phẩm chưa có mã nghiệp vụ hợp lệ")));
+    }
+
+    private String maSanPhamHienThi(long ma) {
+        return jdbc.sql("SELECT ma_hien_thi FROM san_pham WHERE ma_san_pham=?").param(ma).query(String.class).single();
     }
 
     @Test

@@ -47,6 +47,48 @@ class DonHangCOD_MariaDb_Test {
     private final String matKhau = UUID.randomUUID().toString();
 
     @Test
+    void skuMoiVaDemoGiuMaQuaGioVaDatCod() throws Exception {
+        var khach = taiKhoan(false);
+        var phienKhach = login(khach.email(), new MockHttpSession());
+        var phienAdmin = login(taiKhoan(true).email(), new MockHttpSession());
+        long cu = taoSku(5, 120000);
+        long cha = jdbc.sql("SELECT ma_san_pham FROM bien_the_san_pham WHERE ma_bien_the=?").param(cu).query(Long.class).single();
+        String maCha = jdbc.sql("SELECT ma_hien_thi FROM san_pham WHERE ma_san_pham=?").param(cha).query(String.class).single();
+        String anh = "/product-images/DEMO-026-B/main.png";
+        jdbc.sql("UPDATE bien_the_san_pham SET sku='DEMO-026-B',url_hinh_anh=? WHERE ma_bien_the=?")
+            .params(anh, cu).update();
+        String base = "/admin/catalog/products/" + cha + "/variants";
+        mvc.perform(multipart(base + "/" + cu + "/edit").session(phienAdmin).with(csrf())
+                .param("sku", "TAMPERED").param("tenBienThe", "Phiên bản cũ").param("giaBan", "130000")
+                .param("soLuongTrongKho", "6").param("dangHoatDong", "true"))
+            .andExpect(redirectedUrl(base));
+        mvc.perform(get(base + "/" + cu + "/edit").session(phienAdmin))
+            .andExpect(content().string(containsString("value=\"DEMO-026-B\" readonly")))
+            .andExpect(content().string(containsString(anh)));
+        mvc.perform(get(anh)).andExpect(status().isOk());
+        mvc.perform(multipart(base + "/new").session(phienAdmin).with(csrf())
+                .param("tenBienThe", "Phiên bản mới").param("giaBan", "150000")
+                .param("soLuongTrongKho", "5").param("dangHoatDong", "true"))
+            .andExpect(redirectedUrl(base));
+        String skuMoi = maCha + "-BT001";
+        long moi = jdbc.sql("SELECT ma_bien_the FROM bien_the_san_pham WHERE sku=?").param(skuMoi).query(Long.class).single();
+        for (long id : List.of(cu, moi)) {
+            mvc.perform(post("/cart/items").session(phienKhach).with(csrf()).param("variant", Long.toString(id)))
+                .andExpect(redirectedUrl("/cart"));
+        }
+        mvc.perform(get("/cart").session(phienKhach)).andExpect(status().isOk())
+            .andExpect(content().string(containsString("DEMO-026-B"))).andExpect(content().string(containsString(skuMoi)))
+            .andExpect(content().string(containsString(anh)));
+        mvc.perform(get("/checkout").session(phienKhach)).andExpect(status().isOk())
+            .andExpect(content().string(containsString("DEMO-026-B"))).andExpect(content().string(containsString(skuMoi)));
+        long don = datDon(phienKhach, khach.maDiaChi(), "");
+        assertThat(jdbc.sql("SELECT sku_khi_dat FROM chi_tiet_don_hang WHERE ma_don_hang=?")
+            .param(don).query(String.class).list()).containsExactlyInAnyOrder("DEMO-026-B", skuMoi);
+        assertThat(ton(cu)).isEqualTo(5);
+        assertThat(ton(moi)).isEqualTo(4);
+    }
+
+    @Test
     void checkoutHuyVaGiaoCodEndToEnd() throws Exception {
         var chu = taiKhoan(false);
         var khac = taiKhoan(false);

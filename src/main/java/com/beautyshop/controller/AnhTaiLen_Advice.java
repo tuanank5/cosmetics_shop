@@ -58,7 +58,10 @@ public class AnhTaiLen_Advice {
             view.addObject("backToProducts", nguon.sanPham().quayLai("/admin/catalog/products", maSanPham));
             view.addObject("backToVariants", nguon.veDanhSach(maSanPham, maBienThe));
             view.addObject("uploadQuaLon", true);
-            if (bienThe != null) view.addObject("anhHienTai", bienThe.getUrlHinhAnh());
+            if (bienThe != null) {
+                view.addObject("anhHienTai", bienThe.getUrlHinhAnh());
+                view.addObject("skuHienTai", bienThe.getSku());
+            }
         } catch (NumberFormatException | org.springframework.web.server.ResponseStatusException exception) {
             // A stale/invalid SKU URL still receives a safe 413 view.
         }

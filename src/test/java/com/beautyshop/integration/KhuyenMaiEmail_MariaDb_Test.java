@@ -96,7 +96,7 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
         try (var conn=java.sql.DriverManager.getConnection(dest,System.getenv("DB_USER"),System.getenv("DB_PASSWORD"));
              var stmt=conn.createStatement()) {
             stmt.executeUpdate("INSERT INTO nguoi_dung(email,mat_khau_bam,ho_ten,vai_tro,ngay_xac_minh_email) VALUES('legacy@example.invalid','fixture','QA','CUSTOMER',UTC_TIMESTAMP())");
-            assertThat(config.target("latest").load().migrate().migrationsExecuted).isEqualTo(3);
+            assertThat(config.target("latest").load().migrate().migrationsExecuted).isEqualTo(4);
             assertThat(config.load().migrate().migrationsExecuted).isZero();
             try (var rows=stmt.executeQuery("SELECT (SELECT COUNT(*) FROM nguoi_dung), (SELECT COUNT(*) FROM tuy_chon_thu),(SELECT COUNT(*) FROM thu_quang_cao)")) {
                 rows.next(); assertThat(rows.getInt(1)).isOne(); assertThat(rows.getInt(2)).isZero(); assertThat(rows.getInt(3)).isZero();

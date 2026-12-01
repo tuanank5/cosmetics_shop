@@ -8,11 +8,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.multipart.MultipartFile;
 
 public class BienTheSanPham_Form {
-    @NotBlank(message = "Vui lòng nhập mã biến thể sản phẩm.")
-    @Size(max = 100, message = "Mã biến thể sản phẩm tối đa 100 ký tự.")
-    @Pattern(regexp = "[A-Za-z0-9][A-Za-z0-9._-]*", message = "Mã biến thể sản phẩm chỉ dùng chữ, số, dấu chấm, gạch ngang hoặc gạch dưới.")
-    private String sku;
-
     @NotBlank(message = "Vui lòng nhập tên biến thể.")
     @Size(max = 200, message = "Tên tối đa 200 ký tự.")
     private String tenBienThe;
@@ -38,7 +33,6 @@ public class BienTheSanPham_Form {
 
     public static BienTheSanPham_Form from(BienTheSanPham bienThe) {
         var form = new BienTheSanPham_Form();
-        form.sku = bienThe.getSku();
         form.tenBienThe = bienThe.getTenBienThe();
         form.giaBan = bienThe.getGiaBan();
         form.soLuongTrongKho = bienThe.getSoLuongTrongKho();
@@ -48,8 +42,6 @@ public class BienTheSanPham_Form {
         return form;
     }
 
-    public String getSku() { return sku; }
-    public void setSku(String sku) { this.sku = sku; }
     public String getTenBienThe() { return tenBienThe; }
     public void setTenBienThe(String tenBienThe) { this.tenBienThe = tenBienThe; }
     public BigDecimal getGiaBan() { return giaBan; }

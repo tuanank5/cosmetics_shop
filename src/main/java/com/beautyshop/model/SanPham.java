@@ -4,6 +4,7 @@ import com.beautyshop.dto.DanhMucSanPhamThuongHieu_Form;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.ColumnDefault;
 
 @Entity
 @Table(name = "san_pham")
@@ -52,6 +53,15 @@ public class SanPham extends MucDanhMucSanPhamThuongHieu {
 
     @Column(name = "url_anh_dai_dien", length = 255)
     private String urlAnhDaiDien;
+
+    @Column(name = "so_thu_tu_bien_the", nullable = false)
+    @ColumnDefault("0")
+    private long soThuTuBienThe;
+
+    public long capSoThuTuBienThe() {
+        soThuTuBienThe = Math.incrementExact(soThuTuBienThe);
+        return soThuTuBienThe;
+    }
 
     @Column(name = "ngay_tao", nullable = false, insertable = false, updatable = false)
     private LocalDateTime ngayTao;

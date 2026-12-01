@@ -14,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import com.beautyshop.dto.PhanTrang;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +26,7 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 @Transactional(readOnly = true)
 public class BienTheSanPham_Service {
+    private static final Pattern MA_SAN_PHAM = Pattern.compile("SP[0-9]{8}-[0-9]{5,}");
     private final SuKienQuanTri_Service audit;
     private final BienTheSanPham_Repository bienTheRepository;
     private final SanPham_Repository sanPhamRepository;
@@ -75,19 +77,24 @@ public class BienTheSanPham_Service {
     @Transactional(isolation = Isolation.READ_COMMITTED)
     @PreAuthorize("hasRole('ADMIN')")
     public void luu(long maSanPham, Long maBienThe, BienTheSanPham_Form form, Errors errors) {
-        BienTheSanPham bienThe = maBienThe == null ? new BienTheSanPham(sanPham(maSanPham))
-            : khoa(maSanPham, maBienThe);
-        Boolean activeCu = maBienThe == null ? null : bienThe.isDangHoatDong();
-        int tonCu = bienThe.getSoLuongTrongKho();
-        var suKien = maBienThe != null && tonCu != form.getSoLuongTrongKho()
+        boolean taoMoi = maBienThe == null;
+        // Tạo mới khóa hàng sản phẩm. Sửa vẫn khóa biến thể theo đúng sản phẩm trong URL.
+        var sanPham = taoMoi ? sanPhamRepository.khoa(maSanPham).orElseThrow(() -> khongTimThay()) : null;
+        if (taoMoi && (sanPham.getMaHienThi() == null || !MA_SAN_PHAM.matcher(sanPham.getMaHienThi()).matches())) {
+            errors.reject("sku.parent.code", "Sản phẩm chưa có mã nghiệp vụ hợp lệ. Hãy liên hệ quản trị hệ thống để kiểm tra dữ liệu.");
+            return;
+        }
+        BienTheSanPham bienThe = taoMoi ? null : khoa(maSanPham, maBienThe);
+        Boolean activeCu = taoMoi ? null : bienThe.isDangHoatDong();
+        int tonCu = taoMoi ? 0 : bienThe.getSoLuongTrongKho();
+        var suKien = !taoMoi && tonCu != form.getSoLuongTrongKho()
             ? audit.batDau(SuKienQuanTri_Service.HanhDong.SKU_STOCK, "SKU", maBienThe) : null;
-        String sku = form.getSku().toUpperCase(Locale.ROOT);
         String ten = form.getTenBienThe().strip();
         String maLo = form.getMaLoMinhHoa();
         maLo = maLo == null || maLo.isBlank() ? null : maLo.strip();
         boolean coAnhMoi = form.getHinhAnh() != null && !form.getHinhAnh().isEmpty();
-        boolean doiCatalog = maBienThe == null || activeCu != form.isDangHoatDong()
-            || !sku.equals(bienThe.getSku()) || !ten.equals(bienThe.getTenBienThe())
+        boolean doiCatalog = taoMoi || activeCu != form.isDangHoatDong()
+            || !ten.equals(bienThe.getTenBienThe())
             || form.getGiaBan().compareTo(bienThe.getGiaBan()) != 0
             || !java.util.Objects.equals(maLo,bienThe.getMaLoMinhHoa())
             || !java.util.Objects.equals(form.getHanSuDungMinhHoa(),bienThe.getHanSuDungMinhHoa())
@@ -96,10 +103,10 @@ public class BienTheSanPham_Service {
             audit.batDau(maBienThe == null ? SuKienQuanTri_Service.HanhDong.CATALOG_CREATE
                 : SuKienQuanTri_Service.HanhDong.CATALOG_UPDATE, "SKU", maBienThe,
                 suKien == null ? java.util.UUID.randomUUID() : suKien.correlation());
-        if (bienThe.isDangHoatDong() && !form.isDangHoatDong()) {
+        if (!taoMoi && bienThe.isDangHoatDong() && !form.isDangHoatDong()) {
             ngungHoatDong.kiemTra(PhamVi.BIEN_THE, maBienThe);
         }
-        if (form.getSoLuongTrongKho() < bienThe.getSoLuongTamGiu()) {
+        if (!taoMoi && form.getSoLuongTrongKho() < bienThe.getSoLuongTamGiu()) {
             TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
             errors.rejectValue("soLuongTrongKho", "sku.inventory", "Số lượng trong kho phải đủ cho số hàng đang giữ cho đơn hàng.");
             return;
@@ -109,8 +116,8 @@ public class BienTheSanPham_Service {
             errors.rejectValue("hinhAnh", "sku.image.action", "Chọn thay ảnh hoặc xóa ảnh hiện có.");
             return;
         }
+        String urlMoi = null;
         if (coAnhMoi) {
-            String urlMoi;
             try {
                 urlMoi = anhService.luu(form.getHinhAnh());
             } catch (IllegalArgumentException exception) {
@@ -120,19 +127,32 @@ public class BienTheSanPham_Service {
                 errors.rejectValue("hinhAnh", "sku.image.storage", "Hiện không thể lưu ảnh. Vui lòng thử lại.");
                 return;
             }
-            anhService.theoDoiThayAnh(bienThe.getUrlHinhAnh(), urlMoi);
-            bienThe.doiAnh(urlMoi);
-        } else if (form.isXoaHinhAnh()) {
-            anhService.theoDoiThayAnh(bienThe.getUrlHinhAnh(), null);
-            bienThe.doiAnh(null);
         }
 
-        bienThe.capNhat(sku, ten, form.getGiaBan(),
+        boolean doiAnh = coAnhMoi || form.isXoaHinhAnh();
+        if (doiAnh) {
+            anhService.theoDoiThayAnh(taoMoi ? null : bienThe.getUrlHinhAnh(), urlMoi);
+        }
+        if (taoMoi) {
+            bienThe = new BienTheSanPham(sanPham, capSku(sanPham));
+        }
+        if (doiAnh) {
+            bienThe.doiAnh(urlMoi);
+        }
+        bienThe.capNhat(ten, form.getGiaBan(),
             form.getSoLuongTrongKho(), maLo,
             form.getHanSuDungMinhHoa(), form.isDangHoatDong());
         bienTheRepository.saveAndFlush(bienThe);
         if (catalog != null) audit.thanhCong(catalog, bienThe.getMaBienThe(), activeCu, bienThe.isDangHoatDong());
         if (suKien != null) audit.thanhCong(suKien, maBienThe, tonCu, bienThe.getSoLuongTrongKho());
+    }
+
+    private String capSku(SanPham sanPham) {
+        String sku;
+        do {
+            sku = String.format(Locale.ROOT, "%s-BT%03d", sanPham.getMaHienThi(), sanPham.capSoThuTuBienThe());
+        } while (bienTheRepository.existsBySku(sku));
+        return sku;
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)

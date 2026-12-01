@@ -39,4 +39,5 @@ public interface BienTheSanPham_Repository extends JpaRepository<BienTheSanPham,
             long maBienThe, long maSanPham);
 
     boolean existsByUrlHinhAnh(String urlHinhAnh);
+    boolean existsBySku(String sku);
 }

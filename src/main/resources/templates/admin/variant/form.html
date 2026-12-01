@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org"
-      th:with="tieuDeBienThe=${#strings.endsWith(action, '/new') ? 'Thêm biến thể sản phẩm' : 'Chỉnh sửa biến thể sản phẩm'}">
+      th:with="tieuDeBienThe=${skuHienTai == null ? 'Thêm biến thể sản phẩm' : 'Chỉnh sửa biến thể sản phẩm'}">
 <head th:replace="~{fragments/head :: head(|${tieuDeBienThe} · BeautyShop|)}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
@@ -12,10 +12,13 @@
     <h1 th:text="|${tieuDeBienThe} · ${sanPham.ten}|">Biến thể sản phẩm</h1>
     <p class="alert alert--error" role="alert" th:if="${uploadQuaLon}">Lỗi: Tệp vượt dung lượng cho phép. Dữ liệu chưa lưu trong lần gửi này chưa được nhận; vui lòng nhập lại và chọn ảnh nhỏ hơn.</p>
     <form class="catalog-form admin-sku-form" th:action="@{${action}}" th:object="${form}" method="post" enctype="multipart/form-data">
+        <ul class="catalog-error" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <li th:each="error : ${#fields.globalErrors()}" th:text="${error}"></li>
+        </ul>
         <fieldset>
             <legend>Thông tin biến thể</legend>
-            <label>Mã biến thể sản phẩm <input th:field="*{sku}" th:attr="aria-invalid=${#fields.hasErrors('sku') ? 'true' : null},aria-describedby=${#fields.hasErrors('sku') ? 'sku-code-error' : null}" required maxlength="100"></label>
-            <small id="sku-code-error" class="catalog-error" th:errors="*{sku}"></small>
+            <p th:if="${skuHienTai == null}">Hệ thống sẽ cấp mã biến thể từ mã sản phẩm khi lưu.</p>
+            <label th:if="${skuHienTai != null}">Mã biến thể sản phẩm <input th:value="${skuHienTai}" readonly></label>
             <label>Tên biến thể <input th:field="*{tenBienThe}" th:attr="aria-invalid=${#fields.hasErrors('tenBienThe') ? 'true' : null},aria-describedby=${#fields.hasErrors('tenBienThe') ? 'sku-name-error' : null}" required maxlength="200" placeholder="Ví dụ: 30 ml"></label>
             <small id="sku-name-error" class="catalog-error" th:errors="*{tenBienThe}"></small>
         </fieldset>

@@ -17,7 +17,7 @@ public class BienTheSanPham {
     @JoinColumn(name = "ma_san_pham", nullable = false)
     private SanPham sanPham;
 
-    @Column(name = "sku", nullable = false, length = 100)
+    @Column(name = "sku", nullable = false, updatable = false, length = 100)
     private String sku;
 
     @Column(name = "ten_bien_the", nullable = false, length = 200)
@@ -46,14 +46,14 @@ public class BienTheSanPham {
 
     protected BienTheSanPham() {}
 
-    public BienTheSanPham(SanPham sanPham) {
+    public BienTheSanPham(SanPham sanPham, String sku) {
         this.sanPham = sanPham;
+        this.sku = sku;
     }
 
-    public void capNhat(String sku, String tenBienThe, BigDecimal giaBan, int soLuongTrongKho,
+    public void capNhat(String tenBienThe, BigDecimal giaBan, int soLuongTrongKho,
                         String maLoMinhHoa, LocalDate hanSuDungMinhHoa, boolean dangHoatDong) {
         InventoryRules.available(soLuongTrongKho, soLuongTamGiu);
-        this.sku = sku;
         this.tenBienThe = tenBienThe;
         this.giaBan = giaBan;
         this.soLuongTrongKho = soLuongTrongKho;

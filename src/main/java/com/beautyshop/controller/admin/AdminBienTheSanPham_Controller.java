@@ -8,6 +8,7 @@ import com.beautyshop.dto.BienTheSanPham_Form;
 import com.beautyshop.service.BienTheSanPham_Service;
 import com.beautyshop.service.NgungHoatDongCatalog_Service.ConDonDangXuLy;
 import jakarta.validation.Valid;
+import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -57,7 +58,9 @@ class AdminBienTheSanPham_Controller {
             } catch (ConDonDangXuLy exception) {
                 errors.rejectValue("dangHoatDong", "sku.active.orders", exception.getMessage());
             } catch (DataIntegrityViolationException exception) {
-                errors.rejectValue("sku", "sku.conflict", "Mã biến thể sản phẩm đã được dùng hoặc thông tin sản phẩm vừa thay đổi.");
+                errors.reject("sku.conflict", "Không lưu được biến thể. Vui lòng tải lại trang và thử lại.");
+            } catch (ConcurrencyFailureException exception) {
+                errors.reject("sku.retry", "Sản phẩm đang được cập nhật. Vui lòng thử lưu lại.");
             }
         }
         if (errors.hasErrors()) {
@@ -94,6 +97,7 @@ class AdminBienTheSanPham_Controller {
             model.addAttribute("form", bienThe == null ? new BienTheSanPham_Form() : BienTheSanPham_Form.from(bienThe));
         }
         if (bienThe != null) {
+            model.addAttribute("skuHienTai", bienThe.getSku());
             model.addAttribute("anhHienTai", bienThe.getUrlHinhAnh());
             model.addAttribute("soDonDangXuLy", bienThe.isDangHoatDong() ? bienTheService.demDonCuaBienThe(variantId) : 0L);
         }

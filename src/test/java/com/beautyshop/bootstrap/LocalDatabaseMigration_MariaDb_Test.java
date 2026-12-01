@@ -48,14 +48,64 @@ class LocalDatabaseMigration_MariaDb_Test {
             assertThat(users.next()).isFalse();
         }
         var info = Flyway.configure().dataSource(url, USER, PASSWORD).load().info();
-        assertThat(info.current().getVersion().toString()).isEqualTo("19");
-        assertThat(info.applied()).hasSize(19);
+        assertThat(info.current().getVersion().toString()).isEqualTo("20");
+        assertThat(info.applied()).hasSize(20);
         try (var c = DriverManager.getConnection(url, USER, PASSWORD); var st = c.createStatement();
              var rows = st.executeQuery("SELECT COUNT(*) FROM thu_trang_thai_tai_khoan")) {
             assertThat(rows.next()).isTrue();
             assertThat(rows.getLong(1)).isZero();
         }
         if (version == 8) kiemTraRangBuocSlot(url);
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "SKU_AUTO_CODE_MIGRATION_FIXTURE", matches = "true")
+    void nangCapV19CapMaSanPhamCuVaGiuSku() throws Exception {
+        String url = fixtureUrl("v19_sku");
+        var config = Flyway.configure().dataSource(url, USER, PASSWORD);
+        config.target("14").load().migrate();
+        try (var cn = DriverManager.getConnection(url, USER, PASSWORD); var st = cn.createStatement()) {
+            st.executeUpdate("INSERT INTO danh_muc(ten_danh_muc,duong_dan) VALUES ('Fixture','fixture')");
+            st.executeUpdate("INSERT INTO thuong_hieu(ten_thuong_hieu,duong_dan) VALUES ('Fixture','fixture')");
+            st.executeUpdate("""
+                INSERT INTO san_pham(ma_danh_muc,ma_thuong_hieu,ten_san_pham,duong_dan,ngay_tao)
+                VALUES (1,1,'Fixture','fixture','2026-11-30 17:00:00')
+                """);
+            st.executeUpdate("""
+                INSERT INTO bien_the_san_pham(ma_san_pham,sku,ten_bien_the,gia_ban,url_hinh_anh)
+                VALUES (1,'DEMO-001','Fixture',100,'/product-images/DEMO-001/main.png')
+                """);
+            config.target("19").load().migrate();
+            try (var rows = st.executeQuery("SELECT ma_hien_thi FROM san_pham WHERE ma_san_pham=1")) {
+                assertThat(rows.next()).isTrue();
+                assertThat(rows.getString(1)).isNull();
+            }
+            st.executeUpdate("""
+                INSERT INTO san_pham(ma_danh_muc,ma_thuong_hieu,ten_san_pham,duong_dan,ngay_tao)
+                VALUES (1,1,'Fixture mới','fixture-moi','2026-11-30 17:00:00')
+                """);
+            st.executeUpdate("""
+                INSERT INTO bien_the_san_pham(ma_san_pham,sku,ten_bien_the,gia_ban,dang_hoat_dong)
+                SELECT ma_san_pham,CONCAT(ma_hien_thi,'-BT009'),'Fixture',100,FALSE FROM san_pham WHERE ma_san_pham=2
+                """);
+            var latest = config.target("latest").load();
+            assertThat(latest.migrate().migrationsExecuted).isOne();
+            latest.validate();
+            try (var rows = st.executeQuery("""
+                SELECT s.ma_hien_thi,s.so_thu_tu_bien_the,b.sku,b.url_hinh_anh
+                FROM san_pham s JOIN bien_the_san_pham b USING(ma_san_pham) ORDER BY ma_san_pham
+                """)) {
+                assertThat(rows.next()).isTrue();
+                assertThat(rows.getString(1)).isEqualTo("SP01122026-00002");
+                assertThat(rows.getLong(2)).isZero();
+                assertThat(rows.getString(3)).isEqualTo("DEMO-001");
+                assertThat(rows.getString(4)).isEqualTo("/product-images/DEMO-001/main.png");
+                assertThat(rows.next()).isTrue();
+                assertThat(rows.getString(1)).isEqualTo("SP01122026-00001");
+                assertThat(rows.getLong(2)).isEqualTo(9);
+                assertThat(rows.getString(3)).isEqualTo("SP01122026-00001-BT009");
+            }
+        }
     }
 
     @Test
@@ -76,7 +126,7 @@ class LocalDatabaseMigration_MariaDb_Test {
                 VALUES (1,'DEMO-001','Fixture',100,'/product-images/DEMO-001/main.png')
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isOne();
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(2);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT s.url_anh_dai_dien,b.url_hinh_anh FROM san_pham s JOIN bien_the_san_pham b USING(ma_san_pham)
@@ -115,7 +165,7 @@ class LocalDatabaseMigration_MariaDb_Test {
                 VALUES(1,1,'HANG','CONSUMED',5000)
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isEqualTo(2);
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(3);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT p.ma_ap_dung,p.gia_tri_giam,p.so_luot_da_dung,d.tong_thanh_toan,g.trang_thai,g.so_tien_giam

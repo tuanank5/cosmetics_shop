@@ -263,3 +263,7 @@ tac_vu_sao_luu thuộc Admin, lưu sha256 của archive mã hóa bên ngoài. nh
 ## V19 · Ảnh đại diện sản phẩm
 
 `san_pham.url_anh_dai_dien` cho phép NULL và có index để kiểm tra tham chiếu khi phục vụ hoặc dọn ảnh. Sản phẩm cha và biến thể dùng chung kho file upload. Mỗi bảng lưu URL của ảnh được chọn. [Migration V19](../../src/main/resources/db/migration/V19__anh_dai_dien_san_pham.sql)
+
+## V20 · Mã biến thể theo sản phẩm
+
+`san_pham.so_thu_tu_bien_the` giữ số thứ tự đã cấp. Giao dịch tạo khóa hàng sản phẩm cha trước khi lấy mã và lưu biến thể. `bien_the_san_pham.sku` tiếp tục dùng unique `uq_bien_the_san_pham_01`. V20 cấp mã sản phẩm thiếu bằng hàm và sequence V15. [Migration V20](../../src/main/resources/db/migration/V20__ma_bien_the_tu_dong.sql)
