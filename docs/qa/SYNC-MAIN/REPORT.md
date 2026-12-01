@@ -1,3 +1,9 @@
+# SYNC-MAIN-PUBLISH-FINAL — đã mở PR
+
+Ngày 02/12/2026, fetch và ls-remote xác nhận main ở d0f3a002a487c5359d13b9b0e9a2973f158669de. Kiểm tra merge-base xác nhận main là ancestor của fd31e85. Tạo nhánh integrate/beautyshop-sync-20261202 trong checkout chính và commit riêng biên bản phiên trước. Push thành công. ls-remote xác nhận tip khi mở PR là 3b45d42aaa7d04d89f33e23a11e48a2a54dd6107. GitHub CLI xác nhận [PR #31](https://github.com/tuanank5/cosmetics_shop/pull/31) đang OPEN, base main, MERGEABLE. Commit ghi mục này chỉ cập nhật báo cáo.
+
+Diff gồm 38 đường dẫn. Mã production và migration trùng main. Đã rà đường dẫn, các dòng thêm trong lịch sử và ba ảnh thanh toán ở 390, 768 và 1440 px. Không phát hiện credential, thông tin cá nhân, checkpoint hoặc dữ liệu runtime trong phần xuất bản. Dòng thanh toán DEMO-020 là fixture MoMo mock. Checkout lồng vẫn untracked. Phiên này chỉ sửa báo cáo, dùng lại kết quả build và kiểm thử bên dưới. Database dev/demo không được truy cập.
+
 # SYNC-MAIN-RESUME — kiểm chứng bản tích hợp
 
 **Đã tích hợp vào nhánh local.** Commit tích hợp c9aca1143f0abf90e86e79dd49b5acae2855f159 đã được fast-forward từ 5016474 vào feat/img-product-images. integrate/sync-main-resume giữ cùng kết quả. Trước khi đổi nhánh tham chiếu, đã đối chiếu lại toàn bộ checkpoint, kiểm tra các đường dẫn tracked mới không đè file ignored, thử read-tree ở chế độ dry-run và xác nhận tree ID trước git merge --ff-only. Sau khi nhập, 16 file chỉ có nội dung riêng local và hai mục xóa đã được đối chiếu lần cuối. Git status chỉ còn checkout lồng .v17-checkout/ là untracked. HEAD của checkout lồng giữ nguyên. Không push. Database dev/demo có sẵn không tham gia kiểm thử. Dữ liệu fixture native nằm trong worktree kiểm thử, ngoài Git. Đây là biên bản tích hợp local, các giới hạn kiểm chứng môi trường thật nêu bên dưới.
