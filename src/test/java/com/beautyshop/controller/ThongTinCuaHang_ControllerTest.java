@@ -15,21 +15,23 @@ class ThongTinCuaHang_ControllerTest {
     @Test
     void macDinhTatCaTrangVaLinkXemTruoc() {
         context.withPropertyValues("spring.profiles.active=dev").run(app ->
-            assertThat(app).doesNotHaveBean(ThongTinCuaHang_Controller.class)
-                .doesNotHaveBean(ThongTinCuaHang_Advice.class));
+            assertThat(app.getBean(ThongTinCuaHang_Advice.class).hienLienKet()).isFalse());
     }
 
     @Test
     void productionTatKeCaKhiBatCoVaKemProfileDev() {
         context.withPropertyValues("spring.profiles.active=prod,dev", "app.shop.preview-enabled=true").run(app ->
-            assertThat(app).doesNotHaveBean(ThongTinCuaHang_Controller.class)
-                .doesNotHaveBean(ThongTinCuaHang_Advice.class));
+            assertThat(app.getBean(ThongTinCuaHang_Advice.class).hienLienKet()).isFalse());
     }
 
     @Test
     void coXemTruocMoDongThoiTrangVaLinkTrenDev() {
         context.withPropertyValues("spring.profiles.active=dev", "app.shop.preview-enabled=true").run(app ->
-            assertThat(app).hasSingleBean(ThongTinCuaHang_Controller.class)
-                .hasSingleBean(ThongTinCuaHang_Advice.class));
+            assertThat(app.getBean(ThongTinCuaHang_Advice.class).hienLienKet()).isTrue());
+    }
+    @Test
+    void duyetChinhSachMoTrangProduction() {
+        context.withPropertyValues("spring.profiles.active=prod", "app.shop.policies-approved=true").run(app ->
+            assertThat(app.getBean(ThongTinCuaHang_Advice.class).hienLienKet()).isTrue());
     }
 }

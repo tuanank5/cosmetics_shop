@@ -22,13 +22,15 @@ public class GiaoDien_Advice {
     private final LienHeCuaHang lienHe;
 
     public GiaoDien_Advice(ObjectProvider<GioHang_Service> gioHangService,
-                         @Value("${BEAUTYSHOP_CONTACT_PHONE:}") String dienThoai,
+                         @Value("${BEAUTYSHOP_CONTACT_PHONE:0345749384}") String dienThoai,
                          @Value("${BEAUTYSHOP_CONTACT_EMAIL:}") String email,
-                         @Value("${BEAUTYSHOP_ZALO_URL:}") String zalo,
+                         @Value("${BEAUTYSHOP_ZALO_URL:https://zalo.me/0345749384}") String zalo,
                          @Value("${BEAUTYSHOP_FACEBOOK_URL:}") String facebook,
-                         @Value("${BEAUTYSHOP_INSTAGRAM_URL:}") String instagram) {
+                         @Value("${BEAUTYSHOP_INSTAGRAM_URL:}") String instagram,
+                         @Value("${BEAUTYSHOP_MESSENGER_URL:}") String messenger,
+                         @Value("${BEAUTYSHOP_CONTACT_ADDRESS:}") String diaChi) {
         this.gioHangService = gioHangService;
-        this.lienHe = new LienHeCuaHang(dienThoai, email, zalo, facebook, instagram);
+        this.lienHe = new LienHeCuaHang(dienThoai, email, zalo, facebook, instagram, messenger, diaChi);
     }
 
     @ModelAttribute

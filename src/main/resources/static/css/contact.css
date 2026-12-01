@@ -1,0 +1,14 @@
+﻿.contact-widget {position:fixed;inset:auto auto max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));z-index:24}
+.contact-widget--inline {position:static;margin:1rem}
+.contact-launch {min-height:44px;padding:.65rem 1rem;border:1px solid #b89167;border-radius:2rem;background:#382632;color:#fff}
+.contact-zalo {display:inline-flex;align-items:center;justify-content:center;border-radius:.45rem;padding:.2rem .35rem;background:#0759c7;color:#fff;font-weight:700}
+#contact-panel {position:fixed;inset:auto auto 1rem 1rem;margin:0;width:min(22rem,calc(100vw - 2rem));max-height:85dvh;overflow:auto;border:1px solid #c3a18a;border-radius:1rem;background:#fffcfa;color:#36252d;color-scheme:light}
+#contact-panel::backdrop {background:#26162166}
+#contact-panel header,#contact-panel a {display:flex;align-items:center;gap:.65rem}
+#contact-panel header {justify-content:space-between}
+#contact-panel h2 {font-size:1.25rem;margin:0;color:inherit}
+#contact-panel button {min-width:44px;min-height:44px;background:transparent;color:inherit;border:0;font-size:1.4rem}
+#contact-panel ul {padding:0;list-style:none}
+#contact-panel a {min-height:44px;color:#653044;text-decoration:underline}
+#contact-panel svg {width:1.5rem;height:1.5rem;fill:none;stroke:currentColor}
+#contact-panel :focus-visible,.contact-launch:focus-visible {outline:3px solid #885721;outline-offset:2px}

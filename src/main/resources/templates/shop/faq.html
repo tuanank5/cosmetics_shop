@@ -6,7 +6,7 @@
 <main id="main" tabindex="-1" class="page-content reference-page">
     <header class="reference-hero">
         <h1>Câu hỏi thường gặp</h1>
-        <p>Bản xem trước, chờ duyệt nội dung công bố.</p>
+        <p th:unless="${uiShopApproved}">Bản xem trước, chờ duyệt nội dung công bố.</p>
     </header>
     <form class="card catalog-form" method="get" th:action="@{/shop/faq}">
         <div>
