@@ -22,6 +22,10 @@
         <p th:if="${trang.chiTiet.loai != null}" th:text="${trang.chiTiet.loai == 'DOI_HANG' ? 'Đổi hàng thực tế' : 'Trả toàn bộ đơn'}"></p>
         <p>Thanh toán · <span th:text="${trang.chiTiet.thanhToan ?: 'Chưa có lượt thanh toán'}"></span></p>
         <p th:if="${base == '/account/returns' and trang.chiTiet.loai == 'DOI_HANG'}"><a href="tel:0345749384">Liên hệ cửa hàng về việc đổi hàng</a></p>
+        <p th:if="${trang.chiTiet.loai == 'DOI_HANG'}">
+            <a th:if="${base == '/account/returns'}" th:href="@{/account/support/{id}(id=${yc.ma})}">Liên hệ nhân viên</a>
+            <a th:if="${base == '/admin/returns'}" th:href="@{/admin/support/{id}(id=${yc.ma})}">Mở cuộc hỗ trợ</a>
+        </p>
         <details><summary>Tiến trình xử lý</summary><ol><li th:each="m : ${trang.tienTrinh}">
             <time th:text="${m.luc}"></time> UTC · <span th:text="${m.nhan()}"></span> <span th:text="${m.ghiChu}"></span>
         </li></ol></details>

@@ -1,0 +1,10 @@
+﻿.support-layout {display:grid;gap:1rem}
+.support-layout--admin {grid-template-columns:minmax(13rem,1fr) minmax(0,2fr)}
+.support-layout .card {min-width:0;padding:1rem}
+.support-feed {max-height:45dvh;overflow:auto;list-style:none;padding:0;display:grid;gap:.75rem}
+.support-feed li {max-width:85%;padding:.7rem;border:1px solid currentColor;border-radius:.7rem;overflow-wrap:anywhere}
+.support-feed li[data-own] {justify-self:end}
+.support-feed li p {white-space:pre-wrap;margin:.25rem 0 0}
+.support-layout textarea {display:block;width:100%;margin-bottom:.5rem}
+.support-layout :focus-visible {outline:3px solid #ab8358;outline-offset:2px}
+@media(max-width:700px){.support-layout--admin {grid-template-columns:1fr}}
