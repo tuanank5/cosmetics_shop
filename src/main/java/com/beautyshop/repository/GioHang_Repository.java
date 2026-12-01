@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class GioHang_Repository {
-    private static final String DANG_HIEN_THI = "b.dang_hoat_dong AND s.dang_hoat_dong AND t.dang_hoat_dong AND d.dang_hoat_dong";
+    static final String DANG_HIEN_THI = "b.dang_hoat_dong AND s.dang_hoat_dong AND t.dang_hoat_dong AND d.dang_hoat_dong";
     private static final String COT_SKU = """
         s.ma_san_pham, s.ma_danh_muc, s.ma_thuong_hieu, b.ma_bien_the, s.ten_san_pham, b.ten_bien_the, b.gia_ban,
                CASE WHEN %1$s THEN b.so_luong_trong_kho - b.so_luong_tam_giu ELSE 0 END AS kha_dung, b.sku,

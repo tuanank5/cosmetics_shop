@@ -414,3 +414,12 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .promo-mail-body { max-width: 600px; overflow-wrap: anywhere; }
 .promo-mobile:has(:checked) + .promo-mail-body { max-width: 360px; }
 .promo-mail-body h1 { color: #faf7ef; }
+
+.voucher-scope { min-width: 0; padding: 1rem; border: 1px solid currentColor; border-radius: .75rem; }
+.voucher-scope h2 { font-size: 1.1rem; }
+.voucher-scope ul { padding: 0; margin: 0; list-style: none; }
+.voucher-scope li { display: flex; align-items: center; gap: .75rem; padding-block: .4rem; overflow-wrap: anywhere; }
+.voucher-scope small { display: block; }
+.scope-thumb { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; }
+.scope-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: .35rem; }
+.voucher-scope [hidden] { display: none; }

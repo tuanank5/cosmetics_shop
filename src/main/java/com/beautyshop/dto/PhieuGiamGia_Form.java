@@ -71,6 +71,10 @@ public class PhieuGiamGia_Form {
     public Integer getGioiHanKhach() { return gioiHanKhach; }
     public void setGioiHanKhach(Integer gioiHanKhach) { this.gioiHanKhach = gioiHanKhach; }
     @Size(max = 4000) private String sanPham = "";
+    private boolean xacNhanPhamVi;
+    public boolean isXacNhanPhamVi() { return xacNhanPhamVi; }
+    public void setXacNhanPhamVi(boolean xacNhanPhamVi) { this.xacNhanPhamVi = xacNhanPhamVi; }
+
     public String getSanPham() { return sanPham; }
     public void setSanPham(String ids) { this.sanPham = ids; }
 

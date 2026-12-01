@@ -230,3 +230,7 @@ Chi tiết đơn hàng quản trị và khách hàng dùng chung bảng lịch s
 ## UI-ORDER-01 · Chi tiết đơn hàng Admin
 
 Tổng quan và thông tin giao hàng hiển thị bằng bảng hai cột trên trang chi tiết đơn. Admin xem các mốc vận chuyển đã ghi nhận và sao chép mã đơn bằng cơ chế có sẵn. [Báo cáo và bằng chứng](reviews/UI-ORDER-01-chi-tiet-don-admin.md).
+
+## VOUCHER-SCOPE-01 · Xem trước phạm vi mã giảm giá
+
+Form tạo và sửa mã hiển thị giao các nhóm sản phẩm, danh mục và thương hiệu theo catalog hiện tại. Admin xác nhận rõ ràng trước khi lưu phạm vi trống hoặc chưa khả dụng. [Báo cáo kiểm chứng](reviews/VOUCHER-SCOPE-01-xem-truoc-pham-vi.md).

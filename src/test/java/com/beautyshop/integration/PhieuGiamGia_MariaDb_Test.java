@@ -54,6 +54,101 @@ class PhieuGiamGia_MariaDb_Test {
     @Autowired NguoiDungDetails_Service nguoiDungDetails;
     @Autowired PlatformTransactionManager transactionManager;
 
+    private long themNhom(String bang) {
+        return jdbc.sql("INSERT INTO " + bang + " (ten_" + bang + ",duong_dan) VALUES ('QA',?) RETURNING ma_" + bang)
+            .param(UUID.randomUUID().toString()).query(Long.class).single();
+    }
+
+    private long themSanPham(long danhMuc, long thuongHieu) {
+        return jdbc.sql("""
+            INSERT INTO san_pham(ma_danh_muc,ma_thuong_hieu,ten_san_pham,duong_dan)
+            VALUES (?,?,'Son QA',?) RETURNING ma_san_pham
+            """).params(danhMuc, thuongHieu, UUID.randomUUID().toString()).query(Long.class).single();
+    }
+
+    private void kiemTraPhamVi(String sp, String dm, String th, Long... mongDoi) {
+        var pv = phieuGiamGiaService.xemPhamVi(sp, dm, th);
+        assertThat(pv.sanPham()).isEqualTo(mongDoi.length);
+        assertThat(pv.danhSach()).extracting(PhieuGiamGia_Repository.TheSanPham::ma)
+            .containsExactlyInAnyOrder(mongDoi);
+    }
+
+    @Test
+    @org.springframework.transaction.annotation.Transactional
+    void maTranPhamViVaCheckout() throws Exception {
+        var admin = SecurityContextHolder.getContext().getAuthentication();
+        long son = themNhom("danh_muc"), kem = themNhom("danh_muc");
+        long dior = themNhom("thuong_hieu"), loreal = themNhom("thuong_hieu");
+        long a = themSanPham(son, dior), b = themSanPham(son, loreal), c = themSanPham(kem, dior);
+        for (int ton : List.of(0, 2)) {
+            jdbc.sql("INSERT INTO bien_the_san_pham(ma_san_pham,sku,ten_bien_the,gia_ban,so_luong_trong_kho) VALUES (?,?,'Son',10000,?)")
+                .params(a, UUID.randomUUID().toString(), ton).update();
+        }
+        kiemTraPhamVi("", "", "" + dior, a, c);
+        kiemTraPhamVi("", "" + son, "", a, b);
+        kiemTraPhamVi("" + a, "", "", a);
+        kiemTraPhamVi("", "" + son, "" + dior, a);
+        kiemTraPhamVi("" + a, "" + son, "" + dior, a);
+        kiemTraPhamVi("" + a, "", "" + loreal);
+        kiemTraPhamVi(a + "," + b, "", "", a, b);
+        kiemTraPhamVi("", "", dior + "," + loreal, a, b, c);
+        assertThat(phieuGiamGiaService.xemPhamVi("", "", "").sanPham())
+            .isEqualTo(jdbc.sql("SELECT COUNT(*) FROM san_pham").query(Long.class).single());
+        var pv = phieuGiamGiaService.xemPhamVi("", "" + son, "" + dior);
+        assertThat(pv.bienThe()).isEqualTo(2);
+        assertThat(pv.khaDung()).isOne();
+        var yeuCau = UUID.randomUUID().toString();
+        mvc.perform(formChuaXacNhan(BASE + "/new", yeuCau,"FIXED","100").param("danhMuc",""+son).param("thuongHieu",""+dior))
+            .andExpect(redirectedUrl(BASE));
+        SecurityContextHolder.getContext().setAuthentication(admin);
+        var ma = maPhieu(yeuCau);
+        var formCu = phieuGiamGiaService.docFormAdmin(ma).form();
+        long moi = themSanPham(son, dior);
+        kiemTraPhamVi(formCu.getSanPham(), formCu.getDanhMuc(), formCu.getThuongHieu(), a, moi);
+        var dong = List.of(dong(a,son,dior), dong(b,son,loreal), dong(c,kem,dior), dong(moi,son,dior));
+        assertThat(phieuGiamGiaService.xemGio(maApDung(yeuCau),null,null,dong).phanBo().keySet())
+            .containsExactlyInAnyOrder(a,moi);
+        jdbc.sql("UPDATE bien_the_san_pham SET so_luong_tam_giu=so_luong_trong_kho WHERE ma_san_pham=?").param(a).update();
+        assertThat(phieuGiamGiaService.xemPhamVi(""+a,"","").khaDung()).isZero();
+        jdbc.sql("UPDATE bien_the_san_pham SET so_luong_tam_giu=0 WHERE ma_san_pham=?").param(a).update();
+        jdbc.sql("UPDATE san_pham SET dang_hoat_dong=false WHERE ma_san_pham=?").param(a).update();
+        assertThat(phieuGiamGiaService.xemPhamVi(""+a,"","").canhBao()).contains("chưa có sản phẩm khả dụng");
+        long nhanHieuMoi = themNhom("thuong_hieu");
+        assertThat(phieuGiamGiaService.xemPhamVi("","",""+nhanHieuMoi).canhBao()).contains("chiến dịch tương lai");
+        var tuongLai = formChuaXacNhan(BASE+"/new",UUID.randomUUID().toString(),"FIXED","100")
+            .param("thuongHieu",""+nhanHieuMoi);
+        mvc.perform(tuongLai).andExpect(model().attributeHasErrors("form"));
+        mvc.perform(tuongLai.param("xacNhanPhamVi","true")).andExpect(redirectedUrl(BASE));
+        var xungDot = UUID.randomUUID().toString();
+        var gui = formChuaXacNhan(BASE+"/new",xungDot,"FIXED","100").param("sanPham",""+a).param("thuongHieu",""+loreal);
+        mvc.perform(gui).andExpect(model().attributeHasErrors("form"))
+            .andExpect(content().string(containsString("đồng thời thỏa")))
+            .andExpect(model().attribute("form", org.hamcrest.Matchers.hasProperty("sanPham", org.hamcrest.Matchers.is(""+a))));
+        mvc.perform(gui.param("xacNhanPhamVi","true")).andExpect(redirectedUrl(BASE));
+        SecurityContextHolder.getContext().setAuthentication(admin);
+        assertThat(phieuGiamGiaService.docFormAdmin(maPhieu(xungDot)).form().getSanPham()).isEqualTo(""+a);
+    }
+
+    private com.beautyshop.repository.GioHang_Repository.MucGio dong(long sp, long dm, long th) {
+        return new com.beautyshop.repository.GioHang_Repository.MucGio(sp,"","",BigDecimal.valueOf(10000),
+            2,1,"",null,null,null,sp,dm,th);
+    }
+
+    @Test
+    void endpointPhamViChiDocVaKiemTraDauVao() throws Exception {
+        String path = BASE + "/scope-preview";
+        mvc.perform(post(path).with(csrf()).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.anonymous()))
+            .andExpect(status().is3xxRedirection());
+        mvc.perform(post(path).with(csrf()).with(user("customer").roles("CUSTOMER"))).andExpect(status().isForbidden());
+        mvc.perform(post(path)).andExpect(status().isForbidden());
+        for (String ids : List.of("abc", "0", "9223372036854775807", "1,".repeat(2001))) {
+            mvc.perform(post(path).with(csrf()).param("sanPham", ids)).andExpect(status().isBadRequest());
+        }
+        var truoc = jdbc.sql("SELECT COUNT(*) FROM phieu_giam_gia").query(Long.class).single();
+        mvc.perform(post(path).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.danhSach").isArray());
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM phieu_giam_gia").query(Long.class).single()).isEqualTo(truoc);
+    }
+
     @Test
     void luuPhamViQuotaVaAuditChiGhiKhiThayDoi() throws Exception {
         String code = UUID.randomUUID().toString();
@@ -282,6 +377,11 @@ class PhieuGiamGia_MariaDb_Test {
     }
 
     private MockHttpServletRequestBuilder form(String path, String requestId, String loai, String giaTri) {
+        // Các test CRUD tạo voucher cho cả catalog, kể cả khi fixture còn trống.
+        return formChuaXacNhan(path, requestId, loai, giaTri).param("xacNhanPhamVi", "true");
+    }
+
+    private MockHttpServletRequestBuilder formChuaXacNhan(String path, String requestId, String loai, String giaTri) {
         var now = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
         return post(path).with(csrf())
             .param("maYeuCau", requestId).param("loaiGiamGia", loai).param("giaTriGiam", giaTri)
