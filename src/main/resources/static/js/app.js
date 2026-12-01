@@ -86,12 +86,22 @@
   });
   const skuImage = document.querySelector('[data-sku-image]');
   if (skuImage) {
-    const showPlaceholder = () => {
+    const badge = skuImage.parentElement.querySelector('[data-sku-illustration]');
+    const showFallback = () => {
+      if (skuImage.dataset.fallback) {
+        const fallback = skuImage.dataset.fallback;
+        delete skuImage.dataset.fallback;
+        if (badge) badge.hidden = skuImage.dataset.fallbackIllustration !== 'true';
+        skuImage.alt = skuImage.dataset.fallbackAlt;
+        skuImage.src = fallback;
+        return;
+      }
       skuImage.hidden = true;
+      if (badge) badge.hidden = true;
       skuImage.parentElement.querySelector('.store-placeholder').hidden = false;
     };
-    skuImage.addEventListener('error', showPlaceholder, { once: true });
-    if (skuImage.complete && skuImage.naturalWidth === 0) showPlaceholder();
+    skuImage.addEventListener('error', showFallback);
+    if (skuImage.complete && skuImage.naturalWidth === 0) showFallback();
   }
 
   document.querySelectorAll('[data-catalog-image]').forEach((image) => {
@@ -105,6 +115,8 @@
         image.closest('picture')?.querySelector('source')?.remove();
         image.src = main;
         image.closest('label')?.querySelector('.bs-product-3d__label')?.replaceChildren('Ảnh chính');
+        const badge = media.querySelector('.image-illustration-badge');
+        if (badge) badge.hidden = false;
         return;
       }
       const panels = media.querySelector('[data-bs-accordion-panels]');
@@ -115,6 +127,8 @@
         media.classList.add('bs-product-3d__media--unavailable');
       } else {
         image.hidden = true;
+        const badge = media.querySelector('.image-illustration-badge');
+        if (badge) badge.hidden = true;
       }
       placeholder.hidden = false;
     };
@@ -125,17 +139,35 @@
   const skuUpload = document.querySelector('[data-sku-upload]');
   const skuPreview = document.querySelector('[data-sku-preview]');
   if (skuUpload && skuPreview) {
+    const feedback = skuUpload.closest('fieldset')?.querySelector('[data-upload-feedback]');
+    const showError = (message) => {
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.hidden = !message;
+      skuUpload.setCustomValidity(message);
+    };
     let url;
     skuUpload.addEventListener('change', () => {
       if (url) URL.revokeObjectURL(url);
       const file = skuUpload.files[0];
       url = file && ['image/jpeg', 'image/png'].includes(file.type) && file.size <= 2 * 1024 * 1024
         ? URL.createObjectURL(file) : null;
+      showError(file && !url ? 'Chọn ảnh PNG hoặc JPEG tối đa 2 MB.' : '');
       skuPreview.hidden = !url;
       if (url) skuPreview.src = url;
       else skuPreview.removeAttribute('src');
     });
-    skuPreview.addEventListener('error', () => { skuPreview.hidden = true; });
+    skuPreview.addEventListener('load', () => {
+      if (feedback && (skuPreview.naturalWidth > 2048 || skuPreview.naturalHeight > 2048)) {
+        skuPreview.hidden = true;
+        showError('Ảnh vượt quá 2048 × 2048 px.');
+      }
+    });
+    skuPreview.addEventListener('error', () => {
+      if (!url) return;
+      skuPreview.hidden = true;
+      showError('Nội dung tập tin không phải ảnh hợp lệ.');
+    });
   }
 
   document.querySelectorAll('.cart-edit').forEach((form) => {

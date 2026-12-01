@@ -1,5 +1,7 @@
 # Ảnh sản phẩm AI theo SKU (IMG-33)
 
+Ảnh PNG/JPEG do Admin tải từ form sản phẩm cha hoặc SKU nằm trong cùng kho `app.uploads.sku-dir` (mặc định `uploads/sku`) và dùng tuyến đọc `/uploads/sku/`. Thư mục này thuộc cây uploads được sao lưu. Ảnh demo được phục vụ từ cây riêng bên dưới. [Ảnh đại diện sản phẩm](../reviews/PRODUCT-IMAGE-01-anh-dai-dien.md)
+
 Website chỉ công khai endpoint cố định `/product-images/{SKU}/main.png`; endpoint kiểm tra SKU và đường dẫn thực sau resolve, không phục vụ manifest hoặc liệt kê thư mục.
 
 ## Cấu hình thư mục

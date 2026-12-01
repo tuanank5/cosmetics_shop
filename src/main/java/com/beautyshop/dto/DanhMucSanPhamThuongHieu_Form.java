@@ -6,6 +6,7 @@ import com.beautyshop.model.SanPham;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.springframework.web.multipart.MultipartFile;
 
 public class DanhMucSanPhamThuongHieu_Form {
     private String ten;
@@ -25,6 +26,9 @@ public class DanhMucSanPhamThuongHieu_Form {
     private String huongDanSuDung;
 
     private String loaiDaPhuHop;
+    private MultipartFile hinhAnh;
+    private boolean xoaHinhAnh;
+    private String anhHienTai;
 
     public static DanhMucSanPhamThuongHieu_Form from(MucDanhMucSanPhamThuongHieu muc) {
         DanhMucSanPhamThuongHieu_Form form = new DanhMucSanPhamThuongHieu_Form();
@@ -38,6 +42,7 @@ public class DanhMucSanPhamThuongHieu_Form {
             form.thanhPhan = sanPham.getThanhPhan();
             form.huongDanSuDung = sanPham.getHuongDanSuDung();
             form.loaiDaPhuHop = sanPham.getLoaiDaPhuHop();
+            form.anhHienTai = sanPham.getUrlAnhDaiDien();
         }
         return form;
     }
@@ -77,4 +82,10 @@ public class DanhMucSanPhamThuongHieu_Form {
     @Size(max = 600, message = "Tối đa 600 ký tự.")
     public String getSkinTypeTags() { return loaiDaPhuHop; }
     public void setSkinTypeTags(String loaiDaPhuHop) { this.loaiDaPhuHop = loaiDaPhuHop; }
+
+    public MultipartFile getHinhAnh() { return hinhAnh; }
+    public void setHinhAnh(MultipartFile hinhAnh) { this.hinhAnh = hinhAnh; }
+    public boolean isXoaHinhAnh() { return xoaHinhAnh; }
+    public void setXoaHinhAnh(boolean xoaHinhAnh) { this.xoaHinhAnh = xoaHinhAnh; }
+    public String getAnhHienTai() { return anhHienTai; }
 }

@@ -48,14 +48,44 @@ class LocalDatabaseMigration_MariaDb_Test {
             assertThat(users.next()).isFalse();
         }
         var info = Flyway.configure().dataSource(url, USER, PASSWORD).load().info();
-        assertThat(info.current().getVersion().toString()).isEqualTo("18");
-        assertThat(info.applied()).hasSize(18);
+        assertThat(info.current().getVersion().toString()).isEqualTo("19");
+        assertThat(info.applied()).hasSize(19);
         try (var c = DriverManager.getConnection(url, USER, PASSWORD); var st = c.createStatement();
              var rows = st.executeQuery("SELECT COUNT(*) FROM thu_trang_thai_tai_khoan")) {
             assertThat(rows.next()).isTrue();
             assertThat(rows.getLong(1)).isZero();
         }
         if (version == 8) kiemTraRangBuocSlot(url);
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "PRODUCT_IMAGE_MIGRATION_FIXTURE", matches = "true")
+    void nangCapV18GiuDuongDanAnhBienThe() throws Exception {
+        String url = fixtureUrl("v18");
+        var config = Flyway.configure().dataSource(url, USER, PASSWORD);
+        config.target("18").load().migrate();
+        try (var cn = DriverManager.getConnection(url, USER, PASSWORD); var st = cn.createStatement()) {
+            st.executeUpdate("INSERT INTO danh_muc(ten_danh_muc,duong_dan) VALUES ('Fixture','fixture')");
+            st.executeUpdate("INSERT INTO thuong_hieu(ten_thuong_hieu,duong_dan) VALUES ('Fixture','fixture')");
+            st.executeUpdate("""
+                INSERT INTO san_pham(ma_danh_muc,ma_thuong_hieu,ten_san_pham,duong_dan)
+                VALUES (1,1,'Fixture','fixture')
+                """);
+            st.executeUpdate("""
+                INSERT INTO bien_the_san_pham(ma_san_pham,sku,ten_bien_the,gia_ban,url_hinh_anh)
+                VALUES (1,'DEMO-001','Fixture',100,'/product-images/DEMO-001/main.png')
+                """);
+            var latest = config.target("latest").load();
+            assertThat(latest.migrate().migrationsExecuted).isOne();
+            latest.validate();
+            try (var rows = st.executeQuery("""
+                SELECT s.url_anh_dai_dien,b.url_hinh_anh FROM san_pham s JOIN bien_the_san_pham b USING(ma_san_pham)
+                """)) {
+                assertThat(rows.next()).isTrue();
+                assertThat(rows.getString(1)).isNull();
+                assertThat(rows.getString(2)).isEqualTo("/product-images/DEMO-001/main.png");
+            }
+        }
     }
 
     @Test
@@ -85,7 +115,7 @@ class LocalDatabaseMigration_MariaDb_Test {
                 VALUES(1,1,'HANG','CONSUMED',5000)
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isOne();
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(2);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT p.ma_ap_dung,p.gia_tri_giam,p.so_luot_da_dung,d.tong_thanh_toan,g.trang_thai,g.so_tien_giam

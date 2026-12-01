@@ -1,7 +1,6 @@
 package com.beautyshop.controller;
 
 import com.beautyshop.service.AnhBienTheSanPham_Service;
-import com.beautyshop.service.BienTheSanPham_Service;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -15,15 +14,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 class AnhBienTheSanPham_Controller {
-    private final BienTheSanPham_Service bienTheService;
+    private final AnhBienTheSanPham_Service anhService;
 
-    AnhBienTheSanPham_Controller(BienTheSanPham_Service bienTheService) {
-        this.bienTheService = bienTheService;
+    AnhBienTheSanPham_Controller(AnhBienTheSanPham_Service anhService) {
+        this.anhService = anhService;
     }
 
     @GetMapping(AnhBienTheSanPham_Service.URL_PREFIX + "{filename}")
     ResponseEntity<InputStreamResource> anh(@PathVariable String filename) throws IOException {
-        var path = bienTheService.anhCongKhai(filename);
+        var path = anhService.anhCongKhai(filename);
         if (path.isEmpty()) {
             return ResponseEntity.notFound().build();
         }

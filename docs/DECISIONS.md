@@ -118,6 +118,10 @@ Owner phê duyệt ba Work Package sau. Tiến độ chính thức tăng từ 5/
 
 Mã áp dụng mới có dạng `GGddMMyyyy-00001`, lấy ngày `Asia/Ho_Chi_Minh` và thứ tự tăng theo ngày. V18 dùng khóa hàng theo ngày trong giao dịch lưu và giữ UUID của yêu cầu đã xử lý, kể cả khi voucher đã bị xóa. Khi sửa, Admin xem mã đã lưu ở trường chỉ đọc. Thời điểm hiệu lực tiếp tục theo UTC. [Kết quả VOUCHER-01](reviews/VOUCHER-01-ma-tu-dong.md)
 
+## PRODUCT-IMAGE-01 · Ảnh đại diện sản phẩm cha
+
+Admin quản lý ảnh tùy chọn trên form sản phẩm. Card và trang chi tiết khi mở lần đầu ưu tiên ảnh cha. Khi chọn biến thể, trang chi tiết ưu tiên ảnh riêng của biến thể rồi đến ảnh cha và khung giữ chỗ. Ảnh tải lên dùng chung kho với ảnh SKU. Hệ thống dọn ảnh đã thay hoặc xóa sau khi xác nhận cả hai bảng đã hết tham chiếu. [Kết quả PRODUCT-IMAGE-01](reviews/PRODUCT-IMAGE-01-anh-dai-dien.md)
+
 MoMo Sandbox thật và manual UAT vẫn NOT RUN. Các phương thức ngoài gate chưa chạy giữ nguyên NOT RUN theo từng hồ sơ. Tải production chưa được kiểm chứng. Chính sách retention biên nhận V3 chưa được nghiệm thu. AUTH-LIVE, PAY-LIVE và AUDIT PURGE tiếp tục BLOCKED_EXTERNAL.
 
 ## ACCOUNT · Quyết định owner ngày 28/11/2026

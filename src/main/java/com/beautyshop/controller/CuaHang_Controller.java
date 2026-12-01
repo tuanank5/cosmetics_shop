@@ -97,6 +97,7 @@ class CuaHang_Controller {
                    HttpServletRequest request, CsrfToken csrf, Model model) {
         var chiTiet = cuaHangService.chiTiet(slug, variant);
         model.addAttribute("chiTiet", chiTiet);
+        model.addAttribute("daChonBienThe", variant != null);
         var danhGia = sauMua.danhGiaSanPham(chiTiet.sanPham().getMa(), reviewPage);
         var nguon = NguonDieuHuong.sanPham(thamSo, chiTiet.sanPham().getMa(), request.isUserInRole("CUSTOMER"));
         model.addAttribute("danhGia", danhGia);

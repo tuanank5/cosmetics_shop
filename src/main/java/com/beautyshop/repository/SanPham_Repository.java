@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 public interface SanPham_Repository
         extends DanhMucSanPhamThuongHieu_Repository<SanPham> {
 
+    boolean existsByUrlAnhDaiDien(String urlAnhDaiDien);
+
     String LOC = """
         where (:q = '' or lower(s.tenSanPham) like :q escape '!' or lower(s.duongDan) like :q escape '!')
           and (:active is null or s.dangHoatDong = :active)
@@ -20,10 +22,10 @@ public interface SanPham_Repository
 
     @Query(value = """
         select new com.beautyshop.dto.MucCatalogAdmin(s.maSanPham, s.maHienThi, s.tenSanPham, s.duongDan, s.dangHoatDong,
-               d.tenDanhMuc, t.tenThuongHieu, count(b), min(b.urlHinhAnh))
+               d.tenDanhMuc, t.tenThuongHieu, count(b), coalesce(s.urlAnhDaiDien, min(b.urlHinhAnh)))
         from SanPham s join s.danhMuc d join s.thuongHieu t left join BienTheSanPham b on b.sanPham = s
         """ + LOC + """
-        group by s.maSanPham, s.maHienThi, s.tenSanPham, s.duongDan, s.dangHoatDong, d.tenDanhMuc, t.tenThuongHieu
+        group by s.maSanPham, s.maHienThi, s.tenSanPham, s.duongDan, s.dangHoatDong, d.tenDanhMuc, t.tenThuongHieu, s.urlAnhDaiDien
         order by s.tenSanPham, s.maSanPham
         """, countQuery = """
         select count(s) from SanPham s join s.danhMuc d join s.thuongHieu t

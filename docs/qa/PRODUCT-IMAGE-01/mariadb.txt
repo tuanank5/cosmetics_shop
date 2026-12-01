@@ -1,0 +1,10 @@
+﻿mariadb from 11.4.14-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+22:35:22.635 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `beautyshop_demo_setup_v18`, now at version v19 (execution time 00:00.038s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.657 s -- in com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test
+2026-12-01T22:35:27.452+07:00  INFO 22916 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 19 migrations to schema `beautyshop_demo_setup`, now at version v19 (execution time 00:01.524s)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.98 s -- in com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.045 s -- in com.beautyshop.integration.BienTheSanPham_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.494 s -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.151 s -- in com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

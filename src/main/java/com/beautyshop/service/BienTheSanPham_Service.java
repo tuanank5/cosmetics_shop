@@ -8,21 +8,17 @@ import com.beautyshop.repository.BienTheSanPham_Repository;
 import com.beautyshop.repository.DonHangCatalog_Repository.PhamVi;
 import com.beautyshop.repository.SanPham_Repository;
 import java.io.UncheckedIOException;
-import java.nio.file.Path;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import com.beautyshop.dto.PhanTrang;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.interceptor.TransactionAspectSupport;
-import org.springframework.transaction.support.TransactionSynchronization;
-import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.validation.Errors;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -64,11 +60,6 @@ public class BienTheSanPham_Service {
     public BienTheSanPham chiTiet(long maSanPham, long maBienThe) {
         return bienTheRepository.findByMaBienTheAndSanPhamMaSanPham(maBienThe, maSanPham)
             .orElseThrow(() -> khongTimThay());
-    }
-
-    public Optional<Path> anhCongKhai(String tenTapTin) {
-        return anhService.tim(tenTapTin)
-            .filter(path -> bienTheRepository.existsByUrlHinhAnh(AnhBienTheSanPham_Service.URL_PREFIX + tenTapTin));
     }
 
     @PreAuthorize("hasRole('ADMIN')")
@@ -129,10 +120,10 @@ public class BienTheSanPham_Service {
                 errors.rejectValue("hinhAnh", "sku.image.storage", "Hiện không thể lưu ảnh. Vui lòng thử lại.");
                 return;
             }
-            theoDoiThayAnh(bienThe.getUrlHinhAnh(), urlMoi);
+            anhService.theoDoiThayAnh(bienThe.getUrlHinhAnh(), urlMoi);
             bienThe.doiAnh(urlMoi);
         } else if (form.isXoaHinhAnh()) {
-            theoDoiThayAnh(bienThe.getUrlHinhAnh(), null);
+            anhService.theoDoiThayAnh(bienThe.getUrlHinhAnh(), null);
             bienThe.doiAnh(null);
         }
 
@@ -171,16 +162,4 @@ public class BienTheSanPham_Service {
         return new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
 
-    private void theoDoiThayAnh(String urlCu, String urlMoi) {
-        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-            @Override
-            public void afterCompletion(int status) {
-                if (status == STATUS_COMMITTED) {
-                    anhService.xoa(urlCu);
-                } else if (status == STATUS_ROLLED_BACK) {
-                    anhService.xoa(urlMoi);
-                }
-            }
-        });
-    }
 }

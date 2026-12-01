@@ -17,6 +17,8 @@
 
 ## Kết quả kiểm chứng
 
+- **PRODUCT-IMAGE-01:** Admin quản lý ảnh đại diện sản phẩm cha. V19 lưu URL tùy chọn và catalog hiển thị ảnh theo lựa chọn sản phẩm hoặc biến thể. [Báo cáo](reviews/PRODUCT-IMAGE-01-anh-dai-dien.md)
+
 - **VOUCHER-01:** Admin tạo voucher với mã tự sinh theo ngày Việt Nam. MariaDB QA kiểm chứng cấp mã đồng thời, gửi lại cùng biểu mẫu, rollback, giữ dữ liệu khi nâng V17 → V18 và checkout COD. [Báo cáo](reviews/VOUCHER-01-ma-tu-dong.md)
 
 - **P00:** JAR chạy với profile `dev`. `/`, `/products` và `/login` trả HTTP 200. Xác nhận hiển thị ở 375, 768 và 1440 px còn mở.

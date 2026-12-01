@@ -8,7 +8,8 @@
         <li class="crumb-parent"><a th:href="@{${backToCatalog}}" th:text="${label}"></a></li>
     </nav>
     <h1 th:text="|${heading} · ${label}|">Chỉnh sửa</h1>
-    <form class="catalog-form" th:action="@{${action}}" th:object="${form}" method="post">
+    <form class="catalog-form" th:action="@{${action}}" th:object="${form}" method="post"
+          th:attr="enctype=${product ? 'multipart/form-data' : null}">
         <th:block th:replace="~{fragments/admin-table :: listSource(${listSourceFields})}"></th:block>
         <ul class="catalog-error" role="alert" th:if="${#fields.hasGlobalErrors()}">
             <li th:each="error : ${#fields.globalErrors()}" th:text="${error}"></li>
@@ -43,6 +44,22 @@
             <small class="catalog-error" th:errors="*{usageGuide}"></small>
             <label>Loại da phù hợp <textarea th:field="*{skinTypeTags}" maxlength="600" rows="3"></textarea></label>
             <small class="catalog-error" th:errors="*{skinTypeTags}"></small>
+        </fieldset>
+        <fieldset th:if="${product}">
+            <legend>Ảnh đại diện sản phẩm</legend>
+            <div th:if="${anhHienTai}">
+                <p class="admin-muted">Ảnh hiện tại</p>
+                <span th:replace="~{fragments/admin-table :: thumbnail(${anhHienTai})}"></span>
+                <label class="catalog-checkbox"><input type="checkbox" th:field="*{xoaHinhAnh}"> Xóa ảnh hiện có khi lưu</label>
+            </div>
+            <label for="hinhAnh" th:text="${anhHienTai != null ? 'Chọn ảnh thay thế' : 'Chọn ảnh'}">Chọn ảnh</label>
+            <input id="hinhAnh" type="file" name="hinhAnh" accept="image/png,image/jpeg"
+                   aria-describedby="catalog-image-hint catalog-image-error" data-sku-upload
+                   th:attr="aria-invalid=${#fields.hasErrors('hinhAnh') ? 'true' : null}">
+            <small id="catalog-image-hint">Tùy chọn. PNG hoặc JPEG, tối đa 2 MB và 2048 × 2048 px.</small>
+            <div th:replace="~{fragments/ui :: fieldError('hinhAnh', 'catalog-image-error')}"></div>
+            <small class="catalog-error" data-upload-feedback role="status" hidden></small>
+            <img class="admin-sku-preview" alt="Xem trước ảnh mới" width="80" height="80" data-sku-preview hidden>
         </fieldset>
         <label class="catalog-checkbox" th:unless="${soDonDangXuLy != null and soDonDangXuLy > 0}">
             <input type="checkbox" th:field="*{active}"> Đang hoạt động

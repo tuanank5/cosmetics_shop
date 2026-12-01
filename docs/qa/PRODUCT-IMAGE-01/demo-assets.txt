@@ -1,0 +1,4 @@
+﻿Source: origin/main (32bbe4c)
+SKU main images: 32
+SKU angle images: 96
+Git diff of assets-raw/products: empty

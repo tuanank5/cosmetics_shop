@@ -479,7 +479,7 @@ class GiaoDienPagesTest {
             .andExpect(content().string(containsString("type=\"hidden\" name=\"variant\" value=\"11\"")))
             .andExpect(content().string(containsString("action=\"/cart/items\"")))
             .andExpect(content().string(containsString("name=\"_csrf\"")))
-            .andExpect(content().string(containsString("Chưa có ảnh cho biến thể này")))
+            .andExpect(content().string(containsString("Chưa có ảnh sản phẩm")))
             .andExpect(content().string(containsString("Chưa có đánh giá được duyệt.")))
             .andExpect(content().string(not(containsString("<summary>Thành phần"))))
             .andExpect(content().string(not(containsString("name=\"quantity\""))));

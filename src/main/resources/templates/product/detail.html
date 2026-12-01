@@ -10,13 +10,24 @@
     <a class="pdp-back text-link" th:href="@{${navSource.duongVeChiTiet(chiTiet.sanPham.ma)}}"><span aria-hidden="true">←</span> <span th:text="${navSource.nhan}">Tất cả sản phẩm</span></a>
     <article th:with="sanPham=${chiTiet.sanPham}, sku=${chiTiet.dangChon}">
         <div class="pdp-layout">
-            <div class="pdp-media" th:with="coAnh=${!#strings.isEmpty(#strings.trim(sku.urlHinhAnh))}">
-                <img th:if="${coAnh}" data-sku-image th:src="@{${sku.urlHinhAnh}}"
-                     th:alt="|${sanPham.tenSanPham} · ${sku.tenBienThe}|" width="600" height="600" decoding="async">
-                <span class="image-illustration-badge" th:if="${coAnh and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(sku.urlHinhAnh)}">Ảnh minh họa</span>
+            <div class="pdp-media"
+                 th:with="anhSku=${#strings.isEmpty(#strings.trim(sku.urlHinhAnh)) ? null : sku.urlHinhAnh},
+                          anhCha=${sanPham.urlAnhDaiDien},
+                          uuTienSku=${anhSku != null and (daChonBienThe or anhCha == null)},
+                          anhChinh=${uuTienSku ? anhSku : anhCha}, anhDuPhong=${uuTienSku ? anhCha : anhSku},
+                          coAnh=${anhChinh != null}">
+                <img th:if="${coAnh}" data-sku-image th:src="@{${anhChinh}}"
+                     th:attr="data-fallback=${anhDuPhong != null} ? @{${anhDuPhong}} : null,
+                              data-fallback-alt=${uuTienSku ? sanPham.tenSanPham : sanPham.tenSanPham + ' · ' + sku.tenBienThe},
+                              data-fallback-illustration=${anhDuPhong != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(anhDuPhong)}"
+                     th:alt="${uuTienSku ? sanPham.tenSanPham + ' · ' + sku.tenBienThe : sanPham.tenSanPham}"
+                     width="600" height="600" decoding="async">
+                <span class="image-illustration-badge" data-sku-illustration
+                      th:if="${coAnh}"
+                      th:hidden="${urlAnhMinhHoa == null or !urlAnhMinhHoa.contains(anhChinh)}">Ảnh minh họa</span>
                 <div class="store-placeholder" th:hidden="${coAnh}">
                     <span class="pdp-monogram" aria-hidden="true">B</span>
-                    <span>Chưa có ảnh cho biến thể này</span>
+                    <span>Chưa có ảnh sản phẩm</span>
                 </div>
             </div>
             <div class="pdp-buy">

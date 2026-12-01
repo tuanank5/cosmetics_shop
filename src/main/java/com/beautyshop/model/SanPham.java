@@ -50,6 +50,9 @@ public class SanPham extends MucDanhMucSanPhamThuongHieu {
     @Column(name = "loai_da_phu_hop", length = 600)
     private String loaiDaPhuHop;
 
+    @Column(name = "url_anh_dai_dien", length = 255)
+    private String urlAnhDaiDien;
+
     @Column(name = "ngay_tao", nullable = false, insertable = false, updatable = false)
     private LocalDateTime ngayTao;
 
@@ -69,4 +72,6 @@ public class SanPham extends MucDanhMucSanPhamThuongHieu {
     public String getThanhPhan() { return thanhPhan; }
     public String getHuongDanSuDung() { return huongDanSuDung; }
     public String getLoaiDaPhuHop() { return loaiDaPhuHop; }
+    public String getUrlAnhDaiDien() { return urlAnhDaiDien; }
+    public void doiAnhDaiDien(String urlAnhDaiDien) { this.urlAnhDaiDien = urlAnhDaiDien; }
 }

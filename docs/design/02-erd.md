@@ -259,3 +259,7 @@ tac_vu_sao_luu thuộc Admin, lưu sha256 của archive mã hóa bên ngoài. nh
 ## V18 · Cấp mã voucher theo ngày
 
 `thu_tu_phieu_giam_gia_ngay` dùng ngày Việt Nam làm khóa chính. `yeu_cau_tao_phieu_giam_gia` dùng UUID biểu mẫu làm khóa chính và giữ ID đã cấp kể cả sau khi voucher được xóa. Quan hệ với voucher là liên kết logic để giữ dấu vết gửi lại. Mã áp dụng dùng unique `uq_phieu_giam_gia_01` của V1. [Migration V18](../../src/main/resources/db/migration/V18__ma_phieu_giam_gia_tu_dong.sql)
+
+## V19 · Ảnh đại diện sản phẩm
+
+`san_pham.url_anh_dai_dien` cho phép NULL và có index để kiểm tra tham chiếu khi phục vụ hoặc dọn ảnh. Sản phẩm cha và biến thể dùng chung kho file upload. Mỗi bảng lưu URL của ảnh được chọn. [Migration V19](../../src/main/resources/db/migration/V19__anh_dai_dien_san_pham.sql)

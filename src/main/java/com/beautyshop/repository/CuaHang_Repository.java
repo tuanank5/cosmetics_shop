@@ -30,10 +30,10 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
 
     @Query(value = """
         select s.maSanPham as maSanPham, s.duongDan as duongDan, s.tenSanPham as tenSanPham, t.tenThuongHieu as tenThuongHieu,
-               min(b.giaBan) as giaTu, min(b.urlHinhAnh) as urlHinhAnh,
+               min(b.giaBan) as giaTu, min(b.urlHinhAnh) as urlHinhAnh, s.urlAnhDaiDien as anhDaiDien,
                max(b.soLuongTrongKho - b.soLuongTamGiu) as soLuongKhaDungLonNhat
         """ + LOC + """
-        group by s.maSanPham, s.duongDan, s.tenSanPham, t.tenThuongHieu, s.ngayTao
+        group by s.maSanPham, s.duongDan, s.tenSanPham, t.tenThuongHieu, s.ngayTao, s.urlAnhDaiDien
         order by case when :sort = 'priceAsc' then min(b.giaBan) end asc,
                  case when :sort = 'priceDesc' then min(b.giaBan) end desc,
                  s.ngayTao desc, s.maSanPham desc
@@ -45,7 +45,7 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
     /** Trang chủ: sản phẩm active mới nhất có ít nhất một SKU active còn hàng khả dụng; không có cờ "nổi bật" trong schema. */
     @Query("""
         select s.maSanPham as maSanPham, s.duongDan as duongDan, s.tenSanPham as tenSanPham, t.tenThuongHieu as tenThuongHieu,
-               min(b.giaBan) as giaTu, min(b.urlHinhAnh) as urlHinhAnh,
+               min(b.giaBan) as giaTu, min(b.urlHinhAnh) as urlHinhAnh, s.urlAnhDaiDien as anhDaiDien,
                max(b.soLuongTrongKho - b.soLuongTamGiu) as soLuongKhaDungLonNhat
         from BienTheSanPham b
         join b.sanPham s
@@ -53,7 +53,7 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
         join s.danhMuc d
         where s.dangHoatDong = true and b.dangHoatDong = true
           and t.dangHoatDong = true and d.dangHoatDong = true
-        group by s.maSanPham, s.duongDan, s.tenSanPham, t.tenThuongHieu, s.ngayTao
+        group by s.maSanPham, s.duongDan, s.tenSanPham, t.tenThuongHieu, s.ngayTao, s.urlAnhDaiDien
         having max(b.soLuongTrongKho - b.soLuongTamGiu) > 0
         order by s.ngayTao desc, s.maSanPham desc
         """)
@@ -62,7 +62,7 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
     /** P21: thẻ sản phẩm theo danh sách mã (gợi ý); cùng điều kiện hiển thị và còn hàng như dải nổi bật. Caller tự giữ thứ tự. */
     @Query("""
         select s.maSanPham as maSanPham, s.duongDan as duongDan, s.tenSanPham as tenSanPham, t.tenThuongHieu as tenThuongHieu,
-               min(b.giaBan) as giaTu, min(b.urlHinhAnh) as urlHinhAnh,
+               min(b.giaBan) as giaTu, min(b.urlHinhAnh) as urlHinhAnh, s.urlAnhDaiDien as anhDaiDien,
                max(b.soLuongTrongKho - b.soLuongTamGiu) as soLuongKhaDungLonNhat
         from BienTheSanPham b
         join b.sanPham s
@@ -70,7 +70,7 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
         join s.danhMuc d
         where s.maSanPham in :ma and s.dangHoatDong = true and b.dangHoatDong = true
           and t.dangHoatDong = true and d.dangHoatDong = true
-        group by s.maSanPham, s.duongDan, s.tenSanPham, t.tenThuongHieu
+        group by s.maSanPham, s.duongDan, s.tenSanPham, t.tenThuongHieu, s.urlAnhDaiDien
         having max(b.soLuongTrongKho - b.soLuongTamGiu) > 0
         """)
     List<TheSanPhamCoMa> timTheTheoMa(@Param("ma") Collection<Long> ma);
@@ -137,6 +137,7 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
         String getTenThuongHieu();
         BigDecimal getGiaTu();
         String getUrlHinhAnh();
+        String getAnhDaiDien();
         int getSoLuongKhaDungLonNhat();
     }
 }

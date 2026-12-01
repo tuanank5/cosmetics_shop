@@ -7,17 +7,19 @@ MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson)
 <body>
 <article th:fragment="productCard(the, uuTienAnh)" class="product-tile bs-product-3d" data-bs-product-3d
          th:id="${navOrigin != null and the.maSanPham != null ? navOrigin + '-product-' + the.maSanPham : null}" tabindex="-1"
-         th:with="preview=${catalogPreviewMedia != null ? catalogPreviewMedia[the.duongDan] : null},
-                  boAnh=${preview == null and anhTheSanPham != null and the.maSanPham != null ? anhTheSanPham[the.maSanPham] : null},
-                  thumbnail=${preview != null and preview['thumbnailUrl'] != null ? preview['thumbnailUrl'] :
-                    (preview != null and preview['videoPosterUrl'] != null ? preview['videoPosterUrl'] : the.urlHinhAnh)},
+         th:with="daiDien=${the.anhDaiDien},
+                  preview=${daiDien == null and catalogPreviewMedia != null ? catalogPreviewMedia[the.duongDan] : null},
+                  boAnh=${daiDien == null and preview == null and anhTheSanPham != null and the.maSanPham != null ? anhTheSanPham[the.maSanPham] : null},
+                  thumbnail=${daiDien ?: (preview != null and preview['thumbnailUrl'] != null ? preview['thumbnailUrl'] :
+                    (preview != null and preview['videoPosterUrl'] != null ? preview['videoPosterUrl'] : the.urlHinhAnh))},
                   coAnh=${boAnh != null or !#strings.isEmpty(#strings.trim(thumbnail))},
                   coVideo=${preview != null and preview['previewVideoUrl'] != null},
-                  anhMinhHoa=${boAnh != null and !coVideo ? boAnh.coAnhMinhHoa(urlAnhMinhHoa) : (thumbnail != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(thumbnail))}">
+                  anhMinhHoa=${boAnh != null and !coVideo ? boAnh.coAnhMinhHoa(urlAnhMinhHoa) : (thumbnail != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(thumbnail))},
+                  anhDuPhongMinhHoa=${daiDien != null and the.urlHinhAnh != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(the.urlHinhAnh)}">
     <div class="bs-product-3d__surface">
     <div class="store-card-media bs-product-3d__media" data-bs-product-accordion
-         th:classappend="${(anhMinhHoa ? ' ai-illustration' : '') + (coAnh and !coVideo ? ' bs-product-3d__media--panels' : '')}">
-        <fieldset th:if="${coAnh and !coVideo}" class="bs-product-3d__accordion" data-bs-accordion-panels>
+         th:classappend="${(anhMinhHoa ? ' ai-illustration' : '') + (coAnh and !coVideo and daiDien == null ? ' bs-product-3d__media--panels' : '')}">
+        <fieldset th:if="${coAnh and !coVideo and daiDien == null}" class="bs-product-3d__accordion" data-bs-accordion-panels>
             <legend class="visually-hidden" th:text="|Xem ảnh ${the.tenSanPham}. ${boAnh != null ? boAnh.chuThich : '3 khung cắt từ cùng một ảnh'}|"></legend>
             <label th:each="khung : ${#numbers.sequence(0, 2)}" class="bs-product-3d__panel"
                    th:title="${boAnh != null ? boAnh.khungAnh[khung].moTa : null}"
@@ -34,11 +36,12 @@ MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson)
                 <span th:if="${boAnh != null}" class="visually-hidden" th:text="| · ${boAnh.khungAnh[khung].moTa}|"></span>
             </label>
         </fieldset>
-        <p th:if="${coAnh and !coVideo}" class="bs-product-3d__note" data-bs-accordion-note
+        <p th:if="${coAnh and !coVideo and daiDien == null}" class="bs-product-3d__note" data-bs-accordion-note
            th:text="${boAnh != null ? boAnh.chuThich : '3 khung cắt từ cùng một ảnh'}">3 khung cắt từ cùng một ảnh</p>
-        <img th:if="${coAnh and coVideo}" data-catalog-image th:src="@{${thumbnail}}" alt="" width="400" th:height="${anhMinhHoa ? 400 : 500}"
+        <img th:if="${coAnh and (coVideo or daiDien != null)}" data-catalog-image th:src="@{${thumbnail}}" alt="" width="400" th:height="${anhMinhHoa ? 400 : 500}"
+             th:attr="data-main=${daiDien != null and the.urlHinhAnh != null} ? @{${the.urlHinhAnh}} : null"
              th:loading="${uuTienAnh ? 'eager' : 'lazy'}" decoding="async">
-        <span class="image-illustration-badge" th:if="${anhMinhHoa}">Ảnh minh họa</span>
+        <span class="image-illustration-badge" th:if="${anhMinhHoa or anhDuPhongMinhHoa}" th:hidden="${!anhMinhHoa}">Ảnh minh họa</span>
         <span class="store-card-fallback" data-catalog-placeholder th:hidden="${coAnh}">
             <span class="store-card-monogram" aria-hidden="true"><img th:src="@{/img/brand/beautyshop-mark.svg}" alt="" width="120" height="160" loading="lazy" decoding="async"></span>
             <span class="store-card-missing">Chưa có ảnh sản phẩm</span>

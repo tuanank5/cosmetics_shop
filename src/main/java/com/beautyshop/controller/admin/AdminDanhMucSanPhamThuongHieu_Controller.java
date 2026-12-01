@@ -60,6 +60,7 @@ class AdminDanhMucSanPhamThuongHieu_Controller {
         NhomDanhMucSanPhamThuongHieu nhomDaChon = NhomDanhMucSanPhamThuongHieu.from(section);
         var form = id == null ? new DanhMucSanPhamThuongHieu_Form() : danhMucSanPhamThuongHieuService.edit(nhomDaChon, id);
         model.addAttribute("form", form);
+        model.addAttribute("anhHienTai", form.getAnhHienTai());
         if (id != null) themCanhBao(model, nhomDaChon, id, form.isActive());
         return formView(model, nhomDaChon, id, NguonDieuHuong.nguonDanhSachAdmin(thamSo));
     }
@@ -79,7 +80,11 @@ class AdminDanhMucSanPhamThuongHieu_Controller {
             }
         }
         if (errors.hasErrors()) {
-            if (id != null) themCanhBao(model, nhomDaChon, id, danhMucSanPhamThuongHieuService.edit(nhomDaChon, id).isActive());
+            if (id != null) {
+                var hienTai = danhMucSanPhamThuongHieuService.edit(nhomDaChon, id);
+                model.addAttribute("anhHienTai", hienTai.getAnhHienTai());
+                themCanhBao(model, nhomDaChon, id, hienTai.isActive());
+            }
             return formView(model, nhomDaChon, id, NguonDieuHuong.nguonDanhSachAdmin(thamSo));
         }
         flash.addFlashAttribute("message", "Đã lưu.");
