@@ -4,6 +4,8 @@ import com.beautyshop.dto.PhanTrang;
 import com.beautyshop.dto.BoLocDanhSachAdmin;
 import com.beautyshop.controller.NguonDieuHuong;
 import com.beautyshop.controller.NguonDieuHuong.NguonDanhSachAdmin;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Map;
 import java.util.UUID;
 import com.beautyshop.dto.PhieuGiamGia_Form;
@@ -37,6 +39,7 @@ class AdminPhieuGiamGia_Controller {
         var loc = new BoLocDanhSachAdmin(q, active, null, null);
         var trang = phieuGiamGiaService.danhSachAdmin(loc, PhanTrang.yeuCau(page, 15));
         model.addAttribute("danhSach", trang.getContent());
+        model.addAttribute("hienTaiUtc", LocalDateTime.now(ZoneOffset.UTC));
         model.addAttribute("boLoc", loc);
         model.addAttribute("listSource", new NguonDanhSachAdmin(loc.thamSo(), trang.getNumber()));
         model.addAttribute("pager", PhanTrang.tu(trang, so -> NguonDieuHuong.trangDanhSach("/admin/vouchers", loc.thamSo(), so)));

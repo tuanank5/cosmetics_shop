@@ -160,10 +160,29 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
     .admin-user-detail__reset-fields :is(label, button) { width: 100%; }
 }
 
-.voucher-row-actions, .return-status-actions { display: grid; align-items: stretch; }
-.voucher-row-actions { align-self: center; inline-size: min(100%, 23rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.voucher-row-actions form { display: grid; }
-.voucher-row-actions .btn { min-inline-size: 0; min-height: 44px; padding: var(--space-2); font-size: .875rem; }
+
+.admin-voucher-list .admin-voucher-list__table { min-width: 64rem; }
+.admin-voucher-list .admin-voucher-list__table .admin-code { width: 10.5rem; }
+.admin-voucher-list .admin-voucher-list__dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.admin-voucher-list .admin-voucher-list__actions {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: .25rem .375rem;
+    align-items: center;
+}
+.admin-voucher-list .admin-voucher-list__notify {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
+}
+.admin-voucher-list .admin-voucher-list__scroll-hint { display: none; margin: 0 0 .5rem; font-size: .875rem; }
+@media (max-width: 1340px) {
+    .admin-voucher-list .admin-voucher-list__scroll-hint { display: block; }
+}
+
+.return-status-actions { display: grid; align-items: stretch; }
 .return-status-actions { inline-size: min(100%, 26rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 .return-status-actions .btn { padding-inline: var(--space-3); }
 :is([id^="admin-row-"], [data-admin-list-start], .return-update) { scroll-margin-block-start: 6rem; }

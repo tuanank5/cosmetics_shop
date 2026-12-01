@@ -1,0 +1,77 @@
+[
+  {
+    "viewport": 375,
+    "pageFits": true,
+    "tableScroll": true,
+    "controlsFit": true,
+    "actionsSeparated": true,
+    "confirmedContext": true,
+    "cancelled": true,
+    "columns": [
+      "Mã giảm giá",
+      "Phạm vi",
+      "Giá trị giảm",
+      "Đơn tối thiểu",
+      "Hiệu lực (UTC)",
+      "Lượt dùng / Giới hạn",
+      "Trạng thái",
+      "Thao tác"
+    ],
+    "badges": [
+      "Đang hiệu lực",
+      "Chưa bắt đầu",
+      "Đã hết hạn",
+      "Đã tắt"
+    ]
+  },
+  {
+    "viewport": 768,
+    "pageFits": true,
+    "tableScroll": true,
+    "controlsFit": true,
+    "actionsSeparated": true,
+    "confirmedContext": true,
+    "cancelled": true,
+    "columns": [
+      "Mã giảm giá",
+      "Phạm vi",
+      "Giá trị giảm",
+      "Đơn tối thiểu",
+      "Hiệu lực (UTC)",
+      "Lượt dùng / Giới hạn",
+      "Trạng thái",
+      "Thao tác"
+    ],
+    "badges": [
+      "Đang hiệu lực",
+      "Chưa bắt đầu",
+      "Đã hết hạn",
+      "Đã tắt"
+    ]
+  },
+  {
+    "viewport": 1440,
+    "pageFits": true,
+    "tableScroll": false,
+    "controlsFit": true,
+    "actionsSeparated": true,
+    "confirmedContext": true,
+    "cancelled": true,
+    "columns": [
+      "Mã giảm giá",
+      "Phạm vi",
+      "Giá trị giảm",
+      "Đơn tối thiểu",
+      "Hiệu lực (UTC)",
+      "Lượt dùng / Giới hạn",
+      "Trạng thái",
+      "Thao tác"
+    ],
+    "badges": [
+      "Đang hiệu lực",
+      "Chưa bắt đầu",
+      "Đã hết hạn",
+      "Đã tắt"
+    ]
+  }
+]

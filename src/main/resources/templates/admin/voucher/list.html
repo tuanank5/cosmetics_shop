@@ -3,42 +3,97 @@
 <head th:replace="~{fragments/head :: head('Mã giảm giá · Quản trị BeautyShop')}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
-<main id="main" tabindex="-1" class="page-content admin-workspace">
+<main id="main" tabindex="-1" class="page-content admin-workspace admin-voucher-list">
     <header class="admin-page-head">
         <h1>Quản lý mã giảm giá</h1>
         <a class="btn btn--primary" th:href="@{${listSource.vao('/admin/vouchers/new')}}">Tạo mã giảm giá</a>
     </header>
     <p class="notice" role="status" th:if="${message}" th:text="${message}"></p>
     <p class="notice catalog-error" role="alert" th:if="${error}" th:text="${error}"></p>
-    <form th:replace="~{fragments/admin-table :: listFilters('/admin/vouchers', 'Tìm theo mã giảm giá', ${boLoc}, ${null}, ${null})}"></form>
+    <form class="admin-panel admin-list-filter" th:action="@{/admin/vouchers}" method="get" role="search" aria-label="Lọc mã giảm giá">
+        <label>Tìm theo mã giảm giá
+            <input type="search" name="q" th:value="${boLoc.q}" maxlength="190">
+        </label>
+        <label>Chế độ bật/tắt
+            <select name="active">
+                <option value="">Tất cả</option>
+                <option value="true" th:selected="${boLoc.active == true}">Đang bật</option>
+                <option value="false" th:selected="${boLoc.active == false}">Đã tắt</option>
+            </select>
+        </label>
+        <div class="catalog-actions admin-filter-actions">
+            <button class="btn btn--primary" type="submit">Áp dụng</button>
+            <a class="btn btn--secondary" th:if="${!boLoc.thamSo().isEmpty()}" th:href="@{/admin/vouchers}">Xóa bộ lọc</a>
+        </div>
+    </form>
     <p class="list-result-count" data-admin-list-start tabindex="-1" th:text="${pager.moTa('mã giảm giá')}"></p>
-    <hr class="list-divider" th:unless="${#lists.isEmpty(danhSach)}">
     <p class="notice" th:if="${#lists.isEmpty(danhSach)}">Không tìm thấy mã giảm giá phù hợp.</p>
-    <ul class="catalog-list catalog-list--spaced">
-        <li th:each="phieu : ${danhSach}" th:id="|admin-row-${phieu.maPhieuGiamGia}|" tabindex="-1" th:with="cauHinh=${phieu.cauHinh}">
-            <div>
-                <strong th:text="${cauHinh.maApDung}"></strong>
-                <span th:text="${phieu.slot == 'HANG' ? 'Hàng' : 'Vận chuyển'}"></span>
-                <span th:if="${phieu.gioiHanKhach != null}" th:text="|Tối đa ${phieu.gioiHanKhach} lượt/khách|"></span>
-                <span th:text="${cauHinh.dangHoatDong ? 'Đang bật' : 'Ngừng hoạt động'}"></span>
-                <p>
-                    <span th:text="${#numbers.formatInteger(cauHinh.giaTriGiam, 1, 'POINT') + (cauHinh.loaiGiamGia == 'PERCENT' ? '%' : ' ₫')}"></span>
-                    <span th:if="${cauHinh.mucGiamToiDa != null}" th:text="| · Tối đa ${#numbers.formatInteger(cauHinh.mucGiamToiDa, 1, 'POINT')} ₫|"></span>
-                    <span th:text="| · Tiền hàng từ ${#numbers.formatInteger(cauHinh.donToiThieu, 1, 'POINT')} ₫|"></span>
-                </p>
-                <p th:text="|${#temporals.format(cauHinh.batDauLuc, 'dd/MM/yyyy HH:mm:ss')} – ${#temporals.format(cauHinh.ketThucLuc, 'dd/MM/yyyy HH:mm:ss')} (giờ UTC)|"></p>
-                <p th:text="|Giới hạn ${cauHinh.gioiHanSuDung} · Đã dùng ${phieu.soLuotDaDung} · Đang giữ ${phieu.soLuotTamGiu} · Còn ${phieu.soLuotConLai()}|"></p>
-            </div>
-            <div class="catalog-actions voucher-row-actions">
-                <a class="btn btn--secondary" data-admin-entry th:href="@{${listSource.vao('/admin/vouchers/' + phieu.maPhieuGiamGia + '/edit')}}">Sửa</a>
-                <a class="text-link" th:href="@{/admin/notifications(voucher=${phieu.maPhieuGiamGia})}">Tạo thông báo cho mã giảm giá</a>
-                <form method="post" th:action="@{/admin/vouchers/{id}/delete(id=${phieu.maPhieuGiamGia})}">
-                    <th:block th:replace="~{fragments/admin-table :: listSource(${listSource.truongAn()})}"></th:block>
-                    <button class="btn btn--secondary" type="submit" th:aria-label="|Xóa mã giảm giá ${cauHinh.maApDung}|">Xóa nếu chưa sử dụng</button>
-                </form>
-            </div>
-        </li>
-    </ul>
+    <th:block th:unless="${#lists.isEmpty(danhSach)}">
+        <p class="admin-muted admin-voucher-list__scroll-hint" id="voucher-scroll-hint">Cuộn ngang để xem các cột còn lại và thao tác.</p>
+        <div class="admin-table-scroll" tabindex="0" role="region" aria-label="Bảng mã giảm giá" aria-describedby="voucher-scroll-hint">
+            <table class="admin-table admin-voucher-list__table">
+                <thead>
+                    <tr>
+                        <th scope="col">Mã giảm giá</th>
+                        <th scope="col">Phạm vi</th>
+                        <th scope="col" class="num">Giá trị giảm</th>
+                        <th scope="col" class="num">Đơn tối thiểu</th>
+                        <th scope="col">Hiệu lực (UTC)</th>
+                        <th scope="col" class="num">Lượt dùng / Giới hạn</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="phieu : ${danhSach}" th:id="|admin-row-${phieu.maPhieuGiamGia}|" tabindex="-1"
+                        th:with="cauHinh=${phieu.cauHinh},
+                                 trangThai=${!cauHinh.dangHoatDong ? 'OFF' : (!hienTaiUtc.isBefore(cauHinh.ketThucLuc) ? 'FAILED' : (hienTaiUtc.isBefore(cauHinh.batDauLuc) ? 'PENDING' : 'ACTIVE'))}">
+                        <th scope="row" class="admin-code" th:text="${cauHinh.maApDung}"></th>
+                        <td th:text="${phieu.slot == 'HANG' ? 'Hàng' : 'Vận chuyển'}"></td>
+                        <td class="num">
+                            <strong th:text="${#numbers.formatInteger(cauHinh.giaTriGiam, 1, 'POINT') + (cauHinh.loaiGiamGia == 'PERCENT' ? '%' : ' ₫')}"></strong>
+                            <small class="admin-muted" th:if="${cauHinh.mucGiamToiDa != null}"
+                                   th:text="|Tối đa ${#numbers.formatInteger(cauHinh.mucGiamToiDa, 1, 'POINT')} ₫|"></small>
+                        </td>
+                        <td class="num" th:text="|${#numbers.formatInteger(cauHinh.donToiThieu, 1, 'POINT')} ₫|"></td>
+                        <td class="admin-voucher-list__dates">
+                            <div>Từ <time th:datetime="|${cauHinh.batDauLuc}Z|" th:text="${#temporals.format(cauHinh.batDauLuc, 'dd/MM/yyyy HH:mm:ss')}"></time></div>
+                            <div>Đến <time th:datetime="|${cauHinh.ketThucLuc}Z|" th:text="${#temporals.format(cauHinh.ketThucLuc, 'dd/MM/yyyy HH:mm:ss')}"></time></div>
+                        </td>
+                        <td class="num">
+                            <strong th:text="|${#numbers.formatInteger(phieu.soLuotDaDung, 1, 'POINT')} / ${#numbers.formatInteger(cauHinh.gioiHanSuDung, 1, 'POINT')}|"></strong>
+                            <small class="admin-muted" th:text="|Đang giữ ${#numbers.formatInteger(phieu.soLuotTamGiu, 1, 'POINT')} · Còn ${#numbers.formatInteger(phieu.soLuotConLai(), 1, 'POINT')}|"></small>
+                            <small class="admin-muted" th:if="${phieu.gioiHanKhach != null}"
+                                   th:text="|Tối đa ${#numbers.formatInteger(phieu.gioiHanKhach, 1, 'POINT')} lượt/khách|"></small>
+                        </td>
+                        <td th:switch="${trangThai}">
+                            <span th:case="'ACTIVE'" class="admin-badge" data-status="ACTIVE">Đang hiệu lực</span>
+                            <span th:case="'PENDING'" class="admin-badge" data-status="PENDING">Chưa bắt đầu</span>
+                            <span th:case="'FAILED'" class="admin-badge" data-status="FAILED">Đã hết hạn</span>
+                            <span th:case="*" class="admin-badge">Đã tắt</span>
+                        </td>
+                        <td>
+                            <div class="admin-voucher-list__actions">
+                                <a class="btn btn--secondary admin-button" data-admin-entry
+                                   th:href="@{${listSource.vao('/admin/vouchers/' + phieu.maPhieuGiamGia + '/edit')}}"
+                                   th:aria-label="|Sửa mã giảm giá ${cauHinh.maApDung}|">Sửa</a>
+                                <form th:if="${phieu.soLuotDaDung == 0 and phieu.soLuotTamGiu == 0}"
+                                      method="post" th:action="@{/admin/vouchers/{id}/delete(id=${phieu.maPhieuGiamGia})}"
+                                      th:attr="data-confirm=|Xóa vĩnh viễn mã ${cauHinh.maApDung}? Chỉ có thể xóa mã chưa được sử dụng.|">
+                                    <th:block th:replace="~{fragments/admin-table :: listSource(${listSource.truongAn()})}"></th:block>
+                                    <button class="btn btn--secondary admin-button" type="submit"
+                                            th:aria-label="|Xóa mã giảm giá ${cauHinh.maApDung}|">Xóa</button>
+                                </form>
+                                <a class="text-link admin-voucher-list__notify"
+                                   th:href="@{/admin/notifications(voucher=${phieu.maPhieuGiamGia})}"
+                                   th:aria-label="|Tạo thông báo cho mã giảm giá ${cauHinh.maApDung}|">Tạo thông báo</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </th:block>
     <div th:replace="~{fragments/ui :: pagination(${pager}, 'Phân trang mã giảm giá')}"></div>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>

@@ -108,7 +108,8 @@ class PhieuGiamGia_MariaDb_Test {
         assertThat(phieu.soLuotTamGiu()).isZero();
         mvc.perform(get(BASE)).andExpect(status().isOk())
             .andExpect(content().string(containsString(code)))
-            .andExpect(content().string(containsString("Đã dùng 0 · Đang giữ 0 · Còn 2")));
+            .andExpect(content().string(containsString(">0 / 2</strong>")))
+            .andExpect(content().string(containsString("Đang giữ 0 · Còn 2")));
         mvc.perform(get(BASE + "/" + ma + "/edit"))
             .andExpect(status().isOk()).andExpect(content().string(containsString("value=\"20000\"")))
             .andExpect(content().string(containsString("value=\"" + code + "\" readonly")));

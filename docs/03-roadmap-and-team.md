@@ -210,3 +210,7 @@ Voucher, quyền khóa tài khoản, chiến dịch email và quản trị sao l
 ## UI-USER-01 · Chi tiết tài khoản Admin · 01/12/2026
 
 Đã triển khai trang chi tiết tài khoản với bảng thông tin, bảo mật và lịch sử khóa/mở cùng card đặt lại mật khẩu. Maven, render Thymeleaf, fixture MariaDB và Chrome ở 375, 768 và 1440 px đã qua kiểm tra local. [Báo cáo và bằng chứng](reviews/UI-USER-01-chi-tiet-tai-khoan-admin.md).
+
+## UI-VOUCHER-01 · Bảng quản lý mã giảm giá · 01/12/2026
+
+Đã chuyển danh sách voucher sang bảng Admin với hiệu lực UTC, trạng thái theo thời gian và xác nhận xóa. Kiểm tra MVC, MariaDB và Chrome ở 375, 768 và 1440 px đã chạy local. [Báo cáo và bằng chứng](reviews/UI-VOUCHER-01-bang-quan-ly-ma-giam-gia.md).
