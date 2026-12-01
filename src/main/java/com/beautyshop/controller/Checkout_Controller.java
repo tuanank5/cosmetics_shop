@@ -10,6 +10,8 @@ import com.beautyshop.service.GioHang_Service;
 import com.beautyshop.service.Momo_Facade;
 import com.beautyshop.service.PhieuGiamGia_Service;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpSession;
+import com.beautyshop.service.BaoGiaXacNhan;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.dao.ConcurrencyFailureException;
@@ -41,12 +43,12 @@ class Checkout_Controller {
 
     @PostMapping("/quote")
     String baoGia(@AuthenticationPrincipal PhienNguoiDung phien,
-                  @Valid @ModelAttribute("form") Checkout_Form form, BindingResult errors, Model model) {
-        tinhBaoGia(phien.getMaNguoiDung(), form, errors, model, chuanBiCheckout(phien, model));
+                  @Valid @ModelAttribute("form") Checkout_Form form, BindingResult errors, Model model, HttpSession session) {
+        tinhBaoGia(phien.getMaNguoiDung(), form, errors, model, chuanBiCheckout(phien, model), session);
         return "order/checkout";
     }
 
-    private void tinhBaoGia(long khach, Checkout_Form form, BindingResult errors, Model model, List<MucGio> mucGio) {
+    private void tinhBaoGia(long khach, Checkout_Form form, BindingResult errors, Model model, List<MucGio> mucGio, HttpSession session) {
         if (mucGio.isEmpty()) {
             errors.reject("checkout.empty", "Giỏ hàng đang trống. Vui lòng quay lại giỏ hàng.");
         } else if (mucGio.stream().anyMatch(muc -> muc.soLuong() > muc.khaDung())) {
@@ -64,6 +66,9 @@ class Checkout_Controller {
                 model.addAttribute("giam", gia.hang().soTien());
                 model.addAttribute("giamShip", gia.ship().soTien());
                 model.addAttribute("tong", gia.tong());
+                var baoGia = BaoGiaXacNhan.tao(khach, form.getAddressId(), form.getVoucher(), form.getShip(), mucGio, gia);
+                session.setAttribute("baoGiaCheckout", baoGia);
+                model.addAttribute("maBaoGia", baoGia.ma());
                 model.addAttribute("baoGiaHopLe", true);
                 model.addAttribute("voucherDaTinh", form.getVoucher() == null ? "" : form.getVoucher().strip());
             } catch (PhieuGiamGia_Service.MaVanChuyenKhongHopLe exception) {
@@ -78,13 +83,13 @@ class Checkout_Controller {
     }
 
     @GetMapping
-    String checkout(@AuthenticationPrincipal PhienNguoiDung phien, Model model) {
+    String checkout(@AuthenticationPrincipal PhienNguoiDung phien, Model model, HttpSession session) {
         var form = new Checkout_Form();
         model.addAttribute("form", form);
         var muc = chuanBiCheckout(phien, model);
         if (form.getAddressId() != null && !muc.isEmpty()) {
             var errors = new BeanPropertyBindingResult(form, "form");
-            tinhBaoGia(phien.getMaNguoiDung(), form, errors, model, muc);
+            tinhBaoGia(phien.getMaNguoiDung(), form, errors, model, muc, session);
             model.addAllAttributes(errors.getModel());
         }
         return "order/checkout";
@@ -94,22 +99,29 @@ class Checkout_Controller {
     String datDon(@AuthenticationPrincipal PhienNguoiDung phien,
                   @RequestParam(defaultValue = "COD") String payment,
                   @Valid @ModelAttribute("form") Checkout_Form form, BindingResult errors,
-                  Model model, RedirectAttributes flash) {
+                  Model model, RedirectAttributes flash, HttpSession session, @RequestParam(defaultValue = "") String maBaoGia) {
         if (!errors.hasErrors()) {
             try {
-                if ("MOMO".equals(payment)) {
-                    long maDon = donHangService.datMomo(phien.getMaNguoiDung(), form.getAddressId(), form.getVoucher(), form.getShip());
-                    return batDauMomo(maDon, flash);
+                BaoGiaXacNhan baoGia;
+                synchronized (org.springframework.web.util.WebUtils.getSessionMutex(session)) {
+                    baoGia = (BaoGiaXacNhan) session.getAttribute("baoGiaCheckout");
+                    if (baoGia == null || !baoGia.ma().toString().equals(maBaoGia)) {
+                        throw new IllegalStateException("Vui lòng xem và xác nhận báo giá mới.");
+                    }
+                    session.removeAttribute("baoGiaCheckout");
                 }
-                if (!"COD".equals(payment)) {
-                    throw new IllegalArgumentException("Phương thức thanh toán không hợp lệ.");
-                }
-                long maDon = donHangService.datCOD(phien.getMaNguoiDung(), form.getAddressId(), form.getVoucher(), form.getShip());
+                long maDon = donHangService.datTheoBaoGia(phien.getMaNguoiDung(), form.getAddressId(),
+                    form.getVoucher(), form.getShip(), payment, baoGia);
+                if ("MOMO".equals(payment)) return batDauMomo(maDon, flash);
                 flash.addFlashAttribute("message", "Đã đặt đơn COD.");
                 return "redirect:/orders/" + maDon;
             } catch (IllegalArgumentException | IllegalStateException exception) {
+                var muc = chuanBiCheckout(phien, model);
+                tinhBaoGia(phien.getMaNguoiDung(), form, errors, model, muc, session);
                 errors.reject("checkout.invalid", exception.getMessage());
-                model.addAttribute("baoGiaLoiDichVu", true);
+                model.addAttribute("xacNhanLai", true);
+                model.addAttribute("payment", payment);
+                return "order/checkout";
             } catch (ConcurrencyFailureException exception) {
                 errors.reject("checkout.retry", "Giỏ hàng hoặc tồn kho vừa thay đổi. Vui lòng thử lại.");
                 model.addAttribute("baoGiaLoiDichVu", true);

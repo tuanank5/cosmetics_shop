@@ -312,7 +312,7 @@ class DonHangCOD_MariaDb_Test {
             .param(skuHetHang).update();
         mvc.perform(post("/checkout").session(phienKhach).with(csrf()).param("addressId", Long.toString(khach.maDiaChi())))
             .andExpect(status().isOk()).andExpect(model().attributeHasErrors("form"))
-            .andExpect(content().string(containsString("Không còn đủ số lượng đã chọn")));
+            .andExpect(content().string(containsString("Số lượng trong giỏ vượt số hàng còn bán được")));
         assertThat(donHangService.danhSachCustomer(khach.id())).isEmpty();
         assertThat(ton(skuConHang)).isEqualTo(2);
         mvc.perform(post("/cart/items/" + skuHetHang + "/quantity").session(phienKhach).with(csrf()).param("quantity", "0"))
@@ -687,8 +687,40 @@ class DonHangCOD_MariaDb_Test {
         }
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {290000, 210000})
+    void xacNhanLaiGiaVaBaoToanDonGoc(int giaMoi) throws Exception {
+        var khach = taiKhoan(false);
+        var phien = login(khach.email(), new MockHttpSession());
+        long sku = taoSku(5, 250000);
+        gioHangService.themGioCustomer(khach.id(), sku);
+        long cu = datDon(phien, khach.maDiaChi(), "");
+        var trang = mvc.perform(get("/orders/" + cu).session(phien)).andReturn().getModelAndView().getModel();
+        mvc.perform(post("/orders/" + cu + "/reorder").session(phien).with(csrf())
+            .param("requestId", trang.get("maMuaLai").toString()).param("proof", trang.get("chuKyMuaLai").toString()))
+            .andExpect(redirectedUrl("/cart"));
+        var quote = mvc.perform(get("/checkout").session(phien)).andReturn().getModelAndView().getModel();
+        jdbc.sql("UPDATE bien_the_san_pham SET gia_ban=? WHERE ma_bien_the=?").params(giaMoi, sku).update();
+        var lai = mvc.perform(post("/checkout").session(phien).with(csrf())
+                .param("addressId", Long.toString(khach.maDiaChi())).param("maBaoGia", quote.get("maBaoGia").toString()))
+            .andExpect(status().isOk()).andExpect(content().string(containsString("Xác nhận giá mới")))
+            .andReturn().getModelAndView().getModel();
+        assertThat(donHangService.danhSachCustomer(khach.id())).hasSize(1);
+        var url = mvc.perform(post("/checkout").session(phien).with(csrf())
+                .param("addressId", Long.toString(khach.maDiaChi())).param("maBaoGia", lai.get("maBaoGia").toString()))
+            .andExpect(status().is3xxRedirection()).andReturn().getResponse().getRedirectedUrl();
+        var sql = "SELECT don_gia FROM chi_tiet_don_hang WHERE ma_don_hang=?";
+        assertThat(jdbc.sql(sql).param(cu).query(BigDecimal.class).single()).isEqualByComparingTo("250000");
+        assertThat(jdbc.sql(sql).param(Long.parseLong(url.substring(8))).query(BigDecimal.class).single())
+            .isEqualByComparingTo(Integer.toString(giaMoi));
+    }
+
     private long datDon(MockHttpSession session, long diaChi, String voucher) throws Exception {
-        String url = mvc.perform(post("/checkout").session(session).with(csrf()).param("addressId", Long.toString(diaChi))
+        var quote = mvc.perform(post("/checkout/quote").session(session).with(csrf())
+                .param("addressId", Long.toString(diaChi)).param("voucher", voucher))
+            .andExpect(model().attribute("baoGiaHopLe", true)).andReturn().getModelAndView();
+        String url = mvc.perform(post("/checkout").session(session).with(csrf())
+                .param("maBaoGia", quote.getModel().get("maBaoGia").toString()).param("addressId", Long.toString(diaChi))
                 .param("voucher", voucher).param("price", "1"))
             .andExpect(status().is3xxRedirection()).andReturn().getResponse().getRedirectedUrl();
         assertThat(url).startsWith("/orders/");

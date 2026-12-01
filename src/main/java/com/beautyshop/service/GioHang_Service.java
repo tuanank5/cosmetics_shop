@@ -5,6 +5,9 @@ import com.beautyshop.repository.DonHang_Repository;
 import com.beautyshop.repository.GioHang_Repository.MucGio;
 import com.beautyshop.repository.GioHang_Repository;
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.Locale;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -114,17 +117,23 @@ public class GioHang_Service {
         if (!repository.ghiNhanGop(khoa.toString(), maNguoiDung)) return List.of();
         long gio = repository.khoaGio(maNguoiDung);
         var ketQua = new ArrayList<String>();
-        for (var dong : donHang.chiTiet(maDon)) {
+        var tien = NumberFormat.getIntegerInstance(Locale.forLanguageTag("vi-VN"));
+        for (var dong : donHang.chiTiet(maDon).stream()
+                .sorted(java.util.Comparator.comparingLong(DonHang_Repository.ChiTiet::maBienThe)).toList()) {
             var sku = repository.timBienThe(dong.maBienThe(), true).orElse(null);
-            String ten = dong.tenSanPham() + " · " + dong.sku() + ": ";
+            String ten = dong.tenSanPham() + " · " + dong.sku() + " · Đã mua " + dong.soLuong()
+                + " · Giá trước đây " + tien.format(dong.donGia()) + " ₫. ";
             if (sku == null || sku.duongDan() == null) {
-                ketQua.add(ten + "Bỏ qua vì biến thể không còn bán.");
+                ketQua.add(ten + "Thêm 0. Bỏ qua vì biến thể không còn bán.");
                 continue;
             }
+            BigDecimal chenhLech = sku.giaBan().subtract(dong.donGia());
+            ten += "Giá đang bán " + tien.format(sku.giaBan()) + " ₫ ("
+                + (chenhLech.signum() > 0 ? "+" : "") + tien.format(chenhLech) + " ₫). ";
             int hienTai = repository.soLuong(gio, dong.maBienThe());
             int them = Math.min(dong.soLuong(), Math.max(0, sku.khaDung() - hienTai));
             if (them == 0) {
-                ketQua.add(ten + (sku.khaDung() == 0 ? "Bỏ qua vì hết hàng." : "Bỏ qua vì giỏ đã đủ số lượng còn bán."));
+                ketQua.add(ten + "Thêm 0. " + (sku.khaDung() == 0 ? "Bỏ qua vì hết hàng." : "Bỏ qua vì giỏ đã đủ số lượng còn bán."));
             } else {
                 repository.luuSoLuong(gio, dong.maBienThe(), hienTai + them);
                 ketQua.add(ten + (them == dong.soLuong() ? "Đã thêm đủ " + them : "Chỉ thêm được " + them + "/" + dong.soLuong()) + ".");

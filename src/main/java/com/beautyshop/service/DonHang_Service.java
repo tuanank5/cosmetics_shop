@@ -66,7 +66,7 @@ public class DonHang_Service {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public long datCOD(long maNguoiDung, long maDiaChi, String maVoucher, String ship) {
-        return datDon(maNguoiDung, maDiaChi, maVoucher, ship, null);
+        return datDon(maNguoiDung, maDiaChi, maVoucher, ship, null, null);
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -77,10 +77,21 @@ public class DonHang_Service {
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public long datMomo(long maNguoiDung, long maDiaChi, String maVoucher, String ship) {
         String gateway = momo.gateway().orElseThrow(() -> new IllegalStateException("MoMo chưa khả dụng.")).maGateway();
-        return datDon(maNguoiDung, maDiaChi, maVoucher, ship, gateway);
+        return datDon(maNguoiDung, maDiaChi, maVoucher, ship, gateway, null);
     }
 
-    private long datDon(long maNguoiDung, long maDiaChi, String maVoucher, String ship, String gateway) {
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public long datTheoBaoGia(long khach, long diaChi, String voucher, String ship, String payment, BaoGiaXacNhan baoGia) {
+        java.util.Objects.requireNonNull(baoGia);
+        String gateway = switch (payment) {
+            case "COD" -> null;
+            case "MOMO" -> momo.gateway().orElseThrow(() -> new IllegalStateException("MoMo chưa khả dụng.")).maGateway();
+            default -> throw new IllegalArgumentException("Phương thức thanh toán không hợp lệ.");
+        };
+        return datDon(khach, diaChi, voucher, ship, gateway, baoGia);
+    }
+
+    private long datDon(long maNguoiDung, long maDiaChi, String maVoucher, String ship, String gateway, BaoGiaXacNhan baoGia) {
         boolean online = gateway != null;
         long maGio = gioHangRepository.khoaGio(maNguoiDung);
         var diaChi = diaChiRepository.findByMaDiaChiAndNguoiDungMaNguoiDung(maDiaChi, maNguoiDung)
@@ -104,6 +115,9 @@ public class DonHang_Service {
             tamTinh = tamTinh.add(snapshot.thanhTien());
         }
         var gia = voucher.chotGio(maVoucher, ship, maNguoiDung, dongGia);
+        if (baoGia != null && !baoGia.khop(maNguoiDung, maDiaChi, maVoucher, ship, dongGia, gia)) {
+            throw new IllegalStateException("Báo giá đã thay đổi hoặc hết hạn. Vui lòng xác nhận giá mới.");
+        }
         var giam = gia.hang();
         var phi = gia.phiChuan().subtract(gia.ship().soTien());
         var tong = gia.tong();

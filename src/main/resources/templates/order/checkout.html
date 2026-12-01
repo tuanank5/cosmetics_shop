@@ -166,10 +166,11 @@
             <p class="checkout-feedback hint" data-quote-status role="status" tabindex="-1"></p>
             <button type="button" class="btn btn--secondary" data-quote-retry hidden>Thử lại báo giá</button>
             <form id="checkout-order" method="post" th:action="@{/checkout}" class="checkout-actions">
+                <input type="hidden" name="maBaoGia" th:value="${maBaoGia}">
                 <input type="hidden" name="addressId" th:value="${baoGiaHopLe ? form.addressId : ''}">
                 <input type="hidden" name="ship" th:value="${baoGiaHopLe ? form.ship : ''}">
                 <input type="hidden" name="voucher" th:value="${baoGiaHopLe ? voucherDaTinh : ''}">
-                <button type="submit" class="btn btn--primary btn--lg" data-place-order th:disabled="${!baoGiaHopLe}"><svg th:replace="~{fragments/commerce :: icon('bag')}"></svg> Đặt đơn hàng</button>
+                <button type="submit" class="btn btn--primary btn--lg" data-place-order th:disabled="${!baoGiaHopLe}"><svg th:replace="~{fragments/commerce :: icon('bag')}"></svg> <span th:text="${xacNhanLai == true ? 'Xác nhận giá mới' : 'Đặt đơn hàng'}"></span></button>
             </form>
             <p class="hint checkout-service-note"><svg th:replace="~{fragments/commerce :: icon('shield')}"></svg><span>BeautyShop kiểm tra lại giá, tồn kho và mã giảm giá khi nhận đơn.</span></p>
         </aside>
