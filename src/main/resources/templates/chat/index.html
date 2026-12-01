@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/head :: head('BeautyShop AI · Tư vấn mỹ phẩm')}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
@@ -61,6 +61,23 @@
                         <h3 class="visually-hidden">BeautyShop</h3>
                         <p class="chat-service-notice" th:if="${traLoi.aiKhongKhaDung}">AI hiện chưa sẵn sàng. Bạn vẫn có thể tra cứu câu hỏi thường gặp.</p>
                         <p th:text="${traLoi.noiDung}"></p>
+                        <div class="assistant-products" th:if="${!#lists.isEmpty(traLoi.products)}">
+                            <div class="assistant-product" th:each="sp : ${traLoi.products}" th:attr="data-product-id=${sp.id}">
+                                <img th:src="${sp.imageUrl ?: '/img/brand/beautyshop-mark.svg'}" alt="" width="72" height="86" th:attr="data-chat-image-fallback=@{/img/brand/beautyshop-mark.svg}">
+                                <div>
+                                    <small th:text="${sp.brand}"></small>
+                                    <strong th:text="${sp.name}"></strong>
+                                    <span th:text="|${sp.variant} · ${sp.sku}|"></span>
+                                    <b th:replace="~{fragments/ui :: money(${sp.priceVnd})}"></b>
+                                    <span th:text="${sp.availability > 0 ? 'Còn hàng' : 'Hết hàng'}"></span>
+                                    <a class="text-link" th:href="${sp.productUrl}">Xem sản phẩm</a>
+                                    <form th:if="${sp.availability > 0}" sec:authorize="!hasRole('ADMIN')" method="post" th:action="@{/cart/items}">
+                                        <input type="hidden" name="variant" th:value="${sp.variantId}">
+                                        <button class="btn btn--secondary" type="submit">Thêm vào giỏ</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                         <p th:if="${traLoi.tieuDeNguon != null and traLoi.url != null}">
                             <a class="text-link" th:href="${traLoi.url}" th:text="${'Nguồn: ' + traLoi.tieuDeNguon}"></a>
                         </p>

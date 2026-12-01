@@ -230,3 +230,7 @@ Chi tiết đơn hàng quản trị và khách hàng dùng chung bảng lịch s
 ## UI-ORDER-01 · Chi tiết đơn hàng Admin
 
 Tổng quan và thông tin giao hàng hiển thị bằng bảng hai cột trên trang chi tiết đơn. Admin xem các mốc vận chuyển đã ghi nhận và sao chép mã đơn bằng cơ chế có sẵn. [Báo cáo và bằng chứng](reviews/UI-ORDER-01-chi-tiet-don-admin.md).
+
+## Các nhánh nâng cấp ngày 02/12/2026
+
+03-REORDER đã có commit độc lập bf21476, 04-AI có commit 2081bab và 05-AI-CHATBOX kế thừa 04. Các nhánh đang ở local, chờ tích hợp. Bằng chứng 03 nằm trên nhánh REORDER; [hồ sơ 04](reviews/04-AI.md) và [hồ sơ 05](reviews/05-AI-CHATBOX.md) có trên nhánh CHATBOX. Chưa nghiệm thu API OpenAI thật.
