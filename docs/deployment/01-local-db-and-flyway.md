@@ -14,10 +14,12 @@ docker compose up -d --wait
 Compose dùng MariaDB trên 3307, Redis 6379, MongoDB 27017 và Mailpit 1025. Hộp thư thử nghiệm ở `http://127.0.0.1:8025`. Các cổng chỉ bind loopback. Java chạy trên máy host. Tên database và user mặc định là `beautyshop`. Khi dùng MariaDB cài trực tiếp, chọn `DB_PORT=3306` và tạo database/user một lần nếu máy chưa có. Chạy SQL sau bằng tài khoản quản trị MariaDB local với mật khẩu đã chọn.
 
 ```sql
-CREATE DATABASE IF NOT EXISTS beautyshop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE beautyshop CHARACTER SET utf8mb4;
 CREATE USER IF NOT EXISTS 'beautyshop'@'127.0.0.1' IDENTIFIED BY '<MAT_KHAU_RIENG_CUA_BAN>';
 GRANT ALL PRIVILEGES ON beautyshop.* TO 'beautyshop'@'127.0.0.1';
 ```
+
+Với database mới, để MariaDB chọn collation mặc định của `utf8mb4`. V14 tạo bảng chiến dịch với `DEFAULT CHARSET=utf8mb4`, còn bảng outbox của V17 kế thừa collation của database. Hai cột `ma_chien_dich` phải cùng collation để tạo khóa ngoại. Trên MariaDB 12.2.2 với cấu hình mặc định, kết quả là `utf8mb4_uca1400_ai_ci`. Nếu tên đã tồn tại, chọn tên mới và cập nhật `DB_URL` cùng quyền truy cập tương ứng. Nếu V17 đã thất bại, xem [báo cáo đối chứng](../reviews/FLYWAY-V17-mariadb.md).
 
 Nếu máy đã chạy một dịch vụ ngoài Compose trên các cổng này, chỉ khởi động các dịch vụ còn thiếu bằng cách thêm tên dịch vụ vào lệnh Compose, chẳng hạn `docker compose up -d --wait mariadb redis`.
 
