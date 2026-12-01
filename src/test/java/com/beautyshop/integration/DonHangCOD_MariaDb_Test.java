@@ -276,16 +276,20 @@ class DonHangCOD_MariaDb_Test {
         var phienAdmin = login(taiKhoan(true).email(), new MockHttpSession());
         long skuA = taoSku(1, 510000);
         long skuB = taoSku(1, 510000);
-        String voucher = UUID.randomUUID().toString();
+        String maYeuCau = UUID.randomUUID().toString();
         String ship = taoVoucher("FIXED",10000,null,1,false);
         jdbc.sql("UPDATE phieu_giam_gia SET slot='VAN_CHUYEN' WHERE ma_ap_dung=?").param(ship).update();
         var now = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
         mvc.perform(post("/admin/vouchers/new").session(phienAdmin).with(csrf())
-                .param("maApDung", voucher).param("loaiGiamGia", "PERCENT").param("giaTriGiam", "10")
+                .param("maYeuCau", maYeuCau).param("loaiGiamGia", "PERCENT").param("giaTriGiam", "10")
                 .param("mucGiamToiDa", "20000").param("donToiThieu", "0").param("gioiHanSuDung", "1")
                 .param("batDauLuc", now.minusDays(1).toString()).param("ketThucLuc", now.plusDays(1).toString())
                 .param("dangHoatDong", "true"))
             .andExpect(redirectedUrl("/admin/vouchers"));
+        String voucher = jdbc.sql("""
+            SELECT p.ma_ap_dung FROM phieu_giam_gia p JOIN yeu_cau_tao_phieu_giam_gia y USING (ma_phieu_giam_gia)
+            WHERE y.ma_yeu_cau = ?
+            """).param(maYeuCau).query(String.class).single();
         gioHangService.themGioCustomer(a.id(), skuA);
         gioHangService.themGioCustomer(b.id(), skuB);
         var batDau = new CountDownLatch(1);

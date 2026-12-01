@@ -1,6 +1,7 @@
 package com.beautyshop.bootstrap;
 
 import java.sql.DriverManager;
+import java.sql.SQLException;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
 import org.junit.jupiter.api.Test;
@@ -47,14 +48,61 @@ class LocalDatabaseMigration_MariaDb_Test {
             assertThat(users.next()).isFalse();
         }
         var info = Flyway.configure().dataSource(url, USER, PASSWORD).load().info();
-        assertThat(info.current().getVersion().toString()).isEqualTo("17");
-        assertThat(info.applied()).hasSize(17);
+        assertThat(info.current().getVersion().toString()).isEqualTo("18");
+        assertThat(info.applied()).hasSize(18);
         try (var c = DriverManager.getConnection(url, USER, PASSWORD); var st = c.createStatement();
              var rows = st.executeQuery("SELECT COUNT(*) FROM thu_trang_thai_tai_khoan")) {
             assertThat(rows.next()).isTrue();
             assertThat(rows.getLong(1)).isZero();
         }
         if (version == 8) kiemTraRangBuocSlot(url);
+    }
+
+    @Test
+    void nangCapV17GiuMaVoucherDonHangVaLichSu() throws Exception {
+        String url = fixtureUrl("v17");
+        var config = Flyway.configure().dataSource(url, USER, PASSWORD);
+        config.target("17").load().migrate();
+        try (var cn = DriverManager.getConnection(url, USER, PASSWORD); var st = cn.createStatement()) {
+            st.executeUpdate("""
+                INSERT INTO nguoi_dung (ma_nguoi_dung,email,mat_khau_bam,ho_ten)
+                VALUES (500,'legacy@example.invalid','fixture','Fixture')
+                """);
+            String voucher = """
+                INSERT INTO phieu_giam_gia(ma_ap_dung,loai_giam_gia,gia_tri_giam,gioi_han_su_dung,
+                    so_luot_da_dung,bat_dau_luc,ket_thuc_luc)
+                VALUES ('DEMO10','PERCENT',10,20,1,'2026-01-01','2030-01-01')
+                """;
+            st.executeUpdate(voucher);
+            st.executeUpdate("""
+                INSERT INTO don_hang(ma_don_hang,ma_don_hang_hien_thi,ma_nguoi_dung,ma_phieu_giam_gia,
+                    ten_nguoi_nhan,sdt_nguoi_nhan,dia_chi_khi_dat,tam_tinh,so_tien_giam,tong_thanh_toan,
+                    trang_thai,phuong_thuc_thanh_toan)
+                VALUES(1,'LEGACY',500,1,'Fixture','0','Fixture',50000,5000,45000,'DELIVERED','COD')
+                """);
+            st.executeUpdate("""
+                INSERT INTO tam_giu_phieu_giam_gia(ma_don_hang,ma_phieu_giam_gia,slot,trang_thai,so_tien_giam)
+                VALUES(1,1,'HANG','CONSUMED',5000)
+                """);
+            var latest = config.target("latest").load();
+            assertThat(latest.migrate().migrationsExecuted).isOne();
+            latest.validate();
+            try (var rows = st.executeQuery("""
+                SELECT p.ma_ap_dung,p.gia_tri_giam,p.so_luot_da_dung,d.tong_thanh_toan,g.trang_thai,g.so_tien_giam
+                FROM phieu_giam_gia p JOIN don_hang d USING(ma_phieu_giam_gia)
+                JOIN tam_giu_phieu_giam_gia g ON g.ma_don_hang=d.ma_don_hang AND g.ma_phieu_giam_gia=p.ma_phieu_giam_gia
+                """)) {
+                assertThat(rows.next()).isTrue();
+                assertThat(rows.getString(1)).isEqualTo("DEMO10");
+                assertThat(rows.getBigDecimal(2)).isEqualByComparingTo("10");
+                assertThat(rows.getInt(3)).isOne();
+                assertThat(rows.getBigDecimal(4)).isEqualByComparingTo("45000");
+                assertThat(rows.getString(5)).isEqualTo("CONSUMED");
+                assertThat(rows.getBigDecimal(6)).isEqualByComparingTo("5000");
+            }
+            assertThatThrownBy(() -> st.executeUpdate(voucher))
+                .isInstanceOf(SQLException.class).hasMessageContaining("uq_phieu_giam_gia_01");
+        }
     }
 
     private void taoHoSoTraCu(String url) throws Exception {

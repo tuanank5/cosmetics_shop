@@ -11,9 +11,9 @@ class HoanTienMigration_MariaDb_Test {
     @Test
     void freshTuV1VaValidate() {
         var flyway = flyway("REFUND_FRESH_URL", "latest");
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(17);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(18);
         flyway.validate();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("17");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("18");
     }
 
     @Test
@@ -45,7 +45,7 @@ class HoanTienMigration_MariaDb_Test {
                 VALUES (UUID(),1,'MOMO_MOCK',100000,100000,'PENDING','MOCK',UUID(),UUID(),2,2,UTC_TIMESTAMP(),UTC_TIMESTAMP())
                 """);
             var moi = flyway(bien, "latest");
-            assertThat(moi.migrate().migrationsExecuted).isEqualTo(5);
+            assertThat(moi.migrate().migrationsExecuted).isEqualTo(6);
             moi.validate();
             assertThat(moi.migrate().migrationsExecuted).isZero();
             try (var rows = sql.executeQuery("SELECT trang_thai,ma_giao_dich_cong,so_tien FROM lan_thanh_toan")) {

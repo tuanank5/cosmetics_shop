@@ -3,7 +3,11 @@ package com.beautyshop.repository;
 import java.math.BigDecimal;
 import java.sql.Types;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
+import java.util.UUID;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -14,6 +18,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class PhieuGiamGia_Repository {
+    private static final ZoneId GIO_VIET_NAM = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final String DOC_PHIEU = """
         SELECT ma_phieu_giam_gia, ma_ap_dung, loai_giam_gia, gia_tri_giam, muc_giam_toi_da, don_toi_thieu,
             gioi_han_su_dung, bat_dau_luc, ket_thuc_luc, dang_hoat_dong, so_luot_da_dung, so_luot_tam_giu, slot, gioi_han_khach
@@ -50,23 +55,60 @@ public class PhieuGiamGia_Repository {
             .param(ma).query(ANH_XA_PHIEU).optional();
     }
 
+    public boolean nhanYeuCauTao(UUID maYeuCau) {
+        try {
+            jdbc.sql("INSERT INTO yeu_cau_tao_phieu_giam_gia (ma_yeu_cau) VALUES (?)")
+                .param(maYeuCau.toString()).update();
+            return true;
+        } catch (DuplicateKeyException exception) {
+            // InnoDB chờ giao dịch giữ UUID xong mới xác nhận yêu cầu đã được xử lý.
+            return false;
+        }
+    }
+
+    public void hoanTatYeuCauTao(UUID maYeuCau, long maPhieu) {
+        jdbc.sql("UPDATE yeu_cau_tao_phieu_giam_gia SET ma_phieu_giam_gia = ? WHERE ma_yeu_cau = ?")
+            .params(maPhieu, maYeuCau.toString()).update();
+    }
+
     public long tao(CauHinh phieu) {
         return ganCauHinh(jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, muc_giam_toi_da,
                 don_toi_thieu, gioi_han_su_dung, bat_dau_luc, ket_thuc_luc, dang_hoat_dong)
             VALUES (:maApDung, :loai, :giaTri, :toiDa, :toiThieu, :gioiHan, :batDau, :ketThuc, :hoatDong)
             RETURNING ma_phieu_giam_gia
-            """), phieu).query(Long.class).single();
+            """), phieu).param("maApDung", capMaApDung()).query(Long.class).single();
+    }
+
+    private String capMaApDung() {
+        var utc = jdbc.sql("SELECT UTC_TIMESTAMP(6)").query(LocalDateTime.class).single();
+        var ngay = utc.atOffset(ZoneOffset.UTC).atZoneSameInstant(GIO_VIET_NAM).toLocalDate();
+        // UPSERT giữ khóa hàng theo ngày đến hết giao dịch lưu voucher.
+        while (true) {
+            jdbc.sql("""
+                INSERT INTO thu_tu_phieu_giam_gia_ngay (ngay, thu_tu) VALUES (?, 1)
+                ON DUPLICATE KEY UPDATE thu_tu = thu_tu + 1
+                """).param(ngay).update();
+            var ma = jdbc.sql("""
+                SELECT dinh_dang_ma_nghiep_vu('GG', ?, thu_tu)
+                FROM thu_tu_phieu_giam_gia_ngay WHERE ngay = ?
+                """).params(utc, ngay).query(String.class).single();
+            // Dữ liệu cũ có thể đã dùng một mã cùng định dạng.
+            if (!jdbc.sql("SELECT EXISTS (SELECT 1 FROM phieu_giam_gia WHERE ma_ap_dung = ?)")
+                .param(ma).query(Boolean.class).single()) {
+                return ma;
+            }
+        }
     }
 
     public boolean sua(long ma, CauHinh phieu) {
         return ganCauHinh(jdbc.sql("""
             UPDATE phieu_giam_gia
-            SET ma_ap_dung = :maApDung, loai_giam_gia = :loai, gia_tri_giam = :giaTri,
+            SET loai_giam_gia = :loai, gia_tri_giam = :giaTri,
                 muc_giam_toi_da = :toiDa, don_toi_thieu = :toiThieu, gioi_han_su_dung = :gioiHan,
                 bat_dau_luc = :batDau, ket_thuc_luc = :ketThuc, dang_hoat_dong = :hoatDong
             WHERE ma_phieu_giam_gia = :ma
-              AND NOT (BINARY ma_ap_dung = BINARY :maApDung AND loai_giam_gia=:loai AND gia_tri_giam=:giaTri
+              AND NOT (loai_giam_gia=:loai AND gia_tri_giam=:giaTri
                 AND muc_giam_toi_da <=> :toiDa AND don_toi_thieu=:toiThieu AND gioi_han_su_dung=:gioiHan
                 AND bat_dau_luc=:batDau AND ket_thuc_luc=:ketThuc AND dang_hoat_dong=:hoatDong)
             """).param("ma", ma), phieu).update() == 1;
@@ -83,7 +125,7 @@ public class PhieuGiamGia_Repository {
     }
 
     private JdbcClient.StatementSpec ganCauHinh(JdbcClient.StatementSpec cauLenh, CauHinh phieu) {
-        return cauLenh.param("maApDung", phieu.maApDung()).param("loai", phieu.loaiGiamGia())
+        return cauLenh.param("loai", phieu.loaiGiamGia())
             .param("giaTri", phieu.giaTriGiam()).param("toiDa", phieu.mucGiamToiDa(), Types.DECIMAL)
             .param("toiThieu", phieu.donToiThieu()).param("gioiHan", phieu.gioiHanSuDung())
             .param("batDau", phieu.batDauLuc()).param("ketThuc", phieu.ketThucLuc())

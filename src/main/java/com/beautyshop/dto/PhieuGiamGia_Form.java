@@ -1,19 +1,17 @@
 package com.beautyshop.dto;
 
 import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 import org.springframework.format.annotation.DateTimeFormat;
 
 public class PhieuGiamGia_Form {
-    @NotBlank(message = "Nhập mã giảm giá.")
-    @Size(max = 80, message = "Mã giảm giá dài tối đa 80 ký tự.")
-    private String maApDung;
+    private UUID maYeuCau;
 
     @NotNull(message = "Chọn loại giảm giá.")
     private LoaiGiamGia loaiGiamGia;
@@ -46,8 +44,8 @@ public class PhieuGiamGia_Form {
 
     private boolean dangHoatDong = true;
 
-    public String getMaApDung() { return maApDung; }
-    public void setMaApDung(String maApDung) { this.maApDung = maApDung; }
+    public UUID getMaYeuCau() { return maYeuCau; }
+    public void setMaYeuCau(UUID maYeuCau) { this.maYeuCau = maYeuCau; }
     public LoaiGiamGia getLoaiGiamGia() { return loaiGiamGia; }
     public void setLoaiGiamGia(LoaiGiamGia loaiGiamGia) { this.loaiGiamGia = loaiGiamGia; }
     public BigDecimal getGiaTriGiam() { return giaTriGiam; }

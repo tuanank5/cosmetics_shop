@@ -17,6 +17,8 @@
 
 ## Kết quả kiểm chứng
 
+- **VOUCHER-01:** Admin tạo voucher với mã tự sinh theo ngày Việt Nam. MariaDB QA kiểm chứng cấp mã đồng thời, gửi lại cùng biểu mẫu, rollback, giữ dữ liệu khi nâng V17 → V18 và checkout COD. [Báo cáo](reviews/VOUCHER-01-ma-tu-dong.md)
+
 - **P00:** JAR chạy với profile `dev`. `/`, `/products` và `/login` trả HTTP 200. Xác nhận hiển thị ở 375, 768 và 1440 px còn mở.
 - **P01:** test tích hợp xác minh CRUD danh mục, thương hiệu và sản phẩm bằng phiên Admin do Spring Security Test cấp. Đăng nhập bằng tài khoản thật thuộc P04.
 - **Sau refactor MVC:** JDK 21 chạy compile, 15/15 test và đóng gói JAR thành công. Flyway áp dụng V1 trên MariaDB 12.2.2 trống và JPA xác thực schema. Flyway cảnh báo phiên bản MariaDB này mới hơn phạm vi kiểm chứng của nó.

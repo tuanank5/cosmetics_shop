@@ -5,6 +5,7 @@ import com.beautyshop.dto.BoLocDanhSachAdmin;
 import com.beautyshop.controller.NguonDieuHuong;
 import com.beautyshop.controller.NguonDieuHuong.NguonDanhSachAdmin;
 import java.util.Map;
+import java.util.UUID;
 import com.beautyshop.dto.PhieuGiamGia_Form;
 import com.beautyshop.service.PhieuGiamGia_Service;
 import jakarta.validation.Valid;
@@ -44,7 +45,15 @@ class AdminPhieuGiamGia_Controller {
 
     @GetMapping({"/new", "/{id}/edit"})
     String hienForm(@PathVariable(required = false) Long id, @RequestParam Map<String, String> thamSo, Model model) {
-        model.addAttribute("form", id == null ? new PhieuGiamGia_Form() : phieuGiamGiaService.docFormAdmin(id));
+        if (id == null) {
+            var form = new PhieuGiamGia_Form();
+            form.setMaYeuCau(UUID.randomUUID());
+            model.addAttribute("form", form);
+        } else {
+            var phieu = phieuGiamGiaService.docFormAdmin(id);
+            model.addAttribute("form", phieu.form());
+            model.addAttribute("maApDung", phieu.maApDung());
+        }
         return formView(id, thamSo, model);
     }
 
@@ -52,16 +61,21 @@ class AdminPhieuGiamGia_Controller {
     String luu(@PathVariable(required = false) Long id, @Valid @ModelAttribute("form") PhieuGiamGia_Form form,
                BindingResult errors, @RequestParam Map<String, String> thamSo, Model model, RedirectAttributes flash) {
         var ky = NguonDieuHuong.kyDashboard(thamSo);
+        if (id == null && form.getMaYeuCau() == null) {
+            errors.reject("voucher.request", "Yêu cầu tạo mã giảm giá không hợp lệ. Vui lòng bấm Lưu để thử lại.");
+            form.setMaYeuCau(UUID.randomUUID());
+        }
         if (!errors.hasErrors()) {
             try {
                 phieuGiamGiaService.luuAdmin(id, form, errors);
-            } catch (DuplicateKeyException exception) {
-                errors.rejectValue("maApDung", "voucher.duplicate", "Mã giảm giá đã tồn tại.");
-            } catch (ConcurrencyFailureException exception) {
+            } catch (DuplicateKeyException | ConcurrencyFailureException exception) {
                 errors.reject("voucher.retry", "Mã giảm giá đang được cập nhật. Vui lòng thử lại.");
             }
         }
         if (errors.hasErrors()) {
+            if (id != null) {
+                model.addAttribute("maApDung", phieuGiamGiaService.docFormAdmin(id).maApDung());
+            }
             return formView(id, thamSo, model);
         }
         flash.addFlashAttribute("message", "Đã lưu mã giảm giá.");

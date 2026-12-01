@@ -56,10 +56,9 @@ public class PhieuGiamGia_Service {
 
     @Transactional(readOnly = true)
     @PreAuthorize("hasRole('ADMIN')")
-    public PhieuGiamGia_Form docFormAdmin(long ma) {
+    public FormAdmin docFormAdmin(long ma) {
         var cauHinh = timTheoMa(ma, false).cauHinh();
         var form = new PhieuGiamGia_Form();
-        form.setMaApDung(cauHinh.maApDung());
         form.setLoaiGiamGia(LoaiGiamGia.valueOf(cauHinh.loaiGiamGia()));
         form.setGiaTriGiam(cauHinh.giaTriGiam());
         form.setMucGiamToiDa(cauHinh.mucGiamToiDa());
@@ -76,16 +75,14 @@ public class PhieuGiamGia_Service {
         form.setThuongHieu(hienIds(pv.dich().get(Chieu.THUONG_HIEU)));
         form.setNguoiDung(hienIds(pv.dich().get(Chieu.NGUOI_DUNG)));
         form.setNhomKhach(form.getNguoiDung().isBlank() ? PhieuGiamGia_Form.NhomKhach.ALL : PhieuGiamGia_Form.NhomKhach.SELECTED);
-        return form;
+        return new FormAdmin(cauHinh.maApDung(), form);
     }
+
+    public record FormAdmin(String maApDung, PhieuGiamGia_Form form) {}
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     @PreAuthorize("hasRole('ADMIN')")
     public void luuAdmin(Long ma, PhieuGiamGia_Form form, BindingResult errors) {
-        String maApDung = chuanHoa(form.getMaApDung());
-        if (maApDung.length() > 80) {
-            errors.rejectValue("maApDung", "voucher.code", "Mã giảm giá sau khi định dạng dài quá 80 ký tự.");
-        }
         if (form.getLoaiGiamGia() == LoaiGiamGia.PERCENT && form.getGiaTriGiam().compareTo(BigDecimal.valueOf(100)) > 0) {
             errors.rejectValue("giaTriGiam", "voucher.percent", "Phần trăm giảm phải từ 1 đến 100.");
         }
@@ -127,13 +124,19 @@ public class PhieuGiamGia_Service {
             errors.reject("voucher.scope","Đối tượng không hợp lệ hoặc quota khách thấp hơn số lượt đã giữ và dùng.");
             return;
         }
-        var cauHinh = new CauHinh(maApDung, form.getLoaiGiamGia().name(), form.getGiaTriGiam(),
+        var cauHinh = new CauHinh(cauHinhCu == null ? null : cauHinhCu.maApDung(),
+            form.getLoaiGiamGia().name(), form.getGiaTriGiam(),
             form.getMucGiamToiDa(), form.getDonToiThieu(), form.getGioiHanSuDung(),
             batDauLuc, ketThucLuc, form.isDangHoatDong());
         if (ma == null) {
+            var maYeuCau = form.getMaYeuCau();
+            if (!repository.nhanYeuCauTao(maYeuCau)) {
+                return;
+            }
             var event = audit.batDau(SuKienQuanTri_Service.HanhDong.VOUCHER_CREATE, "VOUCHER", null);
             long id = repository.tao(cauHinh);
             repository.luuPhamVi(id,pv);
+            repository.hoanTatYeuCauTao(maYeuCau, id);
             audit.thanhCong(event, id, null, cauHinh.dangHoatDong());
             return;
         }

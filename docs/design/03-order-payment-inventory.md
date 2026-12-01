@@ -75,7 +75,7 @@ Checkout khóa giỏ, SKU theo ID rồi phiếu theo ID. Khóa phiếu bảo v�
 
 Với ví dụ 520.000 ₫, giảm HÀNG 30.000 ₫, phí chuẩn 25.000 ₫, giảm SHIP 10.000 ₫, đơn và attempt cùng chốt 505.000 ₫. Tiền giao thực trả là 15.000 ₫. Xem snapshot lịch sử trực tiếp từ đơn. [Ví dụ đã duyệt](../reviews/VOUCHER-quyet-dinh-1-3.md)
 
-Trang `/admin/vouchers` dành cho Admin. Mã được bỏ khoảng trắng hai đầu và viết hoa khi lưu. Voucher có hiệu lực từ thời điểm bắt đầu đến trước thời điểm kết thúc, theo UTC. Trường giới hạn phải đủ cho tổng lượt đã dùng và đang giữ. Lượt đã đặt và số tiền snapshot trên đơn được giữ khi Admin sửa hoặc ngừng voucher. Nếu còn đơn hoặc lịch sử giữ lượt tham chiếu thì dùng ngừng hoạt động. V9 mở rộng chứng từ giữ lượt của V1 sang hai slot.
+Trang `/admin/vouchers` dành cho Admin. Khi tạo, hệ thống cấp mã `GGddMMyyyy-00001` theo ngày Việt Nam và giữ mã cố định khi sửa. Checkout tiếp tục bỏ khoảng trắng hai đầu và viết hoa mã được nhập. Voucher có hiệu lực từ thời điểm bắt đầu đến trước thời điểm kết thúc, theo UTC. Trường giới hạn phải đủ cho tổng lượt đã dùng và đang giữ. Lượt đã đặt và số tiền snapshot trên đơn được giữ khi Admin sửa hoặc ngừng voucher. Nếu còn đơn hoặc lịch sử giữ lượt tham chiếu thì dùng ngừng hoạt động. V9 mở rộng chứng từ giữ lượt của V1 sang hai slot.
 
 ## 5. MoMo
 

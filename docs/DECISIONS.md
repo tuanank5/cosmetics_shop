@@ -114,6 +114,10 @@ Owner phê duyệt ba Work Package sau. Tiến độ chính thức tăng từ 5/
 | PAYMENT · DONE | `e4c00c8dc977789eafec0a70a522f846a43898b4` | Lịch sử payment attempt và bốn gate sau VOUCHER trong phạm vi COD và MoMo mock. Các gate gồm tổng tiền, snapshot hai slot và đơn cũ, vòng đời lượt và rollback, regression thanh toán và phân quyền. | [Báo cáo bốn gate](reviews/PAYMENT-ket-qua.md#revalidation-pr-12) |
 | ORDER · DONE | `13c586ac0e5e9c637e071dedfa67dfb07dd0a6da` | Danh sách đơn Customer, bộ lọc, điều hướng và mua lại vào giỏ. Owner nghiệm thu kết quả kiểm thử phân quyền, idempotency và regression. | [PR #14](https://github.com/tuanank5/cosmetics_shop/pull/14) · [Đối chiếu](qa/ORDER/closeout/verification.json) |
 
+## VOUCHER-01 · Cấp mã khi tạo voucher
+
+Mã áp dụng mới có dạng `GGddMMyyyy-00001`, lấy ngày `Asia/Ho_Chi_Minh` và thứ tự tăng theo ngày. V18 dùng khóa hàng theo ngày trong giao dịch lưu và giữ UUID của yêu cầu đã xử lý, kể cả khi voucher đã bị xóa. Khi sửa, Admin xem mã đã lưu ở trường chỉ đọc. Thời điểm hiệu lực tiếp tục theo UTC. [Kết quả VOUCHER-01](reviews/VOUCHER-01-ma-tu-dong.md)
+
 MoMo Sandbox thật và manual UAT vẫn NOT RUN. Các phương thức ngoài gate chưa chạy giữ nguyên NOT RUN theo từng hồ sơ. Tải production chưa được kiểm chứng. Chính sách retention biên nhận V3 chưa được nghiệm thu. AUTH-LIVE, PAY-LIVE và AUDIT PURGE tiếp tục BLOCKED_EXTERNAL.
 
 ## ACCOUNT · Quyết định owner ngày 28/11/2026

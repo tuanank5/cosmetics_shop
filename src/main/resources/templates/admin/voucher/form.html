@@ -16,8 +16,9 @@
         <ul class="catalog-error" role="alert" th:if="${#fields.hasGlobalErrors()}">
             <li th:each="error : ${#fields.globalErrors()}" th:text="${error}"></li>
         </ul>
-        <label>Mã giảm giá <input th:field="*{maApDung}" maxlength="80" required></label>
-        <small class="catalog-error" th:errors="*{maApDung}"></small>
+        <input th:if="${id == null}" type="hidden" name="maYeuCau" th:value="*{maYeuCau}">
+        <p th:if="${id == null}">Hệ thống sẽ cấp mã khi lưu thành công.</p>
+        <label th:if="${id != null}">Mã giảm giá <input th:value="${maApDung}" readonly></label>
         <label>Phạm vi giảm <select th:field="*{slot}"><option value="HANG">Hàng</option><option value="VAN_CHUYEN">Vận chuyển</option></select></label>
         <label>Số lượt tối đa mỗi khách <input type="number" th:field="*{gioiHanKhach}" min="0"></label>
         <p>Để trống một nhóm để áp dụng cho tất cả trong nhóm đó. Sản phẩm phải thỏa đồng thời các nhóm đã chọn.</p>

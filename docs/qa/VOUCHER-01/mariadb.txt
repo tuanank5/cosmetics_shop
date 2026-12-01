@@ -1,0 +1,13 @@
+﻿mariadb from 11.4.14-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+2026-12-01T22:15:16.427+07:00  INFO 10916 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 18 migrations to schema `account_app`, now at version v18 (execution time 00:01.472s)
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.06 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+2026-12-01T22:15:32.364+07:00  INFO 10916 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 18 migrations to schema `refund_fresh`, now at version v18 (execution time 00:01.385s)
+2026-12-01T22:15:34.324+07:00  INFO 10916 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema `refund_upgrade`, now at version v18 (execution time 00:00.608s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.856 s -- in com.beautyshop.integration.HoanTienMigration_MariaDb_Test
+2026-12-01T22:15:41.053+07:00  INFO 10916 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema `upgrade_qa`, now at version v18 (execution time 00:00.164s)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.08 s -- in com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test
+2026-12-01T22:15:51.487+07:00  INFO 10916 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema `core01_qa_01`, now at version v18 (execution time 00:00.285s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.162 s -- in com.beautyshop.integration.MaNghiepVu_MariaDb_Test
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.938 s -- in com.beautyshop.integration.PhieuGiamGia_MariaDb_Test
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

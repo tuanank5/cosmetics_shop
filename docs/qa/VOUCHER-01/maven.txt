@@ -1,0 +1,5 @@
+[INFO] Tests run: 485, Failures: 0, Errors: 0, Skipped: 192
+[INFO] BUILD SUCCESS
+[INFO] Tests are skipped.
+[INFO] Building jar: beautyshop-0.0.1-SNAPSHOT.jar
+[INFO] BUILD SUCCESS

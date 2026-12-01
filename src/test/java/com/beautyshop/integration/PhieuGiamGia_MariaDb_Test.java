@@ -1,26 +1,36 @@
 package com.beautyshop.integration;
 
 import com.beautyshop.repository.PhieuGiamGia_Repository;
+import com.beautyshop.security.NguoiDungDetails_Service;
 import com.beautyshop.service.PhieuGiamGia_Service;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
-import java.util.Locale;
+import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -41,6 +51,8 @@ class PhieuGiamGia_MariaDb_Test {
     @Autowired JdbcClient jdbc;
     @Autowired PhieuGiamGia_Repository repository;
     @Autowired PhieuGiamGia_Service phieuGiamGiaService;
+    @Autowired NguoiDungDetails_Service nguoiDungDetails;
+    @Autowired PlatformTransactionManager transactionManager;
 
     @Test
     void luuPhamViQuotaVaAuditChiGhiKhiThayDoi() throws Exception {
@@ -62,7 +74,7 @@ class PhieuGiamGia_MariaDb_Test {
 
     @Test
     void chonRongKhongMoRongVaLuuKhongGuiThongBao() throws Exception {
-        String code="QA"+java.util.UUID.randomUUID().toString().substring(0,10);
+        String code=UUID.randomUUID().toString();
         var before=jdbc.sql("SELECT COUNT(*) FROM chien_dich_thong_bao").query(Long.class).single();
         mvc.perform(form(BASE+"/new",code,"FIXED","10000").param("nhomKhach","SELECTED"))
             .andExpect(model().attributeHasFieldErrors("form","nguoiDung"));
@@ -72,8 +84,8 @@ class PhieuGiamGia_MariaDb_Test {
     }
 
     @Test
-    void adminCrudChuanHoaMaVaKhoaQuyenGhi() throws Exception {
-        String code = UUID.randomUUID().toString();
+    void adminCrudGiuMaVaKhoaQuyenGhi() throws Exception {
+        String requestId = UUID.randomUUID().toString();
         mvc.perform(get(BASE).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.anonymous()))
             .andExpect(status().is3xxRedirection());
         mvc.perform(get(BASE).with(user("customer").roles("CUSTOMER"))).andExpect(status().isForbidden());
@@ -81,29 +93,33 @@ class PhieuGiamGia_MariaDb_Test {
             .andExpect(status().isForbidden());
         mvc.perform(post(BASE + "/new")).andExpect(status().isForbidden());
         mvc.perform(get(BASE + "/new")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("name=\"_csrf\"")));
-        mvc.perform(form(BASE + "/new", "  " + code + " ", "FIXED", "20000")
+            .andExpect(content().string(containsString("name=\"_csrf\"")))
+            .andExpect(content().string(containsString("name=\"maYeuCau\"")))
+            .andExpect(content().string(org.hamcrest.Matchers.not(containsString("name=\"maApDung\""))));
+        mvc.perform(form(BASE + "/new", requestId, "FIXED", "20000")
+                .param("maApDung", "MA-TU-NHAP")
                 .param("soLuotDaDung", "1").param("soLuotTamGiu", "1"))
             .andExpect(redirectedUrl(BASE));
-        long ma = maPhieu(code);
+        long ma = maPhieu(requestId);
         var phieu = repository.timTheoMa(ma, false).orElseThrow();
-        assertThat(phieu.cauHinh().maApDung()).isEqualTo(code.toUpperCase(Locale.ROOT));
+        var code = phieu.cauHinh().maApDung();
+        assertThat(code).matches("GG[0-9]{8}-[0-9]{5,}");
         assertThat(phieu.soLuotDaDung()).isZero();
         assertThat(phieu.soLuotTamGiu()).isZero();
         mvc.perform(get(BASE)).andExpect(status().isOk())
-            .andExpect(content().string(containsString(code.toUpperCase(Locale.ROOT))))
+            .andExpect(content().string(containsString(code)))
             .andExpect(content().string(containsString("Đã dùng 0 · Đang giữ 0 · Còn 2")));
         mvc.perform(get(BASE + "/" + ma + "/edit"))
-            .andExpect(status().isOk()).andExpect(content().string(containsString("value=\"20000\"")));
-        mvc.perform(form(BASE + "/new", code, "FIXED", "1"))
-            .andExpect(model().attributeHasFieldErrors("form", "maApDung"));
-        mvc.perform(form(BASE + "/" + ma + "/edit", code, "PERCENT", "20").with(request -> {
+            .andExpect(status().isOk()).andExpect(content().string(containsString("value=\"20000\"")))
+            .andExpect(content().string(containsString("value=\"" + code + "\" readonly")));
+        mvc.perform(form(BASE + "/" + ma + "/edit", requestId, "PERCENT", "20")
+            .param("maApDung", "MA-BI-SUA").with(request -> {
             request.removeParameter("dangHoatDong");
             request.setParameter("_dangHoatDong", "on");
             return request;
         })).andExpect(redirectedUrl(BASE));
         var hienTai = repository.timTheoMa(ma, false).orElseThrow().cauHinh();
-        mvc.perform(form(BASE + "/" + ma + "/edit", code, "PERCENT", "20").with(request -> {
+        mvc.perform(form(BASE + "/" + ma + "/edit", requestId, "PERCENT", "20").with(request -> {
             request.removeParameter("dangHoatDong");
             request.setParameter("_dangHoatDong", "on");
             request.setParameter("batDauLuc", hienTai.batDauLuc().toString());
@@ -113,6 +129,7 @@ class PhieuGiamGia_MariaDb_Test {
         assertThat(jdbc.sql("SELECT COUNT(*) FROM nhat_ky_quan_tri WHERE hanh_dong='VOUCHER_UPDATE' AND ma_doi_tuong=?")
             .param(ma).query(Long.class).single()).isOne();
         var daSua = repository.timTheoMa(ma, false).orElseThrow().cauHinh();
+        assertThat(daSua.maApDung()).isEqualTo(code);
         assertThat(daSua.loaiGiamGia()).isEqualTo("PERCENT");
         assertThat(daSua.dangHoatDong()).isFalse();
         assertThatThrownBy(() -> xemTruoc(code, BigDecimal.TEN))
@@ -122,27 +139,30 @@ class PhieuGiamGia_MariaDb_Test {
         mvc.perform(post(BASE + "/" + ma + "/delete").with(csrf()))
             .andExpect(redirectedUrl(BASE)).andExpect(flash().attributeExists("message"));
         mvc.perform(get(BASE + "/" + ma + "/edit")).andExpect(status().isNotFound());
+        mvc.perform(form(BASE + "/new", requestId, "FIXED", "20000")).andExpect(redirectedUrl(BASE));
+        assertThat(repository.timTheoMa(maPhieu(requestId), false)).isEmpty();
     }
 
     @Test
     void kiemTraThoiGianDieuKienDonVaTranGiam() throws Exception {
-        String code = UUID.randomUUID().toString();
-        mvc.perform(form(BASE + "/new", code, "PERCENT", "101").with(request -> {
+        String requestId = UUID.randomUUID().toString();
+        mvc.perform(form(BASE + "/new", requestId, "PERCENT", "101").with(request -> {
             request.setParameter("ketThucLuc", request.getParameter("batDauLuc"));
             return request;
         })).andExpect(model().attributeHasFieldErrors("form", "giaTriGiam", "ketThucLuc"));
-        mvc.perform(form(BASE + "/new", code, "FIXED", "50.5"))
+        mvc.perform(form(BASE + "/new", requestId, "FIXED", "50.5"))
             .andExpect(model().attributeHasFieldErrors("form", "giaTriGiam"));
-        mvc.perform(form(BASE + "/new", code, "FIXED", "250000").with(request -> {
+        mvc.perform(form(BASE + "/new", requestId, "FIXED", "250000").with(request -> {
             request.setParameter("donToiThieu", "100000");
             return request;
         })).andExpect(redirectedUrl(BASE));
+        long ma = maPhieu(requestId);
+        String code = repository.timTheoMa(ma, false).orElseThrow().cauHinh().maApDung();
         assertThatThrownBy(() -> xemTruoc(code, new BigDecimal("99999")))
             .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("mức tối thiểu");
         assertThat(xemTruoc(code, new BigDecimal("100000")).soTien())
             .isEqualByComparingTo("100000");
-        long ma = maPhieu(code);
-        mvc.perform(form(BASE + "/" + ma + "/edit", code, "PERCENT", "10").param("mucGiamToiDa", "20000"))
+        mvc.perform(form(BASE + "/" + ma + "/edit", requestId, "PERCENT", "10").param("mucGiamToiDa", "20000"))
             .andExpect(redirectedUrl(BASE));
         assertThat(xemTruoc(code, new BigDecimal("100005")).soTien())
             .isEqualByComparingTo("10000");
@@ -156,7 +176,7 @@ class PhieuGiamGia_MariaDb_Test {
         String sua = BASE + "/" + ma + "/edit";
         mvc.perform(get(sua)).andExpect(status().isOk())
             .andExpect(content().string(containsString("value=\"" + batDau.truncatedTo(ChronoUnit.MILLIS) + "\"")));
-        mvc.perform(form(sua, code, "PERCENT", "10").with(request -> {
+        mvc.perform(form(sua, requestId, "PERCENT", "10").with(request -> {
             request.setParameter("batDauLuc", batDau.truncatedTo(ChronoUnit.MILLIS).toString());
             request.setParameter("ketThucLuc", ketThuc.truncatedTo(ChronoUnit.MILLIS).toString());
             return request;
@@ -171,16 +191,109 @@ class PhieuGiamGia_MariaDb_Test {
             .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("hết hạn");
     }
 
-    private MockHttpServletRequestBuilder form(String path, String code, String loai, String giaTri) {
+    @Test
+    void capMaTheoNgayVietNamVaRollbackKhongMatSo() throws Exception {
+        var truocNuaDem = Instant.parse("2031-12-01T16:59:59Z");
+        var nuaDem = truocNuaDem.plusSeconds(1);
+        var requestId = UUID.randomUUID().toString();
+        guiLuc(truocNuaDem, requestId, true);
+        assertThat(jdbc.sql("SELECT EXISTS (SELECT 1 FROM yeu_cau_tao_phieu_giam_gia WHERE ma_yeu_cau=?)")
+            .param(requestId).query(Boolean.class).single()).isFalse();
+        guiLuc(truocNuaDem, requestId, false);
+        assertThat(maApDung(requestId)).isEqualTo("GG01122031-00001");
+
+        var second = UUID.randomUUID().toString();
+        guiLuc(truocNuaDem, second, false);
+        assertThat(maApDung(second)).isEqualTo("GG01122031-00002");
+        mvc.perform(post(BASE + "/" + maPhieu(second) + "/delete").with(csrf())).andExpect(redirectedUrl(BASE));
+
+        var third = UUID.randomUUID().toString();
+        guiLuc(truocNuaDem, third, false);
+        assertThat(maApDung(third)).isEqualTo("GG01122031-00003");
+
+        var nextDay = UUID.randomUUID().toString();
+        guiLuc(nuaDem, nextDay, false);
+        assertThat(maApDung(nextDay)).isEqualTo("GG02122031-00001");
+        jdbc.sql("UPDATE thu_tu_phieu_giam_gia_ngay SET thu_tu=99999 WHERE ngay='2031-12-02'").update();
+        var sixDigits = UUID.randomUUID().toString();
+        guiLuc(nuaDem, sixDigits, false);
+        assertThat(maApDung(sixDigits)).isEqualTo("GG02122031-100000");
+    }
+
+    @Test
+    void taoDongThoiVaGuiLaiCungMotForm() throws Exception {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        var email = "voucher-" + UUID.randomUUID() + "@example.invalid";
+        jdbc.sql("""
+            INSERT INTO nguoi_dung (email,mat_khau_bam,ho_ten,vai_tro) VALUES (?,'fixture','Fixture','ADMIN')
+            """).param(email).update();
+        var adminB = nguoiDungDetails.loadUserByUsername(email);
+        var authB = UsernamePasswordAuthenticationToken.authenticated(adminB, null, adminB.getAuthorities());
+        var requestA = UUID.randomUUID().toString();
+        var requestB = UUID.randomUUID().toString();
+        var demVoucher = "SELECT COUNT(*) FROM phieu_giam_gia WHERE loai_giam_gia='FIXED' AND gia_tri_giam=10";
+        long truoc = jdbc.sql(demVoucher).query(Long.class).single();
+        var start = new CountDownLatch(1);
+        try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            var pending = List.of(requestA, requestB, requestA).stream().map(requestId -> pool.submit(() -> {
+                assertThat(start.await(10, TimeUnit.SECONDS)).isTrue();
+                mvc.perform(form(BASE + "/new", requestId, "FIXED", "10")
+                    .with(authentication(requestB.equals(requestId) ? authB : auth)))
+                    .andExpect(redirectedUrl(BASE));
+                return null;
+            })).toList();
+            start.countDown();
+            for (var result : pending) result.get(20, TimeUnit.SECONDS);
+        }
+        mvc.perform(get(BASE)).andExpect(status().isOk());
+        assertThat(maApDung(requestA)).isNotEqualTo(maApDung(requestB));
+        assertThat(jdbc.sql("""
+            SELECT COUNT(DISTINCT ma_nguoi_thuc_hien) FROM nhat_ky_quan_tri
+            WHERE hanh_dong='VOUCHER_CREATE' AND ma_doi_tuong IN (?,?)
+            """).params(maPhieu(requestA), maPhieu(requestB)).query(Integer.class).single()).isEqualTo(2);
+        assertThat(jdbc.sql(demVoucher).query(Long.class).single()).isEqualTo(truoc + 2);
+    }
+
+    @Test
+    void maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa() {
+        jdbc.sql("""
+            INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung, bat_dau_luc, ket_thuc_luc)
+            VALUES ('GG03122031-00001', 'FIXED', 10000, 2, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 1 DAY)
+            """).update();
+        var requestId = UUID.randomUUID().toString();
+        guiLuc(Instant.parse("2031-12-03T01:00:00Z"), requestId, false);
+        assertThat(maApDung(requestId)).isEqualTo("GG03122031-00002");
+        assertThat(xemTruoc("gg03122031-00001", new BigDecimal("50000")).soTien()).isEqualByComparingTo("10000");
+    }
+
+    private void guiLuc(Instant luc, String requestId, boolean rollback) {
+        new TransactionTemplate(transactionManager).executeWithoutResult(tx -> {
+            jdbc.sql("SET timestamp = ?").param(luc.getEpochSecond()).update();
+            try {
+                mvc.perform(form(BASE + "/new", requestId, "FIXED", "1000")).andExpect(redirectedUrl(BASE));
+            } catch (Exception e) {
+                throw new IllegalStateException(e);
+            } finally {
+                jdbc.sql("SET timestamp = DEFAULT").update();
+            }
+            if (rollback) tx.setRollbackOnly();
+        });
+    }
+
+    private MockHttpServletRequestBuilder form(String path, String requestId, String loai, String giaTri) {
         var now = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
         return post(path).with(csrf())
-            .param("maApDung", code).param("loaiGiamGia", loai).param("giaTriGiam", giaTri)
+            .param("maYeuCau", requestId).param("loaiGiamGia", loai).param("giaTriGiam", giaTri)
             .param("donToiThieu", "0").param("gioiHanSuDung", "2").param("dangHoatDong", "true")
             .param("batDauLuc", now.minusDays(1).toString()).param("ketThucLuc", now.plusDays(1).toString());
     }
 
-    private long maPhieu(String code) {
-        return jdbc.sql("SELECT ma_phieu_giam_gia FROM phieu_giam_gia WHERE ma_ap_dung = ?")
-            .param(code.toUpperCase(Locale.ROOT)).query(Long.class).single();
+    private long maPhieu(String requestId) {
+        return jdbc.sql("SELECT ma_phieu_giam_gia FROM yeu_cau_tao_phieu_giam_gia WHERE ma_yeu_cau = ?")
+            .param(requestId).query(Long.class).single();
+    }
+
+    private String maApDung(String requestId) {
+        return repository.timTheoMa(maPhieu(requestId), false).orElseThrow().cauHinh().maApDung();
     }
 }
