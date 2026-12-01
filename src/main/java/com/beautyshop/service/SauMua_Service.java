@@ -9,6 +9,7 @@ import com.beautyshop.model.DanhGia_Document;
 import com.beautyshop.repository.DanhGia_Repository;
 import com.beautyshop.repository.DanhGia_Repository.MucMua;
 import com.beautyshop.repository.DanhGia_Repository.SanPhamLoc;
+import com.beautyshop.repository.DanhGia_Repository.ThamChieuMucMua;
 import com.beautyshop.repository.DanhGia_Store;
 import com.beautyshop.repository.DanhGia_Store.BoLocDanhGia;
 import com.beautyshop.repository.DanhGia_Store.DanhGiaAdmin;
@@ -27,6 +28,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.time.temporal.ChronoUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -93,13 +97,32 @@ public class SauMua_Service {
         try {
             Page<DanhGiaAdmin> ketQua = PhanTrang.doc(pageable, trangDoc -> kho.danhSachAdmin(boLoc, trangDoc));
             Map<Long, String> ten = danhGia.tenSanPham(ketQua.getContent().stream().map(DanhGiaAdmin::maSanPham).distinct().toList());
+            var thamChieu = danhGia.doiChieuMucMua(ketQua.stream().map(DanhGiaAdmin::maChiTietDonHang)
+                .filter(ma -> ma != null && ma > 0).distinct().toList());
+            Set<String> coDon = ketQua.stream()
+                .filter(d -> d.maChiTietDonHang() != null && khopMucMua(d, thamChieu.get(d.maChiTietDonHang())))
+                .map(DanhGiaAdmin::ma).collect(Collectors.toUnmodifiableSet());
             return new TrangDanhGiaAdmin(ketQua.map(d -> d.voiTenSanPham(ten.getOrDefault(d.maSanPham(), "Sản phẩm #" + d.maSanPham()))),
-                sanPham, false);
+                sanPham, false, coDon);
         } catch (DataAccessException exception) {
             log.warn("Admin: khong tai duoc danh sach danh gia: {}", exception.getMessage());
-            return new TrangDanhGiaAdmin(Page.empty(pageable), sanPham, true);
+            return new TrangDanhGiaAdmin(Page.empty(pageable), sanPham, true, Set.of());
         }
     }
+    private static boolean khopMucMua(DanhGiaAdmin danhGia, ThamChieuMucMua muc) {
+        if (muc == null || !Objects.equals(danhGia.maDonHang(), muc.maDon())
+            || !Objects.equals(danhGia.maNguoiDung(), muc.maNguoiDung())
+            || danhGia.maSanPham() != muc.maSanPham() || !Objects.equals(danhGia.maBienThe(), muc.maBienThe())) {
+            return false;
+        }
+        if (danhGia.dauVetDon() != null) {
+            return danhGia.dauVetDon().equals(muc.dauVetDon());
+        }
+        // Document cũ chỉ có snapshot ID. Mốc giao phải có trước hoặc cùng mili giây tạo đánh giá.
+        return muc.ngayGiao() != null && danhGia.ngayTao() != null
+            && !danhGia.ngayTao().isBefore(muc.ngayGiao().truncatedTo(ChronoUnit.MILLIS));
+    }
+
     public List<DoiTra_Repository.YeuCau> danhSachDoiTra(Long maNguoiDung) { return doiTra.danhSach(maNguoiDung); }
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Page<DoiTra_Repository.YeuCau> danhSachDoiTra(Long maNguoiDung, Pageable pageable) {
@@ -163,7 +186,7 @@ public class SauMua_Service {
         } else {
             try {
                 kho.tao(new DanhGiaMoi(maMuc, muc.maDon(), maNguoiDung, muc.maSanPham(), muc.maBienThe(), muc.tenHienThi(),
-                    soSao, noiDung));
+                    soSao, noiDung, muc.dauVetDon()));
             } catch (DuplicateKeyException exception) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Mục đã được đánh giá.");
             }
@@ -246,7 +269,8 @@ public class SauMua_Service {
     public record TrangDanhGia(MucMua muc, DanhGiaCuaKhach hienTai, boolean khongTaiDuoc) {}
     public record TrangDanhGiaSanPham(TomTatDanhGia tomTat, Page<DanhGiaCongKhai> danhSach, boolean khongTaiDuoc) {}
     public record TomTatTheSanPham(Map<Long, TomTatDanhGia> theoSanPham, boolean khongTaiDuoc) {}
-    public record TrangDanhGiaAdmin(Page<DanhGiaAdmin> danhSach, List<SanPhamLoc> sanPham, boolean khongTaiDuoc) {}
+    public record TrangDanhGiaAdmin(Page<DanhGiaAdmin> danhSach, List<SanPhamLoc> sanPham, boolean khongTaiDuoc,
+                                  Set<String> danhGiaCoDon) {}
     public record TrangDoiTra(Don don, List<Muc> muc) {}
     public record ChiTietDoiTra(ChiTiet chiTiet, List<MucTra> muc, List<DoiTra_Repository.DotNhan> dotNhan) {}
 }

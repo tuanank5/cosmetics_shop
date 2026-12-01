@@ -28,6 +28,8 @@ public class DanhGia_Document {
     @Indexed(name = "uq_ma_chi_tiet_don_hang", unique = true)
     private Long maChiTietDonHang;
     private Long maDonHang;
+    /** Dấu vết bất biến của đơn SQL lúc đánh giá. Document cũ có thể thiếu trường này. */
+    private String dauVetDon;
     @Indexed(name = "idx_nguoi_dung")
     private Long maNguoiDung;
     private Long maSanPham;
@@ -56,6 +58,8 @@ public class DanhGia_Document {
     public void setMaChiTietDonHang(Long maChiTietDonHang) { this.maChiTietDonHang = maChiTietDonHang; }
     public Long getMaDonHang() { return maDonHang; }
     public void setMaDonHang(Long maDonHang) { this.maDonHang = maDonHang; }
+    public String getDauVetDon() { return dauVetDon; }
+    public void setDauVetDon(String dauVetDon) { this.dauVetDon = dauVetDon; }
     public Long getMaNguoiDung() { return maNguoiDung; }
     public void setMaNguoiDung(Long maNguoiDung) { this.maNguoiDung = maNguoiDung; }
     public Long getMaSanPham() { return maSanPham; }

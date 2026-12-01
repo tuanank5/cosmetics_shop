@@ -16,6 +16,7 @@ import com.beautyshop.service.SauMua_Service;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,12 +63,12 @@ class AdminDanhGiaPagesTest {
 
     @Test
     void adminLocTrangThaiSaoSanPhamPhanTrangVaGuiPhienBan() throws Exception {
-        var choDuyet = new DanhGiaAdmin("65f000000000000000000001", 30, "Serum", 9, "Thịnh P.", 4, "Thấm <i>", false, false, "0",
-            Instant.parse("2026-11-20T18:30:00Z"));
-        var daAn = new DanhGiaAdmin("65f000000000000000000002", 30, "Serum", 10, "An N.", 4, "", false, true, "3",
-            Instant.parse("2026-11-19T01:00:00Z"));
+        var choDuyet = new DanhGiaAdmin("65f000000000000000000001", 30, "Serum", 9L, "Thịnh P.", 4, "Thấm <i>", false, false, "0",
+            Instant.parse("2026-11-20T18:30:00Z"), 90L, 70L, 300L, null);
+        var daAn = new DanhGiaAdmin("65f000000000000000000002", 30, "Serum", 10L, "An N.", 4, "", false, true, "3",
+            Instant.parse("2026-11-19T01:00:00Z"), 91L, 71L, 300L, null);
         when(sauMua.danhSachDanhGiaAdmin(any(), anyInt())).thenReturn(new SauMua_Service.TrangDanhGiaAdmin(
-            new PageImpl<>(List.of(choDuyet, daAn), PageRequest.of(1, 20), 42), List.of(new SanPhamLoc(30, "Serum")), false));
+            new PageImpl<>(List.of(choDuyet, daAn), PageRequest.of(1, 20), 42), List.of(new SanPhamLoc(30, "Serum")), false, Set.of(choDuyet.ma())));
 
         mvc.perform(get("/admin/reviews").with(user("admin").roles("ADMIN"))
                 .param("status", "CHO_DUYET").param("stars", "4").param("product", "30").param("page", "1"))
@@ -86,6 +87,11 @@ class AdminDanhGiaPagesTest {
             .andExpect(content().string(containsString("<a href=\"/admin/reviews\" aria-current=\"page\">")))
             .andExpect(content().string(containsString(">Chờ duyệt</span>")))
             .andExpect(content().string(containsString(">Đã ẩn</span>")))
+            .andExpect(content().string(containsString("/admin/orders/9?review=" + choDuyet.ma()
+                + "&amp;reviewStatus=CHO_DUYET&amp;reviewStars=4&amp;reviewProduct=30&amp;reviewPage=1")))
+            .andExpect(content().string(not(containsString("/admin/orders/10?review="))))
+            .andExpect(content().string(containsString("Không tìm thấy đơn mua trong database hiện tại")))
+            .andExpect(content().string(containsString("Dòng đơn #91")))
             .andExpect(content().string(containsString("Trang 2 / 3")))
             .andExpect(content().string(containsString("/admin/reviews?status=CHO_DUYET&amp;stars=4&amp;product=30&amp;page=2")));
         verify(sauMua).danhSachDanhGiaAdmin(new BoLocDanhGia(TrangThaiLoc.CHO_DUYET, 4, 30L), 1);
@@ -101,10 +107,10 @@ class AdminDanhGiaPagesTest {
 
     @Test
     void clampTrangCuoiGiuFlashVaDatFocusVaoKetQua() throws Exception {
-        var danhGia = new DanhGiaAdmin("65f000000000000000000002", 30, "Serum", 10, "Fixture", 4, "Ghi chú",
-            false, false, "0", Instant.EPOCH);
+        var danhGia = new DanhGiaAdmin("65f000000000000000000002", 30, "Serum", 10L, "Fixture", 4, "Ghi chú",
+            false, false, "0", Instant.EPOCH, null, null, null, null);
         when(sauMua.danhSachDanhGiaAdmin(any(), anyInt())).thenReturn(new SauMua_Service.TrangDanhGiaAdmin(
-            new PageImpl<>(List.of(danhGia), PageRequest.of(0, 20), 20), List.of(new SanPhamLoc(30, "Serum")), false));
+            new PageImpl<>(List.of(danhGia), PageRequest.of(0, 20), 20), List.of(new SanPhamLoc(30, "Serum")), false, Set.of()));
         var doiTrang = mvc.perform(get("/admin/reviews").with(user("admin").roles("ADMIN"))
                 .param("status", "CHO_DUYET").param("stars", "4").param("product", "30").param("page", "1")
                 .flashAttr("danhGiaVuaXuLy", "65f000000000000000000001").flashAttr("message", "Đã duyệt đánh giá."))
@@ -145,7 +151,7 @@ class AdminDanhGiaPagesTest {
     @Test
     void adminBoLocKhongHopLeVeMacDinhVaKhoLoiVanHienTrang() throws Exception {
         when(sauMua.danhSachDanhGiaAdmin(any(), anyInt())).thenReturn(new SauMua_Service.TrangDanhGiaAdmin(
-            Page.empty(PageRequest.of(0, 20)), List.of(), true));
+            Page.empty(PageRequest.of(0, 20)), List.of(), true, Set.of()));
         mvc.perform(get("/admin/reviews").with(user("admin").roles("ADMIN")).param("status", "'; db.drop()").param("stars", "9"))
             .andExpect(status().isOk())
             .andExpect(content().string(containsString("Tạm thời chưa tải được đánh giá")))

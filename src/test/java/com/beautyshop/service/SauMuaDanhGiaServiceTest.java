@@ -49,9 +49,9 @@ class SauMuaDanhGiaServiceTest {
     @BeforeEach
     void mucMua() {
         when(danhGia.mucMua(MUC_DA_GIAO, KHACH)).thenReturn(Optional.of(
-            new MucMua(30, "Serum", "30 ml", 9, "DELIVERED", 300, "Thịnh P.")));
+            new MucMua(30, "Serum", "30 ml", 9, "DELIVERED", 300, "Thịnh P.", "dau-vet-don")));
         when(danhGia.mucMua(MUC_DANG_GIAO, KHACH)).thenReturn(Optional.of(
-            new MucMua(30, "Serum", "30 ml", 10, "SHIPPING", 300, "Thịnh P.")));
+            new MucMua(30, "Serum", "30 ml", 10, "SHIPPING", 300, "Thịnh P.", "dau-vet-don")));
         // Dòng đơn của người khác: truy vấn có điều kiện chủ đơn nên không trả gì.
         when(danhGia.mucMua(MUC_DA_GIAO, 8L)).thenReturn(Optional.empty());
     }
@@ -258,7 +258,7 @@ class SauMuaDanhGiaServiceTest {
             List<DanhGiaAdmin> ds = new ArrayList<>();
             for (var d : theoMuc.values()) {
                 ds.add(new DanhGiaAdmin(d.ma, d.maSanPham, null, d.maDon, d.tenHienThi, d.soSao, d.noiDung, d.hienThi,
-                    d.daDuyet, String.valueOf(d.phienBan), d.ngayTao));
+                    d.daDuyet, String.valueOf(d.phienBan), d.ngayTao, null, null, null, null));
             }
             return new PageImpl<>(ds, PageRequest.of(0, 20), ds.size());
         }

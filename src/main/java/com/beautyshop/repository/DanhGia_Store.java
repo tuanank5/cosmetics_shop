@@ -74,7 +74,7 @@ public interface DanhGia_Store {
     record DanhGiaCuaKhach(String ma, int soSao, String noiDung, boolean hienThi) {}
 
     record DanhGiaMoi(long maChiTietDonHang, long maDonHang, long maNguoiDung, long maSanPham, long maBienThe,
-                      String tenHienThi, int soSao, String noiDung) {}
+                      String tenHienThi, int soSao, String noiDung, String dauVetDon) {}
 
     record DanhGiaCongKhai(String tenHienThi, int soSao, String noiDung, Instant ngayTao) {
         public String ngayHienThi() { return ngay(ngayTao); }
@@ -82,13 +82,14 @@ public interface DanhGia_Store {
     }
 
     /** {@code daDuyet}: đã từng được duyệt ở phiên bản hiện tại (phân biệt "chờ duyệt" với "đã ẩn"). */
-    record DanhGiaAdmin(String ma, long maSanPham, String tenSanPham, long maDonHang, String tenHienThi, int soSao,
-                        String noiDung, boolean hienThi, boolean daDuyet, String phienBan, Instant ngayTao) {
+    record DanhGiaAdmin(String ma, long maSanPham, String tenSanPham, Long maDonHang, String tenHienThi, int soSao,
+                        String noiDung, boolean hienThi, boolean daDuyet, String phienBan, Instant ngayTao,
+                        Long maChiTietDonHang, Long maNguoiDung, Long maBienThe, String dauVetDon) {
         public String ngayHienThi() { return ngay(ngayTao); }
 
         public DanhGiaAdmin voiTenSanPham(String ten) {
             return new DanhGiaAdmin(ma, maSanPham, ten, maDonHang, tenHienThi, soSao, noiDung, hienThi, daDuyet,
-                phienBan, ngayTao);
+                phienBan, ngayTao, maChiTietDonHang, maNguoiDung, maBienThe, dauVetDon);
         }
     }
 

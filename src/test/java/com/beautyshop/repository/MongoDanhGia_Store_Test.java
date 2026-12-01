@@ -53,7 +53,7 @@ class MongoDanhGia_Store_Test {
     }
 
     private static DanhGiaMoi moi(long muc, long sanPham, int sao) {
-        return new DanhGiaMoi(muc, 900 + muc, 70, sanPham, 300 + sanPham, "Thịnh P.", sao, "Nhận xét " + muc);
+        return new DanhGiaMoi(muc, 900 + muc, 70, sanPham, 300 + sanPham, "Thịnh P.", sao, "Nhận xét " + muc, "dau-vet-don");
     }
 
     private String ma(long muc) {
