@@ -523,6 +523,39 @@ class HoanTien_MariaDb_Test extends DoiTraFixture {
         return don;
     }
 
+    @Test
+    void soTienThangThuVaThangHoanDocLap() throws Exception {
+        var thongKe = new com.beautyshop.repository.ThongKe_Repository(jdbc);
+        var khach=taiKhoan("CUSTOMER"); var admin=taiKhoan("ADMIN");
+        long don=daThu(khach), lan=lan(don);
+        jdbc.sql("UPDATE lan_thanh_toan SET so_tien=999000,ngay_thanh_toan='2001-11-15' WHERE ma_lan_thanh_toan=?").param(lan).update();
+        var thang11=java.time.LocalDate.of(2001,11,1).atStartOfDay();
+        var thang12=thang11.plusMonths(1); var thang1=thang12.plusMonths(1);
+        assertThat(thongKe.dongTien(thang11,thang12).getFirst().rong()).isEqualByComparingTo("999000");
+        chen(lan,999000,999000,admin.id(),"PENDING",null);
+        jdbc.sql("UPDATE so_hoan_tien SET ngay_tao='2001-12-15',ngay_thuc_chi=NULL WHERE ma_lan_thanh_toan=?").param(lan).update();
+        jdbc.sql("UPDATE lan_thanh_toan SET trang_thai='REFUND_PENDING' WHERE ma_lan_thanh_toan=?").param(lan).update();
+        assertThat(thongKe.dongTien(thang11,thang12).getFirst().thu()).isEqualByComparingTo("999000");
+        var cho=thongKe.dongTien(thang12,thang1).getFirst();
+        assertThat(cho.cho()).isEqualByComparingTo("999000");
+        assertThat(cho.rong()).isEqualByComparingTo("0");
+        jdbc.sql("UPDATE so_hoan_tien SET trang_thai='FAILED' WHERE ma_lan_thanh_toan=?").param(lan).update();
+        assertThat(thongKe.dongTien(thang12,thang1)).isEmpty();
+        jdbc.sql("UPDATE so_hoan_tien SET trang_thai='SUCCEEDED',ma_chung_tu=?,ngay_thuc_chi='2001-12-20' WHERE ma_lan_thanh_toan=?")
+            .params(UUID.randomUUID().toString(),lan).update();
+        var hoan=thongKe.dongTien(thang12,thang1).getFirst();
+        assertThat(hoan.rong()).isEqualByComparingTo("-999000");
+        jdbc.sql("UPDATE lan_thanh_toan SET trang_thai='REFUNDED' WHERE ma_lan_thanh_toan=?").param(lan).update();
+        assertThat(thongKe.dongTien(thang11,thang12).getFirst().rong().add(hoan.rong())).isZero();
+
+        // Báo cáo đối chiếu thử đủ ba trạng thái trên cùng ngày thu, giờ VN.
+        jdbc.sql("UPDATE so_hoan_tien SET ngay_thuc_chi='2001-11-15' WHERE ma_lan_thanh_toan=?").param(lan).update();
+        var cungNgay=thongKe.dongTien(thang11,thang12).getFirst();
+        assertThat(cungNgay.thu()).isEqualByComparingTo("999000");
+        assertThat(cungNgay.hoan()).isEqualByComparingTo("999000");
+        assertThat(cungNgay.rong()).isZero();
+    }
+
     private long lan(long don) {
         return jdbc.sql("SELECT ma_lan_thanh_toan FROM lan_thanh_toan WHERE ma_don_hang=?").param(don).query(Long.class).single();
     }

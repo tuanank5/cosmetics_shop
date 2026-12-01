@@ -26,7 +26,22 @@
       </div>
     </form>
   </header>
-  <p class="dashboard-basis">Doanh thu tính theo ngày thu tiền: ngày giao thành công với đơn thanh toán khi nhận hàng, ngày thanh toán thành công với MoMo. Số đơn tính theo ngày đặt.</p>
+  <section th:if="${dongTien != null}" class="dashboard-section">
+    <h2>Dòng tiền trong kỳ</h2>
+    <p>Thu theo ngày thanh toán, hoàn theo ngày thực chi (giờ Việt Nam). Chờ hoàn gồm các yêu cầu tạo trong kỳ còn đang chờ. Giao dịch mô phỏng được loại khỏi báo cáo tiền.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Dòng tiền theo kỳ và tháng"><table class="admin-table"><caption>Tổng theo kỳ và tháng</caption>
+      <thead><tr><th>Kỳ</th><th>Tổng đã thu</th><th>Đã hoàn</th><th>Đang chờ hoàn</th><th>Thực thu ròng</th></tr></thead>
+      <tbody><tr><th>Toàn kỳ</th><td><span th:replace="~{fragments/ui :: money(${dongTien.tong.thu})}"></span></td><td><span th:replace="~{fragments/ui :: money(${dongTien.tong.hoan})}"></span></td><td><span th:replace="~{fragments/ui :: money(${dongTien.tong.cho})}"></span></td><td><span th:replace="~{fragments/ui :: money(${dongTien.tong.rong()})}"></span></td></tr>
+      <tr th:each="m : ${dongTien.thang}"><th th:text="${m.key}"></th><td><span th:replace="~{fragments/ui :: money(${m.value.thu})}"></span></td><td><span th:replace="~{fragments/ui :: money(${m.value.hoan})}"></span></td><td><span th:replace="~{fragments/ui :: money(${m.value.cho})}"></span></td><td><span th:replace="~{fragments/ui :: money(${m.value.rong()})}"></span></td></tr></tbody></table>
+    </div>
+    <details><summary>Chi tiết theo ngày và phương thức</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Dòng tiền theo ngày và cổng thanh toán">
+      <table class="admin-table"><thead><tr><th>Ngày</th><th>Cổng</th><th>Thu</th><th>Hoàn</th><th>Chờ hoàn</th><th>Ròng</th></tr></thead>
+      <tbody><tr th:each="d : ${dongTien.ngay}"><td th:text="${d.ngay}"></td><td th:text="${d.cong}"></td><td><span th:replace="~{fragments/ui :: money(${d.thu})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.hoan})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.cho})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.rong()})}"></span></td></tr></tbody></table>
+      </div>
+    </details>
+  </section>
+  <p class="dashboard-basis">Thống kê đơn và SKU bên dưới tính trên tập đơn đủ điều kiện bán hàng.</p>
 
   <section class="dashboard-section" aria-labelledby="kpi-title">
     <h2 id="kpi-title" class="visually-hidden">Chỉ số chính</h2>
@@ -56,12 +71,12 @@
 
   <div class="chart-grid chart-grid--primary">
     <section class="chart-card chart-card--wide" aria-labelledby="chart-daily-title">
-      <h2 id="chart-daily-title">Doanh thu và số đơn theo ngày</h2>
-      <p id="chart-daily-desc" class="chart-desc">Đường: doanh thu thực thu theo ngày thu tiền. Cột: số đơn đặt theo ngày tạo. Hai biểu đồ dùng chung trục ngày, mỗi biểu đồ một thang đo.</p>
+      <h2 id="chart-daily-title">Doanh số và số đơn theo ngày</h2>
+      <p id="chart-daily-desc" class="chart-desc">Đường: doanh số các đơn đủ điều kiện theo ngày thu tiền. Cột: số đơn đặt theo ngày tạo. Hai biểu đồ dùng chung trục ngày, mỗi biểu đồ một thang đo.</p>
       <div class="chart-pair" th:if="${tq.coDoanhThu() or tq.coDon()}">
         <div class="chart-canvas">
           <canvas data-chart="line" data-source="table-daily" data-column="1" data-format="money" data-color="1"
-                  role="img" aria-label="Biểu đồ đường doanh thu thực thu theo ngày" aria-describedby="chart-daily-desc"></canvas>
+                  role="img" aria-label="Biểu đồ đường doanh số đơn đủ điều kiện theo ngày" aria-describedby="chart-daily-desc"></canvas>
         </div>
         <div class="chart-canvas chart-canvas--short">
           <canvas data-chart="bar" data-source="table-daily" data-column="2" data-format="count" data-color="2"
@@ -73,8 +88,8 @@
         <summary>Xem dạng bảng</summary>
         <div class="table-scroll" tabindex="0" role="region" aria-labelledby="chart-daily-title">
           <table id="table-daily">
-            <caption class="visually-hidden">Doanh thu và số đơn theo ngày</caption>
-            <thead><tr><th scope="col">Ngày</th><th scope="col">Doanh thu thực thu</th><th scope="col">Số đơn</th></tr></thead>
+            <caption class="visually-hidden">Doanh số và số đơn theo ngày</caption>
+            <thead><tr><th scope="col">Ngày</th><th scope="col">Doanh số đơn đủ điều kiện</th><th scope="col">Số đơn</th></tr></thead>
             <tbody>
               <tr th:each="n : ${tq.theoNgay}">
                 <th scope="row" th:text="${#temporals.format(n.ngay, 'dd/MM')}" th:attr="data-label=${#temporals.format(n.ngay, 'dd/MM/yyyy')}"></th>
@@ -216,7 +231,7 @@
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="chart-payment-title">
             <table id="table-payment">
               <caption class="visually-hidden">Phương thức thanh toán</caption>
-              <thead><tr><th scope="col">Phương thức</th><th scope="col">Số đơn đã thu</th><th scope="col">Doanh thu thực thu</th></tr></thead>
+              <thead><tr><th scope="col">Phương thức</th><th scope="col">Số đơn đã thu</th><th scope="col">Doanh số đơn đủ điều kiện</th></tr></thead>
               <tbody>
                 <tr th:each="n : ${tq.theoPhuongThuc}">
                   <th scope="row" th:text="${n.nhan}"></th>

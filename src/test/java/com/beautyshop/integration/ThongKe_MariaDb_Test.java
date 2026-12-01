@@ -164,7 +164,7 @@ class ThongKe_MariaDb_Test {
     void trangDashboardRenderTrenMariaDb() throws Exception {
         mvc.perform(get("/admin/dashboard").param("range", "90d"))
             .andExpect(status().isOk())
-            .andExpect(content().string(containsString("Doanh thu thực thu")))
+            .andExpect(content().string(containsString("Thực thu ròng")))
             .andExpect(content().string(containsString("id=\"table-daily\"")));
     }
 

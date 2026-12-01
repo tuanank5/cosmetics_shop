@@ -23,6 +23,17 @@ public class DonHang_Repository {
 
     DonHang_Repository(JdbcClient jdbc) { this.jdbc = jdbc; }
 
+    public record ButToanHoan(String cong,String trangThai,BigDecimal soTien,LocalDateTime ngayTao,
+                              LocalDateTime ngayThucChi,String chungTu) {}
+    public List<ButToanHoan> butToanHoan(long maDon) {
+        return jdbc.sql("""
+            SELECT h.cong_thanh_toan AS cong,h.trang_thai,h.so_tien_yeu_cau AS so_tien,h.ngay_tao,
+                   h.ngay_thuc_chi,h.ma_chung_tu AS chung_tu
+            FROM so_hoan_tien h JOIN lan_thanh_toan t USING(ma_lan_thanh_toan)
+            WHERE t.ma_don_hang=? ORDER BY h.ngay_tao,h.ma_yeu_cau_hoan
+            """).param(maDon).query(ButToanHoan.class).list();
+    }
+
     public long tao(long maNguoiDung, Long maVoucher, String ten, String sdt, String diaChi,
                     BigDecimal tamTinh, BigDecimal giam, BigDecimal phi, BigDecimal tong, boolean online) {
         return jdbc.sql("""

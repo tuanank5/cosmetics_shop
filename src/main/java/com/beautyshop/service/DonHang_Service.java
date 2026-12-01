@@ -155,6 +155,11 @@ public class DonHang_Service {
     @PreAuthorize("hasRole('ADMIN')")
     public DonHang_Repository.TongQuan tongQuanAdmin() { return donHangRepository.tongQuan(); }
 
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<DonHang_Repository.ButToanHoan> butToanHoanAdmin(long maDon) {
+        return donHangRepository.butToanHoan(maDon);
+    }
+
     public ChiTietDon chiTietCustomer(long maDon) {
         quyenDonHang.kiemTraSoHuu(maDon);
         return docChiTiet(maDon, false);

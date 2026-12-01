@@ -43,6 +43,7 @@ class AdminDonHang_Controller {
     String chiTiet(@PathVariable long id, @RequestParam Map<String, String> thamSo,
                    @RequestParam(name = "listStatus", required = false) List<OrderStatus> loc, Model model) {
         var chiTiet = donHangService.chiTietAdmin(id);
+        model.addAttribute("butToanHoan",donHangService.butToanHoanAdmin(id));
         var nguon = NguonDieuHuong.donAdmin(thamSo, loc, true);
         model.addAttribute("chiTiet", chiTiet);
         donHangService.vanChuyenAdmin(id).ifPresent(vanChuyen -> model.addAttribute("vanChuyen", vanChuyen));

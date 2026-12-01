@@ -89,6 +89,24 @@ public class ThongKe_Service {
         }
     }
 
+    public record SoTien(BigDecimal thu,BigDecimal hoan,BigDecimal cho) {
+        public BigDecimal rong() { return thu.subtract(hoan); }
+        SoTien cong(SoTien khac) { return new SoTien(thu.add(khac.thu),hoan.add(khac.hoan),cho.add(khac.cho)); }
+    }
+    public record BaoCaoTien(SoTien tong, Map<java.time.YearMonth,SoTien> thang,
+                             List<ThongKe_Repository.DongTien> ngay) {}
+    public BaoCaoTien baoCaoTien(Ky ky) {
+        var ngay=repository.dongTien(utc(ky.tu()),utc(ky.den().plusDays(1)));
+        var thang=new java.util.TreeMap<java.time.YearMonth,SoTien>();
+        var tong=new SoTien(BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO);
+        for (var d:ngay) {
+            var tien=new SoTien(d.thu(),d.hoan(),d.cho());
+            thang.merge(java.time.YearMonth.from(d.ngay()),tien,SoTien::cong);
+            tong=tong.cong(tien);
+        }
+        return new BaoCaoTien(tong,thang,ngay);
+    }
+
     public LocalDate homNay() { return LocalDate.now(clock.withZone(MUI_GIO)); }
 
     /**
@@ -144,12 +162,12 @@ public class ThongKe_Service {
         BigDecimal tiLeHuy = tiLe(demDon.soHuy(), demDon.soDon());
         BigDecimal tiLeHuyTruoc = tiLe(demDon.soHuyKyTruoc(), demDon.soDonKyTruoc());
         List<Kpi> kpi = List.of(
-            Kpi.tien("doanh-thu", "Doanh thu thực thu", doanhThu.hienTai(), doanhThu.kyTruoc(),
+            Kpi.tien("doanh-thu", "Doanh số đơn đủ điều kiện", doanhThu.hienTai(), doanhThu.kyTruoc(),
                 "Tính các khoản thanh toán thành công và khớp tổng tiền của đơn. Bỏ qua đơn đã hủy, hết hạn hoặc đang hoàn tiền."),
             Kpi.so("so-don", "Số đơn", demDon.soDon(), demDon.soDonKyTruoc(),
                 "Đơn đặt trong kỳ theo ngày tạo, trừ đơn thanh toán trực tuyến chưa trả tiền hoặc hết hạn."),
             Kpi.tien("aov", "Giá trị đơn trung bình", aov, aovTruoc,
-                "Doanh thu thực thu chia số đơn đã thu tiền trong kỳ."),
+                "Doanh số đơn đủ điều kiện chia số đơn tương ứng trong kỳ."),
             Kpi.so("khach-moi", "Khách hàng mới", khachMoi[0], khachMoi[1],
                 "Tài khoản khách hàng đăng ký trong kỳ."),
             Kpi.tiLe("ti-le-huy", "Tỉ lệ hủy đơn", tiLeHuy, tiLeHuyTruoc,

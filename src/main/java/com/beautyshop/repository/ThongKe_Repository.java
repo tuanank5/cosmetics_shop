@@ -105,6 +105,34 @@ public class ThongKe_Repository {
             .query((rs, row) -> new HienTai(rs.getLong(1), rs.getLong(2), rs.getLong(3))).single();
     }
 
+    public record DongTien(LocalDate ngay,String cong,BigDecimal thu,BigDecimal hoan,BigDecimal cho) {
+        public BigDecimal rong() { return thu.subtract(hoan); }
+    }
+
+    public List<DongTien> dongTien(LocalDateTime a,LocalDateTime b) {
+        // Mỗi lượt thu/hoàn tạo sự kiện theo ngày tiền thực sự di chuyển.
+        // Tách UNION ALL để JOIN ledger không nhân đôi số thu.
+        return jdbc.sql("""
+            SELECT DATE(TIMESTAMPADD(HOUR,7,luc)) AS ngay,cong,SUM(thu) AS thu,SUM(hoan) AS hoan,SUM(cho) AS cho
+            FROM (
+                SELECT t.ngay_thanh_toan AS luc,t.cong_thanh_toan AS cong,t.so_tien AS thu,0 AS hoan,0 AS cho
+                FROM lan_thanh_toan t JOIN don_hang d USING(ma_don_hang)
+                WHERE t.ngay_thanh_toan>=:a AND t.ngay_thanh_toan<:b AND t.so_tien>0
+                  AND t.trang_thai IN ('PAID','REFUND_PENDING','REFUNDED')
+                  AND ((t.cong_thanh_toan='COD' AND d.phuong_thuc_thanh_toan='COD' AND t.ma_yeu_cau=CONCAT('COD-', d.ma_don_hang))
+                    OR (t.cong_thanh_toan='MOMO' AND d.phuong_thuc_thanh_toan='MOMO' AND t.ma_giao_dich_cong REGEXP '^[1-9][0-9]{0,18}$'))
+                UNION ALL
+                SELECT h.ngay_thuc_chi,h.cong_thanh_toan,0,h.so_tien_yeu_cau,0
+                FROM so_hoan_tien h WHERE h.trang_thai='SUCCEEDED' AND h.ma_chung_tu IS NOT NULL
+                  AND h.nguon_thuc_thu<>'MOCK' AND h.ngay_thuc_chi>=:a AND h.ngay_thuc_chi<:b
+                UNION ALL
+                SELECT h.ngay_tao,h.cong_thanh_toan,0,0,h.so_tien_yeu_cau
+                FROM so_hoan_tien h WHERE h.trang_thai='PENDING' AND h.nguon_thuc_thu<>'MOCK'
+                  AND h.ngay_tao>=:a AND h.ngay_tao<:b
+            ) tien GROUP BY ngay,cong ORDER BY ngay,cong
+            """).param("a",a).param("b",b).query(DongTien.class).list();
+    }
+
     public List<Ngay> doanhThuTheoNgay(LocalDateTime a, LocalDateTime b) {
         String ngay = ngayBaoCao("ngay_thu");
         return jdbc.sql(DON_DA_THU + "SELECT " + ngay + " AS ngay, COALESCE(SUM(tong_thanh_toan), 0), COUNT(*)"

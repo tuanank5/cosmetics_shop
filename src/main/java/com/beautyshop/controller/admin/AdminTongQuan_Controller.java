@@ -26,6 +26,7 @@ class AdminTongQuan_Controller {
         int nguongTon = docNguong(nguong, errors);
         model.addAttribute("ky", ky);
         model.addAttribute("homNay", thongKeService.homNay());
+        model.addAttribute("dongTien",thongKeService.baoCaoTien(ky));
         model.addAttribute("tongQuan", thongKeService.tongQuan(ky, nguongTon));
         model.addAttribute("trangThaiChoXuLy", ThongKe_Repository.TRANG_THAI_CHO_XU_LY);
         return "admin/dashboard";

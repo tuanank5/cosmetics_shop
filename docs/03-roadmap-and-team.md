@@ -230,3 +230,7 @@ Chi tiết đơn hàng quản trị và khách hàng dùng chung bảng lịch s
 ## UI-ORDER-01 · Chi tiết đơn hàng Admin
 
 Tổng quan và thông tin giao hàng hiển thị bằng bảng hai cột trên trang chi tiết đơn. Admin xem các mốc vận chuyển đã ghi nhận và sao chép mã đơn bằng cơ chế có sẵn. [Báo cáo và bằng chứng](reviews/UI-ORDER-01-chi-tiet-don-admin.md).
+
+## 02-REFUND · Đối soát thu và hoàn tiền
+
+Đã kiểm chứng báo cáo dòng tiền theo ngày thu và ngày hoàn trên MariaDB QA sau 01-RETURN. Nghiệm thu nguồn chứng từ thực tế còn mở. [Báo cáo phase 02](reviews/02-REFUND-so-tien-hoan-doanh-thu.md).

@@ -53,7 +53,7 @@ class MongoTat_MariaDb_Test {
             .andExpect(status().isOk())
             .andExpect(content().string(containsString("Thống kê đánh giá tạm thời không khả dụng.")))
             .andExpect(content().string(not(containsString("id=\"table-rating\""))))
-            .andExpect(content().string(containsString("Doanh thu thực thu")));
+            .andExpect(content().string(containsString("Thực thu ròng")));
     }
 
     private String taoSanPham() {

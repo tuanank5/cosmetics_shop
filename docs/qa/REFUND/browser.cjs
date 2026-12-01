@@ -69,12 +69,25 @@ let step = 'launch';
     assert.equal(await cod.count(), 0);
     const result = admin.getByRole('region', { name: 'Trạng thái yêu cầu' });
     assert.match(await result.innerText(), /Đã hoàn tiền/);
-    const shots = path.resolve(__dirname, '../../ui/screenshots/REFUND');
-    fs.mkdirSync(shots, { recursive: true });
-    await returns.evaluate(section => section.scrollIntoView({ block: 'center' }));
-    await returns.screenshot({ path: path.join(shots, 'preview-return.png') });
-    await result.evaluate(section => section.scrollIntoView({ block: 'center' }));
-    await result.screenshot({ path: path.join(shots, 'preview-cod.png') });
+    step = 'order ledger';
+    await admin.goto('/admin/orders/' + preview);
+    const ledger = admin.getByRole('region', { name: 'Sổ hoàn tiền' });
+    assert.match(await ledger.innerText(), /QA-WEB-/);
+    assert.match(await ledger.innerText(), /115[.,]000/);
+    await customer.goto('/orders/' + preview + '/refunds');
+    assert.doesNotMatch(await customer.locator('main').innerText(), /QA-WEB-/);
+    step = 'cash dashboard';
+    await admin.goto('/admin/dashboard');
+    const summary = admin.getByRole('region', {name:'Dòng tiền theo kỳ và tháng'});
+    const shots = path.resolve(__dirname, '../../ui/screenshots/02-REFUND');
+    fs.mkdirSync(shots, {recursive:true});
+    for (const width of [320,768,1920]) {
+      await admin.setViewportSize({width,height:900});
+      assert.match(await summary.innerText(), /Thực thu ròng/);
+      const bounds=await summary.boundingBox();
+      assert.ok(bounds.width <= width, 'table exceeds viewport');
+      await summary.screenshot({path:path.join(shots,'dong-tien-'+width+'.png')});
+    }
     console.log('[REFUND WebKit] PASS Admin SSR/PRG, CSRF, COD unpaid, ownership, full RETURN and same-Admin fixture verification');
   } finally {
     await browser.close();

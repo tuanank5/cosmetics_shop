@@ -73,7 +73,7 @@ class AdminDashboardPagesTest {
             .andExpect(model().attributeExists("tongQuan"))
             .andExpect(content().string(containsString("<a href=\"/admin/dashboard\" aria-current=\"page\">")))
             .andExpect(content().string(containsString("<span>Tổng quan</span>")))
-            .andExpect(content().string(containsString("Doanh thu thực thu")))
+            .andExpect(content().string(containsString("Doanh số đơn đủ điều kiện")))
             .andExpect(content().string(containsString("1.250.000 ₫")))
             .andExpect(content().string(containsString("Kỳ trước chưa có dữ liệu để so sánh")))
             .andExpect(content().string(containsString("Tăng 100,0% so với kỳ trước")))
@@ -130,7 +130,7 @@ class AdminDashboardPagesTest {
 
         String html = mvc.perform(get("/admin/dashboard"))
             .andExpect(status().isOk())
-            .andExpect(content().string(containsString("Doanh thu tính theo ngày thu tiền: ngày giao thành công với đơn thanh toán khi nhận hàng, ngày thanh toán thành công với MoMo. Số đơn tính theo ngày đặt.")))
+            .andExpect(content().string(containsString("Thống kê đơn và SKU bên dưới tính trên tập đơn đủ điều kiện bán hàng.")))
             .andExpect(content().string(containsString("Tiền hàng sau giảm giá")))
             .andExpect(content().string(containsString("Phí vận chuyển")))
             .andExpect(content().string(containsString("href=\"#stock-title\"")))
