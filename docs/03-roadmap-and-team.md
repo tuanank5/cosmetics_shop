@@ -226,3 +226,7 @@ Trang duyệt đối chiếu tham chiếu MongoDB với dòng đơn MariaDB trư
 ## UI-PAYMENT-01 · Bảng lịch sử thanh toán
 
 Chi tiết đơn hàng quản trị và khách hàng dùng chung bảng lịch sử thanh toán. Admin mở chi tiết từng lần để xem tham chiếu cổng, còn khách hàng xem mã thanh toán công khai. [Báo cáo và bằng chứng](reviews/UI-PAYMENT-01-bang-lich-su-thanh-toan.md).
+
+## UI-ORDER-01 · Chi tiết đơn hàng Admin
+
+Tổng quan và thông tin giao hàng hiển thị bằng bảng hai cột trên trang chi tiết đơn. Admin xem các mốc vận chuyển đã ghi nhận và sao chép mã đơn bằng cơ chế có sẵn. [Báo cáo và bằng chứng](reviews/UI-ORDER-01-chi-tiet-don-admin.md).

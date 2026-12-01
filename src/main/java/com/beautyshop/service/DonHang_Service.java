@@ -17,6 +17,7 @@ import com.beautyshop.repository.ThanhToanMomo_Repository;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import com.beautyshop.dto.LanThanhToan_Dto;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
@@ -162,6 +163,11 @@ public class DonHang_Service {
     @PreAuthorize("hasRole('ADMIN')")
     public ChiTietDon chiTietAdmin(long maDon) {
         return docChiTiet(maDon, true);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    public Optional<DonHang_Repository.VanChuyen> vanChuyenAdmin(long maDon) {
+        return donHangRepository.timVanChuyen(maDon);
     }
 
     private ChiTietDon docChiTiet(long maDon, boolean quanTri) {

@@ -97,6 +97,10 @@ class Momo_MariaDb_Test {
         assertThat(soLuong(don, "so_luong_tam_giu")).isEqualTo(1);
         assertThat(luot(don, "so_luot_tam_giu")).isEqualTo(1);
         var admin = login(taiKhoan(true));
+        mvc.perform(get("/admin/orders/" + don.id()).session(admin)).andExpect(status().isOk())
+            .andExpect(content().string(containsString("MÔ PHỎNG - KHÔNG THU TIỀN")))
+            .andExpect(content().string(containsString("<th scope=\"row\">Phương thức thanh toán</th><td>MoMo</td>")))
+            .andExpect(content().string(containsString("action=\"/admin/orders/" + don.id() + "/momo/reconcile\"")));
         mvc.perform(post("/admin/orders/" + don.id() + "/status").session(admin).with(csrf())
                 .param("status", "DELIVERED"))
             .andExpect(flash().attributeExists("error"));

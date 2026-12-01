@@ -1,0 +1,765 @@
+{
+  "results": [
+    {
+      "fixture": 401,
+      "viewport": 375,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PACKING",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/401/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [
+        "SHIPPING"
+      ],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 402,
+      "viewport": 375,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán",
+        "Ngày giao (giờ VN)"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng",
+        "Trạng thái vận chuyển",
+        "Ngày gửi hàng (giờ VN)",
+        "Hoàn tất giao (giờ VN)"
+      ],
+      "orderAndPayment": [
+        "DELIVERED",
+        "PAID"
+      ],
+      "deliveryTimes": [
+        "02/01/2099 17:00",
+        "03/01/2099 03:30"
+      ],
+      "orderTimes": [
+        "02/01/2099 03:00",
+        "03/01/2099 03:30"
+      ],
+      "shippingBadge": "DELIVERED",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/402/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 403,
+      "viewport": 375,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "CANCELLED",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/403/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 404,
+      "viewport": 375,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PENDING_PAYMENT",
+        "PENDING"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "MoMo",
+      "mock": true,
+      "refund": "/admin/orders/404/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": true,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 405,
+      "viewport": 375,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "DELIVERED",
+        "PAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/405/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 406,
+      "viewport": 375,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PENDING_CONFIRMATION",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/406/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [
+        "CONFIRMED",
+        "CANCELLED"
+      ],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 401,
+      "viewport": 768,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PACKING",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/401/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [
+        "SHIPPING"
+      ],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 402,
+      "viewport": 768,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán",
+        "Ngày giao (giờ VN)"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng",
+        "Trạng thái vận chuyển",
+        "Ngày gửi hàng (giờ VN)",
+        "Hoàn tất giao (giờ VN)"
+      ],
+      "orderAndPayment": [
+        "DELIVERED",
+        "PAID"
+      ],
+      "deliveryTimes": [
+        "02/01/2099 17:00",
+        "03/01/2099 03:30"
+      ],
+      "orderTimes": [
+        "02/01/2099 03:00",
+        "03/01/2099 03:30"
+      ],
+      "shippingBadge": "DELIVERED",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/402/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 403,
+      "viewport": 768,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "CANCELLED",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/403/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 404,
+      "viewport": 768,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PENDING_PAYMENT",
+        "PENDING"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "MoMo",
+      "mock": true,
+      "refund": "/admin/orders/404/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": true,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 405,
+      "viewport": 768,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "DELIVERED",
+        "PAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/405/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 406,
+      "viewport": 768,
+      "columns": 1,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PENDING_CONFIRMATION",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/406/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [
+        "CONFIRMED",
+        "CANCELLED"
+      ],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 401,
+      "viewport": 1440,
+      "columns": 2,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PACKING",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/401/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [
+        "SHIPPING"
+      ],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 402,
+      "viewport": 1440,
+      "columns": 2,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán",
+        "Ngày giao (giờ VN)"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng",
+        "Trạng thái vận chuyển",
+        "Ngày gửi hàng (giờ VN)",
+        "Hoàn tất giao (giờ VN)"
+      ],
+      "orderAndPayment": [
+        "DELIVERED",
+        "PAID"
+      ],
+      "deliveryTimes": [
+        "02/01/2099 17:00",
+        "03/01/2099 03:30"
+      ],
+      "orderTimes": [
+        "02/01/2099 03:00",
+        "03/01/2099 03:30"
+      ],
+      "shippingBadge": "DELIVERED",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/402/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true,
+      "clipboardVerified": true
+    },
+    {
+      "fixture": 403,
+      "viewport": 1440,
+      "columns": 2,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "CANCELLED",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/403/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 404,
+      "viewport": 1440,
+      "columns": 2,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PENDING_PAYMENT",
+        "PENDING"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "MoMo",
+      "mock": true,
+      "refund": "/admin/orders/404/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": true,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 405,
+      "viewport": 1440,
+      "columns": 2,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "DELIVERED",
+        "PAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/405/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [],
+      "reconcile": false,
+      "copyAvailable": true
+    },
+    {
+      "fixture": 406,
+      "viewport": 1440,
+      "columns": 2,
+      "fits": true,
+      "headings": [
+        "Trường thông tin",
+        "Giá trị"
+      ],
+      "overview": [
+        "Mã đơn",
+        "Khách hàng",
+        "Ngày đặt (giờ VN)",
+        "Trạng thái đơn",
+        "Phương thức thanh toán",
+        "Trạng thái thanh toán"
+      ],
+      "shipping": [
+        "Người nhận",
+        "Số điện thoại",
+        "Địa chỉ giao hàng"
+      ],
+      "orderAndPayment": [
+        "PENDING_CONFIRMATION",
+        "UNPAID"
+      ],
+      "deliveryTimes": [],
+      "orderTimes": [
+        "02/01/2099 03:00"
+      ],
+      "shippingBadge": null,
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "mock": false,
+      "refund": "/admin/orders/406/refunds",
+      "product": "Fixture Serum",
+      "total": "Tổng cộng125.000 ₫",
+      "actions": [
+        "CONFIRMED",
+        "CANCELLED"
+      ],
+      "reconcile": false,
+      "copyAvailable": true
+    }
+  ],
+  "consoleErrors": []
+}

@@ -3,7 +3,7 @@
 <head th:replace="~{fragments/head :: head('Chi tiết đơn hàng · BeautyShop')}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
-<main id="main" tabindex="-1" class="page-content admin-workspace" th:with="don=${chiTiet.don}">
+<main id="main" tabindex="-1" class="page-content admin-workspace admin-order-detail" th:with="don=${chiTiet.don}">
     <nav th:replace="~{fragments/ui :: breadcrumbTrail('Chi tiết', ~{:: .crumb-parent}, false)}">
         <li class="crumb-parent" th:if="${orderBack != null}"><a th:href="@{${orderBack}}">Tổng quan</a></li>
         <li class="crumb-parent"><a th:href="@{${backToOrders ?: base}}">Đơn hàng</a></li>
@@ -14,38 +14,77 @@
     <header class="admin-detail-head">
         <h1>Chi tiết đơn hàng</h1>
         <div class="admin-inline">
-            <strong th:text="${don.maHienThi}"></strong>
-            <time th:datetime="${don.gioDat().toOffsetDateTime()}" th:text="${#temporals.format(don.gioDat(), 'dd/MM/yyyy HH:mm')}"></time>
+            <div class="admin-order-detail__identity">
+                <strong class="admin-code" data-order-code th:text="${don.maHienThi}"></strong>
+                <button type="button" class="btn btn--ghost btn--icon" aria-label="Sao chép mã đơn hàng" data-copy-order hidden>
+                    <svg th:replace="~{fragments/commerce :: icon('copy')}"></svg>
+                </button>
+            </div>
             <span class="admin-badge" th:attr="data-status=${don.trangThai}" th:text="${don.trangThai.label}"></span>
             <span class="admin-badge" th:attr="data-status=${chiTiet.thanhToan}" th:text="${nhanThanhToanAdmin}"></span>
         </div>
+        <p class="admin-muted admin-order-detail__copy-status" role="status" data-order-copy-status></p>
     </header>
     <div th:replace="~{fragments/ui :: notices(${message == null ? null : don.maHienThi + ' · ' + message}, ${error == null ? null : don.maHienThi + ' · ' + error})}"></div>
     <p class="notice" th:if="${chiTiet.mock}">MÔ PHỎNG - KHÔNG THU TIỀN</p>
     <p class="notice" th:if="${chiTiet.canHoanTien > 0}">Giao dịch cần được kiểm tra để hoàn tiền.</p>
+    <div class="admin-order-detail__info">
+        <section class="admin-panel admin-panel--table" aria-labelledby="admin-order-overview">
+            <h2 id="admin-order-overview">Tổng quan</h2>
+            <table class="admin-table admin-order-detail__facts" aria-labelledby="admin-order-overview">
+                <thead><tr><th scope="col">Trường thông tin</th><th scope="col">Giá trị</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Mã đơn</th><td><strong class="admin-code" th:text="${don.maHienThi}"></strong></td></tr>
+                    <tr><th scope="row">Khách hàng</th><td th:text="${don.tenKhachHang ?: don.tenNguoiNhan}"></td></tr>
+                    <tr>
+                        <th scope="row">Ngày đặt (giờ VN)</th>
+                        <td><time th:datetime="${don.gioDat().toOffsetDateTime()}" th:text="${#temporals.format(don.gioDat(), 'dd/MM/yyyy HH:mm')}"></time></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Trạng thái đơn</th>
+                        <td><span class="admin-badge" th:attr="data-status=${don.trangThai}" th:text="${don.trangThai.label}"></span></td>
+                    </tr>
+                    <tr><th scope="row">Phương thức thanh toán</th><td th:text="${don.phuongThuc == 'MOMO' ? 'MoMo' : 'Thanh toán khi nhận hàng (COD)'}"></td></tr>
+                    <tr>
+                        <th scope="row">Trạng thái thanh toán</th>
+                        <td><span class="admin-badge" th:attr="data-status=${chiTiet.thanhToan}" th:text="${nhanThanhToanAdmin}"></span></td>
+                    </tr>
+                    <tr th:if="${don.gioGiao() != null}">
+                        <th scope="row">Ngày giao (giờ VN)</th>
+                        <td><time th:datetime="${don.gioGiao().toOffsetDateTime()}" th:text="${#temporals.format(don.gioGiao(), 'dd/MM/yyyy HH:mm')}"></time></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="admin-panel admin-panel--table" aria-labelledby="admin-order-delivery">
+            <h2 id="admin-order-delivery">Thông tin giao hàng</h2>
+            <table class="admin-table admin-order-detail__facts" aria-labelledby="admin-order-delivery">
+                <thead><tr><th scope="col">Trường thông tin</th><th scope="col">Giá trị</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Người nhận</th><td th:text="${don.tenNguoiNhan}"></td></tr>
+                    <tr><th scope="row">Số điện thoại</th><td th:text="${don.soDienThoai}"></td></tr>
+                    <tr><th scope="row">Địa chỉ giao hàng</th><td th:text="${don.diaChi}"></td></tr>
+                    <th:block th:if="${vanChuyen != null}">
+                        <tr>
+                            <th scope="row">Trạng thái vận chuyển</th>
+                            <td><span class="admin-badge" th:attr="data-status=${vanChuyen.trangThai}" th:text="${vanChuyen.nhanTrangThai()}"></span></td>
+                        </tr>
+                        <tr th:if="${vanChuyen.gioGui() != null}">
+                            <th scope="row">Ngày gửi hàng (giờ VN)</th>
+                            <td><time th:datetime="${vanChuyen.gioGui().toOffsetDateTime()}" th:text="${#temporals.format(vanChuyen.gioGui(), 'dd/MM/yyyy HH:mm')}"></time></td>
+                        </tr>
+                        <tr th:if="${vanChuyen.gioGiao() != null}">
+                            <th scope="row">Hoàn tất giao (giờ VN)</th>
+                            <td><time th:datetime="${vanChuyen.gioGiao().toOffsetDateTime()}" th:text="${#temporals.format(vanChuyen.gioGiao(), 'dd/MM/yyyy HH:mm')}"></time></td>
+                        </tr>
+                    </th:block>
+                </tbody>
+            </table>
+        </section>
+    </div>
     <div th:replace="~{fragments/lich-su-thanh-toan :: lichSu(true)}"></div>
     <div class="admin-order-layout">
         <div class="admin-stack">
-            <section class="admin-panel">
-                <h2>Tổng quan</h2>
-                <dl class="admin-facts">
-                    <div><dt>Mã đơn</dt><dd th:text="${don.maHienThi}"></dd></div>
-                    <div><dt>Khách hàng</dt><dd th:text="${don.tenKhachHang ?: don.tenNguoiNhan}"></dd></div>
-                    <div><dt>Ngày đặt (giờ VN)</dt><dd th:text="${#temporals.format(don.gioDat(), 'dd/MM/yyyy HH:mm')}"></dd></div>
-                    <div><dt>Trạng thái đơn</dt><dd th:text="${don.trangThai.label}"></dd></div>
-                    <div><dt>Phương thức</dt><dd th:text="${don.phuongThuc == 'MOMO' ? 'MoMo' : 'Thanh toán khi nhận hàng'}"></dd></div>
-                    <div><dt>Thanh toán</dt><dd th:text="${nhanThanhToanAdmin}"></dd></div>
-                    <div th:if="${don.gioGiao() != null}"><dt>Đã giao lúc (giờ VN)</dt><dd th:text="${#temporals.format(don.gioGiao(), 'dd/MM/yyyy HH:mm')}"></dd></div>
-                </dl>
-            </section>
-            <section class="admin-panel">
-                <h2>Thông tin giao hàng</h2>
-                <dl class="admin-facts">
-                    <div><dt>Người nhận</dt><dd th:text="${don.tenNguoiNhan}"></dd></div>
-                    <div><dt>Số điện thoại</dt><dd th:text="${don.soDienThoai}"></dd></div>
-                    <div><dt>Địa chỉ giao hàng</dt><dd th:text="${don.diaChi}"></dd></div>
-                </dl>
-            </section>
             <section class="admin-panel admin-panel--table">
                 <h2 id="order-items-title">Sản phẩm trong đơn</h2>
                 <div class="admin-table-scroll" tabindex="0" role="region" aria-labelledby="order-items-title">
@@ -122,5 +161,6 @@
     </div>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
+<script defer th:src="@{/js/order-detail.js}"></script>
 </body>
 </html>

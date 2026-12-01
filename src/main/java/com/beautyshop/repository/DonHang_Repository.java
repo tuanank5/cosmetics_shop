@@ -208,6 +208,14 @@ public class DonHang_Repository {
             """).param(maDon).update();
     }
 
+    public Optional<VanChuyen> timVanChuyen(long maDon) {
+        return jdbc.sql("""
+            SELECT trang_thai, ngay_gui_hang, ngay_giao_thanh_cong
+            FROM van_chuyen WHERE ma_don_hang = ?
+            """).param(maDon).query((rs, row) -> new VanChuyen(rs.getString(1),
+                rs.getObject(2, LocalDateTime.class), rs.getObject(3, LocalDateTime.class))).optional();
+    }
+
     public boolean giaoXong(long maDon) {
         return jdbc.sql("""
             UPDATE van_chuyen SET trang_thai = 'DELIVERED', ngay_giao_thanh_cong = UTC_TIMESTAMP(6)
@@ -272,6 +280,19 @@ public class DonHang_Repository {
 
         public ZonedDateTime gioDat() { return gioVietNam(ngayTao); }
         public ZonedDateTime gioGiao() { return gioVietNam(ngayGiaoThanhCong); }
+    }
+
+    public record VanChuyen(String trangThai, LocalDateTime ngayGui, LocalDateTime ngayGiao) {
+        public String nhanTrangThai() {
+            return switch (trangThai) {
+                case "SHIPPING" -> OrderStatus.SHIPPING.getLabel();
+                case "DELIVERED" -> OrderStatus.DELIVERED.getLabel();
+                default -> trangThai;
+            };
+        }
+
+        public ZonedDateTime gioGui() { return gioVietNam(ngayGui); }
+        public ZonedDateTime gioGiao() { return gioVietNam(ngayGiao); }
     }
 
     private static ZonedDateTime gioVietNam(LocalDateTime luc) {

@@ -243,6 +243,21 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .admin-badge:is([data-status="DELIVERED"], [data-status="PAID"], [data-status="ACTIVE"]) { background: #e8f3ea; color: #285338; }
 .admin-badge:is([data-status="FAILED"], [data-status="REFUND_PENDING"], [data-status="CANCELLED"], [data-status="LOCKED"]) { background: #f9e6e9; color: #7f3042; }
 .admin-order-layout, .admin-stack { display: grid; gap: clamp(16px, 2vw, 24px); align-content: start; min-width: 0; }
+.admin-order-detail .admin-order-detail__identity { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; }
+.admin-order-detail .admin-order-detail__identity .admin-code { color: var(--color-primary); font-size: clamp(1rem, 2vw, 1.35rem); }
+.admin-order-detail .admin-order-detail__identity svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.admin-order-detail .admin-order-detail__copy-status { margin: 0; font-size: .875rem; }
+.admin-order-detail .admin-order-detail__info { display: grid; gap: clamp(16px, 2vw, 24px); margin-bottom: clamp(16px, 2vw, 24px); }
+.admin-order-detail .admin-order-detail__facts { min-width: 0; table-layout: fixed; }
+.admin-order-detail .admin-order-detail__facts thead th:first-child { width: 44%; }
+.admin-order-detail .admin-order-detail__facts tbody tr { height: auto; }
+.admin-order-detail .admin-order-detail__facts tbody :is(th, td) { vertical-align: top; overflow-wrap: anywhere; }
+.admin-order-detail .admin-order-detail__facts tbody th { color: #625653; font-weight: 600; }
+.admin-order-detail .admin-order-detail__facts .admin-badge { max-width: 100%; white-space: normal; }
+.admin-order-detail .admin-order-detail__facts time { font-variant-numeric: tabular-nums; }
+@media (min-width: 1000px) {
+    .admin-order-detail .admin-order-detail__info { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
 .admin-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem 1rem; margin: 0; }
 .admin-facts--single { grid-template-columns: 1fr; }
 .admin-facts dt { color: #625653; font-size: .8125rem; font-weight: 600; }

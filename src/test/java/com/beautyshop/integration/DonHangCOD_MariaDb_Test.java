@@ -270,6 +270,13 @@ class DonHangCOD_MariaDb_Test {
                 .andExpect(flash().attributeExists("message"));
             assertThat(trangThai(maDonGiao)).isEqualTo(status);
             if ("PACKING".equals(status)) {
+                mvc.perform(get("/admin/orders/" + maDonGiao).session(phienAdmin)).andExpect(status().isOk())
+                    .andExpect(content().string(containsString("<th scope=\"col\">Trường thông tin</th>")))
+                    .andExpect(content().string(containsString("<th scope=\"row\">Địa chỉ giao hàng</th>")))
+                    .andExpect(content().string(containsString("data-status=\"PACKING\"")))
+                    .andExpect(content().string(containsString("data-copy-order")))
+                    .andExpect(content().string(not(containsString("Ngày giao (giờ VN)"))))
+                    .andExpect(content().string(not(containsString("Trạng thái vận chuyển"))));
                 mvc.perform(post("/orders/" + maDonGiao + "/cancel").session(session).with(csrf()))
                     .andExpect(flash().attributeExists("error"));
             }
@@ -278,6 +285,12 @@ class DonHangCOD_MariaDb_Test {
             .query(String.class).single()).isEqualTo("PAID");
         assertThat(jdbc.sql("SELECT trang_thai FROM van_chuyen WHERE ma_don_hang = ?").param(maDonGiao)
             .query(String.class).single()).isEqualTo("DELIVERED");
+        mvc.perform(get("/admin/orders/" + maDonGiao).session(phienAdmin)).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Ngày giao (giờ VN)")))
+            .andExpect(content().string(containsString("Ngày gửi hàng (giờ VN)")))
+            .andExpect(content().string(containsString("Hoàn tất giao (giờ VN)")))
+            .andExpect(content().string(containsString("data-status=\"DELIVERED\"")))
+            .andExpect(content().string(containsString("data-status=\"PAID\"")));
         assertThat(ton(variant)).isEqualTo(2);
         var tongQuanDaThu = tongQuanAdmin();
         assertThat(tongQuanDaThu.soDonDaThu()).isEqualTo(tongQuanChuaThu.soDonDaThu() + 1);

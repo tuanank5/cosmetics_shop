@@ -45,6 +45,7 @@ class AdminDonHang_Controller {
         var chiTiet = donHangService.chiTietAdmin(id);
         var nguon = NguonDieuHuong.donAdmin(thamSo, loc, true);
         model.addAttribute("chiTiet", chiTiet);
+        donHangService.vanChuyenAdmin(id).ifPresent(vanChuyen -> model.addAttribute("vanChuyen", vanChuyen));
         model.addAttribute("nhanThanhToanAdmin", BoLocDonHangAdmin.ThanhToan.nhan(chiTiet.thanhToan()));
         model.addAttribute("base", NguonDieuHuong.DON_ADMIN);
         var ky = NguonDieuHuong.kyDashboard(thamSo);

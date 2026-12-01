@@ -1,0 +1,20 @@
+mvn test
+[INFO] Tests run: 503, Failures: 0, Errors: 0, Skipped: 203
+[INFO] BUILD SUCCESS
+[INFO] Total time:  03:15 min
+[INFO] Finished at: 2026-12-02T01:01:33+07:00
+
+P01_MARIADB_TEST=true mvn -Dspring.profiles.active=dev -Dtest=DonHangCOD_MariaDb_Test,Momo_MariaDb_Test,AdminOrderList_MariaDb_Test test
+2026-12-02T01:02:47.953+07:00  INFO 14308 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 20 migrations to schema `ui_order_01`, now at version v20 (execution time 00:01.774s)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 63.74 s -- in com.beautyshop.integration.AdminOrderList_MariaDb_Test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 56.86 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.69 s -- in com.beautyshop.integration.Momo_MariaDb_Test
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:59 min
+[INFO] Finished at: 2026-12-02T01:04:42+07:00
+
+mvn -DskipTests package
+[INFO] BUILD SUCCESS
+[INFO] Total time:  54.541 s
+[INFO] Finished at: 2026-12-02T00:58:13+07:00
