@@ -119,6 +119,47 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .admin-button { min-width: 44px; min-height: 44px; padding: .375rem .6rem; font-size: .8125rem; white-space: nowrap; }
 .admin-toggle-status { min-inline-size: 8.5rem; }
 .admin-toggle-account { min-inline-size: 5.25rem; }
+.admin-user-detail__head .admin-subtitle { margin: 0; }
+.admin-user-detail__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(16px, 2vw, 24px);
+}
+.admin-user-detail__facts-table { min-width: 0; table-layout: fixed; }
+.admin-user-detail__facts-table tbody tr { height: 48px; }
+.admin-user-detail__facts-table th { width: 43%; color: #625653; font-weight: 600; }
+.admin-user-detail__facts-table td { overflow-wrap: anywhere; }
+.admin-user-detail__history { min-width: 43rem; }
+.admin-user-detail__history :is(th, td):last-child { width: 8.5rem; }
+.admin-user-detail__history summary { cursor: pointer; color: #6c2e3e; }
+.admin-user-detail__history code { display: block; margin-top: .25rem; }
+.admin-user-detail__empty { margin: 0; padding: 1rem 1.15rem; border-top: 1px solid #e8e0dd; }
+.admin-user-detail__reset { border-top: 2px solid #a57377; }
+.admin-user-detail__reset p { margin: 0; }
+.admin-user-detail__warning {
+    padding: .75rem 1rem;
+    background: #fbf5e9;
+    border-inline-start: 3px solid #a37c42;
+    color: #5b421f;
+}
+.admin-user-detail__reset-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: end;
+    margin-top: .85rem;
+}
+.admin-user-detail__reset-fields label {
+    display: grid;
+    gap: .35rem;
+    width: min(100%, 17rem);
+    font-size: .875rem;
+    font-weight: 600;
+}
+@media (max-width: 480px) {
+    .admin-user-detail__reset-fields :is(label, button) { width: 100%; }
+}
+
 .voucher-row-actions, .return-status-actions { display: grid; align-items: stretch; }
 .voucher-row-actions { align-self: center; inline-size: min(100%, 23rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .voucher-row-actions form { display: grid; }

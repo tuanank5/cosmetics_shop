@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Khách hàng Fixture",
+    "viewport": 375,
+    "contentWidth": 360,
+    "pageFits": true,
+    "tablesSideBySide": false,
+    "historyFits": false,
+    "historyScroll": true,
+    "initialDisclosure": false,
+    "expandedDisclosure": true,
+    "confirmation": true,
+    "cancelled": true,
+    "backVerified": true
+  },
+  {
+    "title": "Khách hàng Fixture",
+    "viewport": 768,
+    "contentWidth": 753,
+    "pageFits": true,
+    "tablesSideBySide": true,
+    "historyFits": true,
+    "historyScroll": false,
+    "initialDisclosure": false,
+    "expandedDisclosure": true,
+    "confirmation": true,
+    "cancelled": true,
+    "backVerified": true
+  },
+  {
+    "title": "Khách hàng Fixture",
+    "viewport": 1440,
+    "contentWidth": 1425,
+    "pageFits": true,
+    "tablesSideBySide": true,
+    "historyFits": true,
+    "historyScroll": false,
+    "initialDisclosure": false,
+    "expandedDisclosure": true,
+    "confirmation": true,
+    "cancelled": true,
+    "backVerified": true
+  }
+]

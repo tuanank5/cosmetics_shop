@@ -3,46 +3,129 @@
 <head th:replace="~{fragments/head :: head('Chi tiết tài khoản · BeautyShop')}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
-<main id="main" tabindex="-1" class="page-content login-wrap">
-    <nav th:replace="~{fragments/ui :: breadcrumbTrail('Chi tiết tài khoản', ~{:: .crumb-parent}, false)}">
-        <li class="crumb-parent"><a th:href="@{${backToUsers}}">Quản lý tài khoản</a></li>
-    </nav>
-    <h1>Chi tiết tài khoản</h1>
+<main id="main" tabindex="-1" class="page-content admin-workspace admin-user-detail"
+      th:with="thieu='Chưa có thông tin',
+               tenTaiKhoan=${#strings.isEmpty(#strings.trim(hoTen)) ? thieu : hoTen},
+               maHienThi=${#strings.isEmpty(#strings.trim(maKhach)) ? thieu : maKhach},
+               trangThai=${kichHoatTaiKhoan == null ? thieu : (kichHoatTaiKhoan ? 'Đang hoạt động' : 'Đã khóa')}">
+    <a class="back-link text-link" th:href="@{${backToUsers}}">Quay lại danh sách tài khoản</a>
+    <header class="admin-detail-head admin-user-detail__head">
+        <h1 th:text="${tenTaiKhoan}"></h1>
+        <div class="admin-inline">
+            <p class="admin-subtitle" th:if="${vaiTroTaiKhoan?.name() == 'CUSTOMER'}">
+                Mã khách hàng <strong class="admin-code" th:text="${maHienThi}"></strong>
+            </p>
+            <span class="admin-badge" th:attr="data-status=${kichHoatTaiKhoan == null ? null : (kichHoatTaiKhoan ? 'ACTIVE' : 'LOCKED')}"
+                  th:text="${trangThai}"></span>
+        </div>
+    </header>
     <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
-    <p th:if="${maKhach}" th:text="|Mã khách hàng ${maKhach}|"></p>
-    <p th:text="${hoTen}"></p>
-    <p th:text="${email}"></p>
-    <p th:text="${daXacMinhEmail ? 'Email đã xác minh' : 'Email chưa xác minh'}"></p>
-    <p th:text="${coMatKhau ? 'Đã thiết lập mật khẩu' : 'Chưa thiết lập mật khẩu'}"></p>
-    <p th:each="provider : ${providers}" th:text="${provider == 'google' ? 'Google đã liên kết' : 'GitHub đã liên kết'}"></p>
-    <section aria-label="Lịch sử khóa và mở tài khoản">
-        <h2>Khóa và mở tài khoản</h2>
-        <p th:if="${#lists.isEmpty(lichSuTrangThai)}">Chưa ghi nhận thao tác.</p>
-        <ul th:unless="${#lists.isEmpty(lichSuTrangThai)}">
-            <li th:each="muc : ${lichSuTrangThai}"
-                th:text="|${#temporals.format(muc.utc, 'dd/MM/yyyy HH:mm')} UTC · Admin #${muc.admin} · ${muc.lyDo.nhan} · ${muc.trangThai.nhan} · ${muc.soLanGui} lần thử · ${muc.correlation}|"></li>
-        </ul>
-    </section>
-    <details class="disclosure" th:if="${duDieuKien}">
-        <summary>Gửi yêu cầu đặt lại mật khẩu</summary>
-        <form class="login-card" th:action="@{/admin/users/{id}/password-reset(id=${id})}" method="post">
-            <input type="hidden" name="q" th:value="${q}">
-            <input th:if="${fromList}" type="hidden" name="fromList" value="true">
-            <input type="hidden" name="page" th:value="${page}">
-            <input th:if="${active != null}" type="hidden" name="active" th:value="${active}">
-            <input th:if="${role != null}" type="hidden" name="role" th:value="${role.name()}">
-            <p>Chủ tài khoản sẽ nhận email để tự đặt mật khẩu mới.</p>
-            <label for="reason">Lý do hỗ trợ</label>
-            <select id="reason" name="reason" required>
-                <option value="">Chọn lý do</option>
-                <option value="KHACH_YEU_CAU">Khách yêu cầu</option>
-                <option value="HO_TRO_BAO_MAT">Hỗ trợ bảo mật</option>
-            </select>
-            <button class="btn btn--primary" type="submit"
-                    data-confirm="Gửi email đặt lại mật khẩu cho tài khoản này?">Xác nhận gửi yêu cầu</button>
-        </form>
-    </details>
-    <p th:unless="${duDieuKien}">Tài khoản hiện chưa đủ điều kiện đặt lại mật khẩu qua email.</p>
+
+    <div class="admin-stack">
+        <div class="admin-user-detail__facts">
+            <section class="admin-panel admin-panel--table" aria-labelledby="account-info-title">
+                <h2 id="account-info-title">Thông tin tài khoản</h2>
+                <div class="admin-table-scroll">
+                    <table class="admin-table admin-user-detail__facts-table" aria-labelledby="account-info-title">
+                        <tbody>
+                            <tr><th scope="row">Mã khách hàng</th><td class="admin-code" th:text="${maHienThi}"></td></tr>
+                            <tr><th scope="row">Họ và tên</th><td th:text="${tenTaiKhoan}"></td></tr>
+                            <tr><th scope="row">Email đăng nhập</th>
+                                <td th:text="${#strings.isEmpty(#strings.trim(email)) ? thieu : email}"></td></tr>
+                            <tr><th scope="row">Vai trò</th>
+                                <td th:text="${vaiTroTaiKhoan?.name() == 'ADMIN' ? 'Quản trị' : (vaiTroTaiKhoan?.name() == 'CUSTOMER' ? 'Khách hàng' : thieu)}"></td></tr>
+                            <tr><th scope="row">Trạng thái</th><td th:text="${trangThai}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-panel admin-panel--table" aria-labelledby="account-security-title">
+                <h2 id="account-security-title">Bảo mật và liên kết</h2>
+                <div class="admin-table-scroll">
+                    <table class="admin-table admin-user-detail__facts-table" aria-labelledby="account-security-title">
+                        <tbody>
+                            <tr><th scope="row">Xác minh email</th>
+                                <td th:text="${daXacMinhEmail == null ? thieu : (daXacMinhEmail ? 'Đã xác minh' : 'Chưa xác minh')}"></td></tr>
+                            <tr><th scope="row">Mật khẩu</th>
+                                <td th:text="${coMatKhau == null ? thieu : (coMatKhau ? 'Đã thiết lập' : 'Chưa thiết lập')}"></td></tr>
+                            <tr><th scope="row">Google</th>
+                                <td th:text="${providers == null ? thieu : (providers.contains('google') ? 'Đã liên kết' : 'Chưa liên kết')}"></td></tr>
+                            <tr><th scope="row">GitHub</th>
+                                <td th:text="${providers == null ? thieu : (providers.contains('github') ? 'Đã liên kết' : 'Chưa liên kết')}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <section class="admin-panel admin-panel--table" aria-labelledby="account-history-title">
+            <h2 id="account-history-title">Lịch sử khóa/mở</h2>
+            <p class="admin-muted admin-user-detail__empty" th:if="${lichSuTrangThai == null or #lists.isEmpty(lichSuTrangThai)}"
+               th:text="${thieu}"></p>
+            <div class="admin-table-scroll" th:if="${lichSuTrangThai != null and !#lists.isEmpty(lichSuTrangThai)}"
+                 tabindex="0" role="region" aria-labelledby="account-history-title">
+                <table class="admin-table admin-user-detail__history" aria-labelledby="account-history-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">Thời gian (UTC)</th>
+                            <th scope="col">Người thực hiện</th>
+                            <th scope="col">Lý do</th>
+                            <th scope="col">Kết quả gửi thư</th>
+                            <th scope="col" class="num">Số lần thử</th>
+                            <th scope="col">Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="muc : ${lichSuTrangThai}" th:if="${muc != null}">
+                            <td th:text="${muc.utc == null ? thieu : #temporals.format(muc.utc, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${muc.admin > 0 ? 'Admin #' + muc.admin : thieu}"></td>
+                            <td>
+                                <strong th:if="${muc.lyDo != null}" th:text="${muc.lyDo.moKhoa ? 'Mở khóa' : 'Khóa'}"></strong>
+                                <span th:classappend="${muc.lyDo != null} ? 'admin-muted'" th:text="${muc.lyDo?.nhan ?: thieu}"></span>
+                            </td>
+                            <td th:text="${muc.trangThai?.nhan ?: thieu}"></td>
+                            <td class="num" th:text="${muc.soLanGui}"></td>
+                            <td>
+                                <details th:if="${!#strings.isEmpty(#strings.trim(muc.correlation))}">
+                                    <summary>Mã đối chiếu</summary>
+                                    <code class="admin-code" th:text="${muc.correlation}"></code>
+                                </details>
+                                <span th:if="${#strings.isEmpty(#strings.trim(muc.correlation))}" th:text="${thieu}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-panel admin-user-detail__reset" aria-labelledby="password-reset-title">
+            <h2 id="password-reset-title">Đặt lại mật khẩu</h2>
+            <p class="admin-muted" th:unless="${duDieuKien}">Tài khoản hiện chưa đủ điều kiện đặt lại mật khẩu qua email.</p>
+            <form th:if="${duDieuKien}" th:action="@{/admin/users/{id}/password-reset(id=${id})}" method="post"
+                  data-confirm="Xác nhận gửi liên kết đặt lại mật khẩu đến email đã xác minh của tài khoản này?">
+                <input type="hidden" name="q" th:value="${q}">
+                <input th:if="${fromList}" type="hidden" name="fromList" value="true">
+                <input type="hidden" name="page" th:value="${page}">
+                <input th:if="${active != null}" type="hidden" name="active" th:value="${active}">
+                <input th:if="${role != null}" type="hidden" name="role" th:value="${role.name()}">
+                <p class="admin-user-detail__warning">
+                    <strong>Lưu ý.</strong> Chủ tài khoản sẽ nhận liên kết qua email để tự đặt mật khẩu mới.
+                    Liên kết có hiệu lực 15 phút và thay thế các liên kết đặt lại trước đó.
+                </p>
+                <div class="admin-user-detail__reset-fields">
+                    <label for="reason">Lý do hỗ trợ
+                        <select id="reason" name="reason" required>
+                            <option value="">Chọn lý do</option>
+                            <option value="KHACH_YEU_CAU">Khách yêu cầu</option>
+                            <option value="HO_TRO_BAO_MAT">Hỗ trợ bảo mật</option>
+                        </select>
+                    </label>
+                    <button class="btn btn--primary" type="submit">Gửi yêu cầu đặt lại mật khẩu</button>
+                </div>
+            </form>
+        </section>
+    </div>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
 </body>

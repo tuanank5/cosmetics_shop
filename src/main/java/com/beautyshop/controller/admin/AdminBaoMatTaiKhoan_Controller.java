@@ -37,15 +37,18 @@ class AdminBaoMatTaiKhoan_Controller {
                @RequestParam(required = false) Boolean active, @RequestParam(required = false) VaiTro role,
                @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "false") boolean fromList, Model model) {
         var user = users.docBaoMatAdmin(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        var vaiTro = user.getVaiTro();
+        boolean kichHoat = user.isKichHoat();
         model.addAttribute("id", id);
         model.addAttribute("lichSuTrangThai", thu.lichSu(id));
-        model.addAttribute("maKhach", user.getVaiTro() == VaiTro.CUSTOMER ?
-            (user.getMaHienThi() == null ? Long.toString(id) : user.getMaHienThi()) : null);
+        model.addAttribute("maKhach", vaiTro == VaiTro.CUSTOMER ? user.getMaHienThi() : null);
         model.addAttribute("hoTen", user.getHoTen());
         model.addAttribute("email", user.getEmail());
+        model.addAttribute("vaiTroTaiKhoan", vaiTro);
+        model.addAttribute("kichHoatTaiKhoan", kichHoat);
         model.addAttribute("coMatKhau", user.getCoMatKhau());
         model.addAttribute("daXacMinhEmail", user.getDaXacMinhEmail());
-        model.addAttribute("duDieuKien", MatKhau_Service.duDieuKien(user.isKichHoat(), user.getVaiTro(),
+        model.addAttribute("duDieuKien", MatKhau_Service.duDieuKien(kichHoat, vaiTro,
             user.getCoMatKhau(), user.getDaXacMinhEmail()));
         model.addAttribute("providers", identities.docNhaCungCap(id));
         model.addAttribute("q", timKiem(q));

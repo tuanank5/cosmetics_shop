@@ -206,3 +206,7 @@ UI-02 revision 3D trong workspace gốc: đã thay hiệu ứng bằng accordion
 ## ADMIN-PLUS · 30/11/2026
 
 Voucher, quyền khóa tài khoản, chiến dịch email và quản trị sao lưu đã triển khai trên working tree. Release dữ liệu thật chờ backup/restore ngoài repository và cấu hình vận hành. [Hồ sơ release](reviews/ADMIN-PLUS-release-readiness.md)
+
+## UI-USER-01 · Chi tiết tài khoản Admin · 01/12/2026
+
+Đã triển khai trang chi tiết tài khoản với bảng thông tin, bảo mật và lịch sử khóa/mở cùng card đặt lại mật khẩu. Maven, render Thymeleaf, fixture MariaDB và Chrome ở 375, 768 và 1440 px đã qua kiểm tra local. [Báo cáo và bằng chứng](reviews/UI-USER-01-chi-tiet-tai-khoan-admin.md).
