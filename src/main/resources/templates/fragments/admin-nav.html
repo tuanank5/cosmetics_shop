@@ -19,7 +19,6 @@
     <span>Thương hiệu</span>
   </a>
   <a th:href="@{/admin/audit}" th:attr="aria-current=${#strings.startsWith(path, '/admin/audit') ? 'page' : null}">Nhật ký quản trị</a>
-  <a th:href="@{/admin/backups}" th:attr="aria-current=${path == '/admin/backups' ? 'page' : null}">Sao lưu dữ liệu</a>
   <a th:href="@{/admin/notifications}" th:attr="aria-current=${#strings.startsWith(path, '/admin/notifications') ? 'page' : null}">Thông báo khuyến mãi</a>
   <a th:href="@{/admin/orders}" th:attr="aria-current=${(path == '/admin/orders' or #strings.startsWith(path, '/admin/orders/')) ? 'page' : null}">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/></svg>

@@ -27,6 +27,10 @@ import com.beautyshop.service.DanhTinhOAuth_Service;
 @Configuration
 @EnableMethodSecurity
 public class Security_Config {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(Security_Config.class);
+    private static final java.util.Set<String> OAUTH_DIAGNOSTICS = java.util.Set.of(
+        "invalid_state_parameter", "authorization_request_not_found", "invalid_token_response",
+        "invalid_id_token", "invalid_nonce", "access_denied", "oauth_operation_invalid");
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, LoginSuccess_Handler loginSuccess,
                                             NguoiDung_Repository nguoiDungRepository,
@@ -61,6 +65,11 @@ public class Security_Config {
                 .failureHandler((request, response, failure) -> {
                     String code = failure instanceof OAuth2AuthenticationException oauthError
                         ? oauthError.getError().getErrorCode() : "";
+                    if (!"beautyshop_operation_verified".equals(code)) {
+                        LOG.info("OAuth callback rejected code={} type={} accountOperation={}",
+                            OAUTH_DIAGNOSTICS.contains(code) ? code : "other",
+                            failure.getClass().getSimpleName(), OAuth2ThaoTac.laThaoTac(request));
+                    }
                     String path = switch (code) {
                         case "beautyshop_operation_verified" -> "/account/security";
                         case "oauth_operation_invalid" -> "/account/security?oauthError";

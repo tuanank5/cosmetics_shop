@@ -1,0 +1,7 @@
+﻿[WARNING] Tests run: 4, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 13.61 s -- in com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0.001 s -- in com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test
+[WARNING] Tests run: 11, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 9.280 s -- in com.beautyshop.integration.OAuth2Callback_MariaDb_Test
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.978 s -- in com.beautyshop.integration.PhieuGiamGia_MariaDb_Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.818 s -- in com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 11
+[INFO] BUILD SUCCESS

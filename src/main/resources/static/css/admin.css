@@ -414,3 +414,19 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .promo-mail-body { max-width: 600px; overflow-wrap: anywhere; }
 .promo-mobile:has(:checked) + .promo-mail-body { max-width: 360px; }
 .promo-mail-body h1 { color: #faf7ef; }
+
+.admin-return-actions form {
+  display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-block:1rem;
+}
+.admin-return-actions form fieldset {
+  min-inline-size:0;width:100%;display:grid;gap:.75rem;
+}
+.admin-return-actions form label {
+  max-width:100%;overflow-wrap:anywhere;
+}
+.admin-return-actions form :is(input,select,textarea) {
+  max-width:100%;
+}
+.admin-return-actions button {
+  min-height:44px;white-space:normal;text-align:center;
+}
