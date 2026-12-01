@@ -11,7 +11,7 @@
 | PASS | Phạm vi endpoint | Route GET/HEAD chỉ khớp một segment SKU và tên main.png. Regex giới hạn ký tự, toRealPath và startsWith kiểm tra cả đích thực khi có liên kết. Các URL manifest.json và contact-sheet.png ở cả /product-images/ và /assets-raw/products/ đều trả 302 tới http://127.0.0.1:18085/login khi gọi ẩn danh. Bảo vệ đường dẫn còn dựa trên route cố định và root nằm ngoài static resources. Không suy ra an toàn chỉ từ 302. |
 | BLOCKED | Phạm vi chưa thử trực tiếp | Chưa thử các URL metadata bằng phiên đã đăng nhập hoặc kiểm thử symlink qua HTTP. Controller kiểm tra mẫu SKU và vị trí file, không xác thực nội dung PNG hoặc tra DB ở mỗi request. Chỉ mount bộ ảnh đã duyệt, read-only. |
 | PASS | Seed ảnh | So sánh before.tsv với after.tsv của IMG-35 sau khi chuẩn hóa riêng cột URL cho kết quả giống nhau. Chế độ -ImagesOnly chỉ UPDATE url_hinh_anh khi SKU/slug khớp và URL cũ thuộc diện được cập nhật. IMG-35 đã chạy lặp thành công. IMG-36 chỉ SELECT. |
-| FAIL | So khớp tuyệt đối với snapshot demo | Duy nhất DEMO-020 có tồn hiện tại 2 so với 3 ở cả hai snapshot IMG-35. Giá và lượng tạm giữ khớp trên 32 dòng. Đã đối soát nội bộ trên dữ liệu demo. |
+| FAIL | So khớp tuyệt đối với snapshot demo | Duy nhất DEMO-020 có tồn hiện tại 2 so với 3 ở cả hai snapshot IMG-35. Giá và lượng tạm giữ khớp trên 32 dòng. Đã đối soát với đơn #124 theo phần điều tra DEMO-020 bên dưới. |
 | PASS | Danh mục, PDP, guest cart | Bằng chứng Chrome IMG-35 tại docs/qa/IMG-35/live.json cho 31 sản phẩm, hai biến thể Vanicream, chuyển ảnh/giá/tồn, thêm đúng SKU, badge và fallback giả lập. IMG-36 xác nhận lại HTTP/DB, không chạy lại Chrome. |
 | BLOCKED | Đơn sau đăng nhập | IMG-35 xác minh SQL trên 206 dòng đơn. Chưa nghiệm thu trang đơn bằng tài khoản sở hữu đơn. |
 | PASS | Maven | Đọc toàn bộ maven.csv IMG-35. 456 ca, 281 PASS, 175 SKIPPED, 0 FAIL, 0 ERROR. JAR đóng gói thành công. IMG-36 chỉ sửa tài liệu. |
@@ -63,3 +63,13 @@ git ls-files -- assets-raw/products
 ```
 
 Sau khi pull, chạy từ gốc repo. Hướng dẫn docs/deployment/07-product-images.md ghi các biến DB_NAME/DB_URL cần cùng trỏ tới demo, các bước migrate, seed, khởi động và kiểm tra hai biến thể. Database đã seed có thể dùng -ImagesOnly theo docs/reviews/IMG-35-demo.md. Khi chạy ngoài gốc repo, cấu hình thư mục chứa manifest bằng BEAUTYSHOP_PRODUCT_IMAGES_DIR.
+
+## Điều tra DEMO-020 sau review
+
+Trên beautyshop_demo, mã biến thể 20. Dùng SELECT trong transaction READ ONLY và so sánh hai bản chụp IMG-35. Thời gian dưới đây là giờ Việt Nam ngày 30/11/2026. Lúc 00:19:03 sau seed còn 3, tạm giữ 0. Đơn #124 tạo lúc 00:32:13 có một dòng mua 1 DEMO-020. Lần thanh toán #124 qua MOMO_MOCK ghi PAID lúc 00:32:16.879724 (17:32:16.879724 UTC ngày 29/11), số tiền bằng tổng đơn 474.000 đồng. Lượt giữ #69 đúng đơn và biến thể, số lượng 1, đã CONSUMED. Trạng thái đơn hiện PENDING_CONFIRMATION. Kết quả SELECT đã lược bỏ thông tin khách hàng nằm trong docs/qa/IMG-36/demo-020-payment.tsv.
+
+Đối soát theo (trong kho, tạm giữ, khả dụng): (3,0,3) trước và sau seed → (3,1,2) khi giữ → (2,0,2) sau chốt. Bước giữa được suy ra từ logic giữ hàng và bản ghi giữ, hai đầu có dữ liệu đo. ThanhToanMomo_Service xử lý thành công trong transaction. TonKho_Service.chuyenTamGiu khóa đơn và SKU, chỉ chuyển từ HELD và bỏ qua khi đã ở trạng thái đích. BienTheSanPham.chotTamGiu giải phóng lượng tạm giữ rồi trừ đúng số lượng khỏi tồn vật lý.
+
+Các đơn khác chứa SKU này đều có trước snapshot. Đơn #124 không có ghi nhận trừ COD, không có yêu cầu hoàn tiền. SKU không có dòng nhập kho đổi trả. Hủy giữ MoMo chỉ giải phóng, hoàn COD và nhập lại sau kiểm định là các đường cộng kho. Quản trị có đường chỉnh tồn, nhưng bảng nhat_ky_quan_tri hiện trống. Seed IMG-35 chạy -ImagesOnly: cập nhật duy nhất url_hinh_anh rồi continue trước nhánh seed catalog. Script QA Chrome chỉ thêm hai SKU DEMO-026 vào giỏ guest. Seed đơn demo có thể trừ tồn nhưng không được gọi trong lượt seed ảnh.
+
+Kết luận: lượng giảm 1 khớp trọn vẹn một giao dịch nghiệp vụ mô phỏng thành công. Không có chênh lệch kho cần sửa cho PR ảnh. Chưa xác định người hoặc công cụ khởi tạo đơn hay đường gọi chốt cụ thể (IPN/đối soát). MariaDB general_log và log_bin đều OFF tại thời điểm điều tra. Để định danh tác nhân kỹ thuật cần access log hoặc trace ứng dụng/worker khớp lần thanh toán trong vài giây đó. Không sửa dữ liệu.

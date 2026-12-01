@@ -1,0 +1,4 @@
+[NOTIFY WebKit] PASS compose, preview, send, mobile no-JS, two-tab read and internal destination
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.85 s -- in com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

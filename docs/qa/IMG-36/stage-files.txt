@@ -65,3 +65,4 @@ src/main/resources/templates/fragments/product-card.html
 src/main/resources/templates/product/detail.html
 src/test/java/com/beautyshop/controller/AnhSanPham_ControllerTest.java
 src/test/java/com/beautyshop/controller/GiaoDienPagesTest.java
+docs/qa/IMG-36/demo-020-payment.tsv

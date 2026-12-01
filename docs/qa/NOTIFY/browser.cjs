@@ -20,13 +20,28 @@ let step = 'launch';
     step = 'compose';
     const admin = await login(process.env.NOTIFY_ADMIN, 1280, true);
     const chu = await login(process.env.NOTIFY_CUSTOMER, 390, false);
+    step = 'open composer';
     await admin.goto('/admin/notifications');
+    step = 'enter title';
     await admin.getByLabel('Tiêu đề').fill('Thông báo fixture WebKit');
+    step = 'enter content or audience';
     await admin.getByLabel('Nội dung', { exact: true }).fill('Nội dung thử nghiệm.');
-    await admin.getByLabel('Đường dẫn sản phẩm').fill('/products');
+    await admin.locator('select[name=destinationMode]').selectOption('catalog');
     await admin.getByLabel('Nhóm người nhận').selectOption('SELECTED');
-    await admin.getByLabel('Mã Customer được chọn').fill(customer);
+    const picker = admin.locator('[data-picker=khach]');
+    step = 'open recipient picker';
+    await picker.locator('summary').click();
+    step = 'search recipient';
+    await picker.getByRole('combobox').fill(process.env.NOTIFY_CUSTOMER);
+    step = 'select recipient';
+    await picker.locator(`[role=option][data-value="${customer}"]`).click();
+    await picker.getByRole('button', { name: 'Xong', exact: true }).click();
+    step = 'submit composer';
+    assert.equal(await picker.locator('input[name=danhSachMa]').inputValue(), customer);
+    const invalid = await admin.locator('main form :invalid').evaluateAll(nodes => nodes.map(node => node.name || node.type));
+    if (invalid.length) throw Error('Invalid fields ' + invalid.join(','));
     await Promise.all([admin.waitForNavigation(), admin.getByRole('button', { name: 'Xem trước thông báo' }).click()]);
+    step = 'preview recipient count';
     assert.equal(await admin.getByText('1 khách hàng', { exact: true }).count(), 1);
     step = 'send PRG';
     await Promise.all([admin.waitForNavigation(), admin.getByRole('button', { name: 'Xác nhận gửi' }).click()]);
@@ -47,7 +62,7 @@ let step = 'launch';
   } finally {
     await browser.close();
   }
-})().catch(() => {
-  console.error('[NOTIFY WebKit] FAIL ' + step);
+})().catch(error => {
+  console.error('[NOTIFY WebKit] FAIL ' + step + ' (' + error.name + ')' + (error.message.startsWith('Invalid fields ') ? error.message : ''));
   process.exitCode = 1;
 });
