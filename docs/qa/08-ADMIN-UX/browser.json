@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "path": "/admin/backups",
+      "http": 200
+    },
+    {
+      "path": "/admin/vouchers",
+      "http": 200
+    },
+    {
+      "path": "/admin/users/1",
+      "http": 200
+    },
+    {
+      "path": "/admin/orders/1",
+      "http": 200
+    },
+    {
+      "path": "/admin/returns/1",
+      "http": 200
+    }
+  ],
+  "backupCustomer": 403,
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ]
+}

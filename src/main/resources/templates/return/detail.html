@@ -54,7 +54,7 @@
                 <p th:if="${d.duBan != null}" th:text="|Đủ bán ${d.duBan} · Đã mở ${d.daMo} · Hỏng ${d.hong} · Cách ly khác ${d.cachLyKhac}|"></p>
             </li></ul>
         </section>
-        <section th:if="${base == '/admin/returns' and (trang.chiTiet.phienBan != null or yc.trangThai.name() == 'PENDING')}">
+        <section class="admin-return-actions" th:if="${base == '/admin/returns' and (trang.chiTiet.phienBan != null or yc.trangThai.name() == 'PENDING')}">
             <form th:if="${yc.trangThai.name() == 'PENDING' or yc.trangThai.name() == 'NEED_INFO'}" method="post" th:action="@{/admin/returns/{id}/status(id=${yc.ma})}">
                 <th:block th:replace="~{return/fields :: lenh}"></th:block>
                 <label>Căn cứ khi từ chối hoặc yêu cầu bổ sung <textarea name="ghiChu" maxlength="500"></textarea></label>
@@ -66,10 +66,10 @@
                   method="post" th:action="@{/admin/returns/{id}/exchange(id=${yc.ma})}">
                 <th:block th:replace="~{return/fields :: lenh}"></th:block>
                 <label>Ghi nhận thực tế <textarea name="ghiChu" maxlength="500" required></textarea></label>
-                <button th:if="${yc.trangThai.name() == 'APPROVED'}" name="status" value="CONTACTED">Đã trao đổi với khách</button>
-                <button th:if="${yc.trangThai.name() == 'CONTACTED'}" name="status" value="RECEIVED">Đã nhận hàng lỗi</button>
-                <button th:if="${yc.trangThai.name() == 'RECEIVED'}" name="status" value="EXCHANGED">Đã đổi hàng thực tế</button>
-                <button th:if="${yc.trangThai.name() == 'EXCHANGED'}" name="status" value="COMPLETED">Hoàn tất</button>
+                <button th:if="${yc.trangThai.name() == 'APPROVED'}" class="btn" name="status" value="CONTACTED">Đã trao đổi với khách</button>
+                <button th:if="${yc.trangThai.name() == 'CONTACTED'}" class="btn" name="status" value="RECEIVED">Đã nhận hàng lỗi</button>
+                <button th:if="${yc.trangThai.name() == 'RECEIVED'}" class="btn" name="status" value="EXCHANGED">Đã đổi hàng thực tế</button>
+                <button th:if="${yc.trangThai.name() == 'EXCHANGED'}" class="btn" name="status" value="COMPLETED">Hoàn tất</button>
             </form>
             <details th:if="${trang.chiTiet.loai != null and #lists.contains({'RECEIVED','EXCHANGED','COMPLETED'},yc.trangThai.name())}">
                 <summary>Điều chỉnh kho thủ công</summary>
@@ -77,7 +77,7 @@
                     <th:block th:replace="~{return/fields :: lenh}"></th:block>
                     <label>SKU <select name="muc"><option th:each="m : ${trang.muc}" th:value="${m.ma}" th:text="|${m.tenSanPham} · ${m.tenBienThe}|"></option></select></label>
                     <label>Số lượng điều chỉnh (+ nhập, − xuất) <input type="number" name="delta" required></label>
-                    <label>Lý do <input name="lyDo" required maxlength="500"></label><button>Ghi điều chỉnh kho</button>
+                    <label>Lý do <input name="lyDo" required maxlength="500"></label><button class="btn">Ghi điều chỉnh kho</button>
                 </form>
             </details>
             <form th:if="${trang.chiTiet.loai == 'TRA_TOAN_BO' and yc.trangThai.name() == 'APPROVED'}" method="post"
@@ -88,7 +88,7 @@
                 <label>Kết quả kiểm tra toàn kiện <select name="daMo" required><option value="">Chọn kết quả thực tế</option>
                     <option value="true">Tất cả đúng SKU và đã mở</option><option value="false">Tất cả đúng SKU và bị hỏng</option></select></label>
                 <label>Mã chứng từ <input name="thamChieu" required maxlength="80"></label>
-                <button>Xác nhận đủ hàng đã đối chiếu</button>
+                <button class="btn">Xác nhận đủ hàng đã đối chiếu</button>
             </form>
             <details th:if="${trang.chiTiet.loai != 'DOI_HANG'}" th:open="${trang.chiTiet.loai == null}"><summary>Kiểm định từng dòng hoặc xử lý kiện ngoại lệ</summary>
             <form th:if="${yc.trangThai.name() == 'APPROVED' or yc.trangThai.name() == 'RECEIVED'}" method="post" th:action="@{/admin/returns/{id}/receive(id=${yc.ma})}">
