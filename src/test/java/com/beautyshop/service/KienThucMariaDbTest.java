@@ -24,7 +24,7 @@ import static org.mockito.Mockito.*;
 @SpringBootTest(properties={"app.ai.enabled=true","app.ai.provider=openai","app.ai.vector.native=${QA_VECTOR_NATIVE:false}",
     "app.ai.index-initial-delay=3600000"})
 @EnabledIfEnvironmentVariable(named="QA_KNOWLEDGE",matches="true")
-@WithMockUser(roles="ADMIN")
+@com.beautyshop.integration.QuanTriFixture
 class KienThucMariaDbTest {
     @Autowired JdbcClient jdbc;
     @Autowired KienThucSanPham_Service service;
@@ -106,7 +106,9 @@ class KienThucMariaDbTest {
         assertThat(count("SELECT COUNT(*) FROM kien_thuc_san_pham WHERE ma_san_pham="+id)).isOne();
         assertThat(chat.documents(slug)).hasSize(1);
         var fieldId=count("SELECT ma FROM kien_thuc_san_pham WHERE ma_san_pham="+id);
-        service.review(fieldId,true,"qa-admin");
+        var selected=service.knowledge(sku,"","DRAFT","",0).rows().getFirst();
+        var selection=new KienThucSanPham_Service.Selection(fieldId,selected.get("snapshot").toString(),true);
+        service.reviewBatch(List.of(selection),true);
         var others=List.of("product:demo-001:0","product:demo-006:0","product:demo-026:0","faq:qa:0");
         var existing=new ArrayList<>(chat.documents(slug).stream().filter(d->d.getId().equals("product:"+slug+":0")).toList());
         for(String key:others)existing.add(new Document(key,"tài liệu "+key,
@@ -119,7 +121,8 @@ class KienThucMariaDbTest {
             assertThat(store.search(v)).containsAll(otherHashes);
         }
         long readyVersion=version(slug);
-        service.review(fieldId,true,"qa-admin");service.save(draft);
+        assertThatThrownBy(()->service.reviewBatch(List.of(selection),true)).isInstanceOf(IllegalArgumentException.class);
+        service.save(draft);
         assertThat(version(slug)).isEqualTo(readyVersion);
         var attempts=new java.util.concurrent.atomic.AtomicInteger();
         when(embed.embed(org.mockito.ArgumentMatchers.<String>anyList())).thenAnswer(call -> {

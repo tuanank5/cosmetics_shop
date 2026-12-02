@@ -250,7 +250,11 @@ class MongoDanhGia_Store_Test {
         assertThat(store.datHienThi(id, true, "1")).isFalse();
         assertThat(store.datHienThi(id, true, "2")).isTrue();
 
-        assertThat(store.datHienThi(id, false, null)).isTrue();
+        assertThat(store.sua(1, 70, 2, "Đã sửa")).isTrue();
+        assertThat(repository.findById(id).orElseThrow().getPhienBan()).isEqualTo(3);
+        assertThat(store.congKhai(10, PageRequest.of(0, 10))).hasSize(1);
+        assertThat(store.datHienThi(id, false, "2")).isFalse();
+        assertThat(store.datHienThi(id, false, "3")).isTrue();
         assertThat(repository.findById(id).orElseThrow().getPhienBan()).isEqualTo(4);
         assertThat(store.danhSachAdmin(new BoLocDanhGia(TrangThaiLoc.DA_AN, null, null), PageRequest.of(0, 10)))
             .singleElement().satisfies(d -> assertThat(d.daDuyet()).isTrue());

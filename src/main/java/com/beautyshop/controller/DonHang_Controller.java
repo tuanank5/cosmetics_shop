@@ -4,6 +4,7 @@ import com.beautyshop.dto.BoLocDonHangAdmin.ThanhToan;
 import com.beautyshop.dto.BoLocDonHangAdmin;
 import com.beautyshop.dto.PhanTrang;
 import com.beautyshop.order.OrderStatus;
+import com.beautyshop.repository.DonHang_Repository.TomTat;
 import com.beautyshop.security.PhienNguoiDung;
 import com.beautyshop.service.DonHang_Service;
 import com.beautyshop.service.GioHang_Service;
@@ -45,6 +46,11 @@ class DonHang_Controller {
         var nguon = NguonDieuHuong.donKhach(thamSo, trangThai, false);
         var trang = donHangService.danhSachCustomer(phien.getMaNguoiDung(), nguon.loc(), PhanTrang.yeuCau(nguon.page(), 10));
         model.addAttribute("donHang", trang.getContent());
+        var daGiao = trang.stream().filter(don -> don.trangThai() == OrderStatus.DELIVERED)
+            .map(TomTat::maDonHang).toList();
+        if (!daGiao.isEmpty()) {
+            model.addAttribute("danhGiaDon", sauMua.mucDanhGiaTheoDon(phien.getMaNguoiDung(), daGiao));
+        }
         model.addAttribute("pager", PhanTrang.tu(trang, nguon::danhSachKhach));
         var loc = nguon.loc();
         model.addAttribute("dangLoc", !loc.maDon().isEmpty() || !loc.trangThai().isEmpty()
@@ -77,6 +83,7 @@ class DonHang_Controller {
         model.addAttribute("buocHienTai", tienTrinh.indexOf(don.trangThai()));
         model.addAttribute("nhanThanhToan", ThanhToan.nhan(chiTiet.thanhToan()));
         if (don.trangThai() == OrderStatus.DELIVERED) {
+            model.addAttribute("danhGiaDon", sauMua.mucDanhGiaTheoDon(phien.getMaNguoiDung(), List.of(id)));
             var doiTra = sauMua.xemDon(phien.getMaNguoiDung(), id);
             model.addAttribute("coTheYeuCauDoiTra", doiTra.muc().stream().anyMatch(muc -> muc.conLai() > 0));
             model.addAttribute("yeuCauDoiTra", sauMua.danhSachDoiTraCuaDon(phien.getMaNguoiDung(), id));

@@ -1,0 +1,10 @@
+git_diff_check_exit=0
+node_syntax_check_exit=0
+verify.ps1 parse_errors=0
+release.ps1 parse_errors=0
+release_root_matches=True
+allowlist_paths_valid=55
+release_script_executed=false; syntax and allowlist validation only
+staged_files=0
+head=e4c7d3d2f2e32c5d16eca1c0b75c8a13e56f0fc4
+branch=main

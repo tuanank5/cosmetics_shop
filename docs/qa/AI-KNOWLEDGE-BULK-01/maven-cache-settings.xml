@@ -1,0 +1,6 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <!-- Read installed dependencies; copy only requested artifacts into the workspace cache. No network. -->
+  <mirrors><mirror><id>workspace-cache</id><mirrorOf>*</mirrorOf>
+    <url>file:///C:/Users/phamm/.m2/repository</url>
+  </mirror></mirrors>
+</settings>

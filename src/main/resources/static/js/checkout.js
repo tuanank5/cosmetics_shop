@@ -7,6 +7,7 @@
 
   const address = form.elements.addressId;
   const voucher = form.elements.voucher;
+  const mode = form.elements.voucherMode;
   const order = document.querySelector('#checkout-order');
   const place = order.querySelector('[data-place-order]');
   const status = document.querySelector('[data-quote-status]');
@@ -23,8 +24,9 @@
   function current() {
     return region.dataset.quoteValid === 'true'
       && order.elements.addressId.value === address.value
-      && order.elements.ship.value.trim() === ship.value.trim()
-      && order.elements.voucher.value === voucher.value.trim();
+      && order.elements.voucherMode.value === mode.value
+      && (mode.value !== 'MANUAL' || (order.elements.ship.value === ship.value.trim()
+        && order.elements.voucher.value === voucher.value.trim()));
   }
 
   function hideQuote() {
@@ -79,6 +81,9 @@
       order.elements.addressId.value = nextOrder.elements.addressId.value;
       order.elements.voucher.value = nextOrder.elements.voucher.value;
       order.elements.ship.value = nextOrder.elements.ship.value;
+      order.elements.voucherMode.value = nextOrder.elements.voucherMode.value;
+      const options = source.querySelector('[data-voucher-options]');
+      if (options) form.querySelector('[data-voucher-options]').replaceWith(options);
       place.disabled = !current();
       const total = region.querySelector('[data-checkout-total]');
       status.textContent = current()
@@ -132,8 +137,13 @@
     showSelectedAddress();
     schedule(0);
   });
-  ship.addEventListener('input', () => schedule(350));
-  voucher.addEventListener('input', () => schedule(350));
+  mode.addEventListener('change', () => schedule(0));
+  for (const field of [ship, voucher]) {
+    field.addEventListener('input', () => {
+      mode.value = 'MANUAL';
+      schedule(350);
+    });
+  }
   retry.addEventListener('click', () => {
     schedule(0);
     status.focus();

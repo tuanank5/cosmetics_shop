@@ -40,8 +40,9 @@
 .cart-recovery p { margin: 0 0 var(--space-3); }
 .cart-summary [aria-disabled="true"] { opacity: .6; cursor: default; }
 .cart-summary { padding: var(--space-5); border-block-start: 2px solid var(--color-accent); background: var(--color-surface-alt); }
-.cart-summary dl { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: space-between; align-items: baseline; margin-block: var(--space-4); padding-block: var(--space-4); border-block: 1px solid var(--color-border); }
+.cart-page .cart-summary dl { margin-block: var(--space-2) var(--space-3); }
 .cart-summary dd { color: var(--color-primary); font-size: 1.375rem; font-weight: 600; }
+.cart-page .cart-summary-note { margin-block: 0 var(--space-4); font-size: .875rem; }
 .cart-summary .btn { width: 100%; }
 .cart-empty { margin-block: var(--space-5); padding: var(--space-7) var(--space-5); text-align: center; background: var(--color-surface-alt); }
 .cart-empty p { margin-block: var(--space-3) var(--space-5); }
@@ -84,6 +85,10 @@
 .customer-list-table .admin-table thead th { background: var(--color-surface-alt); color: var(--color-ink); }
 .customer-list-table .admin-table :is(th, td) { border-color: var(--color-border); }
 .customer-list-table .admin-table tbody tr:hover { background: var(--color-surface-alt); }
+.order-review-links { display: grid; gap: .5rem; max-inline-size: 18rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.order-review-links li { display: grid; gap: .15rem; font-weight: 400; white-space: normal; }
+.order-review-links a, .order-review-cta { justify-self: start; }
+.order-review-cta { max-inline-size: 100%; white-space: normal; }
 .account-profile-form { margin-block-end: var(--space-6); }
 .catalog-list.account-address-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .account-address-list p { margin: var(--space-1) 0 0; }
@@ -421,6 +426,7 @@
 .site-header .header-action { min-width: 44px; min-height: 44px; justify-content: center; padding: var(--space-2); }
 .header-icon { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .header-action .cart-count { flex-shrink: 0; }
+.header-action [data-wishlist-badge][hidden] { display: none; }
 .site-header .header-action[aria-current=page] { background: var(--color-surface-alt); box-shadow: inset 0 -2px var(--color-primary); }
 .site-header .nav-links > a[data-active-group] { font-weight: 600; }
 

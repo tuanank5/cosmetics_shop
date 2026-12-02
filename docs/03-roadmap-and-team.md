@@ -85,7 +85,7 @@ F01/MariaDB và nghiệm thu thị giác của owner còn mở. Không mở rộ
 
 ## SEC-01 · HTTP/error · 26/11/2026
 
-G1 đạt trên fixture riêng: ownership 404 qua REQUEST/ERROR dispatch, role/CSRF 403, upload/form và IPN giữ hợp đồng; dùng fragment lỗi chung, bổ sung nội dung 429. JDK21: 229 đạt/288 tổng, 59 skip; MariaDB 21/21; package thành công. DH-05 phiên owner chưa tái hiện. [Báo cáo và bằng chứng](reviews/SEC-01-ket-qua.md). DATA-01 chờ giao riêng; chưa commit/push.
+G1 đạt trên fixture riêng: ownership 404 qua REQUEST/ERROR dispatch, role/CSRF 403, upload/form và IPN giữ hợp đồng; dùng fragment lỗi chung, bổ sung nội dung 429. JDK21: 229 đạt/288 tổng, 59 skip; MariaDB 21/21; package thành công. DH-05 phiên owner chưa tái hiện. [Báo cáo và bằng chứng](reviews/SEC-01-ket-qua.md). DATA-01 chờ giao riêng; tại thời điểm báo cáo, chưa commit/push.
 
 ## DATA-01 · Kho đánh giá MongoDB · 26/11/2026
 
@@ -197,7 +197,7 @@ Owner nghiệm thu **RETURN DONE** trong phạm vi fixture của PR #20 tại `1
 
 Bổ sung accordion ảnh theo prompt tiếp theo: dùng ảnh các SKU hợp lệ, ba ảnh đầu nếu đủ; hai ảnh cộng một crop; một ảnh thành ba crop có nhãn rõ. Radio native hỗ trợ tap/bàn phím, ảnh được đọc theo lô, giữ nghiệp vụ và schema. Maven đạt 291 test, 176 skip, package thành công; HTTP MariaDB đạt 37/37. Chrome/render còn NOT RUN. [Nguồn ảnh, fallback, file sửa và bằng chứng](reviews/UI-02-product-accordion.md)
 
-UI-02 revision 3D trong workspace gốc: đã thay hiệu ứng bằng accordion 500 ms, tilt ±6° và ánh sáng champagne, giữ dữ liệu ảnh và chức năng. Maven 291 PASS/176 SKIPPED, package đạt; JavaScript VM 11/11 và HTTP MariaDB 38/38 đạt. Browser không kết nối, Chrome headless lỗi GPU/renderer nên render desktop/mobile và thao tác trực quan còn BLOCKED_ENVIRONMENT. Chưa commit. [Báo cáo, file sửa và phạm vi chưa nghiệm thu](reviews/UI-02-3d-accordion-tilt.md)
+UI-02 revision 3D trong workspace gốc: đã thay hiệu ứng bằng accordion 500 ms, tilt ±6° và ánh sáng champagne, giữ dữ liệu ảnh và chức năng. Maven 291 PASS/176 SKIPPED, package đạt; JavaScript VM 11/11 và HTTP MariaDB 38/38 đạt. Browser không kết nối, Chrome headless lỗi GPU/renderer nên render desktop/mobile và thao tác trực quan còn BLOCKED_ENVIRONMENT. Tại thời điểm báo cáo, chưa commit. [Báo cáo, file sửa và phạm vi chưa nghiệm thu](reviews/UI-02-3d-accordion-tilt.md)
 
 ## UI2–UI6 · 30/11/2026
 
@@ -244,3 +244,11 @@ Widget BeautyShop AI có linh vật SVG động trên storefront. [Báo cáo AI-
 ## VOUCHER-SCOPE-01 · Xem trước phạm vi mã giảm giá
 
 Form tạo và sửa mã hiển thị giao các nhóm sản phẩm, danh mục và thương hiệu theo catalog hiện tại. Admin xác nhận rõ ràng trước khi lưu phạm vi trống hoặc chưa khả dụng. [Báo cáo kiểm chứng](reviews/VOUCHER-SCOPE-01-xem-truoc-pham-vi.md).
+
+## AI-KNOWLEDGE-BULK-01 · Duyệt kiến thức hàng loạt · 03/12/2026
+
+Đã triển khai bộ lọc, phân trang và chọn trường theo sản phẩm, đối chiếu nguồn riêng từng trường, xác nhận duyệt/từ chối cả lô, theo dõi job và lọc FAILED. Kiểm chứng ghi trên database QA riêng, giữ worker RAG và V27. Tại thời điểm báo cáo ngày 03/12/2026, chưa triển khai demo, chưa commit và chưa mở PR do giới hạn quyền ghi Git và kết nối GitHub của phiên; cần kiểm tra lại trạng thái khi tiếp quản. [Báo cáo, cách sử dụng và bằng chứng](reviews/AI-KNOWLEDGE-BULK-01-duyet-kien-thuc-hang-loat.md).
+
+## AI-KNOWLEDGE-UX-01 · Đối chiếu nguồn và bộ lọc · 03/12/2026
+
+Đã bổ sung danh sách xác nhận đối chiếu nguồn hàng loạt riêng với chọn tất cả, chặn trường không đủ điều kiện, xóa kiểm chứng khi bỏ chọn và căn bộ lọc bằng grid responsive. Java 21/Maven: 370 PASS, 221 SKIPPED; JavaScript mô phỏng DOM: 12 PASS; package và kiểm tra tĩnh PASS. Visual QA 1440/768/390px còn NOT RUN vì không có browser. Cập nhật trên nhánh của Draft PR #44, không đổi trạng thái nghiệm thu nghiệp vụ hay dữ liệu demo. [Báo cáo và giới hạn](reviews/AI-KNOWLEDGE-UX-01-chon-hang-loat-bo-loc.md).

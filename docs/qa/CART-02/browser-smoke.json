@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "browser": "Chrome/158.0.8127.91",
+  "desktop": {
+    "viewport": 1440,
+    "rows": 2,
+    "amount": "750.000 ₫",
+    "label": "Đăng nhập để thanh toán"
+  },
+  "mobile": {
+    "viewport": 390,
+    "rows": 1,
+    "amount": "355.000 ₫",
+    "label": "Tiến hành thanh toán"
+  },
+  "checkout": {
+    "voucher": true,
+    "ship": true,
+    "subtotal": "355.000 ₫",
+    "shipping": "25.000 ₫",
+    "goodsDiscount": "35.500 ₫",
+    "shippingDiscount": "10.000 ₫",
+    "discountedTotal": "334.500 ₫"
+  },
+  "checks": [
+    "empty cart",
+    "one and two SKUs",
+    "increase and decrease update subtotal",
+    "confirmed removal",
+    "checkout redirects guest to login",
+    "guest cart carries over to customer",
+    "customer opens checkout",
+    "cart has no estimate form",
+    "controls stay visible",
+    "checkout applies goods and shipping vouchers"
+  ]
+}

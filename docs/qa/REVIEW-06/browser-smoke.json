@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Đăng ký qua HTTP",
+    "result": "PASS"
+  },
+  {
+    "name": "Xác minh OTP fixture",
+    "result": "PASS"
+  },
+  {
+    "name": "Đăng nhập Customer",
+    "result": "PASS"
+  },
+  {
+    "name": "Tài khoản có lối vào đơn đã giao",
+    "result": "PASS"
+  },
+  {
+    "name": "CTA trên danh sách 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "CTA danh sách nằm trong khung nhìn 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "CTA trên dòng đơn đã giao 8 ngày 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "Form không tràn ngang 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "Năm lựa chọn sao có nhãn 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "CTA trên danh sách 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "CTA danh sách nằm trong khung nhìn 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "CTA trên dòng đơn đã giao 8 ngày 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "Form không tràn ngang 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "Năm lựa chọn sao có nhãn 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "Chọn sao bằng bàn phím",
+    "result": "PASS"
+  },
+  {
+    "name": "Bộ đếm ký tự cập nhật",
+    "result": "PASS"
+  },
+  {
+    "name": "Gửi qua form và nhận thông báo",
+    "result": "PASS"
+  },
+  {
+    "name": "CTA đổi thành Xem/Sửa đánh giá",
+    "result": "PASS"
+  },
+  {
+    "name": "Bình luận được render dưới dạng văn bản",
+    "result": "PASS"
+  },
+  {
+    "name": "Storefront chưa công khai bình luận",
+    "result": "PASS"
+  },
+  {
+    "name": "Chrome không báo lỗi JavaScript",
+    "result": "PASS"
+  }
+]
