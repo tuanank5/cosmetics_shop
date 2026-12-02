@@ -8,3 +8,14 @@
 .support-layout textarea {display:block;width:100%;margin-bottom:.5rem}
 .support-layout :focus-visible {outline:3px solid #ab8358;outline-offset:2px}
 @media(max-width:700px){.support-layout--admin {grid-template-columns:1fr}}
+
+.live-support { align-items: start; }
+.live-support [hidden] { display: none; }
+.live-support aside ul { padding-inline-start: 1.25rem; }
+.live-support aside li { margin-block: .75rem; }
+.live-support aside li p { margin: .2rem 0; }
+.live-support select { max-width: 100%; }
+.live-support-pager { display: flex; flex-wrap: wrap; gap: 1rem; }
+.live-support-audit { margin-top: 1rem; }
+.live-support-audit summary { cursor: pointer; }
+.live-support [data-live-error] { color: var(--color-error, #ba3b47); }

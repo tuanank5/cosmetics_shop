@@ -1,5 +1,12 @@
 # Quyết định dự án — source of truth v4 (12/11/2026)
 
+## CHAT-01 · Chat hỗ trợ chung
+
+- Customer đã đăng nhập có một cuộc chat hỗ trợ chung. Mọi Admin đang hiệu lực có thể đọc và trả lời. Guest đăng nhập trước khi bắt đầu chat.
+- Tin khách đưa cuộc chat về **Mới** và tin Admin chuyển sang **Đã trả lời**. Admin có thể đánh dấu **Đã xử lý**. Sau khi đóng, khách sở hữu phòng hoặc Admin có thể mở lại về **Mới**.
+- Giao diện khách dùng tên **Admin**. Hộp thư Admin dùng mã cuộc chat và số tin chưa đọc theo từng Admin. Nhật ký trong phòng Admin có mã người gửi và người thực hiện chuyển trạng thái.
+- V29 tạo bảng riêng cho phòng, tin, mốc đọc và lịch sử trạng thái. Các sự kiện STOMP báo đổi dữ liệu. Ứng dụng đọc nội dung từ MariaDB qua các endpoint kiểm tra phiên và quyền phòng.
+
 | ID | Đã thống nhất | Ghi chú |
 |---|---|---|
 | D01 | Dự án MỚI, single-store B2C, đa thương hiệu; tên `BeautyShop` **tạm thời** | Không phải dự án Roséa Beauty |
