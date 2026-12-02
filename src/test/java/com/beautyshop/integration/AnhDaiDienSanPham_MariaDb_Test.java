@@ -53,6 +53,7 @@ class AnhDaiDienSanPham_MariaDb_Test {
             "http://127.0.0.1:" + port, duLieu.slug(), Long.toString(duLieu.danhMuc()), Long.toString(duLieu.thuongHieu()));
         browser.environment().put("PRODUCT_IMAGE_QA_USER", tenDangNhap);
         browser.environment().put("PRODUCT_IMAGE_QA_PASS", matKhau);
+        browser.environment().put("PRODUCT_IMAGE_QA_PNG", java.util.Base64.getEncoder().encodeToString(anh("png", 30, 20).getBytes()));
         var process = browser.inheritIO().start();
         try {
             assertThat(process.waitFor(90, TimeUnit.SECONDS)).isTrue();
@@ -67,8 +68,8 @@ class AnhDaiDienSanPham_MariaDb_Test {
         var duLieu = duLieu();
         mvc.perform(get(ADMIN + "/new")).andExpect(status().isOk())
             .andExpect(content().string(containsString("multipart/form-data")))
-            .andExpect(content().string(containsString("Ảnh đại diện sản phẩm")))
-            .andExpect(content().string(containsString("data-sku-preview")));
+            .andExpect(content().string(containsString("Ảnh sản phẩm chung")))
+            .andExpect(content().string(containsString("data-gallery-preview")));
         mvc.perform(luu(ADMIN + "/new", duLieu, anh("png", 30, 20))).andExpect(redirectedUrl(ADMIN));
         long ma = maSanPham(duLieu);
         String sua = ADMIN + "/" + ma + "/edit";

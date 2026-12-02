@@ -9,13 +9,18 @@ import com.beautyshop.domain.catalog.NhomDanhMucSanPhamThuongHieu;
 import com.beautyshop.dto.DanhMucSanPhamThuongHieu_Form;
 import com.beautyshop.service.DanhMucSanPhamThuongHieu_Service;
 import com.beautyshop.service.NgungHoatDongCatalog_Service.ConDonDangXuLy;
+import com.beautyshop.service.ThuVienAnhSanPham_Service;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import java.util.Arrays;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -26,6 +31,16 @@ class AdminDanhMucSanPhamThuongHieu_Controller {
 
     AdminDanhMucSanPhamThuongHieu_Controller(DanhMucSanPhamThuongHieu_Service danhMucSanPhamThuongHieuService) {
         this.danhMucSanPhamThuongHieuService = danhMucSanPhamThuongHieuService;
+    }
+
+    @InitBinder("form")
+    void gioiHanOAnh(WebDataBinder binder) {
+        binder.setAutoGrowCollectionLimit(3);
+        binder.setAllowedFields("name", "slug", "active", "categoryId", "brandId", "description", "ingredients",
+            "usageGuide", "skinTypeTags", "hinhAnh", "xoaHinhAnh", "galleryRevision", "galleryPrimary",
+            "gallerySlots[0].file", "gallerySlots[0].position", "gallerySlots[0].remove",
+            "gallerySlots[1].file", "gallerySlots[1].position", "gallerySlots[1].remove",
+            "gallerySlots[2].file", "gallerySlots[2].position", "gallerySlots[2].remove");
     }
 
     @GetMapping
@@ -60,7 +75,7 @@ class AdminDanhMucSanPhamThuongHieu_Controller {
         NhomDanhMucSanPhamThuongHieu nhomDaChon = NhomDanhMucSanPhamThuongHieu.from(section);
         var form = id == null ? new DanhMucSanPhamThuongHieu_Form() : danhMucSanPhamThuongHieuService.edit(nhomDaChon, id);
         model.addAttribute("form", form);
-        model.addAttribute("anhHienTai", form.getAnhHienTai());
+        anhHienTai(model, form);
         if (id != null) themCanhBao(model, nhomDaChon, id, form.isActive());
         return formView(model, nhomDaChon, id, NguonDieuHuong.nguonDanhSachAdmin(thamSo));
     }
@@ -68,8 +83,14 @@ class AdminDanhMucSanPhamThuongHieu_Controller {
     @PostMapping({"/{section}/new", "/{section}/{id}/edit"})
     String save(@PathVariable String section, @PathVariable(required = false) Long id,
                 @Valid @ModelAttribute("form") DanhMucSanPhamThuongHieu_Form form, BindingResult errors,
-                @RequestParam Map<String, String> thamSo, Model model, RedirectAttributes flash) {
+                @RequestParam Map<String, String> thamSo, HttpServletRequest request, Model model, RedirectAttributes flash) {
         NhomDanhMucSanPhamThuongHieu nhomDaChon = NhomDanhMucSanPhamThuongHieu.from(section);
+        if (nhomDaChon == NhomDanhMucSanPhamThuongHieu.SAN_PHAM
+                && (Arrays.stream(errors.getSuppressedFields()).anyMatch(ten -> ten.startsWith("gallery"))
+                    || (request instanceof MultipartHttpServletRequest multipart && multipart.getMultiFileMap().values().stream()
+                        .flatMap(java.util.Collection::stream).filter(tep -> !tep.isEmpty()).limit(4).count() > 3))) {
+            errors.reject("catalog.gallery.limit", "Chỉ chọn tối đa 3 ảnh sản phẩm.");
+        }
         if (!errors.hasErrors()) {
             try {
                 danhMucSanPhamThuongHieuService.save(nhomDaChon, id, form, errors);
@@ -82,8 +103,10 @@ class AdminDanhMucSanPhamThuongHieu_Controller {
         if (errors.hasErrors()) {
             if (id != null) {
                 var hienTai = danhMucSanPhamThuongHieuService.edit(nhomDaChon, id);
-                model.addAttribute("anhHienTai", hienTai.getAnhHienTai());
+                anhHienTai(model, hienTai);
                 themCanhBao(model, nhomDaChon, id, hienTai.isActive());
+            } else {
+                anhHienTai(model, form);
             }
             return formView(model, nhomDaChon, id, NguonDieuHuong.nguonDanhSachAdmin(thamSo));
         }
@@ -120,6 +143,12 @@ class AdminDanhMucSanPhamThuongHieu_Controller {
             model.addAttribute("brands", danhMucSanPhamThuongHieuService.list(NhomDanhMucSanPhamThuongHieu.THUONG_HIEU));
         }
         return "admin/catalog/form";
+    }
+
+    private void anhHienTai(Model model, DanhMucSanPhamThuongHieu_Form form) {
+        model.addAttribute("anhHienTai", form.getAnhHienTai());
+        model.addAttribute("currentGallery", form.getAnhSanPham());
+        model.addAttribute("galleryRevision", ThuVienAnhSanPham_Service.phienBan(form.getAnhHienTai(), form.getAnhSanPham()));
     }
 
     private void themCanhBao(Model model, NhomDanhMucSanPhamThuongHieu nhom, long id, boolean hoatDong) {

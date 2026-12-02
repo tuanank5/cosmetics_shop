@@ -3,6 +3,8 @@ package com.beautyshop.repository;
 
 import com.beautyshop.dto.MucCatalogAdmin;
 import com.beautyshop.model.SanPham;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;
 
 import org.springframework.data.domain.Page;
@@ -13,6 +15,10 @@ public interface SanPham_Repository
 
     boolean existsByUrlAnhDaiDien(String urlAnhDaiDien);
 
+    @EntityGraph(attributePaths = {"thuongHieu", "danhMuc", "anhSanPham"})
+    @Query("select s from SanPham s where s.maSanPham = :ma")
+    Optional<SanPham> timBieuMau(long ma);
+
     String LOC = """
         where (:q = '' or lower(s.tenSanPham) like :q escape '!' or lower(s.duongDan) like :q escape '!')
           and (:active is null or s.dangHoatDong = :active)
@@ -22,8 +28,9 @@ public interface SanPham_Repository
 
     @Query(value = """
         select new com.beautyshop.dto.MucCatalogAdmin(s.maSanPham, s.maHienThi, s.tenSanPham, s.duongDan, s.dangHoatDong,
-               d.tenDanhMuc, t.tenThuongHieu, count(b), coalesce(s.urlAnhDaiDien, min(b.urlHinhAnh)))
+               d.tenDanhMuc, t.tenThuongHieu, count(b), coalesce(max(a.urlHinhAnh), s.urlAnhDaiDien, min(b.urlHinhAnh)))
         from SanPham s join s.danhMuc d join s.thuongHieu t left join BienTheSanPham b on b.sanPham = s
+        left join AnhSanPham a on a.sanPham = s and a.anhChinh = true
         """ + LOC + """
         group by s.maSanPham, s.maHienThi, s.tenSanPham, s.duongDan, s.dangHoatDong, d.tenDanhMuc, t.tenThuongHieu, s.urlAnhDaiDien
         order by s.tenSanPham, s.maSanPham
@@ -35,6 +42,6 @@ public interface SanPham_Repository
     default Page<MucCatalogAdmin> danhSachAdmin(String q, Boolean active, Long category, Long brand, Pageable pageable) {
         return docTrangAdmin(q, active, category, brand, pageable)
             .map(muc -> new MucCatalogAdmin(muc.ma(), muc.maHienThi(), muc.ten(), muc.duongDan(), muc.dangHoatDong(), muc.danhMuc(),
-                muc.thuongHieu(), muc.soBienThe(), AnhBienTheHienThi.hopLe(muc.urlHinhAnh())));
+                muc.thuongHieu(), muc.soBienThe(), AnhBienTheHienThi.anhSanPhamHopLe(muc.urlHinhAnh())));
     }
 }

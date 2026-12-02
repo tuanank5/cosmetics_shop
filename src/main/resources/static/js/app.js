@@ -104,6 +104,51 @@
     if (skuImage.complete && skuImage.naturalWidth === 0) showFallback();
   }
 
+  const productGallery = document.querySelector('[data-product-gallery]');
+  if (productGallery) {
+    const image = productGallery.querySelector('[data-gallery-main]');
+    const badge = productGallery.querySelector('[data-gallery-illustration]');
+    const placeholder = productGallery.querySelector('[data-gallery-placeholder]');
+    const navigation = productGallery.querySelector('[data-gallery-thumbs]');
+    const thumbs = [...productGallery.querySelectorAll('[data-gallery-thumb]')];
+    const primary = { url: image.getAttribute('src'), alt: image.alt };
+    const show = (source, illustration = false) => {
+      for (const button of thumbs) button.setAttribute('aria-pressed', String(button.dataset.url === source.url));
+      image.hidden = false;
+      badge.hidden = !illustration;
+      placeholder.hidden = true;
+      image.alt = source.alt;
+      image.src = source.url;
+    };
+    const showFallback = () => {
+      const url = image.getAttribute('src');
+      if (url !== primary.url && url !== image.dataset.fallback) {
+        show(primary);
+      } else if (url === primary.url && image.dataset.fallback && image.dataset.fallback !== url) {
+        show({ url: image.dataset.fallback, alt: image.dataset.fallbackAlt }, image.dataset.fallbackIllustration === 'true');
+      } else {
+        image.hidden = true;
+        badge.hidden = true;
+        placeholder.hidden = false;
+      }
+    };
+    image.addEventListener('error', showFallback);
+    if (image.complete && image.naturalWidth === 0) showFallback();
+    for (const button of thumbs) button.addEventListener('click', () => show(button.dataset));
+    if (navigation) {
+      navigation.hidden = false;
+      navigation.addEventListener('keydown', event => {
+        const index = thumbs.indexOf(event.target);
+        if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? thumbs.length - 1
+          : (index + thumbs.length + (event.key === 'ArrowRight' ? 1 : -1)) % thumbs.length;
+        thumbs[next].focus();
+        thumbs[next].click();
+      });
+    }
+  }
+
   document.querySelectorAll('[data-catalog-image]').forEach((image) => {
     const media = image.closest('[data-bs-product-accordion]') || image.parentElement;
     const placeholder = media.querySelector('[data-catalog-placeholder]');
@@ -167,6 +212,61 @@
       if (!url) return;
       skuPreview.hidden = true;
       showError('Nội dung tập tin không phải ảnh hợp lệ.');
+    });
+  }
+
+  const galleryPositions = [...document.querySelectorAll('[data-gallery-position]')];
+  const galleryOrder = new Map(galleryPositions.map(position => [position, position.value]));
+  for (const position of galleryPositions) {
+    position.addEventListener('change', () => {
+      const other = galleryPositions.find(item => item !== position && item.value === position.value);
+      if (other) {
+        other.value = galleryOrder.get(position);
+        galleryOrder.set(other, other.value);
+      }
+      galleryOrder.set(position, position.value);
+    });
+  }
+  for (const slot of document.querySelectorAll('[data-gallery-slot]')) {
+    const file = slot.querySelector('[data-gallery-file]');
+    const preview = slot.querySelector('[data-gallery-preview]');
+    const feedback = slot.querySelector('[data-gallery-feedback]');
+    const remove = slot.querySelector('[data-gallery-remove]');
+    const original = preview.getAttribute('src');
+    let url;
+    const error = message => {
+      feedback.textContent = message;
+      feedback.hidden = !message;
+      file.setCustomValidity(message);
+    };
+    const refresh = () => {
+      if (url) URL.revokeObjectURL(url);
+      const chosen = file.files[0];
+      const allowed = chosen && ['image/jpeg', 'image/png'].includes(chosen.type) && chosen.size <= 2 * 1024 * 1024;
+      url = allowed ? URL.createObjectURL(chosen) : null;
+      error(chosen && !allowed ? 'Chọn ảnh PNG hoặc JPEG tối đa 2 MB.' : '');
+      const source = url || (remove?.checked ? null : original);
+      preview.hidden = !source;
+      if (source) preview.src = source;
+      else preview.removeAttribute('src');
+    };
+    file.addEventListener('change', () => {
+      if (file.files.length && remove) remove.checked = false;
+      refresh();
+    });
+    remove?.addEventListener('change', () => {
+      if (remove.checked) file.value = '';
+      refresh();
+    });
+    preview.addEventListener('load', () => {
+      if (url && (preview.naturalWidth > 2048 || preview.naturalHeight > 2048)) {
+        preview.hidden = true;
+        error('Ảnh vượt quá 2048 × 2048 px.');
+      }
+    });
+    preview.addEventListener('error', () => {
+      preview.hidden = true;
+      if (url) error('Nội dung tập tin không phải ảnh hợp lệ.');
     });
   }
 
