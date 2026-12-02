@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "routes": [
+      "/products",
+      "/cart",
+      "/login"
+    ],
+    "mapClick": true,
+    "consentAndWithdrawal": true
+  },
+  {
+    "width": 768,
+    "routes": [
+      "/products",
+      "/cart",
+      "/login"
+    ],
+    "mapClick": true,
+    "consentAndWithdrawal": true
+  },
+  {
+    "width": 390,
+    "routes": [
+      "/products",
+      "/cart",
+      "/login"
+    ],
+    "mapClick": true,
+    "consentAndWithdrawal": true
+  }
+]

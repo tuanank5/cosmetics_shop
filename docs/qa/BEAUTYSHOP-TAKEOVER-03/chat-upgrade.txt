@@ -1,0 +1,7 @@
+04:18:40.090 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.126s)
+04:18:43.147 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 29 migrations to schema `fi03_upgrade_chat`, now at version v32 (execution time 00:01.145s)
+04:18:43.351 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.042s)
+04:18:43.465 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `fi03_upgrade_chat`, now at version v33 (execution time 00:00.060s)
+04:18:43.585 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.060s)
+04:18:43.768 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.055s)
+PASS upgrade through V33; validate; second migrate zero; catalog fixture preserved

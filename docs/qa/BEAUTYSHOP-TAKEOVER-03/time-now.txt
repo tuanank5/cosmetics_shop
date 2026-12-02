@@ -1,0 +1,1 @@
+﻿Máy local và MariaDB QA cùng trả UTC 2026-12-02 21:29:55, tức Asia/Ho_Chi_Minh 2026-12-03 04:29:55. Đồng hồ UTC+07:00 bên ngoài ghi 04:29:54.

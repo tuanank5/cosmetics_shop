@@ -1,0 +1,18 @@
+﻿0293f942b96d403335afe7856cc103b7db366146
+docs/qa/DOCKER-TEAM-01/verify-compose.sh
+src/main/java/com/beautyshop/service/KienThucSanPham_Service.java
+src/main/resources/templates/order/list.html
+
+Auto-merging docs/DECISIONS.md
+Auto-merging docs/qa/DOCKER-TEAM-01/verify-compose.sh
+CONFLICT (content): Merge conflict in docs/qa/DOCKER-TEAM-01/verify-compose.sh
+Auto-merging src/main/java/com/beautyshop/repository/DanhGia_Repository.java
+Auto-merging src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java
+Auto-merging src/main/java/com/beautyshop/service/KienThucSanPham_Service.java
+CONFLICT (content): Merge conflict in src/main/java/com/beautyshop/service/KienThucSanPham_Service.java
+Auto-merging src/main/java/com/beautyshop/service/SuKienQuanTri_Service.java
+Auto-merging src/main/resources/templates/admin/voucher/form.html
+Auto-merging src/main/resources/templates/order/customer-detail.html
+Auto-merging src/main/resources/templates/order/list.html
+CONFLICT (content): Merge conflict in src/main/resources/templates/order/list.html
+Auto-merging src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java
