@@ -33,13 +33,13 @@ fi
 docker image inspect beautyshop-app:local --format '{{.Id}} {{.Config.User}}'
 "${compose[@]}" exec -T app java -version
 "${compose[@]}" exec -T app sh -ec 'test "$(id -u)" -ne 0 && test -w /app/uploads && test -r /app/assets-raw/products/manifest.json'
-expect_sql $'23\t23\t24\t1' "SELECT COUNT(*), SUM(success), MAX(CAST(version AS UNSIGNED)), SUM(version='17' AND success) FROM flyway_schema_history"
+expect_sql $'24\t24\t26\t1' "SELECT COUNT(*), SUM(success), MAX(CAST(version AS UNSIGNED)), SUM(version='17' AND success) FROM flyway_schema_history"
 expect_sql 1 "SELECT DEFAULT_CHARACTER_SET_NAME='utf8mb4' AND DEFAULT_COLLATION_NAME=COLLATION(CONVERT('' USING utf8mb4)) FROM information_schema.SCHEMATA WHERE SCHEMA_NAME=DATABASE()"
 expect_sql 1 "SELECT COUNT(DISTINCT COLLATION_NAME)=1 AND COUNT(*)=2 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('chien_dich_thong_bao','thu_quang_cao') AND COLUMN_NAME='ma_chien_dich'"
 expect_sql 1 "SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='thu_quang_cao' AND COLUMN_NAME='ma_chien_dich' AND REFERENCED_TABLE_NAME='chien_dich_thong_bao' AND REFERENCED_COLUMN_NAME='ma_chien_dich'"
 expect_sql 1 "SELECT USER() NOT LIKE 'root@%' AND VERSION() LIKE '11.4.%'"
-"${compose[@]}" logs --no-color app | grep -E 'Successfully applied 23 migrations|Initialized JPA EntityManagerFactory'
-echo "PASS MariaDB 11.4, schema collation, V17 foreign key, Flyway 23/23 through V24 and Hibernate"
+"${compose[@]}" logs --no-color app | grep -E 'Successfully applied 24 migrations|Initialized JPA EntityManagerFactory'
+echo "PASS MariaDB 11.4, schema collation, V17 foreign key, Flyway 24/24 through V26 and Hibernate"
 expect_sql $'0\t0\t0\t0' "SELECT $state"
 "${compose[@]}" run --build --rm demo catalog
 expect_sql $'31\t32\t1\t0' "SELECT $state"

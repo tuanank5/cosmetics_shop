@@ -50,10 +50,6 @@ public class DoiTra_Repository {
             """).params(maYeuCau, maMuc, soLuong).update();
     }
 
-    public List<YeuCau> danhSach(Long maNguoiDung) {
-        return danhSach(maNguoiDung, null);
-    }
-
     public List<YeuCau> danhSach(Long maNguoiDung, Long maDon) {
         return docYeuCau(maNguoiDung, maDon, Pageable.unpaged());
     }

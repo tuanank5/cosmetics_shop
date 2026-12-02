@@ -1,0 +1,23 @@
+nguoi_dung	mat_khau_bam	KEEP	BCrypt xác thực và tái xác thực khi đổi phương thức đăng nhập	security/NguoiDungDetails_Service.java:21
+nguoi_dung	so_dien_thoai	KEEP	Nạp và sửa số liên hệ trong hồ sơ khách	service/NguoiDung_Service.java:76
+dia_chi_nguoi_dung	ten_nguoi_nhan,so_dien_thoai,dia_chi_chi_tiet	KEEP	Sao chép địa chỉ đã chọn vào chứng từ đặt hàng để còn tra cứu sau khi sửa sổ địa chỉ	service/DonHang_Service.java:132
+dia_chi_nguoi_dung	la_mac_dinh	KEEP	Chọn địa chỉ mặc định và duy trì một địa chỉ mặc định khi xóa	service/DiaChiNguoiDung_Service.java:64
+san_pham	thanh_phan,huong_dan_su_dung	KEEP	Thông tin chăm sóc sản phẩm được đọc khi sửa catalog và hiển thị ở trang chi tiết	dto/DanhMucSanPhamThuongHieu_Form.java:42
+san_pham	so_thu_tu_bien_the	KEEP	Cấp số tiếp theo cho SKU trong phạm vi sản phẩm, tránh tái sử dụng số đã cấp	service/BienTheSanPham_Service.java:147
+don_hang	ten_nguoi_nhan,sdt_nguoi_nhan,dia_chi_khi_dat	KEEP	Snapshot nơi nhận được đọc lại trong chi tiết đơn	repository/DonHang_Repository.java:192
+don_hang	phi_chuan,giam_van_chuyen	KEEP	Giải thích chênh lệch giữa phí chuẩn và phí khách phải trả cho đơn lịch sử	repository/DonHang_Repository.java:195
+chi_tiet_don_hang	giam_hang	KEEP	Phần giảm phân bổ cho từng dòng được lưu độc lập với tổng giảm của đơn	src/test/java/com/beautyshop/integration/DonHangCOD_MariaDb_Test.java:450
+tam_giu_phieu_giam_gia	so_tien_giam	KEEP	Giữ bằng chứng số tiền giảm tại lúc áp voucher theo slot	repository/PhieuGiamGia_Repository.java:341
+yeu_cau_dat_lai_mat_khau	da_su_dung_luc,phien_ban_xac_thuc	KEEP	Loại token đã dùng và token thuộc phiên xác thực cũ	model/YeuCauDatLaiMatKhau.java:46
+yeu_cau_dat_lai_mat_khau	correlation_id	KEEP	Đối chiếu sự kiện reset và thu hồi phiên	service/MatKhau_Service.java:186
+danh_tinh_oauth	ngay_lien_ket	KEEP	Lưu mốc liên kết danh tính và phân biệt giá trị chưa biết khi nâng cấp từ V6	src/test/java/com/beautyshop/integration/XacThucMigration_MariaDb_Test.java:121
+lich_su_dong_y	dong_y,email_bam,ngay_doi,nguon,chinh_sach	INFRASTRUCTURE	Lưu bằng chứng từng lần đồng thuận gồm địa chỉ băm, nguồn và chính sách tại thời điểm quyết định	service/ThuQuangCao_Service.java:30
+tuy_chon_thu	nguon,chinh_sach	INFRASTRUCTURE	Nguồn và phiên bản chính sách của lựa chọn hiện tại, ghi theo thứ tự cột và duy trì cùng lịch sử	service/ThuQuangCao_Service.java:25
+yeu_cau_tao_phieu_giam_gia	ma_phieu_giam_gia	KEEP	Đối chiếu UUID yêu cầu với voucher đã cấp; PK của bảng mới là phần ngăn tạo lặp	src/test/java/com/beautyshop/integration/PhieuGiamGia_MariaDb_Test.java:393
+ket_thuc_doi_tra	chung_tu_nghia_vu,chung_tu_thieu	KEEP	Lưu chứng từ kết thúc nghĩa vụ và xử lý phần thiếu của hồ sơ kiểm định	service/KiemDinhDoiTra_Service.java:330
+nhat_ky_xu_ly_doi_tra	ton_truoc,ton_sau	INFRASTRUCTURE	Ghi chênh lệch tồn trước và sau lệnh điều chỉnh thủ công của quản trị	service/KiemDinhDoiTra_Service.java:135
+bang_chung_doi_tra	so_byte,sha256	INFRASTRUCTURE	Ghi nhận kích thước và dấu vân tay của bằng chứng tại thời điểm tiếp nhận	service/BangChungDoiTra_Service.java:72
+chi_muc_tu_van	sku,slug,cap_nhat	UNCERTAIN	Ghi metadata khi lập chỉ mục; truy vấn tìm kiếm hiện chỉ trả ma_doan, nhu cầu chẩn đoán ngoài ứng dụng chưa rõ	service/ChiMucVector_Repository.java:69
+gio_hang	ngay_cap_nhat	INEFFECTIVE	Cập nhật mốc sửa sau thay đổi giỏ; chưa thấy quyết định ứng dụng hay màn hình nào đọc mốc này	repository/GioHang_Repository.java:104
+nguoi_dung	nha_cung_cap_oauth,ma_danh_tinh_oauth	REDUNDANT	Danh tính OAuth cũ của người dùng, được chuyển sang quan hệ nhiều danh tính ở V7	src/main/resources/db/migration/V7__xac_thuc_da_phuong_thuc.sql:17
+chi_muc_tu_van	loai_nguon,ma_nguon,thu_tu	REDUNDANT	Các phần của mã đoạn nguồn được tách ra ở apply; search chỉ trả nguyên mã đoạn	service/ChiMucVector_Repository.java:68

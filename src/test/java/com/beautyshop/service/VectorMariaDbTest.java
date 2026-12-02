@@ -2,7 +2,6 @@ package com.beautyshop.service;
 
 import java.util.List;
 import java.util.Map;
-import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.ai.document.Document;
@@ -36,8 +35,14 @@ class VectorMariaDbTest {
         assertThat(store.search(v)).containsExactly("product:serum:0");
         store.apply(store.prepare(docs,embedding));
         verify(embedding,times(1)).embed(List.of("Serum"));
-        String table = Boolean.parseBoolean(System.getenv("QA_VECTOR_NATIVE"))
-            ? "chi_muc_tu_van" : "chi_muc_tu_van_json";
+        boolean nativeVector = Boolean.parseBoolean(System.getenv("QA_VECTOR_NATIVE"));
+        String table = nativeVector ? "chi_muc_tu_van" : "chi_muc_tu_van_json";
+        int cotNguon = jdbc.sql("""
+            SELECT COUNT(*) FROM information_schema.columns
+            WHERE table_schema = DATABASE() AND table_name = ?
+            AND column_name IN ('loai_nguon','ma_nguon','thu_tu')
+            """).param(table).query(Integer.class).single();
+        assertThat(cotNguon).isEqualTo(nativeVector ? 0 : 3);
         for (String metadata : List.of("mo_hinh='old-model'", "so_chieu=768")) {
             jdbc.sql("UPDATE " + table + " SET " + metadata + " WHERE ma_doan=?").param("product:serum:0").update();
             assertThat(store.search(v)).isEmpty();

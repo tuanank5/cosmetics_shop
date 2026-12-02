@@ -1,0 +1,58 @@
+nguoi_dung	Đăng nhập, vai trò và thu hồi phiên	auth/account
+dia_chi_nguoi_dung	Sổ địa chỉ và chọn nơi giao hàng	auth/addresses
+danh_muc	Phân loại, lọc và tắt bán theo danh mục	admin/catalog/list
+thuong_hieu	Phân loại, lọc và tắt bán theo thương hiệu	admin/catalog/list
+san_pham	Trang chi tiết, catalog, thông tin công dụng và ảnh cha	product/detail
+bien_the_san_pham	Chọn SKU, giá hiện tại, tồn thực và giữ chỗ	product/detail
+gio_hang	Giỏ đã đăng nhập, khóa giỏ khi cập nhật	cart/index
+chi_tiet_gio_hang	Số lượng từng SKU trong giỏ	cart/index
+phieu_giam_gia	Điều kiện áp mã, hạn mức và thời gian hiệu lực	admin/voucher/form
+don_hang	Chứng từ đặt hàng, chủ đơn, địa chỉ và tổng tiền tại checkout	order/detail
+chi_tiet_don_hang	Snapshot từng dòng mua, giá và giảm giá lịch sử	order/detail
+tam_giu_phieu_giam_gia	Giữ, chốt hoặc trả lượt voucher theo đơn và slot	order/checkout
+tam_giu_ton_kho	Giữ hàng cho thanh toán online và đối soát hết hạn	order/checkout
+lan_thanh_toan	Đối chiếu lần trả tiền, cổng, số tiền và kết quả	order/detail
+van_chuyen	Theo dõi gửi hàng và xác nhận giao	order/detail
+danh_gia	Lịch sử đánh giá SQL trước P23, bắt buộc lưu và sao lưu theo D32	-
+san_pham_yeu_thich	Danh sách sản phẩm theo tài khoản	auth/wishlist
+yeu_cau_doi_tra	Chủ hồ sơ, loại yêu cầu và trạng thái hậu mãi	return/detail
+chi_tiet_doi_tra	Số lượng được yêu cầu theo dòng mua	return/detail
+bai_viet_faq	Nguồn hỏi đáp công khai cho cửa hàng và tư vấn	shop/faq
+ghi_nhan_tru_kho_cod	Chống trừ SKU lặp cho cùng đơn COD	order/checkout
+ghi_nhan_gop_gio_hang	Chống cộng lại snapshot giỏ Guest sau đăng nhập	cart/index
+danh_tinh_oauth	Liên kết nhiều danh tính nhà cung cấp với tài khoản	auth/security
+yeu_cau_dat_lai_mat_khau	Hết hạn, dùng một lần và truy hồi yêu cầu reset	auth/reset-password
+nhat_ky_quan_tri	Truy vết thao tác quản trị, tác nhân và kết quả	admin/audit/detail
+bao_luu_nhat_ky	Ngăn dọn bản ghi audit đang cần bảo lưu	admin/audit/detail
+pham_vi_phieu_san_pham	Ràng buộc voucher theo tập sản phẩm	admin/voucher/form
+pham_vi_phieu_danh_muc	Ràng buộc voucher theo tập danh mục	admin/voucher/form
+pham_vi_phieu_thuong_hieu	Ràng buộc voucher theo tập thương hiệu	admin/voucher/form
+pham_vi_phieu_nguoi_dung	Ràng buộc voucher theo khách hàng	admin/voucher/form
+thu_trang_thai_tai_khoan	Thư khóa/mở tài khoản, cấp lease, thử lại và kết quả gửi	admin/user/detail
+thao_tac_doi_tra	Idempotency của thao tác kiểm định, đối chiếu dữ liệu đầu vào	return/detail
+kien_doi_tra	Tiếp nhận kiện, chênh lệch và xác nhận kiểm định	return/detail
+dong_nhan_doi_tra	Số thực nhận từng dòng trả và lần kiểm được chọn	return/detail
+ket_qua_kiem_doi_tra	Phân loại từng lần kiểm và checklist hàng đủ bán	return/detail
+nhap_kho_doi_tra	Dấu vết nhập kho đúng một lần của quy trình kiểm định	return/detail
+ket_thuc_doi_tra	Đóng hồ sơ kiểm định và lưu chứng từ kết thúc	return/detail
+so_hoan_tien	Chứng từ hoàn, số tiền, xác minh và ghi nhận thực chi	order/refunds
+chien_dich_thong_bao	Nội dung chiến dịch, điều kiện nhận, kênh và thời điểm gửi	notification/compose
+muc_tieu_thong_bao	Tập người nhận do quản trị chọn	notification/preview
+thong_bao_nguoi_dung	Hộp thư và mốc đã đọc của từng khách	notification/inbox
+tuy_chon_thu	Ý muốn hiện tại về email khuyến mãi	notification/preferences
+lich_su_dong_y	Chứng minh các lần thay đổi đồng thuận nhận thư	notification/preferences
+chan_thu_quang_cao	Chặn gửi quảng cáo theo email băm	notification/unsubscribe
+thu_quang_cao	Hàng đợi gửi khuyến mãi, trạng thái và khóa hủy đăng ký	notification/compose
+dieu_phoi_thu	Khóa điều phối worker email quảng cáo	-
+tac_vu_sao_luu	Vòng đời bản sao, manifest và kết quả tác vụ	admin/backups
+nhat_ky_sao_luu	Audit các thao tác sao lưu	admin/backups
+dieu_phoi_sao_luu	Khóa điều phối tác vụ sao lưu	-
+lan_gui_quang_cao	Đếm lần gửi trong cửa sổ giới hạn tốc độ	-
+thu_tu_phieu_giam_gia_ngay	Bộ đếm tuần tự cho mã voucher theo ngày	admin/voucher/form
+yeu_cau_tao_phieu_giam_gia	Chống tạo voucher lặp khi submit lại, kể cả sau khi xóa	admin/voucher/form
+bang_chung_doi_tra	Chứng cứ đính kèm cho hồ sơ hậu mãi	return/detail
+nhat_ky_xu_ly_doi_tra	Lịch sử xử lý và đối chiếu thao tác hậu mãi	return/detail
+chi_muc_tu_van	Chỉ mục tìm đoạn nguồn tương đồng khi bật MariaDB vector	chat/index
+cuoc_ho_tro	Hộp hỗ trợ gắn với một yêu cầu hậu mãi	support/room
+tin_ho_tro	Tin nhắn giữa chủ hồ sơ và nhân viên, chống gửi trùng	support/room
+doc_tin_ho_tro	Con trỏ đọc tin của từng người trong cuộc hỗ trợ	support/room

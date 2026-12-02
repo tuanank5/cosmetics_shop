@@ -1,0 +1,7 @@
+Kiểm chứng build trong phiên kiểm toán tại 16cb28d
+Maven 3.9.15, JDK 21. Cache dependency offline, thư mục ghi ở target/audit-maven.
+1. mvn -o -B test với cấu hình mặc định: không thể tạo local repository.
+2. Dùng cache dự án cộng cache đọc sẵn (maven.repo.local.tail), cả compiler thường và fork: javac báo AccessDeniedException khi đóng/mở file hệ thống ZIP của JAR.
+3. Lần test cuối sau khi dùng JAR từ cache dự án: main compile báo up to date, testCompile dừng với Fatal error compiling khi truy cập kotlin-stdlib-jdk7-1.9.25.jar. BUILD FAILURE.
+4. mvn -o -B -DskipTests package với cùng cache: testCompile dừng ở cùng JAR. BUILD FAILURE.
+JUnit không chạy. Không có kết quả PASS hoặc xác nhận đóng gói mới. Không chạy migration hoặc test với giao dịch thật.

@@ -1,5 +1,7 @@
 # Thiết lập local và nâng cấp MariaDB
 
+**Nâng cấp dữ liệu hiện có qua V26.** Trước khi khởi động bản có V26 trên schema đang dùng, đối chiếu số cặp OAuth V6 theo vai trò, sao lưu mã hóa và thử khôi phục trên schema riêng. V26 lưu riêng dữ liệu lịch sử của Customer và Admin trước khi bỏ hai cột cũ. [Quy trình và câu truy vấn đối chiếu](../reviews/OAUTH-26-retire-legacy-columns.md)
+
 ## Docker Compose trên máy mới
 
 Với JDK 21, Maven 3.9+ và Docker Compose, sao chép `.env.example` thành `.env` và điền `DB_PASSWORD`. Đặt nháy đơn quanh giá trị có dấu `#`, dấu `$` hoặc khoảng trắng.

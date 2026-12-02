@@ -1,6 +1,6 @@
 **RÀNG BUỘC BẮT BUỘC VỀ WORKSPACE**
 
-Chỉ được làm việc tại `E:\Nam 4 HK 1\WWW\cosmetics_shop`.
+Chỉ được làm việc tại `C:\Users\ADMIN\Downloads\.4-HK1\Java_WWW\main\cosmetics_shop`.
 
 NGHIÊM CẤM:
 - Sử dụng `git worktree add`.

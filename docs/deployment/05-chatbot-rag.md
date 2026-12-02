@@ -6,7 +6,7 @@
 
 Các giá trị mặc định là `OPENAI_CHAT_MODEL=gpt-6-luna`, `OPENAI_EMBEDDING_MODEL=text-embedding-3-small`, `OPENAI_EMBEDDING_DIMENSIONS=1536` và `OPENAI_MAX_OUTPUT_TOKENS=800`. Cấu hình cũ `OPENAI_MODEL` vẫn dùng được. Schema hiện hỗ trợ 1536 chiều. Dùng `AI_ENABLED=false` để tắt. Khi thiếu khóa hoặc có lỗi provider, website vẫn phục vụ catalog và tra cứu FAQ.
 
-Admin mở `/admin/ai` và nạp lại sau khi duyệt nguồn. V24 lưu vector JSON cho MariaDB 11.4, tìm theo cosine trong ứng dụng. Đặt `AI_NATIVE_VECTOR=true` để dùng V22 và VECTOR(1536) trên MariaDB từ 11.7.1. Khi đổi chế độ lưu trữ hoặc model, nạp lại trong Admin. Mỗi lần nạp chỉ gửi các đoạn mới, đổi nội dung hoặc sai model/kích thước. Giá và tồn lấy từ MariaDB mỗi lượt tư vấn. Các lượt hỏi không gửi lịch sử cá nhân tới provider.
+Admin mở `/admin/ai` và nạp lại sau khi duyệt nguồn. V24 lưu vector JSON cho MariaDB 11.4, tìm theo cosine trong ứng dụng. Đặt `AI_NATIVE_VECTOR=true` để dùng VECTOR(1536) trên MariaDB từ 11.7.1. Flyway của native vector áp V22 rồi V25 bằng journal `lich_su_vector`. V25 bỏ ba cột metadata suy ra từ mã đoạn trong chỉ mục native. Khi nâng cấp native vector, dừng các phiên bản ứng dụng cũ đang ghi cùng chỉ mục trước khi khởi động bản mới. Khôi phục bản sao chỉ mục trước V25 nếu cần quay lại writer cũ. Khi đổi chế độ lưu trữ hoặc model, nạp lại trong Admin. Mỗi lần nạp chỉ gửi các đoạn mới, đổi nội dung hoặc sai model/kích thước. Giá và tồn lấy từ MariaDB mỗi lượt tư vấn. Các lượt hỏi không gửi lịch sử cá nhân tới provider.
 
 ## Bật RAG trên máy có Ollama
 

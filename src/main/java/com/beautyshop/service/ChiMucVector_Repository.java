@@ -81,18 +81,28 @@ class ChiMucVector_Repository {
     }
 
     void apply(ThayDoi changes) {
+        String cotNguon = nativeVector ? "" : ", loai_nguon, ma_nguon, thu_tu";
+        String giaTriNguon = nativeVector ? "" : ", :loaiNguon, :maNguon, :thuTu";
+        String giaTriVector = nativeVector ? "VEC_FromText(:vector)" : ":vector";
+        String upsert = """
+            INSERT INTO %s(ma_doan,sku,slug,bam_noi_dung,cap_nhat,mo_hinh,so_chieu,cong_khai,vector_nguon%s)
+            VALUES(:maDoan,:sku,:slug,:hash,UTC_TIMESTAMP(6),:model,1536,TRUE,%s%s)
+            ON DUPLICATE KEY UPDATE bam_noi_dung=VALUES(bam_noi_dung), cap_nhat=VALUES(cap_nhat),
+              so_chieu=VALUES(so_chieu), sku=VALUES(sku), mo_hinh=VALUES(mo_hinh), vector_nguon=VALUES(vector_nguon)
+            """.formatted(table, cotNguon, giaTriVector, giaTriNguon);
         for (var row : changes.rows()) {
             var doc = row.doc();
             String id = doc.getId();
-            int pos = id.lastIndexOf(':');
-            String source = id.substring(0, pos);
-            jdbc.sql("""
-                INSERT INTO %s(ma_doan,loai_nguon,ma_nguon,sku,slug,thu_tu,bam_noi_dung,cap_nhat,mo_hinh,so_chieu,cong_khai,vector_nguon)
-                VALUES(?,?,?,?,?,?,?,UTC_TIMESTAMP(6),?,1536,TRUE,%s)
-                ON DUPLICATE KEY UPDATE bam_noi_dung=VALUES(bam_noi_dung), cap_nhat=VALUES(cap_nhat),
-                  so_chieu=VALUES(so_chieu), sku=VALUES(sku), mo_hinh=VALUES(mo_hinh), vector_nguon=VALUES(vector_nguon)
-                """.formatted(table, nativeVector ? "VEC_FromText(?)" : "?")).params(id, source.substring(0,source.indexOf(':')),source,doc.getMetadata().get("sku"),
-                    doc.getMetadata().get("slug"),Integer.parseInt(id.substring(pos+1)),row.hash(),model,row.vector()).update();
+            var lenh = jdbc.sql(upsert).param("maDoan", id)
+                .param("sku", doc.getMetadata().get("sku")).param("slug", doc.getMetadata().get("slug"))
+                .param("hash", row.hash()).param("model", model).param("vector", row.vector());
+            if (!nativeVector) {
+                int viTri = id.lastIndexOf(':');
+                String nguon = id.substring(0, viTri);
+                lenh.param("loaiNguon", nguon.substring(0, nguon.indexOf(':')))
+                    .param("maNguon", nguon).param("thuTu", Integer.parseInt(id.substring(viTri + 1)));
+            }
+            lenh.update();
         }
         for (String id : changes.stale()) jdbc.sql("DELETE FROM " + table + " WHERE ma_doan=?").param(id).update();
     }

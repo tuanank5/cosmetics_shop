@@ -8,6 +8,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -129,7 +130,9 @@ abstract class DoiTraFixture {
         } finally {
             executor.shutdownNow();
         }
-        assertThat(sauMua.danhSachDoiTra(chu.id())).hasSize(1);
+        var trang = sauMua.danhSachDoiTra(chu.id(), PageRequest.of(0, 10));
+        assertThat(trang.getTotalElements()).isEqualTo(1);
+        assertThat(trang.getContent()).hasSize(1);
     }
 
     private boolean thuYeuCau(long nguoiDung, long don, long muc) {

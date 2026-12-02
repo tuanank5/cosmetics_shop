@@ -69,7 +69,7 @@ git pull --ff-only
 docker compose --env-file .env.team -f compose.team.yml up -d --build --wait --wait-timeout 300
 ```
 
-`ps` cần hiển thị cả năm service ở trạng thái `healthy`. Để kiểm Flyway, chạy `SELECT version, success FROM flyway_schema_history ORDER BY installed_rank;` trong SQL shell. Bản này có 22 migration thành công tới V23. Log app cho biết preflight, Flyway và thời điểm khởi tạo JPA. Image MariaDB có thể ghi mật khẩu root ngẫu nhiên vào log lúc init, nên chỉ chia sẻ phần đã lọc.
+`ps` cần hiển thị cả năm service ở trạng thái `healthy`. Để kiểm Flyway, chạy `SELECT version, success FROM flyway_schema_history ORDER BY installed_rank;` trong SQL shell. Bản này có 24 migration lõi thành công tới V26. Log app cho biết preflight, Flyway và thời điểm khởi tạo JPA. Image MariaDB có thể ghi mật khẩu root ngẫu nhiên vào log lúc init, nên chỉ chia sẻ phần đã lọc.
 
 Script collation chạy khi MariaDB khởi tạo volume trống. Với volume cũ, đổi tên schema, user hoặc mật khẩu trong file cấu hình không cấp lại tài khoản hiện có. Với `BEAUTYSHOP_DB_COLLATION_MISMATCH`, `BEAUTYSHOP_DB_V17_FAILED`, `BEAUTYSHOP_DB_V17_SCHEMA_DRIFT` hoặc lỗi checksum, giữ volume để sao lưu và đối chiếu. Flyway tự dừng khi điều kiện không đạt. Xem [runbook collation và Flyway](01-local-db-and-flyway.md) để kiểm tra bản sao; lịch sử migration giữ nguyên.
 

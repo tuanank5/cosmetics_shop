@@ -125,7 +125,6 @@ public class SauMua_Service {
             && !danhGia.ngayTao().isBefore(muc.ngayGiao().truncatedTo(ChronoUnit.MILLIS));
     }
 
-    public List<DoiTra_Repository.YeuCau> danhSachDoiTra(Long maNguoiDung) { return doiTra.danhSach(maNguoiDung); }
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Page<DoiTra_Repository.YeuCau> danhSachDoiTra(Long maNguoiDung, Pageable pageable) {
         return PhanTrang.doc(pageable, trang -> doiTra.docTrang(maNguoiDung, trang));

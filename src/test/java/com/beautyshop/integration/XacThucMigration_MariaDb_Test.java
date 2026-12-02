@@ -28,6 +28,12 @@ class XacThucMigration_MariaDb_Test {
                     UPDATE nguoi_dung SET nha_cung_cap_oauth='github', ma_danh_tinh_oauth='901'
                     WHERE ma_nguoi_dung=500
                     """);
+                statement.executeUpdate("""
+                    INSERT INTO nguoi_dung (ma_nguoi_dung,email,mat_khau_bam,ho_ten,vai_tro,
+                        nha_cung_cap_oauth,ma_danh_tinh_oauth)
+                    VALUES (501,'legacy-admin@example.invalid','fixture','Admin legacy','ADMIN','google','legacy-admin'),
+                           (502,'legacy-unlinked@example.invalid','fixture','Unlinked legacy','CUSTOMER','google','legacy-unlinked')
+                    """);
             }
             statement.executeUpdate("""
                 INSERT INTO gio_hang (ma_nguoi_dung) VALUES (500)
@@ -35,6 +41,7 @@ class XacThucMigration_MariaDb_Test {
         }
         Flyway.configure().dataSource(url,user,password).target("7").load().migrate();
         try (var connection = DriverManager.getConnection(url,user,password); var s = connection.createStatement()) {
+            s.executeUpdate("DELETE FROM danh_tinh_oauth WHERE ma_nguoi_dung=502");
             s.executeUpdate("""
                 INSERT INTO nhat_ky_quan_tri (vai_tro_nguoi_thuc_hien,hanh_dong,loai_doi_tuong,
                     ma_doi_tuong,thoi_gian,ket_qua,correlation_id)
@@ -125,7 +132,36 @@ class XacThucMigration_MariaDb_Test {
                     assertThat(identities.getLong(1)).isEqualTo(500);
                     assertThat(identities.getString(2)).isEqualTo("901");
                     assertThat(identities.getObject(3)).isNull();
+                    assertThat(identities.next()).isFalse();
                 }
+            }
+            try (var archive = statement.executeQuery("""
+                SELECT CONCAT_WS(':',ma_nguoi_dung,vai_tro,nha_cung_cap,ma_dinh_danh_nha_cung_cap)
+                FROM luu_tru_oauth_v6 ORDER BY ma_nguoi_dung
+                """)) {
+                var saved = new java.util.ArrayList<String>();
+                while (archive.next()) saved.add(archive.getString(1));
+                if (from == 6) {
+                    assertThat(saved).containsExactly("500:CUSTOMER:github:901",
+                        "501:ADMIN:google:legacy-admin", "502:CUSTOMER:google:legacy-unlinked");
+                } else {
+                    assertThat(saved).isEmpty();
+                }
+            }
+            try (var removed = statement.executeQuery("""
+                SELECT
+                    (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE()
+                      AND table_name='nguoi_dung' AND column_name IN ('nha_cung_cap_oauth','ma_danh_tinh_oauth')),
+                    (SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema=DATABASE()
+                      AND table_name='nguoi_dung' AND constraint_name IN
+                          ('ck_nguoi_dung_danh_tinh_oauth','uq_nguoi_dung_danh_tinh_oauth')),
+                    (SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema=DATABASE()
+                      AND table_name='nguoi_dung' AND index_name='uq_nguoi_dung_danh_tinh_oauth')
+                """)) {
+                assertThat(removed.next()).isTrue();
+                assertThat(removed.getInt(1)).isZero();
+                assertThat(removed.getInt(2)).isZero();
+                assertThat(removed.getInt(3)).isZero();
             }
         }
     }

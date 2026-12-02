@@ -1,0 +1,58 @@
+nguoi_dung	Khóa tài khoản|Địa chỉ đăng nhập và nhận thư|Hash BCrypt, có thể trống với OAuth|Tên dùng cho hồ sơ và hiển thị|Điện thoại liên hệ|Phân biệt Customer và Admin|Cho phép đăng nhập|Mốc tạo tài khoản|Vô hiệu phiên cũ sau thay đổi bảo mật|Provider lưu theo mô hình V6|Subject của provider theo V6|Mốc xác minh để cho phép thao tác cần email tin cậy|Mã nghiệp vụ hiển thị cho khách
+dia_chi_nguoi_dung	Khóa địa chỉ|Chủ sở hữu địa chỉ|Tên nhận hàng|Số liên lạc giao hàng|Địa chỉ đầy đủ để giao|Địa chỉ chọn ban đầu khi thanh toán
+danh_muc	Khóa nhóm hàng|Nhãn danh mục|Slug điều hướng|Quyền xuất hiện của danh mục và sản phẩm con|Mã danh mục để tra cứu
+thuong_hieu	Khóa thương hiệu|Tên nhãn hàng|Slug điều hướng|Quyền xuất hiện của thương hiệu và sản phẩm con|Mã thương hiệu để tra cứu
+san_pham	Khóa sản phẩm cha|Nhóm hàng|Thương hiệu sở hữu|Tên thương mại|Slug của trang chi tiết|Mô tả công khai|Danh sách thành phần công bố|Hướng dẫn dùng|Loại da phù hợp|Cho phép xuất hiện trong catalog|Ngày tạo dùng cả khi cấp mã|Mã nghiệp vụ sản phẩm|Ảnh đại diện dùng chung các SKU|Số cuối đã cấp để tạo SKU tiếp theo
+bien_the_san_pham	Khóa dòng tồn|Sản phẩm cha|Mã SKU cố định|Tên lựa chọn cụ thể|Giá bán hiện hành|Số đơn vị trong kho|Phần đã giữ cho thanh toán online|Ảnh theo biến thể|Mã lô tham khảo từ dữ liệu cũ|Hạn dùng tham khảo từ dữ liệu cũ|Cho phép chọn mua SKU
+gio_hang	Khóa giỏ để khóa đồng thời|Tài khoản sở hữu giỏ duy nhất|Thời điểm sửa giỏ gần nhất
+chi_tiet_gio_hang	Khóa dòng giỏ|Giỏ chứa dòng|SKU đang chọn|Số đơn vị khách muốn mua
+phieu_giam_gia	Khóa voucher|Mã khách nhập|Giảm theo tiền hoặc phần trăm|Mệnh giá hoặc tỷ lệ|Trần giảm theo tiền|Mức mua tối thiểu|Tổng lượt cho phép|Số lượt đã chốt|Số lượt đang giữ|Bắt đầu hiệu lực|Kết thúc hiệu lực|Bật hoặc ngừng voucher|Áp vào hàng hay phí vận chuyển|Trần lượt dùng trên mỗi khách
+don_hang	Khóa đơn|Mã khách dùng tra đơn|Chủ đơn để phân quyền|Voucher tham chiếu trên đơn, tương thích đơn trước hai slot|Tên nhận snapshot|Điện thoại snapshot|Nơi giao snapshot|Tiền hàng trước giảm|Tổng tiền giảm trên hàng|Phí giao thực trả|Số tiền chốt cần thu|Vòng đời đơn|Kênh thanh toán đã chọn|Thời điểm đặt|Mốc giao dùng tính thời hạn hậu mãi|Phí trước giảm vận chuyển|Tiền voucher giảm trên phí giao
+chi_tiet_don_hang	Khóa dòng để review hoặc trả|Đơn sở hữu dòng|SKU đã mua|Mã SKU tại lúc mua|Tên sản phẩm tại lúc mua|Tên biến thể tại lúc mua|Giá một đơn vị lúc đặt|Số đơn vị đã mua|Tiền giảm phân bổ cho dòng
+tam_giu_phieu_giam_gia	Khóa chứng từ lượt dùng|Voucher liên quan|Đơn giữ hoặc tiêu lượt|Phân biệt lượt giữ, chốt và trả|Mốc phát sinh chứng từ|Phân biệt hai loại voucher cùng đơn|Mức giảm đã chốt cho lượt
+tam_giu_ton_kho	Khóa giữ hàng|Đơn thanh toán online|SKU bị giữ|Lượng dành riêng cho đơn|Vòng đời giữ hàng|Mốc cần xem xét đối soát|Mốc bắt đầu bản ghi giữ
+lan_thanh_toan	Khóa lần thanh toán|Đơn cần thu|Định danh yêu cầu duy nhất|Mã giao dịch phía cổng|Phân biệt COD và gateway|Số tiền cần đối chiếu|Kết quả lần thu|Mốc tạo attempt|Mốc đã thu để thống kê|Mã tra cứu lần thanh toán
+van_chuyen	Khóa vận đơn nội bộ|Đơn được giao|Tiến độ vận chuyển|Mốc bắt đầu giao|Mốc hoàn tất giao
+danh_gia	Khóa review lịch sử|Người viết lịch sử|Sản phẩm được đánh giá|Dòng mua chứng minh điều kiện|Điểm cũ|Nội dung đã lưu trước P23|Trạng thái công khai lịch sử|Ngày tạo cũ
+san_pham_yeu_thich	Khóa mục lưu|Người lưu|Sản phẩm đã lưu
+yeu_cau_doi_tra	Khóa hồ sơ hậu mãi|Đơn nguồn|Chủ hồ sơ|Trạng thái xử lý|Lý do khách cung cấp|Mốc mở yêu cầu|Phiên bản kiểm định và nhận diện hồ sơ cũ|Mã tra cứu hồ sơ|Đổi thực tế hay trả toàn bộ
+chi_tiet_doi_tra	Khóa dòng yêu cầu|Hồ sơ chứa dòng|Dòng mua gốc|Lượng cần xử lý
+bai_viet_faq	Khóa mục FAQ|Câu hỏi chuẩn|Nội dung trả lời đã duyệt|Liên kết đến nguồn trả lời|Mốc cập nhật nguồn|Cho phép dùng nguồn
+ghi_nhan_tru_kho_cod	Đơn được trừ kho|SKU bị trừ|Lượng đã trừ để kiểm tra retry
+ghi_nhan_gop_gio_hang	Mã snapshot Guest để chống gộp lặp|Khách nhận snapshot|Mốc ghi nhận lần gộp
+danh_tinh_oauth	Khóa danh tính liên kết|Tài khoản nội bộ|Google hoặc GitHub|Subject ổn định từ provider|Thời điểm liên kết nếu biết
+yeu_cau_dat_lai_mat_khau	Khóa yêu cầu reset|Chủ tài khoản|Digest token thay cho token gốc|Mốc phát hành|Hạn dùng token|Mốc tiêu thụ để khóa lần hai|Nguồn phát yêu cầu|Phiên bản xác thực lúc phát hành|Khóa đối chiếu các sự kiện
+nhat_ky_quan_tri	Khóa sự kiện|Định danh tác nhân|Vai trò lúc thực hiện|Loại thao tác|Loại thực thể chịu tác động|Khóa thực thể|Mốc sự kiện|Kết quả nghiệp vụ|Lý do ghi nhận|Liên kết nhiều sự kiện cùng yêu cầu|Giá trị trước|Giá trị sau
+bao_luu_nhat_ky	Sự kiện được giữ lại|Lý do bảo lưu
+pham_vi_phieu_san_pham	Voucher bị giới hạn|Sản phẩm đủ điều kiện
+pham_vi_phieu_danh_muc	Voucher bị giới hạn|Danh mục đủ điều kiện
+pham_vi_phieu_thuong_hieu	Voucher bị giới hạn|Thương hiệu đủ điều kiện
+pham_vi_phieu_nguoi_dung	Voucher bị giới hạn|Khách đủ điều kiện
+thu_trang_thai_tai_khoan	Khóa thư giao dịch|Khóa chống lặp của thao tác|Admin yêu cầu|Khách bị tác động|Phân biệt khóa và mở|Phiên bản đối chiếu trước thay đổi|Lý do gửi|Địa chỉ đích khi đã xác minh|Mốc sự kiện tài khoản|Trạng thái chuyển phát|Lần gửi đã thử|Mốc được gửi hoặc thử lại|Danh tính worker đang giữ việc|Hạn thuê việc
+thao_tac_doi_tra	Khóa retry thao tác quản trị|Hồ sơ mục tiêu|Admin thực hiện|Tên lệnh|Digest đầu vào để nhận ra retry khác nội dung|Thời điểm ghi lệnh
+kien_doi_tra	Khóa kiện hàng|Tham chiếu kiện|Lệnh ghi nhận nhận hàng|Số lượng lệch|Phân loại chênh lệch|Lệnh đối chiếu|Chứng từ xử lý chênh lệch|Lượng đã khớp bổ sung|Lệnh xác nhận
+dong_nhan_doi_tra	Khóa dòng nhận|Kiện đã nhận|Dòng khách yêu cầu trả|Số lượng thực nhận|Lần kiểm đang có hiệu lực
+ket_qua_kiem_doi_tra	Khóa lần kiểm|Dòng được kiểm|Lượng đủ điều kiện bán|Lượng đã mở|Lượng hư hỏng|Lượng thuộc nhóm khác|Giải thích nhóm khác|Có đạt checklist cho hàng bán lại
+nhap_kho_doi_tra	Dòng nhận đã hạch toán duy nhất|SKU quay lại kho|Lượng nhập thực|Lệnh xác nhận nguồn
+ket_thuc_doi_tra	Hồ sơ đã đóng|Lệnh đóng|Chứng từ hoàn thành nghĩa vụ|Chứng từ xử lý thiếu hụt
+so_hoan_tien	Khóa khoản hoàn|Lần thu gốc|Kênh thực thu|Tiền thu đã xác minh|Tiền đề nghị hoàn|Tiến độ hoàn|Nguồn xác minh thực thu|Liên kết sự kiện|Khóa chống hoàn lặp|Người lập|Người cập nhật|Ngày lập|Mốc sửa gần nhất|Mã chứng từ chi duy nhất|Ngày thực chi để tổng hợp dòng tiền|Mã khoản hoàn để tra cứu
+chien_dich_thong_bao	Khóa chiến dịch|Admin soạn|Tiêu đề hiển thị|Nội dung thông báo|Liên kết điều hướng|Gửi toàn tập hay tập chỉ định|Ngày soạn|Ngày xác nhận gửi|Số đích đã chốt|Liên kết sự kiện gửi|Kênh phân phối|Loại thông báo|Voucher liên quan|Bắt đầu hiệu lực|Kết thúc hiệu lực|Chỉ chọn email xác minh|Chỉ chọn người đồng thuận
+muc_tieu_thong_bao	Chiến dịch có chọn đích|Người được chỉ định
+thong_bao_nguoi_dung	Thông báo từ chiến dịch|Chủ hộp thư|Mốc đánh dấu đã đọc
+tuy_chon_thu	Khách đang có lựa chọn|Trạng thái opt-in hiện tại|Địa chỉ nhận đã băm|Mốc đổi lựa chọn|Kênh ghi nhận lựa chọn|Phiên bản chính sách
+lich_su_dong_y	Khóa sự kiện consent|Khách thực hiện|Quyết định tại thời điểm đó|Địa chỉ băm tại thời điểm đó|Thời gian sự kiện|Nguồn thu nhận consent|Phiên bản chính sách đã chấp thuận
+chan_thu_quang_cao	Digest địa chỉ phải ngừng gửi
+thu_quang_cao	Khóa thư chờ gửi|Chiến dịch phát sinh|Người nhận dự kiến|Email băm để đối chiếu consent|Tiến độ xử lý thư|Số lần thử|Mốc được thử tiếp theo|Mốc bắt đầu xử lý|Digest khóa hủy đăng ký
+dieu_phoi_thu	Khóa hàng singleton để tuần tự hóa worker
+tac_vu_sao_luu	ID tác vụ|Admin khởi tạo|Mốc tạo|Mốc cập nhật|Tiến độ backup|Số byte bản sao|Phiên bản schema|Nguồn bản sao|Digest để đối chiếu|Ghi chú vận hành
+nhat_ky_sao_luu	Khóa sự kiện backup|Tham chiếu tác vụ|Admin chịu trách nhiệm|Hành động vận hành|Thời gian hành động
+dieu_phoi_sao_luu	Khóa hàng singleton điều phối worker backup
+lan_gui_quang_cao	Khóa lần thử gửi|Thư liên quan|Mốc tính cửa sổ giới hạn gửi
+thu_tu_phieu_giam_gia_ngay	Ngày Việt Nam dùng cấp mã|Số cuối đã cấp trong ngày
+yeu_cau_tao_phieu_giam_gia	UUID của lần submit|ID voucher được tạo thành công
+bang_chung_doi_tra	ID tệp lưu riêng|Hồ sơ sở hữu tệp|MIME đã nhận diện|Kích thước chứng cứ|Digest của file gốc|Mốc tiếp nhận
+nhat_ky_xu_ly_doi_tra	Lệnh xử lý liên quan|Ghi chú nghiệp vụ|SKU được điều chỉnh|Tồn trước điều chỉnh|Tồn sau điều chỉnh
+chi_muc_tu_van	Khóa vật lý của dòng vector|Định danh đoạn dùng đối chiếu và trả kết quả|Loại nguồn tách từ ID|Phần mã nguồn của ID đoạn|SKU gắn với đoạn|Slug sản phẩm gắn với đoạn|Vị trí đoạn trong nguồn|Digest để bỏ qua nội dung chưa đổi|Mốc tái lập chỉ mục|Mô hình tạo embedding|Số chiều để kiểm tra tương thích|Cho phép truy hồi nguồn công khai|Embedding cho tìm kiếm cosine
+cuoc_ho_tro	Hồ sơ đổi hàng mở phòng|Cờ đã xử lý|Mốc sắp hộp thư hỗ trợ
+tin_ho_tro	Khóa tin và con trỏ phân trang|Phòng nhận tin|Tài khoản người gửi|Phân biệt tin nhân viên|UUID gửi để chống tạo trùng|Nội dung trao đổi|Thời điểm gửi và căn cứ giới hạn tốc độ
+doc_tin_ho_tro	Phòng đang đọc|Người đọc|Mốc tin cuối đã đọc
