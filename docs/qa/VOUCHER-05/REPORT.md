@@ -21,3 +21,11 @@
 | SKIPPED | MoMo live và dữ liệu demo dùng chung | Kiểm thử thanh toán dùng mock và fixture riêng. |
 
 Ảnh Chrome gồm [checkout 1440px](../../ui/screenshots/VOUCHER-05/checkout-1440.webp) và [checkout 390px](../../ui/screenshots/VOUCHER-05/checkout-390.webp).
+
+## Docker team stack trên PR #40
+
+[Job compose lỗi](https://github.com/tuanank5/cosmetics_shop/actions/runs/46931427490/job/143640877719) trả `Expected 25 25 27 1, got 26 26 28 1`. Flyway áp dụng đủ 26 migration đến V28. Assertion trong `verify-compose.sh` vẫn dùng mốc V27. Chạy nguyên script trước khi sửa trên volume QA mới tái hiện cùng lỗi.
+
+Script cập nhật mốc Flyway và kiểm trực tiếp cột `phieu_giam_gia.cho_phep_goi_y` với kiểu boolean của MariaDB, bắt buộc và mặc định tắt. Giữ kiểm tra V17/V27, import demo, HTTP smoke và restart.
+
+**PASS local.** Workflow dùng cùng script `bash docs/qa/DOCKER-TEAM-01/verify-compose.sh`. Chạy script này từ Git Bash với project và volume QA mới, cổng loopback riêng và Python cục bộ. Build Docker, Flyway 26/26, import và chạy lại seed, COD với DEMO10, ghi đánh giá MongoDB, OTP Mailpit và kiểm tra lưu dữ liệu sau restart đều đạt. Log cục bộ ở `docs/qa/VOUCHER-05/docker-team-local-fixed.log`.
