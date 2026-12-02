@@ -78,6 +78,19 @@ public class PhieuGiamGia_Service {
         return new FormAdmin(cauHinh.maApDung(), form);
     }
 
+    @Transactional(readOnly = true)
+    @PreAuthorize("hasRole('ADMIN')")
+    public PhieuGiamGia_Repository.XemPhamVi xemPhamVi(String sanPham, String danhMuc, String thuongHieu) {
+        try {
+            var pv = new PhieuGiamGia_Repository.PhamVi(null, null, Map.of(
+                Chieu.SAN_PHAM, docIds(sanPham), Chieu.DANH_MUC, docIds(danhMuc), Chieu.THUONG_HIEU, docIds(thuongHieu)));
+            if (repository.dichHopLe(pv)) return repository.xemPhamVi(pv, true);
+        } catch (NumberFormatException ignored) {
+            // Trả cùng lỗi đầu vào cho ID sai định dạng và ID ngoài catalog.
+        }
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phạm vi sản phẩm không hợp lệ.");
+    }
+
     public record FormAdmin(String maApDung, PhieuGiamGia_Form form) {}
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -124,6 +137,13 @@ public class PhieuGiamGia_Service {
             errors.reject("voucher.scope","Đối tượng không hợp lệ hoặc quota khách thấp hơn số lượt đã giữ và dùng.");
             return;
         }
+        if (!form.isXacNhanPhamVi()) {
+            String canhBao = repository.xemPhamVi(pv, false).canhBao();
+            if (canhBao != null) {
+                errors.reject("voucher.confirm", canhBao + " Vui lòng đánh dấu xác nhận trước khi lưu.");
+                return;
+            }
+        }
         var cauHinh = new CauHinh(cauHinhCu == null ? null : cauHinhCu.maApDung(),
             form.getLoaiGiamGia().name(), form.getGiaTriGiam(),
             form.getMucGiamToiDa(), form.getDonToiThieu(), form.getGioiHanSuDung(),
@@ -167,6 +187,7 @@ public class PhieuGiamGia_Service {
     }
 
     private java.util.Set<Long> docIds(String text) {
+        if (text != null && text.length() > 4000) throw new NumberFormatException();
         if (text == null || text.isBlank()) return java.util.Set.of();
         var ids = new java.util.TreeSet<Long>();
         for (String value : text.split(",", -1)) {
@@ -252,8 +273,7 @@ public class PhieuGiamGia_Service {
             throw new IllegalArgumentException("Mã không áp dụng cho khách hàng hoặc loại ưu đãi này.");
         if (khach != null && pv.gioiHanKhach() != null && repository.luotKhach(phieu.ma(),khach) >= pv.gioiHanKhach())
             throw new IllegalArgumentException("Đã hết lượt mã giảm giá dành cho bạn.");
-        var dong = muc.stream().filter(m -> pv.choPhep(Chieu.SAN_PHAM,m.sanPham())
-            && pv.choPhep(Chieu.DANH_MUC,m.danhMuc()) && pv.choPhep(Chieu.THUONG_HIEU,m.thuongHieu())).toList();
+        var dong = muc.stream().filter(pv::choPhepSanPham).toList();
         var duDieuKien = dong.stream().map(m -> m.thanhTien().subtract(phanBo.getOrDefault(m.maBienThe(),BigDecimal.ZERO)))
             .reduce(BigDecimal.ZERO, BigDecimal::add);
         if (dong.isEmpty() || duDieuKien.compareTo(phieu.toiThieu()) < 0)

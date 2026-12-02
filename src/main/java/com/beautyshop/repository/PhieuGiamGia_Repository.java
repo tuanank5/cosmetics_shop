@@ -198,10 +198,71 @@ public class PhieuGiamGia_Repository {
     }
 
     public record PhamVi(String slot, Integer gioiHanKhach, java.util.Map<Chieu, java.util.Set<Long>> dich) {
+        static final List<Chieu> NHOM_SAN_PHAM = List.of(Chieu.SAN_PHAM, Chieu.DANH_MUC, Chieu.THUONG_HIEU);
+
+        public boolean choPhepSanPham(GioHang_Repository.MucGio muc) {
+            return NHOM_SAN_PHAM.stream().allMatch(chieu -> choPhep(chieu, switch (chieu) {
+                case SAN_PHAM -> muc.sanPham();
+                case DANH_MUC -> muc.danhMuc();
+                case THUONG_HIEU -> muc.thuongHieu();
+                case NGUOI_DUNG -> throw new IllegalStateException();
+            }));
+        }
+
         public boolean choPhep(Chieu chieu, Long ma) {
             var ids = dich.get(chieu);
             return ids == null || ids.isEmpty() || (ma != null && ids.contains(ma));
         }
+    }
+
+    public record TheSanPham(long ma, String ten, String danhMuc, String thuongHieu, String slug, String anh, String maHienThi) {}
+    public record XemPhamVi(long sanPham, long bienThe, long khaDung, List<TheSanPham> danhSach, String canhBao) {}
+
+    public XemPhamVi xemPhamVi(PhamVi pv, boolean layDanhSach) {
+        var thamSo = new java.util.HashMap<String, Object>();
+        var nguon = new StringBuilder("""
+             FROM san_pham s JOIN danh_muc d USING (ma_danh_muc)
+             JOIN thuong_hieu t USING (ma_thuong_hieu)
+             LEFT JOIN bien_the_san_pham b ON b.ma_san_pham=s.ma_san_pham WHERE 1=1
+            """);
+        for (var chieu : PhamVi.NHOM_SAN_PHAM) {
+            var ids = pv.dich().get(chieu);
+            if (ids == null || ids.isEmpty()) continue;
+            String cot = "ma_" + chieu.bang();
+            nguon.append(" AND s.").append(cot).append(" IN (:").append(cot).append(")");
+            thamSo.put(cot, ids);
+        }
+        String dem = """
+            SELECT COUNT(DISTINCT s.ma_san_pham), COUNT(b.ma_bien_the),
+                COUNT(DISTINCT CASE WHEN %s AND b.so_luong_trong_kho>b.so_luong_tam_giu THEN s.ma_san_pham END)
+            """.formatted(GioHang_Repository.DANG_HIEN_THI);
+        long[] tong = jdbc.sql(dem + nguon).params(thamSo)
+            .query((rs, n) -> new long[]{rs.getLong(1), rs.getLong(2), rs.getLong(3)}).single();
+        String canhBao = null;
+        if (tong[2] == 0) {
+            boolean mauThuan = tong[0] == 0 && thamSo.size() > 1;
+            if (mauThuan && !thamSo.containsKey("ma_san_pham")) {
+                for (var muc : thamSo.entrySet()) {
+                    if (!jdbc.sql("SELECT EXISTS (SELECT 1 FROM san_pham WHERE " + muc.getKey() + " IN (:ids))")
+                            .param("ids", muc.getValue()).query(Boolean.class).single()) mauThuan = false;
+                }
+            }
+            canhBao = mauThuan
+                ? "Không có sản phẩm nào đồng thời thỏa các điều kiện đã chọn. Vui lòng kiểm tra lại Sản phẩm, Danh mục và Thương hiệu."
+                : "Phạm vi hiện chưa có sản phẩm khả dụng. Có thể lưu cho chiến dịch tương lai sau khi xác nhận.";
+        }
+        List<TheSanPham> danhSach = List.of();
+        if (layDanhSach && tong[0] > 0) {
+            danhSach = jdbc.sql("""
+                SELECT s.ma_san_pham, s.ten_san_pham, d.ten_danh_muc, t.ten_thuong_hieu, s.duong_dan,
+                       COALESCE(NULLIF(s.url_anh_dai_dien,''), MIN(NULLIF(b.url_hinh_anh,''))), s.ma_hien_thi
+                """ + nguon + """
+                 GROUP BY s.ma_san_pham, s.ten_san_pham, d.ten_danh_muc, t.ten_thuong_hieu, s.duong_dan, s.url_anh_dai_dien, s.ma_hien_thi
+                 ORDER BY s.ten_san_pham, s.ma_san_pham LIMIT 20
+                """).params(thamSo).query((rs,n) -> new TheSanPham(rs.getLong(1),rs.getString(2),
+                    rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7))).list();
+        }
+        return new XemPhamVi(tong[0], tong[1], tong[2], danhSach, canhBao);
     }
 
     public PhamVi phamVi(long ma) {

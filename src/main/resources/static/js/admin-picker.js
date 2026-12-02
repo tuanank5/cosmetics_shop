@@ -49,7 +49,9 @@
     function sync() {
       group.hidden = !enabled();
       search.disabled = !enabled();
+      const previous = hidden.value;
       hidden.value = enabled() ? [...selected.keys()].join(',') : kind === 'dich' ? '/products' : '';
+      if (hidden.value !== previous) hidden.dispatchEvent(new Event("change", {bubbles: true}));
       search.setCustomValidity(enabled() && ['khach','dich','nguoiDung'].includes(kind) && !selected.size ? 'Vui lòng chọn một mục.' : '');
       summary.textContent = group.querySelector('legend').textContent + ' · ' + selected.size + ' đã chọn';
       clear.disabled = !selected.size;
