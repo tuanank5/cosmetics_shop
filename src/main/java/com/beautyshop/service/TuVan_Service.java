@@ -97,6 +97,7 @@ public class TuVan_Service {
             @Override public void afterCompletion(int status) { dangNap.set(false); }
         });
         try {
+            if (vector.hoatDong()) vector.khoaDoiSoat();
             var previous = chiMuc;
             var nguon = kho.tatCa();
             var moi = gioiHan(() -> metrics.duringIndex(() -> taoChiMuc(ai, nguon)), 30);
@@ -132,6 +133,23 @@ public class TuVan_Service {
 
     private ChiMuc taoChiMuc(RagProvider ai, List<Nguon> nguon) {
         var fragments = new LinkedHashMap<String, Doan>();
+        var documents = documents(nguon, fragments);
+        var store = SimpleVectorStore.builder(ai.embedding()).build();
+        ChiMucVector_Repository.ThayDoi thayDoi = null;
+        if (vector.hoatDong()) {
+            thayDoi = vector.prepare(documents, ai.embedding());
+        } else if (!documents.isEmpty()) {
+            store.add(documents);
+        }
+        return new ChiMuc(store, Map.copyOf(fragments), Instant.now(),thayDoi);
+    }
+
+    List<Document> documents(String slug) {
+        var sources = kho.tatCa().stream().filter(n -> slug.equals(n.slug())).toList();
+        return documents(sources, new LinkedHashMap<>());
+    }
+
+    private List<Document> documents(List<Nguon> nguon, Map<String, Doan> fragments) {
         var documents = new ArrayList<Document>();
         var cards = catalog.theCongKhai().stream().collect(Collectors.toMap(p -> p.slug(), p -> p));
         for (var muc : nguon) {
@@ -146,7 +164,6 @@ public class TuVan_Service {
                     if (card == null) continue;
                     metadata.put("slug", muc.slug());
                     metadata.put("sku", card.sku());
-                    metadata.put("price", card.priceVnd().toPlainString());
                 }
                 if (muc.capNhat() != null) {
                     metadata.put("updated_at", muc.capNhat().toString());
@@ -154,14 +171,7 @@ public class TuVan_Service {
                 documents.add(new Document(id, noiDungEmbedding(fragments.get(id)), metadata));
             }
         }
-        var store = SimpleVectorStore.builder(ai.embedding()).build();
-        ChiMucVector_Repository.ThayDoi thayDoi = null;
-        if (vector.hoatDong()) {
-            thayDoi = vector.prepare(documents, ai.embedding());
-        } else if (!documents.isEmpty()) {
-            store.add(documents);
-        }
-        return new ChiMuc(store, Map.copyOf(fragments), Instant.now(),thayDoi);
+        return documents;
     }
 
     private void themDoan(Map<String, Doan> fragments, Nguon nguon) {
@@ -179,6 +189,7 @@ public class TuVan_Service {
         var hienHanh = new LinkedHashMap<String, Doan>();
         faq.forEach(nguon -> themDoan(hienHanh, nguon));
         traCuu.catalog().forEach(sp -> themDoan(hienHanh, sp.nguon()));
+        kho.daDuyet().forEach(nguon -> themDoan(hienHanh, nguon));
         var diem = new LinkedHashMap<String, Double>();
         int soVector = 0;
         if (daNap) {
@@ -243,7 +254,7 @@ public class TuVan_Service {
         var ungVien = ungVien(traCuu);
         if (ungVien.isEmpty()) return traSanPham(RAG_LABEL, traCuu, List.of());
         var diemTheoSanPham = new LinkedHashMap<String, Double>();
-        diem.forEach((id, score) -> diemTheoSanPham.merge(doan.get(id).nguon().ma(), score, Math::max));
+        diem.forEach((id, score) -> diemTheoSanPham.merge("product:" + doan.get(id).nguon().slug(), score, Math::max));
         var xepHang = ungVien.stream().sorted(java.util.Comparator.comparingDouble((SanPham sp) ->
             diemTheoSanPham.getOrDefault(sp.nguon().ma(), -2.0)).reversed()).limit(6).toList();
         var prompt = new StringBuilder("""

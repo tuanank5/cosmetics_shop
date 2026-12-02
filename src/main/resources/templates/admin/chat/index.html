@@ -4,6 +4,7 @@
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content">
     <h1>Nguồn thông tin tư vấn</h1>
+    <a th:href="@{/admin/ai/knowledge}">Kiến thức sản phẩm và nhập CSV</a>
     <p class="notice" role="status" th:if="${message}" th:text="${message}"></p>
     <p class="form-error" role="alert" th:if="${error}" th:text="${error}"></p>
     <p th:unless="${trangThai.aiEnabled}">Tư vấn AI đang tắt. Khách vẫn có thể tra cứu câu hỏi thường gặp.</p>

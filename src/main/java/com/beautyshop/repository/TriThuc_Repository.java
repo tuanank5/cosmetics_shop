@@ -40,13 +40,28 @@ public class TriThuc_Repository {
         return docTheCongKhai(true);
     }
 
+    public record KienThuc(String slug, String ten, String truong, String noiDung, String url) {}
+
+    public List<KienThuc> daDuyet() {
+        return jdbc.sql("""
+            SELECT s.duong_dan,s.ten_san_pham,k.truong,k.noi_dung,k.url_nguon
+            FROM kien_thuc_san_pham k JOIN san_pham s USING(ma_san_pham)
+            JOIN danh_muc d USING(ma_danh_muc) JOIN thuong_hieu t USING(ma_thuong_hieu)
+            WHERE k.trang_thai='APPROVED' AND s.dang_hoat_dong AND d.dang_hoat_dong AND t.dang_hoat_dong
+            AND EXISTS(SELECT 1 FROM bien_the_san_pham b WHERE b.ma_san_pham=s.ma_san_pham AND b.dang_hoat_dong)
+            ORDER BY s.ma_san_pham,k.truong
+            """).query((r,i) -> new KienThuc(r.getString(1),r.getString(2),r.getString(3),
+                r.getString(4),r.getString(5))).list();
+    }
+
     private List<TheSanPham> docTheCongKhai(boolean tatCaBienThe) {
         return jdbc.sql("""
             WITH hien_hanh AS (
                 SELECT s.ma_san_pham, b.sku, s.ten_san_pham, t.ten_thuong_hieu,
                     COALESCE(b.url_hinh_anh,s.url_anh_dai_dien) anh,b.gia_ban,
                     b.so_luong_trong_kho-b.so_luong_tam_giu ton,s.duong_dan,b.ma_bien_the,
-                    b.ten_bien_the,s.loai_da_phu_hop,
+                    b.ten_bien_the,(SELECT k.noi_dung FROM kien_thuc_san_pham k WHERE
+                    k.ma_san_pham=s.ma_san_pham AND k.truong='skin_types_vi' AND k.trang_thai='APPROVED') loai_da_phu_hop,
                     ROW_NUMBER() OVER(PARTITION BY s.ma_san_pham ORDER BY
                     (b.so_luong_trong_kho>b.so_luong_tam_giu) DESC,b.gia_ban,b.ma_bien_the) vi_tri
                 FROM san_pham s JOIN bien_the_san_pham b USING(ma_san_pham)
