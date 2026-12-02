@@ -1,0 +1,15 @@
+11.4.10-MariaDB	latin1	latin1_swedish_ci	utf8mb4_general_ci
+Created qa_v17_56d08dad6a_fresh on 11.4.10-MariaDB with utf8mb4 / utf8mb4_general_ci. See docs/deployment/01-local-db-and-flyway.md for schema-scoped grants.
+Existing schema rejected
+Docker init SQL on native MariaDB: utf8mb4_general_ci
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.825 s -- in com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Spring Boot dev with schema-scoped grants, Hibernate validate, Tomcat, GET / 200
+utf8mb4	utf8mb4_general_ci
+22	23
+14	-1377653175	1
+17	1516480124	1
+thu_quang_cao	chien_dich_thong_bao
+CLI migrate/validate PASS on the same schema
+Docker init SQL rejects migrated schema

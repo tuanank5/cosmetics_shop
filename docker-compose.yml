@@ -26,6 +26,7 @@ services:
       - "127.0.0.1:${DB_PORT:-3307}:3306"
     volumes:
       - beautyshop_db:/var/lib/mysql
+      - ./scripts/01-beautyshop-collation.sql:/docker-entrypoint-initdb.d/01-beautyshop-collation.sql:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s

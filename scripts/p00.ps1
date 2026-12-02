@@ -25,8 +25,9 @@ try {
         if ([string]::IsNullOrWhiteSpace($env:DB_PASSWORD)) {
             throw 'Set DB_PASSWORD in .env or in the current shell. See docs/deployment/01-local-db-and-flyway.md.'
         }
+        $databaseUrl = Get-BeautyShopLocalDatabaseUrl
         if (!$env:DB_URL) {
-            $env:DB_URL = Get-BeautyShopLocalDatabaseUrl
+            $env:DB_URL = $databaseUrl
             $imported.Add('DB_URL')
         }
     }

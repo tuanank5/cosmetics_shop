@@ -1,0 +1,29 @@
+12.2.2-MariaDB	utf8mb4	utf8mb4_uca1400_ai_ci	utf8mb4_uca1400_ai_ci
+Created qa_v17_1abf45ab02_fresh on 12.2.2-MariaDB with utf8mb4 / utf8mb4_uca1400_ai_ci. See docs/deployment/01-local-db-and-flyway.md for schema-scoped grants.
+Existing schema rejected
+Docker init SQL on native MariaDB: utf8mb4_uca1400_ai_ci
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.677 s -- in com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Spring Boot dev with schema-scoped grants, Hibernate validate, Tomcat, GET / 200
+utf8mb4	utf8mb4_uca1400_ai_ci
+22	23
+14	-1377653175	1
+17	1516480124	1
+thu_quang_cao	chien_dich_thong_bao
+CLI migrate/validate PASS on the same schema
+Docker init SQL rejects migrated schema
+Isolated dump restore exit=0; sha256=D4177EE0C12F0C129A76FDD784B91A6015FDA19887A073DFB738C9942598213C
+version	checksum	success
+17	1490427686	0
+tables_including_sequences
+53
+users
+9
+orders
+127
+campaigns
+0
+foreign_keys
+68
+Restored copy blocked by preflight before migration

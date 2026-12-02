@@ -1,0 +1,5 @@
+docker compose config --quiet: PASS
+Configured services: mailpit, mariadb (11.4), mongodb, redis
+docker compose ps: BLOCKED, Docker Desktop Linux Engine returned HTTP 500
+DB_URL precedence and conflict warning: PASS
+Migration tree identical to origin/main: 020bd3abbc44c6d9c0ad9bedea7ae1787bcb8f96

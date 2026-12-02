@@ -22,6 +22,7 @@ public final class LocalDatabaseMigration {
             .baselineOnMigrate(false)
             .ignoreMigrationPatterns(new String[0])
             .load();
+        MariaDbCollationPreflight.check(flyway.getConfiguration().getDataSource(), flyway.getConfiguration().getTable());
         flyway.migrate();
         flyway.validate();
     }

@@ -36,7 +36,16 @@ function Clear-BeautyShopLocalEnv([Collections.Generic.List[string]] $Imported) 
 }
 
 function Get-BeautyShopLocalDatabaseUrl {
-    if ($env:DB_URL) { return $env:DB_URL }
+    if ($env:DB_URL) {
+        if ($env:DB_URL -match '^jdbc:mariadb://[^/:,?]+(?::([0-9]+))?/([a-zA-Z0-9_]+)(?:\?.*)?$') {
+            $urlPort = if ($Matches[1]) { $Matches[1] } else { '3306' }
+            if (($env:DB_NAME -and $env:DB_NAME -cne $Matches[2]) -or
+                ($env:DB_PORT -and $env:DB_PORT -ne $urlPort)) {
+                Write-Warning 'DB_URL takes precedence over conflicting DB_NAME or DB_PORT. Docker Compose uses DB_NAME and DB_PORT.'
+            }
+        }
+        return $env:DB_URL
+    }
     $port = if ($env:DB_PORT) { $env:DB_PORT } else { '3306' }
     $database = if ($env:DB_NAME) { $env:DB_NAME } else { 'beautyshop' }
     if ($port -notmatch '^[0-9]{1,5}$' -or [int]$port -lt 1 -or [int]$port -gt 65535 -or

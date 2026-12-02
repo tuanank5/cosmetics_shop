@@ -1,0 +1,3 @@
+[INFO] Tests run: 517, Failures: 0, Errors: 0, Skipped: 214
+[INFO] BUILD SUCCESS
+[INFO] Total time:  44.407 s
