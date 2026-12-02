@@ -71,6 +71,9 @@
             </section>
             <section class="card" aria-labelledby="order-items-title">
                 <div class="reference-card-title"><svg th:replace="~{fragments/commerce :: icon('bag')}"></svg><h2 id="order-items-title">Sản phẩm đã đặt</h2></div>
+                <p class="notice" role="status" th:if="${danhGiaDon != null and danhGiaDon.khongTaiDuoc}">
+                    Tạm thời chưa tải được trạng thái đánh giá.
+                </p>
                 <table class="order-item-table" role="table" aria-labelledby="order-items-title">
                     <thead role="rowgroup">
                         <tr role="row">
@@ -88,8 +91,10 @@
                                     <div class="commerce-item-copy">
                                         <strong th:text="${muc.tenSanPham}"></strong>
                                         <span class="muted" th:text="|${muc.tenBienThe} · ${muc.sku}|"></span>
-                                        <a th:if="${don.trangThai.name() == 'DELIVERED'}" class="text-link"
-                                           th:href="@{/orders/items/{id}/review(id=${muc.maMuc})}">Đánh giá hoặc sửa đánh giá</a>
+                                        <a th:if="${danhGiaDon != null}" class="btn btn--secondary order-review-cta"
+                                           th:href="@{/orders/items/{id}/review(id=${muc.maMuc})}"
+                                           th:text="${danhGiaDon.nhan(muc.maMuc)}"
+                                           th:aria-label="|${danhGiaDon.nhan(muc.maMuc)} · ${muc.tenSanPham} · ${muc.tenBienThe}|"></a>
                                     </div>
                                 </div>
                             </td>

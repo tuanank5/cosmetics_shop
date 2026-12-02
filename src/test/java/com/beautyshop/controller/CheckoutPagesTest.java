@@ -56,6 +56,8 @@ class CheckoutPagesTest {
         when(cart.docGioCustomer(7L)).thenReturn(List.of(new MucGio(22,"Kem dưỡng","4 oz",new BigDecimal("245000"),10,2,"QA-22",null,null,null)));
         when(vouchers.xemGio(any(),any(),eq(7L),anyList())).thenReturn(baoGia(50L,new BigDecimal("50000")));
         when(vouchers.xemGio(isNull(),any(),eq(7L),anyList())).thenReturn(baoGia(null, BigDecimal.ZERO));
+        when(vouchers.goiYCheckout(eq(7L),anyList())).thenReturn(
+            new PhieuGiamGia_Service.GoiY("", "", baoGia(null, BigDecimal.ZERO), List.of(), false));
     }
 
     private PhieuGiamGia_Service.BaoGia baoGia(Long id, BigDecimal giam) {
@@ -96,8 +98,28 @@ class CheckoutPagesTest {
         assertThat(result.getResponse().getContentAsString()).contains("490.000 ₫", "515.000 ₫",
                 "name=\"_csrf\"", "action=\"/checkout/quote\"", "data-quote-fallback", "Giao đến Khách fixture")
             .doesNotContain("Tính lại tổng tiền", "gsap-", "home-motion.js", "value=\"MOMO\"");
-        verify(vouchers).xemGio(isNull(),isNull(),eq(7L),anyList());
+        verify(vouchers).goiYCheckout(eq(7L),anyList());
         verifyNoInteractions(orders);
+    }
+
+    @Test void autoBindsResolvedCodesAndManualAndNoneDoNotSwitchToAuto() throws Exception {
+        when(vouchers.goiYCheckout(eq(7L), anyList())).thenReturn(new PhieuGiamGia_Service.GoiY(
+            "AUTO-HANG", "AUTO-SHIP", baoGia(50L, new BigDecimal("50000")), List.of(), false));
+        var auto = mvc.perform(post("/checkout/quote").with(user(customer)).with(csrf())
+                .param("addressId", "1").param("voucherMode", "AUTO").param("voucher", "IGNORE"))
+            .andExpect(status().isOk()).andExpect(model().attribute("voucherDaTinh", "AUTO-HANG"))
+            .andExpect(model().attribute("shipDaTinh", "AUTO-SHIP")).andReturn();
+        var signed = (com.beautyshop.service.BaoGiaXacNhan) auto.getRequest().getSession().getAttribute("baoGiaCheckout");
+        assertThat(signed.voucher()).isEqualTo("AUTO-HANG");
+        assertThat(signed.ship()).isEqualTo("AUTO-SHIP");
+        mvc.perform(post("/checkout/quote").with(user(customer)).with(csrf())
+                .param("addressId", "1").param("voucherMode", "MANUAL").param("voucher", "PRIVATE"))
+            .andExpect(status().isOk()).andExpect(model().attribute("voucherDaTinh", "PRIVATE"));
+        mvc.perform(post("/checkout/quote").with(user(customer)).with(csrf())
+                .param("addressId", "1").param("voucherMode", "NONE").param("voucher", "IGNORE"))
+            .andExpect(status().isOk()).andExpect(model().attribute("voucherDaTinh", ""));
+        verify(vouchers).xemGio(eq("PRIVATE"), isNull(), eq(7L), anyList());
+        verify(vouchers).xemGio(eq(""), eq(""), eq(7L), anyList());
     }
 
     @Test void successfulQuoteUsesOnlyServerAmountsAndRetainsContract() throws Exception {

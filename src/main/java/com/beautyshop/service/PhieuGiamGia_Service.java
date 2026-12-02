@@ -15,6 +15,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.HashMap;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import com.beautyshop.repository.GioHang_Repository.MucGio;
 import com.beautyshop.repository.PhieuGiamGia_Repository.Chieu;
 import com.beautyshop.shipping.ShippingFee_Policy;
@@ -67,6 +69,7 @@ public class PhieuGiamGia_Service {
         form.setBatDauLuc(cauHinh.batDauLuc().truncatedTo(ChronoUnit.MILLIS));
         form.setKetThucLuc(cauHinh.ketThucLuc().truncatedTo(ChronoUnit.MILLIS));
         form.setDangHoatDong(cauHinh.dangHoatDong());
+        form.setChoPhepGoiY(repository.choPhepGoiY(ma));
         var pv = repository.phamVi(ma);
         form.setSlot(PhieuGiamGia_Form.Slot.valueOf(pv.slot()));
         form.setGioiHanKhach(pv.gioiHanKhach());
@@ -156,6 +159,7 @@ public class PhieuGiamGia_Service {
             var event = audit.batDau(SuKienQuanTri_Service.HanhDong.VOUCHER_CREATE, "VOUCHER", null);
             long id = repository.tao(cauHinh);
             repository.luuPhamVi(id,pv);
+            repository.datChoPhepGoiY(id, form.isChoPhepGoiY());
             repository.hoanTatYeuCauTao(maYeuCau, id);
             audit.thanhCong(event, id, null, cauHinh.dangHoatDong());
             return;
@@ -166,7 +170,8 @@ public class PhieuGiamGia_Service {
         }
         var event = audit.batDau(SuKienQuanTri_Service.HanhDong.VOUCHER_UPDATE, "VOUCHER", ma);
         boolean doiPhamVi = repository.luuPhamVi(ma,pv);
-        if (repository.sua(ma, cauHinh) || doiPhamVi) {
+        boolean doiGoiY = repository.datChoPhepGoiY(ma, form.isChoPhepGoiY());
+        if (repository.sua(ma, cauHinh) || doiPhamVi || doiGoiY) {
             audit.thanhCong(event, ma, cauHinhCu.dangHoatDong(), cauHinh.dangHoatDong());
         }
     }
@@ -225,6 +230,82 @@ public class PhieuGiamGia_Service {
     }
     public record BaoGia(GiamGia hang, GiamGia ship, BigDecimal phiChuan, BigDecimal tong, Map<Long,BigDecimal> phanBo) {}
     private static final GiamGia KHONG_GIAM = new GiamGia(null, BigDecimal.ZERO);
+    private static final int GIOI_HAN_GOI_Y = 128;
+
+    public record LuaChon(String ma, String slot, String loai, BigDecimal giaTri, BigDecimal soTien,
+                         String dieuKien, LocalDateTime hetHan) {}
+    public record GoiY(String hang, String ship, BaoGia baoGia, List<LuaChon> luaChon, boolean vuotGioiHan) {}
+    private record UngVien(ThongTin thongTin, PhieuGiamGia_Repository.Phieu phieu, List<MucGio> dong) {
+        String ma() { return thongTin.cauHinh().maApDung(); }
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public GoiY goiYCheckout(long khach, List<MucGio> muc) {
+        if (muc.isEmpty()) return new GoiY("", "", null, List.of(), false);
+        var phieu = repository.coTheGoiY(khach, GIOI_HAN_GOI_Y + 1);
+        if (phieu.size() > GIOI_HAN_GOI_Y) return new GoiY("", "", null, List.of(), true);
+        var hang = new ArrayList<UngVien>();
+        var ship = new ArrayList<UngVien>();
+        for (var thongTin : phieu) {
+            long ma = thongTin.maPhieuGiamGia();
+            var pv = repository.phamVi(ma);
+            if (!pv.choPhep(Chieu.NGUOI_DUNG, khach)
+                    || (pv.gioiHanKhach() != null && repository.luotKhach(ma, khach) >= pv.gioiHanKhach())) continue;
+            var dong = muc.stream().filter(pv::choPhepSanPham).toList();
+            var cfg = thongTin.cauHinh();
+            if (dong.isEmpty() || tienHopLe(dong, Map.of()).compareTo(cfg.donToiThieu()) < 0) continue;
+            var ungVien = new UngVien(thongTin, new PhieuGiamGia_Repository.Phieu(ma, cfg.loaiGiamGia(),
+                cfg.giaTriGiam(), cfg.mucGiamToiDa(), cfg.donToiThieu()), dong);
+            ("HANG".equals(pv.slot()) ? hang : ship).add(ungVien);
+        }
+        return timGiaTotNhat(muc, hang, ship);
+    }
+
+    private GoiY timGiaTotNhat(List<MucGio> muc, List<UngVien> hang, List<UngVien> ship) {
+        var luaChon = new LinkedHashMap<String, LuaChon>();
+        var tongHang = tienHopLe(muc, Map.of());
+        var phiGoc = ShippingFee_Policy.calculate(tongHang);
+        var totNhat = new BaoGia(KHONG_GIAM, KHONG_GIAM, phiGoc, tongHang.add(phiGoc), Map.of());
+        String maHang = "";
+        String maShip = "";
+        var cachGiamHang = new ArrayList<UngVien>();
+        cachGiamHang.add(null);
+        cachGiamHang.addAll(hang);
+        for (var h : cachGiamHang) {
+            var phanBo = new HashMap<Long, BigDecimal>();
+            var giamHang = h == null ? KHONG_GIAM : tinhTrenDong(h.phieu(), h.dong(), phanBo, null);
+            var tienSauGiam = tongHang.subtract(giamHang.soTien());
+            var phi = ShippingFee_Policy.calculate(tienSauGiam);
+            var totNhatTheoHang = KHONG_GIAM;
+            String maShipTheoHang = "";
+            if (h != null) themLuaChon(luaChon, h, giamHang);
+            if (phi.signum() > 0) {
+                for (var s : ship) {
+                    if (tienHopLe(s.dong(), phanBo).compareTo(s.phieu().toiThieu()) < 0) continue;
+                    var giamShip = tinhTrenDong(s.phieu(), s.dong(), phanBo, phi);
+                    themLuaChon(luaChon, s, giamShip);
+                    if (giamShip.soTien().compareTo(totNhatTheoHang.soTien()) > 0) {
+                        totNhatTheoHang = giamShip;
+                        maShipTheoHang = s.ma();
+                    }
+                }
+            }
+            var tong = tienSauGiam.add(phi).subtract(totNhatTheoHang.soTien());
+            if (tong.compareTo(totNhat.tong()) < 0) {
+                totNhat = new BaoGia(giamHang, totNhatTheoHang, phi, tong, Map.copyOf(phanBo));
+                maHang = h == null ? "" : h.ma();
+                maShip = maShipTheoHang;
+            }
+        }
+        return new GoiY(maHang, maShip, totNhat, List.copyOf(luaChon.values()), false);
+    }
+
+    private void themLuaChon(Map<String, LuaChon> luaChon, UngVien ungVien, GiamGia giam) {
+        var thongTin = ungVien.thongTin();
+        var cfg = thongTin.cauHinh();
+        luaChon.putIfAbsent(ungVien.ma(), new LuaChon(ungVien.ma(), thongTin.slot(),
+            cfg.loaiGiamGia(), cfg.giaTriGiam(), giam.soTien(), giam.dieuKien(), cfg.ketThucLuc()));
+    }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public BaoGia xemGio(String hang, String ship, Long khach, List<MucGio> muc) {
@@ -274,10 +355,20 @@ public class PhieuGiamGia_Service {
         if (khach != null && pv.gioiHanKhach() != null && repository.luotKhach(phieu.ma(),khach) >= pv.gioiHanKhach())
             throw new IllegalArgumentException("Đã hết lượt mã giảm giá dành cho bạn.");
         var dong = muc.stream().filter(pv::choPhepSanPham).toList();
-        var duDieuKien = dong.stream().map(m -> m.thanhTien().subtract(phanBo.getOrDefault(m.maBienThe(),BigDecimal.ZERO)))
-            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        var duDieuKien = tienHopLe(dong, phanBo);
         if (dong.isEmpty() || duDieuKien.compareTo(phieu.toiThieu()) < 0)
             throw new IllegalArgumentException("Tiền hàng chưa đạt mức tối thiểu để dùng mã giảm giá này.");
+        return tinhTrenDong(phieu, dong, phanBo, phi);
+    }
+
+    private static BigDecimal tienHopLe(List<MucGio> dong, Map<Long, BigDecimal> phanBo) {
+        return dong.stream().map(m -> m.thanhTien().subtract(phanBo.getOrDefault(m.maBienThe(), BigDecimal.ZERO)))
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    private GiamGia tinhTrenDong(PhieuGiamGia_Repository.Phieu phieu, List<MucGio> dong,
+                                 Map<Long, BigDecimal> phanBo, BigDecimal phi) {
+        var duDieuKien = tienHopLe(dong, phanBo);
         var giam = soTien(phieu, phi == null ? duDieuKien : phi);
         if (phi == null) phanBo.putAll(phanBo(dong, duDieuKien, giam));
         String nhan = phi == null ? "Mã hàng" : "Mã vận chuyển";

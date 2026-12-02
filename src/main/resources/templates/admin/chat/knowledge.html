@@ -2,6 +2,7 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/head :: head('Kiến thức sản phẩm · BeautyShop')}"></head>
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
+<link rel="stylesheet" th:href="@{/css/ai-knowledge.css}">
 <main id="main" class="page-content ai-knowledge">
 <a th:href="@{/admin/ai}">Quản trị AI và đối soát toàn bộ</a>
 <h1>Kiến thức sản phẩm</h1>
@@ -18,14 +19,83 @@
 <article th:each="f : ${preview.fields}"><h3 th:text="|${f.sku} · ${f.brand} · ${fieldNames[f.field]}|"></h3>
 <p th:text="|Hiện tại: ${f.oldValue}|"></p><p th:text="|Đề xuất: ${f.value}|"></p><p th:text="${f.url}"></p></article>
 <form th:if="${preview.errors.empty}" method="post" th:action="@{/admin/ai/knowledge/draft}"><input type="hidden" name="previewId" th:value="${previewId}"><button>Lưu nháp</button></form></section>
-<section><h2>Duyệt bằng chứng theo trường</h2>
-<article th:each="k : ${knowledge}"><h3 th:text="|${k.ten_san_pham} · ${fieldNames[k.truong]}|"></h3><p th:text="${k.noi_dung}"></p>
-<p><a th:href="${k.url_nguon}" rel="noopener noreferrer" target="_blank">Đối chiếu nguồn</a>
-<span th:text="|${k.thi_truong} · ${k.ngay_doi_chieu} · ${k.trang_thai}|"></span></p>
-<form th:if="${k.trang_thai == 'DRAFT'}" method="post" th:action="@{/admin/ai/knowledge/review/{id}(id=${k.ma})}">
-<button name="approve" value="true">Đã kiểm nguồn · duyệt</button> <button name="approve" value="false">Từ chối</button></form></article></section>
-<section><h2>Trạng thái chỉ mục</h2><article th:each="j : ${jobs}"><h3 th:text="${j.ten_san_pham ?: j.slug}"></h3>
+<section aria-labelledby="review-title"><h2 id="review-title">Duyệt kiến thức theo sản phẩm</h2>
+<p>CSV chỉ tạo bản nháp. Chọn trường, mở nguồn và đối chiếu nội dung trước khi đánh dấu đã kiểm chứng, riêng từng trường hoặc qua danh sách xác nhận hàng loạt.</p>
+<form method="get" th:action="@{/admin/ai/knowledge}" class="knowledge-filters">
+<div><label for="sku-filter">SKU</label><input id="sku-filter" name="sku" maxlength="100" th:value="${sku}"></div>
+<div><label for="name-filter">Tên sản phẩm</label><input id="name-filter" name="name" maxlength="200" th:value="${name}"></div>
+<div><label for="state-filter">Trạng thái kiến thức</label><select id="state-filter" name="state">
+<option value="" th:selected="${state == ''}">Tất cả</option>
+<option th:each="s : ${ {'DRAFT','APPROVED','REJECTED','SUPERSEDED'} }" th:value="${s}" th:text="${s}" th:selected="${state == s}"></option>
+</select></div>
+<div><label for="field-filter">Loại trường</label><select id="field-filter" name="field"><option value="">Tất cả</option>
+<option th:each="f : ${fieldNames}" th:value="${f.key}" th:text="${f.value}" th:selected="${field == f.key}"></option></select></div>
+<input type="hidden" name="jobState" th:value="${jobState}"><div class="knowledge-filter-action"><button class="btn">Lọc kiến thức</button></div>
+</form>
+<p th:text="|${knowledgePage.total} trường · Trang ${knowledgePage.page + 1}/${knowledgePage.pages} · Tối đa 50 trường/trang|"></p>
+<p>Chọn tất cả chỉ áp dụng các bản nháp trên trang hiện tại. Sản phẩm có nhiều trường có thể tiếp tục ở trang sau.</p>
+<p th:if="${knowledge.empty}">Không có kiến thức khớp bộ lọc.</p>
+<form th:unless="${knowledge.empty}" id="knowledge-bulk" method="post" th:action="@{/admin/ai/knowledge/review/confirm}">
+<div class="knowledge-toolbar"><label class="knowledge-check" id="select-page-label" hidden><input type="checkbox" id="select-page"> Chọn tất cả bản nháp trên trang</label>
+<span id="selection-count" role="status" tabindex="-1"></span>
+<button type="button" class="btn" id="verify-selected" hidden>Xác nhận đã đối chiếu nguồn cho các trường được chọn</button></div>
+<p id="selection-error" role="alert" tabindex="-1" hidden></p>
+<section class="knowledge-product" th:each="group : ${groups}">
+<h3 th:text="${group[0].ten_san_pham}"></h3><p th:text="|SKU: ${group[0].skus ?: 'Chưa có SKU'}|"></p>
+<article class="knowledge-field" th:each="k : ${group}">
+<h4 th:text="${fieldNames[k.truong] ?: k.truong}"></h4>
+<p class="knowledge-content" th:text="${k.noi_dung}"></p>
+<dl><dt>URL nguồn (mở tab mới)</dt><dd><a th:if="${#strings.startsWith(k.url_nguon,'https://')}" th:href="${k.url_nguon}" th:text="${k.url_nguon}" target="_blank" rel="noopener noreferrer"></a>
+<span th:unless="${#strings.startsWith(k.url_nguon,'https://')}" th:text="${k.url_nguon}"></span></dd>
+<dt>Thị trường · ngày đối chiếu khai báo</dt><dd th:text="|${k.thi_truong} · ${k.ngay_doi_chieu}|"></dd>
+<dt>Trạng thái</dt><dd th:text="${k.trang_thai}"></dd>
+<dt>Kiểm chứng</dt><dd th:if="${k.trang_thai == 'DRAFT'}" class="knowledge-verification-reason" th:attr="data-blocked-reason=${k.blocked_reason}" th:text="${k.blocked_reason.empty ? 'Chờ Admin đối chiếu thực tế; CSV chưa phải bằng chứng duyệt.' : k.blocked_reason}"></dd>
+<dd th:unless="${k.trang_thai == 'DRAFT'}" th:text="|${k.nguoi_duyet ?: 'Chưa có người duyệt'} · ${k.ngay_duyet ?: 'Chưa có ngày duyệt'}|"></dd></dl>
+<div th:if="${k.trang_thai == 'DRAFT'}" class="knowledge-choices">
+<input type="hidden" th:name="|items[${k.form_index}].id|" th:value="${k.ma}">
+<input type="hidden" th:name="|items[${k.form_index}].snapshot|" th:value="${k.snapshot}">
+<label class="knowledge-check"><input type="checkbox" class="select-field" th:name="|items[${k.form_index}].selected|" value="true"> Chọn trường <span th:text="${fieldNames[k.truong] ?: k.truong}"></span></label>
+<label class="knowledge-check"><input type="checkbox" class="verify-field" th:name="|items[${k.form_index}].verified|" value="true" th:disabled="${!k.blocked_reason.empty}"> Tôi đã thực sự đối chiếu trường này với nguồn, không có mâu thuẫn</label>
+</div></article></section>
+<div class="knowledge-toolbar" th:if="${state == 'DRAFT' || state == ''}">
+<label for="bulk-action">Thao tác với các trường đã chọn</label><select id="bulk-action" name="action" required><option value="APPROVE">Duyệt các trường đã đối chiếu</option><option value="REJECT">Từ chối các trường đã chọn</option></select>
+<button class="btn btn--primary">Xem và xác nhận</button></div>
+</form>
+<nav aria-label="Phân trang kiến thức" class="knowledge-toolbar">
+<a th:if="${knowledgePage.page > 0}" th:href="@{/admin/ai/knowledge(sku=${sku},name=${name},state=${state},field=${field},jobState=${jobState},page=${knowledgePage.page - 1})}">Trang trước</a>
+<a th:if="${knowledgePage.page + 1 < knowledgePage.pages}" th:href="@{/admin/ai/knowledge(sku=${sku},name=${name},state=${state},field=${field},jobState=${jobState},page=${knowledgePage.page + 1})}">Trang sau</a>
+</nav></section>
+<dialog id="verification-dialog" aria-labelledby="verification-title" aria-describedby="verification-warning">
+<div id="verification-scroll" class="knowledge-dialog-body">
+<h2 id="verification-title" tabindex="-1">Đối chiếu nguồn cho các trường được chọn</h2>
+<p id="verification-summary"></p>
+<p id="verification-warning">Bạn chịu trách nhiệm kiểm chứng toàn bộ nội dung trong danh sách với từng nguồn. Chỉ xác nhận sau khi đã thực sự mở nguồn, đối chiếu đầy đủ và giải quyết mọi mâu thuẫn. Chọn tất cả không có nghĩa là đã kiểm chứng.</p>
+<div id="verification-blocked" class="knowledge-blocked-summary" hidden>
+<h3 id="verification-blocked-title"></h3>
+<p>Bỏ chọn các trường này hoặc xử lý nguyên nhân trước khi xác nhận nguồn.</p>
+<ol id="verification-blocked-list"></ol>
+<div class="knowledge-toolbar">
+<button type="button" class="btn" id="verification-filter" aria-controls="verification-list">Chỉ hiển thị trường bị chặn</button>
+<button type="button" class="btn" id="verification-remove"></button>
+</div>
+</div>
+<ol id="verification-list"></ol>
+</div>
+<div class="knowledge-dialog-footer">
+<label class="knowledge-check"><input type="checkbox" id="verification-attestation"> Tôi đã thực sự kiểm tra toàn bộ danh sách trên với nguồn tương ứng và xác nhận không có mâu thuẫn</label>
+<div class="knowledge-toolbar"><button type="button" class="btn btn--primary" id="verification-confirm" disabled>Đánh dấu đã đối chiếu nguồn</button>
+<button type="button" class="btn" id="verification-cancel">Quay lại chọn trường</button></div>
+</div>
+</dialog>
+<section id="jobs"><h2>Tiến độ đồng bộ RAG</h2>
+<p>PENDING: chờ xử lý · RUNNING: đang tạo chỉ mục · READY: sẵn sàng · FAILED: lỗi sau các lần thử lại. RETRY: chờ thử lại · DISABLED: provider chưa sẵn sàng · INACTIVE: sản phẩm không công khai.</p>
+<form method="get" th:action="@{/admin/ai/knowledge} + '#jobs'" class="knowledge-toolbar">
+<input type="hidden" name="sku" th:value="${sku}"><input type="hidden" name="name" th:value="${name}"><input type="hidden" name="state" th:value="${state}"><input type="hidden" name="field" th:value="${field}"><input type="hidden" name="page" th:value="${knowledgePage.page}">
+<label for="job-state">Trạng thái job</label><select id="job-state" name="jobState"><option value="">Tất cả</option>
+<option th:each="s : ${ {'PENDING','RUNNING','READY','FAILED','RETRY','DISABLED','INACTIVE'} }" th:value="${s}" th:text="${s}" th:selected="${jobState == s}"></option></select><button class="btn">Lọc job</button></form>
+<p th:if="${jobs.empty}">Không có job khớp bộ lọc.</p>
+<article class="knowledge-field" th:each="j : ${jobs}"><h3 th:text="${j.ten_san_pham ?: j.slug}"></h3>
 <p th:text="${j.skus}"></p><p th:text="|${j.trang_thai} · ${j.so_doan} đoạn|"></p>
-<p th:text="${j.mo_hinh}"></p><p th:text="${j.cap_nhat}"></p><p th:text="${j.loi}"></p>
+<p th:text="|Phiên bản ${j.phien_ban} · Lần thử ${j.lan_thu}|"></p><p th:text="${j.mo_hinh}"></p><p th:text="${j.cap_nhat}"></p><p th:text="${j.loi}"></p>
 <form method="post" th:action="@{/admin/ai/knowledge/retry}"><input type="hidden" name="slug" th:value="${j.slug}"><button>Đồng bộ lại sản phẩm</button></form>
-</article></section></main></body></html>
+</article></section></main><script defer th:src="@{/js/ai-knowledge.js}"></script></body></html>

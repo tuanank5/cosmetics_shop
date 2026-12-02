@@ -61,6 +61,17 @@ public class DanhGia_Repository {
         return maHienThi + "@" + ngayTao;
     }
 
+    public List<MucDanhGia> mucDaGiaoCuaDon(long maNguoiDung, Collection<Long> maDon) {
+        if (maDon.isEmpty()) return List.of();
+        return jdbc.sql("""
+            SELECT d.ma_don_hang, ct.ma_chi_tiet_don_hang, ct.ten_san_pham_khi_dat, ct.ten_bien_the_khi_dat
+            FROM chi_tiet_don_hang ct JOIN don_hang d ON d.ma_don_hang = ct.ma_don_hang
+            WHERE d.ma_nguoi_dung = :khach AND d.trang_thai = 'DELIVERED' AND d.ma_don_hang IN (:don)
+            ORDER BY ct.ma_chi_tiet_don_hang
+            """).param("khach", maNguoiDung).param("don", maDon)
+            .query((rs, row) -> new MucDanhGia(rs.getLong(1), rs.getLong(2), rs.getString(3), rs.getString(4))).list();
+    }
+
     /** Tên sản phẩm theo lô (một truy vấn) cho danh sách Admin. */
     public Map<Long, String> tenSanPham(Collection<Long> ma) {
         Map<Long, String> ten = new HashMap<>();
@@ -84,5 +95,7 @@ public class DanhGia_Repository {
                                   String dauVetDon, Instant ngayGiao) {}
 
     public record SanPhamLoc(long ma, String ten) {}
+
+    public record MucDanhGia(long maDon, long maMuc, String tenSanPham, String tenBienThe) {}
 
 }

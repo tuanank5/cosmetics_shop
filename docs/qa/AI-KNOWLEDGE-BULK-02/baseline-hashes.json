@@ -1,0 +1,130 @@
+[
+    {
+        "path":  "AGENTS.md",
+        "sha256":  "2BA375D99A7DD079FF8D5982DB9017D9D092129C389B9CA20A341580AAC1DE9D"
+    },
+    {
+        "path":  "docs/03-roadmap-and-team.md",
+        "sha256":  "60EBC5C6CE04BC0E7802280F165891C876E02179985476C36B0C7E1F31064F91"
+    },
+    {
+        "path":  "docs/DECISIONS.md",
+        "sha256":  "0AB2C5DAEF804A10751196CDEBE405956BF51101D40D446C33A8C00936EAD6C8"
+    },
+    {
+        "path":  "src/main/java/com/beautyshop/controller/admin/AdminKienThuc_Controller.java",
+        "sha256":  "9229DEDA3DADCEE5FC3D39AECB549BBC1C93C77A6BE3F817D99B41CE2E10A492"
+    },
+    {
+        "path":  "src/main/java/com/beautyshop/service/KienThucSanPham_Service.java",
+        "sha256":  "CACDCD3AAB4B792C44B35B03AF2FBFBA573D7F3315935AAADDAD2D90384E67FA"
+    },
+    {
+        "path":  "src/main/java/com/beautyshop/service/SuKienQuanTri_Service.java",
+        "sha256":  "4A163060D3536F194DA3750C7DA9845CBC3C518DC3ABD50737A53D5F6E969AEF"
+    },
+    {
+        "path":  "src/main/resources/templates/admin/chat/knowledge.html",
+        "sha256":  "63A6B2F8EF254C1B363CDEFC977946208A5355D888DE7164F18614EC49733DE5"
+    },
+    {
+        "path":  "src/test/java/com/beautyshop/service/KienThucMariaDbTest.java",
+        "sha256":  "A113E22DB964447781C21D545165AD8BD364F564659D93D97CC95AB2983B73D3"
+    },
+    {
+        "path":  "src/test/java/com/beautyshop/service/ShoppingAdvisorMariaDbTest.java",
+        "sha256":  "E55D4FAA43E46EBC3FD432BBD055C80A780863615A6C51E7CB09C886E55B3559"
+    },
+    {
+        "path":  "src/main/java/com/beautyshop/dto/DuyetKienThuc_Form.java",
+        "sha256":  "286BCF1712709180467AE5C49E61A31B93B74CC2BB639DF82298C5D8AAEA1675"
+    },
+    {
+        "path":  "src/main/resources/static/css/ai-knowledge.css",
+        "sha256":  "17E96B8841F5D05E061107D3B752CB9BD897350D4906747EB837818098478F57"
+    },
+    {
+        "path":  "src/main/resources/static/js/ai-knowledge.js",
+        "sha256":  "00A742EEB0AE4C19FD5376923D82D2178220965CA48AC450FBC2C3E8323A8266"
+    },
+    {
+        "path":  "src/main/resources/templates/admin/chat/knowledge-confirm.html",
+        "sha256":  "D5D045C40D856D7727AE924EC63471D4B7E42908FDC1A339F4886F62FD9365B5"
+    },
+    {
+        "path":  "src/test/java/com/beautyshop/service/KienThucBulkMariaDbTest.java",
+        "sha256":  "7B3F14E29991CA03F7BF4549EA74502F81C0FC4F7CEACEF0BF6770C744A60B80"
+    },
+    {
+        "path":  "src/test/java/com/beautyshop/service/KienThucBulkRulesTest.java",
+        "sha256":  "10887C0034484566B0C3C7A1762638989A0B74C942EB95CEC8DBF98D61DE0ADC"
+    },
+    {
+        "path":  "src/test/java/com/beautyshop/service/KienThucBulkSecurityTest.java",
+        "sha256":  "D2666BB146C81827D2CE4CA5A76B98882B39856E95C2198A435F0D34744953F9"
+    },
+    {
+        "path":  "docs/reviews/AI-KNOWLEDGE-BULK-01-duyet-kien-thuc-hang-loat.md",
+        "sha256":  "41A44B38245600389ACC8A565FC5A50DCC776965DA89BDDB2D69FCD8413C8568"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/compile-diagnostic.log",
+        "sha256":  "C2B9618CB41B22EAAD31D58CFBC80AB8010C35E3EE3C9C9463892C96C9F22156"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/draft-pr-body.md",
+        "sha256":  "8864709F7B56A22651667D906F81A3CB89A8ADFBFC1EC5668A8A01DF06B0B750"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/environment-fixes.txt",
+        "sha256":  "D9BC799A61B42E35469663DED727DBB0A2E4A06CE8AC09DB8C57DAAE8002D912"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/final-checks.txt",
+        "sha256":  "1D0A8F817825F5C7EFB917EE5E58CFE4CA42C6265A3320D7BF33184383A38A1A"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/full-targeted-tests.txt",
+        "sha256":  "36C3FDD8EB541BCA9C186561D0C21E1AB0F6995D2F2F0431BB4AB4829F155433"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/full-tests.txt",
+        "sha256":  "A8BE34522FC9337D19761DDEFD3CEAE713EB014E9425F1EACFD6ED4F3C4F2AA4"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/git-delivery.txt",
+        "sha256":  "A374857A65DDC4F4345ED6D8B7A6902418335A080BB51AD8E8C9F2E8DFFE94DD"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/maven-cache-settings.xml",
+        "sha256":  "8965FAD6D4A238EC9DAAD033C33AEA9621E52C5FEA3193CF180FD8117C3B4814"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/package-tests.txt",
+        "sha256":  "8702DFE21AA540EAC13F2D203FE510FF482A3133C6E69D47571F45391C96E042"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/qa-schemas.txt",
+        "sha256":  "BA07C1BDE003FBD9E7F1AE493D97DAA8B56B8405EAA65199ACFE79BDE5CE2C85"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/regression-tests.txt",
+        "sha256":  "31C0985735A6C253E1BCAF8E4FF2FFDA2F4CF4D03536589517D1EEE8B2EBD32C"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/targeted-tests.log",
+        "sha256":  "DCBFCC149159CA54538F53D93216EBECE4F3A5AF0972B547C2F425170A132052"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/targeted-tests.txt",
+        "sha256":  "77FAA75F6544F77ADC83275521FFD86BBCC1383D6A5B0BD9D15E2317FB9014DC"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/verification.json",
+        "sha256":  "9BDF9A6570627ABF89D60A216E2643742045016689962A0B1AF2181C7F535C61"
+    },
+    {
+        "path":  "docs/qa/AI-KNOWLEDGE-BULK-01/verify.ps1",
+        "sha256":  "BD3C8F10F92F5626A9F72C4D2E7AA2AE54E472A81BDCD3A1C52DB49E55D1F3EF"
+    }
+]
