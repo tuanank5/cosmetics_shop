@@ -188,10 +188,32 @@ class KienThucBulkMariaDbTest {
         assertThat(service.knowledge(sku+"-B","","DRAFT","how_to_use_vi",0).total()).isZero();
         mvc.perform(get("/admin/ai/knowledge").param("sku",sku).param("jobState","FAILED"))
             .andExpect(status().isOk()).andExpect(content().string(containsString("Chọn tất cả bản nháp trên trang")))
-            .andExpect(content().string(containsString("name=\"items[49].id\"")));
+            .andExpect(content().string(containsString("name=\"items[49].id\"")))
+            .andExpect(content().string(org.hamcrest.Matchers.not(containsString("name=\"items[50].id\""))))
+            .andExpect(content().string(containsString("id=\"verification-dialog\"")))
+            .andExpect(content().string(containsString("jobState=FAILED")))
+            .andExpect(content().string(containsString("page=1")));
         jdbc.sql("UPDATE dong_bo_tri_thuc SET trang_thai='FAILED',loi='fixture' WHERE slug=?").param(slug).update();
         SecurityContextHolder.setContext(org.springframework.security.test.context.TestSecurityContextHolder.getContext());
         assertThat(service.status("FAILED")).anyMatch(r->slug.equals(r.get("slug")));
+    }
+    @Test void rendersOneDraftAndBlockedReasonWithSeparateVerificationAction() throws Exception {
+        long id=draft("description_vi","Chưa đối chiếu nguồn");
+        var selected=selection(id,false);
+        mvc.perform(get("/admin/ai/knowledge").param("sku",sku).param("name","Sản phẩm")
+                .param("state","DRAFT").param("field","description_vi"))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("1 trường · Trang 1/1")))
+            .andExpect(content().string(containsString("class=\"knowledge-filter-action\"")))
+            .andExpect(content().string(containsString("id=\"verify-selected\"")))
+            .andExpect(content().string(containsString("data-blocked-reason=\"Nội dung chưa đối chiếu")))
+            .andExpect(content().string(containsString("class=\"verify-field\" name=\"items[0].verified\" value=\"true\" disabled=\"disabled\"")))
+            .andExpect(content().string(org.hamcrest.Matchers.not(containsString("name=\"items[1].id\""))));
+        // A blocked draft remains rejectable without verified, through the final confirmation page.
+        mvc.perform(post("/admin/ai/knowledge/review/confirm").with(csrf()).param("action","REJECT")
+                .param("items[0].id",""+id).param("items[0].snapshot",selected.snapshot()).param("items[0].selected","true"))
+            .andExpect(status().isOk()).andExpect(view().name("admin/chat/knowledge-confirm"));
+        assertThat(state(id)).isEqualTo("DRAFT");
     }
     @Test void requiresPerFieldAttestationBeforeConfirmation() throws Exception {
         long id=draft("description_vi","Kem dưỡng");var selected=selection(id,false);

@@ -248,3 +248,7 @@ Form tạo và sửa mã hiển thị giao các nhóm sản phẩm, danh mục v
 ## AI-KNOWLEDGE-BULK-01 · Duyệt kiến thức hàng loạt · 03/12/2026
 
 Đã triển khai bộ lọc, phân trang và chọn trường theo sản phẩm, đối chiếu nguồn riêng từng trường, xác nhận duyệt/từ chối cả lô, theo dõi job và lọc FAILED. Kiểm chứng ghi trên database QA riêng, giữ worker RAG và V27. Tại thời điểm báo cáo ngày 03/12/2026, chưa triển khai demo, chưa commit và chưa mở PR do giới hạn quyền ghi Git và kết nối GitHub của phiên; cần kiểm tra lại trạng thái khi tiếp quản. [Báo cáo, cách sử dụng và bằng chứng](reviews/AI-KNOWLEDGE-BULK-01-duyet-kien-thuc-hang-loat.md).
+
+## AI-KNOWLEDGE-UX-01 · Đối chiếu nguồn và bộ lọc · 03/12/2026
+
+Đã bổ sung danh sách xác nhận đối chiếu nguồn hàng loạt riêng với chọn tất cả, chặn trường không đủ điều kiện, xóa kiểm chứng khi bỏ chọn và căn bộ lọc bằng grid responsive. Java 21/Maven: 370 PASS, 221 SKIPPED; JavaScript mô phỏng DOM: 12 PASS; package và kiểm tra tĩnh PASS. Visual QA 1440/768/390px còn NOT RUN vì không có browser. Cập nhật trên nhánh của Draft PR #44, không đổi trạng thái nghiệm thu nghiệp vụ hay dữ liệu demo. [Báo cáo và giới hạn](reviews/AI-KNOWLEDGE-UX-01-chon-hang-loat-bo-loc.md).
