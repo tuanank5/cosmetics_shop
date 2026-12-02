@@ -25,9 +25,13 @@ public class YeuThich_Repository {
     }
 
     public Page<Muc> danhSach(long maNguoiDung, Pageable pageable) {
-        long tong = jdbc.sql("SELECT COUNT(*) FROM san_pham_yeu_thich WHERE ma_nguoi_dung = ?")
-            .param(maNguoiDung).query(Long.class).single();
+        long tong = demSanPham(maNguoiDung);
         return new PageImpl<>(docMuc(maNguoiDung, pageable), pageable, tong);
+    }
+
+    public long demSanPham(long maNguoiDung) {
+        return jdbc.sql("SELECT COUNT(*) FROM san_pham_yeu_thich WHERE ma_nguoi_dung = ?")
+            .param(maNguoiDung).query(Long.class).single();
     }
 
     private List<Muc> docMuc(long maNguoiDung, Pageable pageable) {

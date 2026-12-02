@@ -67,14 +67,23 @@
                         <span class="reference-icon-tile"><svg th:replace="~{fragments/commerce :: icon('ticket')}"></svg></span>
                         <div>
                             <h2 id="checkout-voucher-title">Mã giảm giá</h2>
-                            <p class="muted">Nhập mã giảm giá (nếu có) để nhận ưu đãi cho đơn hàng.</p>
+                            <p class="muted">Chọn cách áp dụng ưu đãi hàng và vận chuyển.</p>
                         </div>
                     </div>
                     <div class="checkout-voucher-control">
                         <div class="field">
+                            <label for="voucherMode">Cách áp dụng ưu đãi</label>
+                            <select th:field="*{voucherMode}">
+                                <option value="AUTO">Tự chọn ưu đãi tốt nhất</option>
+                                <option value="NONE">Không sử dụng</option>
+                                <option value="MANUAL">Chọn hoặc nhập mã</option>
+                            </select>
+                            <p class="hint">Chọn “Chọn hoặc nhập mã” để dùng mã riêng hoặc đổi từng ưu đãi.</p>
+                        </div>
+                        <div class="field">
                             <label for="voucher">Mã giảm giá hàng</label>
                             <div class="checkout-voucher-field">
-                                <div><svg th:replace="~{fragments/commerce :: icon('ticket')}"></svg><input th:field="*{voucher}" placeholder="Nhập mã giảm giá" maxlength="80" autocomplete="off"
+                                <div><svg th:replace="~{fragments/commerce :: icon('ticket')}"></svg><input th:field="*{voucher}" list="checkout-voucher-hang" placeholder="Chọn hoặc nhập mã" maxlength="80" autocomplete="off"
                                      aria-describedby="voucher-error" th:attr="aria-invalid=${#fields.hasErrors('voucher') ? 'true' : null}"></div>
                                 <button type="submit" class="btn btn--secondary" th:disabled="${#lists.isEmpty(diaChi)}">Áp dụng</button>
                             </div>
@@ -82,9 +91,30 @@
                         </div>
                         <div class="field">
                             <label for="ship">Mã vận chuyển</label>
-                            <input th:field="*{ship}" maxlength="80" autocomplete="off" aria-describedby="ship-error">
+                            <input th:field="*{ship}" list="checkout-voucher-ship" maxlength="80" autocomplete="off" aria-describedby="ship-error">
                             <p id="ship-error" class="field-error" th:hidden="${!#fields.hasErrors('ship')}"><span th:errors="*{ship}"></span></p>
                             <p class="hint">Mức tối thiểu tính trên hàng hợp lệ sau giảm. Đơn từ 500.000 ₫ sau giảm hàng tự miễn phí giao.</p>
+                        </div>
+                        <div data-voucher-options>
+                            <datalist id="checkout-voucher-hang">
+                                <option th:each="v : ${luaChonVoucher}" th:if="${v.slot == 'HANG'}" th:value="${v.ma}"
+                                        th:label="|${v.loai == 'PERCENT' ? v.giaTri + '%' : v.giaTri + ' ₫'} · dự kiến giảm ${v.soTien} ₫|"></option>
+                            </datalist>
+                            <datalist id="checkout-voucher-ship">
+                                <option th:each="v : ${luaChonVoucher}" th:if="${v.slot == 'VAN_CHUYEN'}" th:value="${v.ma}"
+                                        th:label="|${v.loai == 'PERCENT' ? v.giaTri + '%' : v.giaTri + ' ₫'} · dự kiến giảm ${v.soTien} ₫|"></option>
+                            </datalist>
+                            <details th:if="${luaChonVoucher != null and !luaChonVoucher.isEmpty()}">
+                                <summary>Xem điều kiện các ưu đãi gợi ý</summary>
+                                <ul>
+                                    <li th:each="v : ${luaChonVoucher}">
+                                        <strong th:text="${v.ma}"></strong>
+                                        <span th:text="|${v.loai == 'PERCENT' ? v.giaTri + '%' : v.giaTri + ' ₫'} · dự kiến giảm ${v.soTien} ₫|"></span>
+                                        <span th:text="${v.dieuKien}"></span>
+                                        <span th:text="|Hết hạn ${#temporals.format(v.hetHan.plusHours(7), 'dd/MM/yyyy HH:mm')} (giờ Việt Nam)|"></span>
+                                    </li>
+                                </ul>
+                            </details>
                         </div>
                         <div class="checkout-quote-hint">
                             <svg th:replace="~{fragments/commerce :: icon('info')}"></svg>
@@ -154,6 +184,7 @@
                         <p th:each="dk : ${dieuKienMa}" th:text="${dk}"></p>
                         <p th:if="${phi.signum() == 0}">Đã miễn phí vận chuyển tự động.</p>
                         <p th:if="${!#strings.isEmpty(voucherDaTinh)}" th:text="|Mã giảm giá hợp lệ: ${voucherDaTinh}|"></p>
+                        <p th:if="${!#strings.isEmpty(shipDaTinh) and giamShip.signum() > 0}" th:text="|Mã vận chuyển đã áp dụng: ${shipDaTinh}|"></p>
                         <p th:each="dc : ${diaChi}" th:if="${dc.maDiaChi == form.addressId}"
                            th:text="|Giao đến ${dc.tenNguoiNhan} · ${dc.diaChiChiTiet}|"></p>
                     </div>
@@ -168,7 +199,8 @@
             <form id="checkout-order" method="post" th:action="@{/checkout}" class="checkout-actions">
                 <input type="hidden" name="maBaoGia" th:value="${maBaoGia}">
                 <input type="hidden" name="addressId" th:value="${baoGiaHopLe ? form.addressId : ''}">
-                <input type="hidden" name="ship" th:value="${baoGiaHopLe ? form.ship : ''}">
+                <input type="hidden" name="voucherMode" th:value="${form.voucherMode}">
+                <input type="hidden" name="ship" th:value="${baoGiaHopLe ? shipDaTinh : ''}">
                 <input type="hidden" name="voucher" th:value="${baoGiaHopLe ? voucherDaTinh : ''}">
                 <button type="submit" class="btn btn--primary btn--lg" data-place-order th:disabled="${!baoGiaHopLe}"><svg th:replace="~{fragments/commerce :: icon('bag')}"></svg> <span th:text="${xacNhanLai == true ? 'Xác nhận giá mới' : 'Đặt đơn hàng'}"></span></button>
             </form>

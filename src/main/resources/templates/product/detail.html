@@ -10,7 +10,31 @@
     <a class="pdp-back text-link" th:href="@{${navSource.duongVeChiTiet(chiTiet.sanPham.ma)}}"><span aria-hidden="true">←</span> <span th:text="${navSource.nhan}">Tất cả sản phẩm</span></a>
     <article th:with="sanPham=${chiTiet.sanPham}, sku=${chiTiet.dangChon}">
         <div class="pdp-layout">
-            <div class="pdp-media"
+            <section class="pdp-gallery" data-product-gallery aria-label="Ảnh sản phẩm chung" th:if="${productGalleryPrimary != null}"
+                     th:with="anhSku=${#strings.isEmpty(#strings.trim(sku.urlHinhAnh)) ? null : sku.urlHinhAnh},
+                              dungAnhSku=${anhSku != null and (daChonBienThe or sanPham.urlAnhDaiDien == null)},
+                              anhCu=${dungAnhSku ? anhSku : sanPham.urlAnhDaiDien}">
+                <div class="pdp-media">
+                    <img data-gallery-main th:src="@{${productGalleryPrimary.url}}" th:alt="|${sanPham.tenSanPham} · Ảnh đại diện|"
+                         th:attr="data-fallback=${anhCu != null} ? @{${anhCu}} : null,
+                                  data-fallback-alt=${dungAnhSku ? sanPham.tenSanPham + ' · ' + sku.tenBienThe : sanPham.tenSanPham},
+                                  data-fallback-illustration=${anhCu != null and urlAnhMinhHoa != null and urlAnhMinhHoa.contains(anhCu)}"
+                         width="600" height="600" decoding="async">
+                    <span class="image-illustration-badge" data-gallery-illustration hidden>Ảnh minh họa</span>
+                    <div class="store-placeholder" data-gallery-placeholder hidden>
+                        <span class="pdp-monogram" aria-hidden="true">B</span>
+                        <span>Chưa có ảnh sản phẩm</span>
+                    </div>
+                </div>
+                <div class="pdp-gallery-thumbs" data-gallery-thumbs role="group" aria-label="Chọn ảnh sản phẩm" th:if="${#lists.size(productGallery) > 1}" hidden>
+                    <button type="button" data-gallery-thumb th:each="anh, s : ${productGallery}"
+                            th:attr="aria-pressed=${anh.anhChinh}, aria-label=${anh.anhChinh ? 'Ảnh đại diện' : 'Ảnh ' + s.count},
+                                     data-url=@{${anh.url}}, data-alt=|${sanPham.tenSanPham} · ${anh.anhChinh ? 'Ảnh đại diện' : 'Ảnh ' + s.count}|">
+                        <img th:src="@{${anh.url}}" alt="" width="64" height="64" loading="lazy" decoding="async">
+                    </button>
+                </div>
+            </section>
+            <div class="pdp-media" th:unless="${productGalleryPrimary != null}"
                  th:with="anhSku=${#strings.isEmpty(#strings.trim(sku.urlHinhAnh)) ? null : sku.urlHinhAnh},
                           anhCha=${sanPham.urlAnhDaiDien},
                           uuTienSku=${anhSku != null and (daChonBienThe or anhCha == null)},
@@ -34,6 +58,11 @@
                 <p class="eyebrow" th:text="${sanPham.thuongHieu.tenThuongHieu}"></p>
                 <h1 th:text="${sanPham.tenSanPham}"></h1>
                 <p class="pdp-selection" th:text="|${sku.tenBienThe} · Mã biến thể sản phẩm: ${sku.sku}|"></p>
+                <figure class="pdp-sku-photo" th:if="${productGalleryPrimary != null and !#strings.isEmpty(#strings.trim(sku.urlHinhAnh))}">
+                    <img data-commerce-image th:src="@{${sku.urlHinhAnh}}" th:alt="|${sanPham.tenSanPham} · ${sku.tenBienThe}|"
+                         width="64" height="64" loading="lazy" decoding="async">
+                    <figcaption th:text="|Ảnh biến thể/SKU · ${sku.tenBienThe}|"></figcaption>
+                </figure>
                 <div class="pdp-offer">
                     <strong class="pdp-price"><span th:replace="~{fragments/ui :: money(${sku.giaBan})}"></span></strong>
                     <span class="badge" th:classappend="${sku.soLuongKhaDung > 0 ? 'badge--success' : 'badge--error'}"
@@ -125,6 +154,5 @@
     </article>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
-<script defer th:src="@{/js/wishlist.js}"></script>
 </body>
 </html>

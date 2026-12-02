@@ -14,7 +14,10 @@
             <h1 th:text="|Quản lý ${#strings.toLowerCase(label)}|">Quản lý danh mục</h1>
             <p class="admin-subtitle" th:text="${product ? 'Quản lý thông tin, trạng thái bán và biến thể.' : 'Quản lý các nhóm sản phẩm hiển thị trên cửa hàng.'}"></p>
         </div>
-        <a class="btn btn--primary" th:href="@{${listSource.vao('/admin/catalog/' + section + '/new')}}" th:text="|Thêm ${#strings.toLowerCase(label)}|">Thêm mới</a>
+        <div class="admin-inline">
+            <a class="btn btn--secondary" th:if="${product}" th:href="@{/admin/catalog/products/import}">Nhập Excel</a>
+            <a class="btn btn--primary" th:href="@{${listSource.vao('/admin/catalog/' + section + '/new')}}" th:text="|Thêm ${#strings.toLowerCase(label)}|">Thêm mới</a>
+        </div>
     </header>
     <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
     <form th:replace="~{fragments/admin-table :: listFilters(|/admin/catalog/${section}|, 'Tìm theo tên hoặc đường dẫn', ${boLoc}, ${categories}, ${brands})}"></form>

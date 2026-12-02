@@ -1,5 +1,6 @@
 package com.beautyshop.controller;
 
+import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.dto.PhanTrang;
 import com.beautyshop.cart.ThongBaoGopGio;
 import com.beautyshop.dto.DanhGia_Form;
@@ -8,11 +9,11 @@ import com.beautyshop.dto.DoiTra_Form;
 import com.beautyshop.security.PhienNguoiDung;
 import com.beautyshop.service.SauMua_Service;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import org.springframework.dao.DataAccessException;
-import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -46,34 +47,40 @@ class SauMua_Controller {
             form.setNoiDung(trang.hienTai().noiDung());
         }
         model.addAttribute("form", form);
-        return hienDanhGia(id, trang, model);
+        model.addAttribute("coBanNhap", false);
+        return hienDanhGia(id, trang, trang.hienTai() != null, model);
     }
 
     @PostMapping({"/orders/items/{id}/review", "/orders/items/{id}/review/{action:edit}"})
     String luuDanhGia(@PathVariable long id, @PathVariable(required = false) String action,
                        @AuthenticationPrincipal PhienNguoiDung phien,
                        @Valid @ModelAttribute("form") DanhGia_Form form, BindingResult errors,
-                       Model model, RedirectAttributes flash) {
+                       Model model, RedirectAttributes flash, HttpServletResponse response) {
         if (!errors.hasErrors()) {
             try {
                 long maDon = sauMua.luuDanhGia(phien.getMaNguoiDung(), id, form, action != null);
-                flash.addFlashAttribute("message", "Đã gửi đánh giá để duyệt.");
+                flash.addFlashAttribute("message", action == null ? "Đã gửi đánh giá để duyệt."
+                    : "Đã lưu đánh giá. Nội dung thay đổi sẽ được duyệt lại.");
                 return "redirect:/orders/" + maDon;
             } catch (IllegalArgumentException exception) {
                 errors.rejectValue("noiDung", "review.invalid", exception.getMessage());
-            } catch (DuplicateKeyException exception) {
-                throw exception;
+            } catch (SauMua_Service.DanhGiaDaTonTai exception) {
+                response.setStatus(HttpStatus.CONFLICT.value());
+                model.addAttribute("trungDanhGia", true);
             } catch (DataAccessException exception) {
                 // Kho đánh giá (MongoDB) không phản hồi: giữ nguyên form để khách gửi lại sau.
                 model.addAttribute("loiLuu", SauMua_Service.LOI_KHO_DANH_GIA);
             }
         }
-        return hienDanhGia(id, sauMua.xemDanhGia(phien.getMaNguoiDung(), id), model);
+        model.addAttribute("coBanNhap", true);
+        return hienDanhGia(id, sauMua.xemDanhGia(phien.getMaNguoiDung(), id), action != null, model);
     }
 
-    private String hienDanhGia(long id, SauMua_Service.TrangDanhGia trang, Model model) {
+    private String hienDanhGia(long id, SauMua_Service.TrangDanhGia trang, boolean sua, Model model) {
         model.addAttribute("trang", trang);
-        model.addAttribute("action", "/orders/items/" + id + "/review" + (trang.hienTai() == null ? "" : "/edit"));
+        model.addAttribute("reviewPath", "/orders/items/" + id + "/review");
+        model.addAttribute("action", "/orders/items/" + id + "/review" + (sua ? "/edit" : ""));
+        model.addAttribute("sua", sua);
         model.addAttribute("noiDungToiDa", DanhGia_Document.NOI_DUNG_TOI_DA);
         return "order/review";
     }
@@ -133,6 +140,7 @@ class SauMua_Controller {
             return "redirect:/account/wishlist";
         }
         model.addAttribute("yeuThich", trang.getContent());
+        model.addAttribute("uiWishlistCount", trang.getTotalElements());
         model.addAttribute("wishlistFields", page == 0 ? Map.of() : Map.of("wishlistPage", Integer.toString(page)));
         model.addAttribute("pager", PhanTrang.tu(trang, so -> NguonDieuHuong.trangDanhSach("/account/wishlist", Map.of(), so)));
         return "auth/wishlist";
@@ -156,12 +164,19 @@ class SauMua_Controller {
             sauMua.daYeuThich(phien.getMaNguoiDung(), ids).stream().map(String::valueOf).toList());
     }
 
+    @GetMapping(path = "/account/wishlist/count", produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<SoLuongYeuThich> demSanPhamYeuThich(@AuthenticationPrincipal PhienNguoiDung phien) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+            .body(new SoLuongYeuThich(sauMua.demSanPhamYeuThich(phien.getMaNguoiDung())));
+    }
+
     @PostMapping(path = {"/account/wishlist/{id}", "/account/wishlist/{id}/{action:delete}"}, headers = "!X-Wishlist-Partial")
     String datYeuThich(@PathVariable long id, @PathVariable(required = false) String action,
                        @AuthenticationPrincipal PhienNguoiDung phien, @RequestParam Map<String, String> nguon,
                        RedirectAttributes flash) {
         var hienTai = sauMua.datYeuThich(phien.getMaNguoiDung(), id, action == null);
         if (action == null && (!hienTai.dangBan() || !hienTai.daLuu())) flash.addFlashAttribute("wishlistError", LOI_YEU_THICH);
+        else if (hienTai.slug() != null) Analytics_Adapter.yeuThich(id, action == null);
         return "redirect:" + NguonDieuHuong.veYeuThich(nguon, id, hienTai.dangBan() ? hienTai.slug() : null);
     }
 
@@ -171,10 +186,13 @@ class SauMua_Controller {
                                                      @AuthenticationPrincipal PhienNguoiDung phien) {
         var hienTai = sauMua.datYeuThich(phien.getMaNguoiDung(), id, action == null);
         boolean biTuChoi = action == null && (!hienTai.dangBan() || !hienTai.daLuu());
+        if (!biTuChoi && hienTai.slug() != null) Analytics_Adapter.yeuThich(id, action == null);
         return ResponseEntity.status(biTuChoi ? HttpStatus.CONFLICT : HttpStatus.OK).cacheControl(CacheControl.noStore())
-            .body(new KetQuaYeuThich(hienTai.daLuu(), biTuChoi ? LOI_YEU_THICH : null));
+            .body(new KetQuaYeuThich(hienTai.daLuu(), biTuChoi ? LOI_YEU_THICH : null,
+                sauMua.demSanPhamYeuThich(phien.getMaNguoiDung())));
     }
 
     private static final String LOI_YEU_THICH = "Sản phẩm hiện không còn hiển thị. Không thể lưu yêu thích.";
-    record KetQuaYeuThich(boolean saved, String message) {}
+    record KetQuaYeuThich(boolean saved, String message, long count) {}
+    record SoLuongYeuThich(long count) {}
 }

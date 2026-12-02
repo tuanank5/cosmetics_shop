@@ -1,0 +1,39 @@
+{
+  "chrome": "158.0.8127.89",
+  "results": [
+    {
+      "width": 1440,
+      "colorScheme": "light",
+      "requestsBeforeClick": 0,
+      "embed": "live Google Maps; verified IUH place ID"
+    },
+    {
+      "width": 1440,
+      "colorScheme": "dark",
+      "requestsBeforeClick": 0,
+      "embed": "blocked; fallback opened"
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "requestsBeforeClick": 0,
+      "embed": "live Google Maps; verified IUH place ID"
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "requestsBeforeClick": 0,
+      "embed": "blocked; fallback opened"
+    }
+  ],
+  "regressions": [
+    "contact",
+    "assistant",
+    "login",
+    "cart",
+    "product",
+    "checkout",
+    "admin"
+  ],
+  "javascriptDisabledFallback": true
+}

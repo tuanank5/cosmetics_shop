@@ -10,6 +10,7 @@ import com.beautyshop.security.Security_Config;
 import com.beautyshop.service.GioHang_Service;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -33,9 +34,11 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -43,7 +46,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(GioHang_Controller.class)
 @Import(Security_Config.class)
 class GioHangPagesTest {
-    @MockitoBean com.beautyshop.service.PhieuGiamGia_Service voucher;
     @Autowired MockMvc mvc;
     @MockitoBean GioHang_Service gioHang;
     @MockitoBean LoginSuccess_Handler loginSuccess;
@@ -62,7 +64,7 @@ class GioHangPagesTest {
             synchronized (WebUtils.getSessionMutex(session)) {
                 pending = executor.submit(() -> {
                     started.countDown();
-                    return new GioHang_Controller(gioHang,voucher).them(11L, null, session, new RedirectAttributesModelMap());
+                    return new GioHang_Controller(gioHang).them(11L, null, session, new RedirectAttributesModelMap());
                 });
                 assertThat(started.await(5, TimeUnit.SECONDS)).isTrue();
                 session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
@@ -82,6 +84,42 @@ class GioHangPagesTest {
             .andExpect(content().string(containsString("Giỏ hàng đang trống.")))
             .andExpect(content().string(containsString("Khám phá sản phẩm")))
             .andExpect(content().string(not(containsString("href=\"/checkout\""))));
+    }
+
+    @Test
+    void gioKhachChiHienTienHangKeCaKhiMoLienKetDuTinhCu() throws Exception {
+        var muc = new MucGio(11, "Kem dưỡng", "50 g", new BigDecimal("245000"), 5, 2, "QA-11", null, null, null);
+        when(gioHang.docGioKhach(any())).thenReturn(List.of(muc));
+
+        mvc.perform(get("/cart").param("hang", "SAVE50").param("ship", "SHIP"))
+            .andExpect(status().isOk())
+            .andExpect(model().attributeDoesNotExist("duTinh", "loiDuTinh"))
+            .andExpect(content().string(containsString("490.000 ₫</span></dd>")))
+            .andExpect(content().string(containsString("data-cart-checkout href=\"/checkout\">Đăng nhập để thanh toán</a>")))
+            .andExpect(content().string(not(containsString("name=\"hang\""))))
+            .andExpect(content().string(not(containsString("name=\"ship\""))))
+            .andExpect(content().string(not(containsString("Xem dự tính"))))
+            .andExpect(content().string(containsString("Phí vận chuyển và ưu đãi được tính ở bước thanh toán")));
+    }
+
+    @Test
+    void gioCustomerHienNutTienHanhThanhToan() throws Exception {
+        var account = new NguoiDung("fixture@example.invalid", "", "Fixture");
+        ReflectionTestUtils.setField(account, "maNguoiDung", 42L);
+        var principal = BeanUtils.instantiateClass(PhienNguoiDung.class.getDeclaredConstructor(NguoiDung.class), account);
+        var state = mock(NguoiDung_Repository.TrangThaiPhien.class);
+        when(state.isKichHoat()).thenReturn(true);
+        when(state.getVaiTro()).thenReturn(NguoiDung.VaiTro.CUSTOMER);
+        when(nguoiDung.findTrangThai(42L)).thenReturn(Optional.of(state));
+        when(gioHang.docGioCustomer(42L)).thenReturn(List.of(
+            new MucGio(11, "Kem dưỡng", "50 g", new BigDecimal("245000"), 5, 1, "QA-11", null, null, null)));
+
+        mvc.perform(get("/cart").with(user(principal)))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("Tổng tiền hàng")))
+            .andExpect(content().string(containsString("245.000 ₫</span></dd>")))
+            .andExpect(content().string(containsString("data-cart-checkout href=\"/checkout\">Tiến hành thanh toán</a>")))
+            .andExpect(content().string(not(containsString("Đăng nhập để thanh toán"))));
     }
 
     @Test

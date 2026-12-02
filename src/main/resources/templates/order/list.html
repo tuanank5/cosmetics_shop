@@ -74,6 +74,9 @@
        th:text="${customerOrigin != null and !dangLoc ? pager.moTa('đơn hàng') : ((pager.tongTrang > 1 ? 'Đang hiển thị ' : '') + pager.moTa('đơn phù hợp'))}"></p>
     <p class="notice" th:if="${#lists.isEmpty(donHang)}"
        th:text="${customerOrigin != null and !dangLoc ? 'Chưa có đơn hàng.' : 'Chưa có đơn hàng phù hợp.'}"></p>
+    <p class="notice" role="status" th:if="${danhGiaDon != null and danhGiaDon.khongTaiDuoc}">
+        Tạm thời chưa tải được trạng thái đánh giá.
+    </p>
     <div th:if="${orderOrigin != null and !#lists.isEmpty(donHang)}" class="admin-table-scroll" tabindex="0" role="region" aria-label="Bảng đơn hàng">
         <table class="admin-table">
             <thead><tr>
@@ -110,7 +113,17 @@
             </tr></thead>
             <tbody>
                 <tr th:each="muc : ${donHang}" th:id="|customer-order-${muc.maDonHang}|" data-scroll-row tabindex="-1">
-                    <th scope="row" th:text="${muc.maHienThi}"></th>
+                    <th scope="row">
+                        <span th:text="${muc.maHienThi}"></span>
+                        <ul class="order-review-links" th:if="${danhGiaDon != null and !danhGiaDon.cuaDon(muc.maDonHang).isEmpty()}">
+                            <li th:each="sanPham : ${danhGiaDon.cuaDon(muc.maDonHang)}">
+                                <span th:text="|${sanPham.tenSanPham} · ${sanPham.tenBienThe}|"></span>
+                                <a class="text-link" data-scroll-entry th:href="@{/orders/items/{id}/review(id=${sanPham.maMuc})}"
+                                   th:text="${danhGiaDon.nhan(sanPham.maMuc)}"
+                                   th:aria-label="|${danhGiaDon.nhan(sanPham.maMuc)} · ${sanPham.tenSanPham} · ${sanPham.tenBienThe}|"></a>
+                            </li>
+                        </ul>
+                    </th>
                     <td><time th:datetime="|${muc.ngayTao}Z|" th:text="${#temporals.format(muc.ngayTao.plusHours(7), 'dd/MM/yyyy HH:mm')}"></time></td>
                     <td><span class="customer-order-status" th:text="${muc.trangThai.label}"></span></td>
                     <td class="num"><span th:replace="~{fragments/ui :: money(${muc.tong})}"></span></td>
