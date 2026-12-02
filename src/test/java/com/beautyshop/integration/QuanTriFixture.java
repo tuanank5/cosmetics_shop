@@ -13,4 +13,4 @@ import org.springframework.test.context.jdbc.Sql;
     ON DUPLICATE KEY UPDATE ma_nguoi_dung=ma_nguoi_dung;
     """)
 @WithUserDetails(value = "audit-fixture@example.invalid", setupBefore = TestExecutionEvent.TEST_EXECUTION)
-@interface QuanTriFixture {}
+public @interface QuanTriFixture {}

@@ -123,6 +123,9 @@ class TuVanRag_MariaDb_Test {
             .andExpect(content().string(containsString("Trả lời từ câu hỏi thường gặp")))
             .andExpect(content().string(containsString("7 ngày")));
         LUA_CHON.set("1");
+        jdbc.sql("UPDATE bien_the_san_pham SET so_luong_trong_kho=so_luong_tam_giu WHERE ma_bien_the=?").param(sku).update();
+        mvc.perform(post("/chat").with(csrf()).param("cauHoi", "Serum RAG"))
+            .andExpect(content().string(containsString("Hết hàng")));
         jdbc.sql("UPDATE san_pham SET dang_hoat_dong = FALSE WHERE ma_san_pham = ?").param(sp).update();
         mvc.perform(post("/chat").with(csrf()).param("cauHoi", "Serum RAG"))
             .andExpect(content().string(containsString("Chưa đủ thông tin")))

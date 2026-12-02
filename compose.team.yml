@@ -69,6 +69,14 @@ services:
     restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: dev
+      AI_ENABLED: ${AI_ENABLED:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-${OPENAI_MODEL:-gpt-6-luna}}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_EMBEDDING_DIMENSIONS: ${OPENAI_EMBEDDING_DIMENSIONS:-1536}
+      OPENAI_MAX_OUTPUT_TOKENS: ${OPENAI_MAX_OUTPUT_TOKENS:-800}
+      AI_NATIVE_VECTOR: ${AI_NATIVE_VECTOR:-false}
       DB_URL: jdbc:mariadb://mariadb:3306/${TEAM_DB_NAME:-beautyshop_demo_team}
       DB_USER: ${TEAM_DB_USER:-beautyshop_team_app}
       DB_PASSWORD: ${TEAM_DB_PASSWORD:?Set TEAM_DB_PASSWORD in .env.team}

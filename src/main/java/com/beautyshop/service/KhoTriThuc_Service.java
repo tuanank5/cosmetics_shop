@@ -31,10 +31,13 @@ class KhoTriThuc_Service {
     }
 
     public List<Nguon> tatCa() {
+        var danhMuc = repository.sanPhamCongKhai().stream().collect(java.util.stream.Collectors.toMap(
+            TriThuc_Repository.SanPham::slug, TriThuc_Repository.SanPham::danhMuc));
         var sanPham = repository.theCongKhai().stream()
             .filter(sp -> sp.slug().matches("[a-z0-9]+(?:-[a-z0-9]+)*"))
             .map(sp -> new Nguon("product:" + sp.slug(), sp.name(),
-                "Sản phẩm " + sp.name() + " thuộc thương hiệu " + sp.brand() + ". " + java.util.Objects.toString(sp.skin(),""),
+                "Sản phẩm " + sp.name() + " thuộc thương hiệu " + sp.brand() + ". " + danhMuc.getOrDefault(sp.slug(), "")
+                    + ". " + sp.variant() + ". " + java.util.Objects.toString(sp.skin(),""),
                 "/products/" + sp.slug(), null, sp.slug()));
         return Stream.concat(faq().stream(), sanPham.filter(sp -> NoiDungTuVan.choPhep(sp.noiDung(), 8192)
             && NoiDungTuVan.choPhep(sp.slug(), 255))).toList();

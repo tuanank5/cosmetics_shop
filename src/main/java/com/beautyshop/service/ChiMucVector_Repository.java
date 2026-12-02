@@ -18,20 +18,30 @@ import org.springframework.stereotype.Repository;
 class ChiMucVector_Repository {
     private final JdbcClient jdbc;
     private final boolean enabled;
+    private final boolean nativeVector;
+    private final String table;
     boolean hoatDong() { return enabled; }
     private final String model;
 
     ChiMucVector_Repository(DataSource db, @Value("${app.ai.vector.native:false}") boolean requested,
-                           @Value("${app.ai.openai.embedding-model}") String model) {
+                           @Value("${app.ai.openai.embedding-model}") String model,
+                           @Value("${app.ai.provider:openai}") String provider) {
         jdbc = JdbcClient.create(db);
         this.model = model;
-        if (requested) {
+        enabled = provider.equals("openai");
+        if (enabled && requested) {
             String[] parts = jdbc.sql("SELECT VERSION()").query(String.class).single().split("[.-]");
             int major = Integer.parseInt(parts[0]), minor = Integer.parseInt(parts[1]);
-            enabled = major > 11 || major == 11 && (minor > 7 || minor == 7 && Integer.parseInt(parts[2]) >= 1);
-        } else enabled = false;
-        if (enabled) Flyway.configure().dataSource(db).locations("classpath:db/vector")
+            nativeVector = major > 11 || major == 11 && (minor > 7 || minor == 7 && Integer.parseInt(parts[2]) >= 1);
+        } else nativeVector = false;
+        table = nativeVector ? "chi_muc_tu_van" : "chi_muc_tu_van_json";
+        if (nativeVector) Flyway.configure().dataSource(db).locations("classpath:db/vector")
             .table("lich_su_vector").baselineOnMigrate(true).load().migrate();
+    }
+
+    int soDoan() {
+        return jdbc.sql("SELECT COUNT(*) FROM " + table + " WHERE mo_hinh=? AND so_chieu=1536 AND cong_khai")
+            .param(model).query(Integer.class).single();
     }
 
     static String hash(String text) {
@@ -45,18 +55,29 @@ class ChiMucVector_Repository {
 
     ThayDoi prepare(List<Document> docs, EmbeddingModel embeddings) {
         var rows = new java.util.ArrayList<Dong>();
-        var stale = new java.util.HashSet<>(jdbc.sql("SELECT ma_doan FROM chi_muc_tu_van").query(String.class).list());
+        var changed = new java.util.ArrayList<Document>();
+        record Version(String id, String hash, String model, int dimensions) {}
+        var previous = jdbc.sql("SELECT ma_doan,bam_noi_dung,mo_hinh,so_chieu FROM " + table)
+            .query((rs, row) -> new Version(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4)))
+            .list().stream().collect(java.util.stream.Collectors.toMap(Version::id, version -> version));
         for (var doc : docs) {
             if (Thread.currentThread().isInterrupted()) throw new IllegalStateException("Đã dừng nạp.");
-            String id = doc.getId();
-            stale.remove(id);
-            String hash = hash(doc.getText() + "|" + doc.getMetadata().get("sku") + "|" + doc.getMetadata().get("price"));
-            if (jdbc.sql("SELECT COUNT(*) FROM chi_muc_tu_van WHERE ma_doan=? AND bam_noi_dung=? AND mo_hinh=? AND so_chieu=1536")
-                .params(id, hash, model).query(Integer.class).single() > 0) continue;
-            var vector = vector(embeddings.embed(doc.getText()));
-            rows.add(new Dong(doc,hash,vector));
+            var old = previous.remove(doc.getId());
+            if (old != null && old.dimensions() == 1536 && model.equals(old.model())
+                    && old.hash().equals(hash(doc.getText()))) continue;
+            changed.add(doc);
         }
-        return new ThayDoi(rows,stale);
+        for (int start = 0; start < changed.size(); start += 32) {
+            if (Thread.currentThread().isInterrupted()) throw new IllegalStateException("Đã dừng nạp.");
+            var batch = changed.subList(start, Math.min(start + 32, changed.size()));
+            var vectors = embeddings.embed(batch.stream().map(Document::getText).toList());
+            if (vectors.size() != batch.size()) throw new IllegalStateException("Thiếu embedding.");
+            for (int i = 0; i < batch.size(); i++) {
+                var doc = batch.get(i);
+                rows.add(new Dong(doc, hash(doc.getText()), vector(vectors.get(i))));
+            }
+        }
+        return new ThayDoi(rows,previous.keySet());
     }
 
     void apply(ThayDoi changes) {
@@ -66,22 +87,43 @@ class ChiMucVector_Repository {
             int pos = id.lastIndexOf(':');
             String source = id.substring(0, pos);
             jdbc.sql("""
-                INSERT INTO chi_muc_tu_van(ma_doan,loai_nguon,ma_nguon,sku,slug,thu_tu,bam_noi_dung,cap_nhat,mo_hinh,so_chieu,cong_khai,vector_nguon)
-                VALUES(?,?,?,?,?,?,?,UTC_TIMESTAMP(6),?,1536,TRUE,VEC_FromText(?))
+                INSERT INTO %s(ma_doan,loai_nguon,ma_nguon,sku,slug,thu_tu,bam_noi_dung,cap_nhat,mo_hinh,so_chieu,cong_khai,vector_nguon)
+                VALUES(?,?,?,?,?,?,?,UTC_TIMESTAMP(6),?,1536,TRUE,%s)
                 ON DUPLICATE KEY UPDATE bam_noi_dung=VALUES(bam_noi_dung), cap_nhat=VALUES(cap_nhat),
-                  sku=VALUES(sku), mo_hinh=VALUES(mo_hinh), vector_nguon=VALUES(vector_nguon)
-                """).params(id, source.substring(0,source.indexOf(':')),source,doc.getMetadata().get("sku"),
+                  so_chieu=VALUES(so_chieu), sku=VALUES(sku), mo_hinh=VALUES(mo_hinh), vector_nguon=VALUES(vector_nguon)
+                """.formatted(table, nativeVector ? "VEC_FromText(?)" : "?")).params(id, source.substring(0,source.indexOf(':')),source,doc.getMetadata().get("sku"),
                     doc.getMetadata().get("slug"),Integer.parseInt(id.substring(pos+1)),row.hash(),model,row.vector()).update();
         }
-        for (String id : changes.stale()) jdbc.sql("DELETE FROM chi_muc_tu_van WHERE ma_doan=?").param(id).update();
+        for (String id : changes.stale()) jdbc.sql("DELETE FROM " + table + " WHERE ma_doan=?").param(id).update();
     }
 
     List<String> search(float[] embedding) {
+        vector(embedding);
+        if (!nativeVector) {
+            record Match(String id, double score) {}
+            return jdbc.sql("SELECT ma_doan,vector_nguon FROM chi_muc_tu_van_json WHERE cong_khai AND mo_hinh=? AND so_chieu=1536 ORDER BY ma_doan")
+                .param(model).query((rs, row) -> new Match(rs.getString(1), cosine(embedding, rs.getString(2))))
+                .list().stream().filter(match -> match.score() >= 0.55)
+                .sorted(java.util.Comparator.comparingDouble(Match::score).reversed()).limit(6).map(Match::id).toList();
+        }
         return jdbc.sql("""
             SELECT ma_doan FROM chi_muc_tu_van WHERE cong_khai AND mo_hinh=? AND so_chieu=1536
               AND VEC_DISTANCE_COSINE(vector_nguon,VEC_FromText(?)) <= 0.45
             ORDER BY VEC_DISTANCE_COSINE(vector_nguon,VEC_FromText(?)) LIMIT 6
             """).params(model,vector(embedding),vector(embedding)).query(String.class).list();
+    }
+
+    private static double cosine(float[] query, String json) {
+        String[] values = json.substring(1, json.length() - 1).split(",");
+        if (values.length != query.length) return 0;
+        double dot = 0, a = 0, b = 0;
+        for (int i = 0; i < values.length; i++) {
+            double v = Double.parseDouble(values[i]);
+            dot += query[i] * v;
+            a += (double) query[i] * query[i];
+            b += v * v;
+        }
+        return dot / Math.sqrt(a * b);
     }
 
     private static String vector(float[] v) {

@@ -47,6 +47,7 @@ class TuVan_Controller {
     @GetMapping
     String chat(CsrfToken csrf, Model model, @AuthenticationPrincipal PhienNguoiDung user,
                 @RequestParam(required=false) String cuoc, HttpSession session) {
+        model.addAttribute("aiConfigured", tuVanService.daCauHinh());
         composer(user,cuoc,session,model);
         // The composer is rendered after the transcript. Resolve CSRF before the view can flush.
         csrf.getToken();
