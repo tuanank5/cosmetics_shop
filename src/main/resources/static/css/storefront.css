@@ -40,8 +40,9 @@
 .cart-recovery p { margin: 0 0 var(--space-3); }
 .cart-summary [aria-disabled="true"] { opacity: .6; cursor: default; }
 .cart-summary { padding: var(--space-5); border-block-start: 2px solid var(--color-accent); background: var(--color-surface-alt); }
-.cart-summary dl { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: space-between; align-items: baseline; margin-block: var(--space-4); padding-block: var(--space-4); border-block: 1px solid var(--color-border); }
+.cart-page .cart-summary dl { margin-block: var(--space-2) var(--space-3); }
 .cart-summary dd { color: var(--color-primary); font-size: 1.375rem; font-weight: 600; }
+.cart-page .cart-summary-note { margin-block: 0 var(--space-4); font-size: .875rem; }
 .cart-summary .btn { width: 100%; }
 .cart-empty { margin-block: var(--space-5); padding: var(--space-7) var(--space-5); text-align: center; background: var(--color-surface-alt); }
 .cart-empty p { margin-block: var(--space-3) var(--space-5); }
