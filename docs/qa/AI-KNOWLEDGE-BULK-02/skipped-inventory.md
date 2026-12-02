@@ -1,0 +1,48 @@
+# Integration và test có điều kiện chưa chạy ở suite đầy đủ
+
+Tổng 221 ca bị bỏ qua. Danh sách từng phương thức và lý do ở `skipped-tests.json`.
+
+- `com.beautyshop.ai.OpenAi04WebsiteTest`: 1 ca. Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/openai04_qa].
+- `com.beautyshop.ai.OpenAiWebsiteTest`: 1 ca. Environment variable [QA_OPENAI_WEBSITE] does not exist.
+- `com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test`: 6 ca. Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist.
+- `com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test`: 3 ca. Environment variable [V17_COLLATION_FIXTURE] does not exist.
+- `com.beautyshop.integration.AdminOrderList_MariaDb_Test`: 3 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test`: 4 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.Audit_MariaDb_Test`: 6 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.BanSaoFixture_MariaDb_Test`: 1 ca. Environment variable [BACKUP_SYNTHETIC_FIXTURE] does not exist.
+- `com.beautyshop.integration.BienTheSanPham_MariaDb_Test`: 8 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.CatalogDonHang_MariaDb_Test`: 4 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.CuaHang_MariaDb_Test`: 2 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test`: 3 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.DocView_MariaDb_Test`: 2 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.DonHangCOD_MariaDb_Test`: 13 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.GoiYPhoBienDemoReport_Test`: 1 ca. Environment variable [P21_DEMO_REPORT] does not exist.
+- `com.beautyshop.integration.GoiYSanPham_MariaDb_Test`: 1 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.HoanTien_MariaDb_Test`: 16 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.HoanTienMigration_MariaDb_Test`: 2 ca. Environment variable [REFUND_MIGRATION_FIXTURE] does not exist.
+- `com.beautyshop.integration.HttpLoi_MariaDb_Test`: 1 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test`: 8 ca. Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app].
+- `com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test`: 11 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.LichSuTuVan_Mongo_Test`: 13 ca. Environment variable [AI_HISTORY_IT] does not exist.
+- `com.beautyshop.integration.MaNghiepVu_MariaDb_Test`: 1 ca. Environment variable [CORE01_FRESH_URL] does not exist.
+- `com.beautyshop.integration.Momo_MariaDb_Test`: 9 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.MongoTat_MariaDb_Test`: 1 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.OAuth2Callback_MariaDb_Test`: 9 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.PhieuGiamGia_MariaDb_Test`: 9 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.SauMua_MongoDanhGia_Test`: 6 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test`: 8 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.ThongKe_MariaDb_Test`: 2 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test`: 4 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.TuVanFaq_MariaDb_Test`: 5 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.TuVanRag_MariaDb_Test`: 6 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.XacThuc_MariaDb_Test`: 12 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test`: 9 ca. Environment variable [P01_MARIADB_TEST] does not exist.
+- `com.beautyshop.integration.XacThucMigration_MariaDb_Test`: 1 ca. Environment variable [AUTH_02_MIGRATION_FIXTURE] does not exist.
+- `com.beautyshop.repository.MongoDanhGia_Store_Test`: 9 ca. Environment variable [P23_MONGO_TEST] does not exist.
+- `com.beautyshop.repository.ReviewBsonCompatibilityTest`: 1 ca. Environment variable [ARCH_01_BSON_PHASE] does not exist.
+- `com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test`: 2 ca. Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh].
+- `com.beautyshop.service.DongBoTuDongMariaDbTest`: 1 ca. Environment variable [QA_KNOWLEDGE] with value [false] does not match regular expression [true].
+- `com.beautyshop.service.KienThucMariaDbTest`: 1 ca. Environment variable [QA_KNOWLEDGE] with value [false] does not match regular expression [true].
+- `com.beautyshop.service.ShoppingAdvisorMariaDbTest`: 1 ca. Environment variable [QA_SHOPPING_ADVISOR] with value [false] does not match regular expression [true].
+- `com.beautyshop.service.ThuTaiKhoan_MariaDb_Test`: 13 ca. Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist.
+- `com.beautyshop.service.VectorMariaDbTest`: 1 ca. Environment variable [QA_VECTOR_NATIVE] does not exist.

@@ -1,0 +1,20 @@
+﻿✔ select all selects this page only and never verifies; approval is stopped (3.9713ms)
+✔ bulk verification needs the list, explicit attestation and final local action (0.9848ms)
+✔ cancel and simulated dialog close do not verify; reopening resets attestation (0.6938ms)
+✔ blocked_reason blocks the whole list until the blocked field is deselected (1.2234ms)
+✔ initially disabled verification without reason cannot be bulk verified (1.1398ms)
+✔ deselect one clears its verification; reselect requires verification again (0.5229ms)
+✔ deselect all clears every verification; no selection blocks APPROVE and REJECT (0.5352ms)
+✔ individual verification works and rejection needs no verification, even blocked (0.5065ms)
+✔ 50 and one draft support selection, verification and deselection (3.7217ms)
+✔ selection change invalidates an open confirmation list (0.5808ms)
+✔ disabled selection is excluded; more than 50 cannot be submitted (1.9603ms)
+✔ no draft/no form/unsupported native modal fail safely (0.9366ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.7508

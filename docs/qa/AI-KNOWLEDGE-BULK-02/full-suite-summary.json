@@ -1,0 +1,841 @@
+{
+  "tests": 590,
+  "passed": 369,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 221,
+  "classes": [
+    {
+      "class": "com.beautyshop.ai.AiMetricsHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.ai.OpenAi04WebsiteTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.ai.OpenAiRagTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "class": "com.beautyshop.ai.OpenAiShoppingAdvisorTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.ai.OpenAiWebsiteTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.backup.BanSaoFixture_ManifestTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 6,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.config.LienHeCuaHangTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.controller.admin.AdminBaoMatTaiKhoanPagesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.controller.admin.AdminCatalogSecurityTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "class": "com.beautyshop.controller.admin.AdminDanhGiaPagesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "class": "com.beautyshop.controller.admin.AdminDashboardPagesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "class": "com.beautyshop.controller.admin.AdminPhieuGiamGiaPagesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.controller.AnhSanPham_ControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.controller.AnhTaiLenAdviceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.controller.BoLocDonKhachTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.controller.BootstrapPagesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 8
+    },
+    {
+      "class": "com.beautyshop.controller.CheckoutPagesTest",
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 31
+    },
+    {
+      "class": "com.beautyshop.controller.DanhGiaPagesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.controller.GiaoDienPagesTest",
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 69
+    },
+    {
+      "class": "com.beautyshop.controller.GioHangPagesTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 9
+    },
+    {
+      "class": "com.beautyshop.controller.MomoHttpContractTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.controller.ThongTinCuaHang_ControllerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.controller.TrangChuPagesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 8
+    },
+    {
+      "class": "com.beautyshop.controller.TuVan_ControllerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 6
+    },
+    {
+      "class": "com.beautyshop.dto.AnhTheSanPhamTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.dto.LanThanhToanTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 6,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.BanSaoFixture_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 8,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.DocView_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 13,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.GoiYSanPham_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 16,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.HttpLoi_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 8,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 13,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 9,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 9,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 9,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 6,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 8,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 5,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 6,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 12,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 9,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.inventory.InventoryRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "class": "com.beautyshop.order.BaoPhuHoanTienTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.order.NganSachHoanTienTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.order.OrderStatePolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "class": "com.beautyshop.payment.MomoReconciliationJobTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.payment.MomoSignatureTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.recommendation.DiemPhoBienPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.repository.CuaHangNoiBatRepositoryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "class": "com.beautyshop.repository.CuaHangTimKiemThanhPhanTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.repository.GioHangRepositoryTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 18
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 9,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGiaStoreNghiTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "class": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.repository.ThuTuNhatKyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.security.LoginRedirectTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 6
+    },
+    {
+      "class": "com.beautyshop.security.OAuth2BaselineTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.security.OAuth2YeuCauTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.service.AdminServiceMethodSecurityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.service.AnhTheSanPhamServiceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.service.CheckoutIntegrityTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 14
+    },
+    {
+      "class": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.service.GoiYPhoBienServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.service.HoanTienGateTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.service.KiemDinhDoiTraTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 18
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkRulesTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 21
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkSecurityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.service.KienThucMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.service.LichSuTuVanTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "class": "com.beautyshop.service.MatKhauMoiTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "class": "com.beautyshop.service.MuaLaiTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "class": "com.beautyshop.service.NoiDungTuVanTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "class": "com.beautyshop.service.SauMuaDanhGiaServiceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 8
+    },
+    {
+      "class": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.service.SnapshotAuditTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "class": "com.beautyshop.service.ThongKeServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 13,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoanSmtpTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "class": "com.beautyshop.service.TrangChuServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "class": "com.beautyshop.service.TuVanSemanticTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 22
+    },
+    {
+      "class": "com.beautyshop.service.VectorMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 0
+    },
+    {
+      "class": "com.beautyshop.shipping.ShippingFeePolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ]
+}
