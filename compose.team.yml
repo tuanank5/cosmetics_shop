@@ -79,6 +79,7 @@ services:
       AUTH_PUBLIC_URL: http://localhost:${TEAM_APP_PORT:-8081}
       SUPPORT_ALLOWED_ORIGINS: http://localhost:${TEAM_APP_PORT:-8081}
       BEAUTYSHOP_PRODUCT_IMAGES_DIR: /app/assets-raw/products
+      APP_RETURNS_EVIDENCEDIRECTORY: /app/uploads/private/return-evidence
       SHOP_PREVIEW_ENABLED: "true"
       BEAUTYSHOP_CONTACT_ADDRESS: ${TEAM_CONTACT_ADDRESS:-}
       BEAUTYSHOP_GOOGLE_MAPS_URL: ${TEAM_GOOGLE_MAPS_URL:-}

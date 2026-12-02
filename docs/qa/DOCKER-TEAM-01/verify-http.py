@@ -8,6 +8,7 @@ import re
 import secrets
 import subprocess
 import time
+import uuid
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import (
@@ -104,8 +105,8 @@ def main():
     args = parser.parse_args()
     project = args.project
     assert project.startswith("beautyshop_team_"), "Use an isolated QA project"
-    web = f"http://localhost:{int(os.getenv('TEAM_APP_PORT', '8081'))}"
-    mail = session(f"http://localhost:{int(os.getenv('TEAM_MAILPIT_PORT', '8025'))}")
+    web = f"http://127.0.0.1:{int(os.getenv('TEAM_APP_PORT', '8081'))}"
+    mail = session(f"http://127.0.0.1:{int(os.getenv('TEAM_MAILPIT_PORT', '8025'))}")
     guest = session(web)
     home = text(guest, "/")
     assert all(marker in home for marker in ('site-footer', 'assistant-robot', '/shop/payment'))
@@ -117,9 +118,12 @@ def main():
         guest(path)
     assert re.search(r'href="(/css/[^"]+\.css[^"]*)"', home), "Missing stylesheet"
     guest(re.search(r'href="(/css/[^"]+\.css[^"]*)"', home)[1])
+    answer = guest("/chat", page=text(guest, "/chat"), form={"cauHoi": "Chính sách đổi trả"})
+    assert b"data-chat-answer" in answer, "Assistant did not return an answer"
     product_page = "/products/demo-r026"
-    assert "/product-images/DEMO-026/main.png" in text(guest, product_page)
-    assert guest("/product-images/DEMO-026/main.png").startswith(b"\x89PNG\r\n\x1a\n")
+    image = re.search(r'src="(/product-images/DEMO-026(?:-B)?/main\.png)"', text(guest, product_page))
+    assert image, "Product template is missing the selected SKU image"
+    assert guest(image[1]).startswith(b"\x89PNG\r\n\x1a\n")
     print("PASS public pages, static assets, product image, footer and assistant FAQ")
 
     if args.after_restart:
@@ -173,6 +177,17 @@ def main():
     assert "Docker QA review" in text(buyer, review)
     assert mongo_reviews(project) == "1", "Review was not stored in MongoDB"
     print("PASS review write and read through the app and MongoDB")
+
+    return_form = order + "/returns/new"
+    case_path = buyer(return_form, 302, page=text(buyer, return_form),
+                      form={"loai": "DOI_HANG", "lyDo": "Docker QA exchange", f"soLuong[{item}]": 1}).path
+    assert re.fullmatch(r"/account/returns/[0-9]+", case_path)
+    room = "/support/" + case_path.rsplit("/", 1)[1]
+    for member, role in ((buyer, "account"), (admin, "admin")):
+        member(room + "/messages", page=text(member, "/" + role + room),
+               form={"requestId": str(uuid.uuid4()), "text": "Docker QA " + role})
+    assert len(json.loads(buyer(room + "/messages"))) == len(json.loads(admin(room + "/messages"))) == 2
+    print("PASS Customer/Admin support messages and shared history via HTTP")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ RUN if ! command -v curl >/dev/null; then \
     fi \
     && groupadd --system beautyshop \
     && useradd --system --gid beautyshop --home-dir /app beautyshop \
-    && install -d -o beautyshop -g beautyshop /app/uploads
+    && install -d -o beautyshop -g beautyshop /app/uploads /app/runtime-private
 COPY --from=build /build/target/beautyshop-*.jar /app/beautyshop.jar
 COPY assets-raw/products assets-raw/products
 USER beautyshop
