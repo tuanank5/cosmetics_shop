@@ -1,0 +1,4 @@
+﻿schema=qa_data_ai02_master_r3_20261203
+MariaDB=127.0.0.1:33392
+AI=MOCK/OFF; live key not passed
+tests=KnowledgeImportCliMariaDbTest,KienThucMariaDbTest,KienThucBulkMariaDbTest,KienThucHaiAdminMariaDbTest,KienThucBulkRulesTest,KienThucBulkSecurityTest,DongBoTuDongMariaDbTest,ShoppingAdvisorMariaDbTest,VectorMariaDbTest,TuVanSemanticTest,TuVanRag_MariaDb_Test,OpenAiRagTest,OpenAiShoppingAdvisorTest,NoiDungTuVanTest

@@ -37,6 +37,18 @@ Chạy lệnh: `run-phase.ps1 -Phase phase1-r2 -Tests DonHangCOD_MariaDb_Test,Ph
 
 Hai ca SKIPPED là WebKit SSR return/refund cần cờ browser. MOCK chỉ chứng minh hợp đồng nội bộ; SANDBOX/LIVE vẫn BLOCKED_EXTERNAL. Không bật xác minh COD thực chi hoặc đổi trạng thái chứng từ thật. Chưa chứng minh restart process giữa giao dịch provider thật; recovery/idempotency chỉ theo các ca mock đã chạy. Không có lỗi nghiệp vụ mới được tái hiện trong tập này.
 
+## Phase 3 — AI-RAG
+
+Đã thêm `--knowledge-import=<file> --admin-id=<id> [--apply]`: mặc định preview, dùng service validation hiện hành, chỉ ghi DRAFT trong transaction và kiểm Admin hoạt động dưới khóa. Không mở HTTP server, không khởi tạo scheduler/OpenAI, không tự migrate hoặc APPROVED. Tệp ở trong project sau resolve symlink, giới hạn đọc 256 KiB; lỗi trả exit code 2. [Hướng dẫn command](../deployment/knowledge-import-cli.md).
+
+Lượt cuối `phase3-r3`: **80 PASS, 0 FAIL, 0 ERROR, 1 SKIPPED** từ 81 ca. [Từng ca](../qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json). Đã kiểm CLI preview không ghi, apply lặp không trùng, DRAFT chưa có vector, Admin khóa bị chặn, UTF-8 lỗi và HTTP source bị từ chối. Kiểm bộ duyệt hai Admin, snapshot cũ, rollback, guard injection, tìm tên/SKU/da/thành phần/cách dùng/ngân sách/so sánh, context được phép và kiểm lại giá/tồn qua bộ RAG hiện có. Một browser RAG ops SKIPPED theo cờ riêng.
+
+Vector JSON trên MariaDB và embedding mock được kiểm dữ liệu, số chiều, hash và số lần gọi: nội dung không đổi chỉ embed một lần; model/dimension thay đổi cần embed lại. Worker kiểm PENDING/RUNNING/READY/RETRY/FAILED/DISABLED/INACTIVE bằng fixture và các assertion hiện hành. Không tuyên bố index demo đã READY. OpenAI SDK tests gọi HTTP stub local, không dùng provider live. **LIVE_NOT_TESTED**.
+
+Đã sửa lỗi cách ly test được tái hiện: ShoppingAdvisor fixture duyệt mọi DRAFT trong schema, nên đụng bản nháp chưa kiểm chứng của suite bulk và bị guard từ chối. Nay chỉ chọn evidence thuộc sản phẩm fixture đó, giữ nguyên guard nghiệp vụ. Hai suite bulk bỏ URL database cũ cố định; yêu cầu DB_URL loopback với prefix `qa_data_ai02_` trước khởi tạo context. Lượt đầu còn lỗi tên cột trong test CLI mới, được sửa theo schema thật; giữ JSON các lượt thất bại.
+
+[CSV inspection](../qa/BEAUTYSHOP-MASTER-UPGRADE/csv-inspection.json): review có 32 dòng, research có 32 dòng, template chỉ có header; UTF-8/RFC4180 hợp lệ, không SKU trùng, URL có HTTPS. ShoppingAdvisor fixture đối chiếu SKU qua MariaDB khi preview dữ liệu review và kiểm không dùng DRAFT. `verified` của research không ánh xạ trạng thái duyệt. Không import/duyệt lên demo, không xác minh lại nội dung website hãng bằng kết quả fixture.
+
 ## Phụ thuộc bên ngoài
 
 MoMo SANDBOX/LIVE: BLOCKED_EXTERNAL khi chưa có merchant và IPN HTTPS được xác minh. OpenAI LIVE_NOT_TESTED; không dùng key hay ngân sách live. Kiến thức CSV không tự được APPROVED, nguồn và SKU phải đối chiếu. Hoàn COD thực chi giữ tắt khi chưa có nguồn chứng từ đủ điều kiện. Email thật, OAuth thật và chính sách cửa hàng chưa duyệt không được tuyên bố đã nghiệm thu.

@@ -236,3 +236,7 @@ Owner duyệt qua prompt AI-KNOWLEDGE-UX-01 việc bổ sung xác nhận đối 
 ## BEAUTYSHOP-TIME-02 · Giờ hiển thị trên website
 
 Owner xác nhận ngày 03/12/2026 rằng website dùng Asia/Ho_Chi_Minh cho các thời điểm tuyệt đối và các cột đã xác minh có hợp đồng UTC. Ngày lịch, giờ địa phương và dữ liệu cũ chưa rõ nguồn giữ giá trị đồng hồ gốc. Quy ước ghi MariaDB, thời hạn nghiệp vụ và lịch chạy job theo main V33. V34 thử nghiệm chỉ thuộc các fixture của PR cũ. Với database đã chạy V34, giữ riêng và dùng bản sao lưu trước V34 hoặc đối soát theo nguồn trước khi chuyển phiên bản ứng dụng.
+
+## BEAUTYSHOP-MASTER-UPGRADE · 03/12/2026
+
+Theo prompt master audit của owner: mở rộng kiểm chứng và chức năng trong repository hiện tại, commit theo phase, không push/merge; Backup/Restore hoàn toàn loại trừ. CLI nhập kiến thức chỉ dùng quyền operator DB và mã Admin hoạt động, preview mặc định, `--apply` lưu DRAFT qua validation hiện hành. Không suy trạng thái APPROVED từ CSV `verified`, không tự gọi AI live, không đổi chính sách giá/voucher/hoàn tiền. [Báo cáo và bằng chứng](reviews/BEAUTYSHOP-MASTER-UPGRADE.md).

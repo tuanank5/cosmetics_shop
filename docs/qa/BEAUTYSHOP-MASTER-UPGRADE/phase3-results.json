@@ -1,0 +1,576 @@
+{
+  "phase": "phase3",
+  "totals": {
+    "tests": 81,
+    "failures": 0,
+    "errors": 2,
+    "skipped": 1,
+    "passed": 78
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.ai.OpenAiRagTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "responsesAndEmbeddingUseLoopbackOnly",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "configurationHonorsSwitchAndKey",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.ai.OpenAiShoppingAdvisorTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "validatesToolsAndStructuredResponseOverLoopback",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "previewImportRepeatAndRejectWithoutApproval",
+          "status": "ERROR",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+        "@EnabledIfEnvironmentVariable(named=\"AI_OPS_BROWSER\", matches=\".+\")"
+      ],
+      "cases": [
+        {
+          "name": "ragCoNguonGiaTonMoiVaFallbackKhiModelSaiHoacLoi",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiWorkerQuaHanVaYeuCauThuBaDungFaq",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "webKitReindexAdmin",
+          "status": "SKIPPED",
+          "reason": "Environment variable [AI_OPS_BROWSER] does not exist"
+        },
+        {
+          "name": "customerKhongDuocNapChiMuc",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "cauHoiChuaDuLieuCaNhanKhongGoiEmbeddingHayChat",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "phanBietIndexQueryChatVaAuditKhiRollback",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "schedulerFindsCommittedProductWithoutAdminReindex",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")",
+        "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+\")"
+      ],
+      "cases": [
+        {
+          "name": "downstreamFailureRollsBackSupersedeNewApprovalAuditAndQueue",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsManyAndKeepsPreviousApprovedEvidence",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "finalConfirmationChecksSnapshotAgainAndCannotUseAnotherSession",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "invalidSecondFieldRollsBackAllAndWritesFailedAudit",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "approvalAndRejectionNeedExplicitConfirmationAndTokenCannotReplay",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "allStatusFilterUsesContiguousDraftFormIndexesAndRejectsTamperedInput",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rendersOneDraftAndBlockedReasonWithSeparateVerificationAction",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "guestMustSignIn",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "oneQueueEntryPerProductEvenAcrossTwoCallsInSameTransaction",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filtersGroupsAndPaginatesWithoutMultiplyingFieldsBySku",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "requiresPerFieldAttestationBeforeConfirmation",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "concurrentReviewersWithSameBaselineHaveExactlyOneWinner",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "customerCannotReadOrBulkWrite",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "replacesOnlyTheApprovedEvidenceForChosenField",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "queuesEachChangedProductExactlyOnceInOneBatch",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminStillNeedsCsrfAndLegacyRouteCannotBypassReview",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "approvesMultipleFieldsQueuesOnceAndAuditsEachField",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "competingDraftsDuplicateIdsAndReplayCannotDoubleApproveOrQueue",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "duplicateCsvOnlyCreatesOneDraftAndNeverApprovesOrQueues",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucBulkRulesTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "blocksTwoCompetingDraftsOfSameProductField",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "detectsChangedContentEvenIfStoredHashWasNotUpdated",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksWrongOfficialSourceUnknownFieldsAndFutureDates",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "detectsNewlyApprovedPreviousEvidenceAndReplayedSelection",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "requiresExplicitVerificationForEveryApprovedField",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsDuplicateIdsEmptyAndOversizedBatches",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsMissingSelectedRow",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "acceptsVerifiedFieldsAndAllowsRejectionWithoutAttestation",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksMissingOrUnsafeSources(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksMissingOrUnsafeSources(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksMissingOrUnsafeSources(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksMissingOrUnsafeSources(String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksMissingOrUnsafeSources(String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[7]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "blocksUnverifiedOrContradictoryContent(String)[8]",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucBulkSecurityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "customerCannotBypassController",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")",
+        "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+\")"
+      ],
+      "cases": [
+        {
+          "name": "haiAdminKhacNhauXacNhanDongThoiChiMotNguoiThangVaAuditDungActor",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "committedCatalogAndModeratedImport",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.NoiDungTuVanTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "chiLapChiMucUrlDaDuyetVaCatalogCongKhaiSach",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "locTruocKhiChiaDoanHoacTimNguon",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_SHOPPING_ADVISOR\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "approvedCatalogAndLivePrices",
+          "status": "ERROR",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.TuVanSemanticTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "bothSkinTypesBudgetAndUnsupportedClaim",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "onlySuggestsDocumentedSkinMatch(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "onlySuggestsDocumentedSkinMatch(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "onlySuggestsDocumentedSkinMatch(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "onlySuggestsDocumentedSkinMatch(String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "onlySuggestsDocumentedSkinMatch(String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "onlySuggestsDocumentedSkinMatch(String)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "failsClosedForUnsupportedQuestionsAndStockChanges",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectedWorkerFallsBackToCurrentVerifiedCatalog",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "distinguishesDrySensitiveUseAndCombinedNeeds",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "findsTheNamedVanicreamAndUsesTheRequestedSku",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsDuplicateOutOfRangeOrInventedModelSelections(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsDuplicateOutOfRangeOrInventedModelSelections(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsDuplicateOutOfRangeOrInventedModelSelections(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsDuplicateOutOfRangeOrInventedModelSelections(String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsDuplicateOutOfRangeOrInventedModelSelections(String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "fallsBackToVerifiedCatalogOnProviderFailure(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "fallsBackToVerifiedCatalogOnProviderFailure(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "fallsBackToVerifiedCatalogOnProviderFailure(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "equivalentVietnameseQuestionsRankEligibleProductsBelowOldThreshold(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "equivalentVietnameseQuestionsRankEligibleProductsBelowOldThreshold(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "equivalentVietnameseQuestionsRankEligibleProductsBelowOldThreshold(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "appliesBudgetBoundsAndSelectsLiveVariants",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.VectorMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_VECTOR_NATIVE\",matches=\"true|false\")"
+      ],
+      "cases": [
+        {
+          "name": "fixture",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ]
+}
