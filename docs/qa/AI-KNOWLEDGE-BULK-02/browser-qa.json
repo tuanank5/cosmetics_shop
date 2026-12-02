@@ -1,0 +1,32 @@
+{
+  "status": "BLOCKED",
+  "runtime_error": "No browser is available",
+  "discovered_browsers": [],
+  "retried_after_owner_reported_connected": true,
+  "final_retry_result": "No browser is available",
+  "skill": "C:/Users/phamm/.codex/plugins/cache/openai-bundled/browser/26.818.61809/skills/control-in-app-browser/SKILL.md",
+  "viewports": [
+    {
+      "width": 1440,
+      "status": "NOT_RUN",
+      "screenshots": []
+    },
+    {
+      "width": 390,
+      "status": "NOT_RUN",
+      "screenshots": []
+    }
+  ],
+  "interaction_checks": {
+    "select_one": "NOT_RUN_IN_BROWSER",
+    "select_multiple": "NOT_RUN_IN_BROWSER",
+    "select_page": "NOT_RUN_IN_BROWSER",
+    "sku_status_filters": "NOT_RUN_IN_BROWSER",
+    "pagination": "NOT_RUN_IN_BROWSER",
+    "approve_batch": "NOT_RUN_IN_BROWSER",
+    "reject_batch": "NOT_RUN_IN_BROWSER",
+    "confirmation": "NOT_RUN_IN_BROWSER",
+    "form_replay": "NOT_RUN_IN_BROWSER"
+  },
+  "backend_evidence": "full-suite-summary.json; MockMvc is not visual or browser evidence."
+}

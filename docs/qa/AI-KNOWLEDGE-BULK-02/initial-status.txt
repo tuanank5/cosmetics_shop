@@ -1,0 +1,24 @@
+ M AGENTS.md
+ M docs/03-roadmap-and-team.md
+ M docs/DECISIONS.md
+ M src/main/java/com/beautyshop/controller/admin/AdminKienThuc_Controller.java
+ M src/main/java/com/beautyshop/service/KienThucSanPham_Service.java
+ M src/main/java/com/beautyshop/service/SuKienQuanTri_Service.java
+ M src/main/resources/templates/admin/chat/knowledge.html
+ M src/test/java/com/beautyshop/service/KienThucMariaDbTest.java
+ M src/test/java/com/beautyshop/service/ShoppingAdvisorMariaDbTest.java
+?? .v17-checkout/
+?? docs/prompts/NangCap/
+?? docs/qa/AI-KNOWLEDGE-BULK-01/
+?? docs/qa/OPENAI-06/verification.txt
+?? docs/qa/SYNC-GITHUB-MAIN/
+?? docs/reviews/AI-KNOWLEDGE-BULK-01-duyet-kien-thuc-hang-loat.md
+?? docs/reviews/SYNC-GITHUB-MAIN-dong-bo-local.md
+?? docs/ui/screenshots/SYNC-GITHUB-MAIN/
+?? src/main/java/com/beautyshop/dto/DuyetKienThuc_Form.java
+?? src/main/resources/static/css/ai-knowledge.css
+?? src/main/resources/static/js/ai-knowledge.js
+?? src/main/resources/templates/admin/chat/knowledge-confirm.html
+?? src/test/java/com/beautyshop/service/KienThucBulkMariaDbTest.java
+?? src/test/java/com/beautyshop/service/KienThucBulkRulesTest.java
+?? src/test/java/com/beautyshop/service/KienThucBulkSecurityTest.java

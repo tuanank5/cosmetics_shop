@@ -85,6 +85,10 @@
 .customer-list-table .admin-table thead th { background: var(--color-surface-alt); color: var(--color-ink); }
 .customer-list-table .admin-table :is(th, td) { border-color: var(--color-border); }
 .customer-list-table .admin-table tbody tr:hover { background: var(--color-surface-alt); }
+.order-review-links { display: grid; gap: .5rem; max-inline-size: 18rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.order-review-links li { display: grid; gap: .15rem; font-weight: 400; white-space: normal; }
+.order-review-links a, .order-review-cta { justify-self: start; }
+.order-review-cta { max-inline-size: 100%; white-space: normal; }
 .account-profile-form { margin-block-end: var(--space-6); }
 .catalog-list.account-address-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .account-address-list p { margin: var(--space-1) 0 0; }

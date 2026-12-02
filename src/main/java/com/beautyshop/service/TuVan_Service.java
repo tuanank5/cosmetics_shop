@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -28,6 +29,7 @@ import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.SimpleVectorStore;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,13 +58,22 @@ public class TuVan_Service {
     private final KhoTriThuc_Service kho;
     private final ObjectProvider<RagProvider> provider;
     private final AtomicBoolean dangNap = new AtomicBoolean();
-    private final ThreadPoolExecutor worker = new ThreadPoolExecutor(2, 2, 0, TimeUnit.SECONDS, new SynchronousQueue<>());
+    private final ExecutorService worker;
     private volatile ChiMuc chiMuc;
 
+    @Autowired
     TuVan_Service(KhoTriThuc_Service kho, ObjectProvider<RagProvider> provider,
                   AiMetrics metrics, SuKienQuanTri_Service audit, ChiMucVector_Repository vector,
                   com.beautyshop.repository.TriThuc_Repository catalog, com.beautyshop.repository.DanhGia_Store reviews,
                   @Value("${app.ai.enabled:false}") boolean enabled) {
+        this(kho, provider, metrics, audit, vector, catalog, reviews, enabled,
+            new ThreadPoolExecutor(2, 2, 0, TimeUnit.SECONDS, new SynchronousQueue<>()));
+    }
+
+    TuVan_Service(KhoTriThuc_Service kho, ObjectProvider<RagProvider> provider,
+                  AiMetrics metrics, SuKienQuanTri_Service audit, ChiMucVector_Repository vector,
+                  com.beautyshop.repository.TriThuc_Repository catalog, com.beautyshop.repository.DanhGia_Store reviews,
+                  boolean enabled, ExecutorService worker) {
         this.vector = vector;
         this.catalog = catalog;
         this.reviews = reviews;
@@ -71,6 +82,7 @@ public class TuVan_Service {
         this.enabled = enabled;
         this.kho = kho;
         this.provider = provider;
+        this.worker = worker;
     }
 
     public boolean daCauHinh() { return enabled && provider.getIfAvailable() != null; }

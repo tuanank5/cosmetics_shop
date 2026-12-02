@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Xác nhận duyệt kiến thức · BeautyShop')}"></head>
+<body><div th:replace="~{fragments/header :: siteHeader}"></div>
+<link rel="stylesheet" th:href="@{/css/ai-knowledge.css}">
+<main id="main" class="page-content ai-knowledge">
+<h1 th:text="${approve ? 'Xác nhận duyệt hàng loạt' : 'Xác nhận từ chối hàng loạt'}"></h1>
+<p th:text="|${reviewRows.size()} trường được chọn. Toàn bộ thao tác chỉ thành công khi mọi trường vẫn còn hiệu lực.|"></p>
+<p th:if="${approve}">Bạn xác nhận đã thực sự đối chiếu từng trường dưới đây với nguồn và giải quyết mọi mâu thuẫn. Bằng chứng APPROVED cũ của cùng trường sẽ chuyển thành SUPERSEDED. Worker hiện có sẽ tự đồng bộ các sản phẩm thay đổi.</p>
+<p th:unless="${approve}">Các bản nháp dưới đây sẽ chuyển thành REJECTED. Bằng chứng APPROVED hiện tại được giữ nguyên.</p>
+<article class="knowledge-field" th:each="k : ${reviewRows}">
+<h2 th:text="|${k.ten_san_pham} · ${fieldNames[k.truong] ?: k.truong}|"></h2>
+<p th:text="|SKU: ${k.skus ?: 'Chưa có SKU'}|"></p><p class="knowledge-content" th:text="${k.noi_dung}"></p>
+<p><a th:if="${#strings.startsWith(k.url_nguon,'https://')}" th:href="${k.url_nguon}" th:text="${k.url_nguon}" target="_blank" rel="noopener noreferrer"></a>
+<span th:unless="${#strings.startsWith(k.url_nguon,'https://')}" th:text="${k.url_nguon}"></span></p>
+<p th:text="|${k.thi_truong} · ${k.ngay_doi_chieu} · ${k.trang_thai}|"></p>
+<p th:text="${approve ? 'Admin đã đánh dấu đối chiếu nguồn cho trường này.' : 'Từ chối bản nháp; không đưa vào RAG.'}"></p>
+</article>
+<form method="post" th:action="@{/admin/ai/knowledge/review}" class="knowledge-toolbar">
+<input type="hidden" name="token" th:value="${reviewToken}">
+<label class="knowledge-check"><input type="checkbox" name="confirmed" value="true" required> Tôi xác nhận thao tác với toàn bộ các trường được liệt kê</label>
+<button class="btn btn--primary" th:text="${approve ? 'Xác nhận duyệt' : 'Xác nhận từ chối'}"></button>
+<a th:href="@{/admin/ai/knowledge}">Quay lại chọn trường</a>
+</form></main></body></html>

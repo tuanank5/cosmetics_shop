@@ -4,12 +4,17 @@
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content storefront review-page">
     <a class="back-link text-link" th:href="@{/orders/{id}(id=${trang.muc.maDon})}"><span aria-hidden="true">←</span> <span>Quay lại đơn</span></a>
-    <h1>Đánh giá sản phẩm</h1>
+    <h1 th:text="${sua ? 'Xem/Sửa đánh giá' : 'Đánh giá sản phẩm'}">Đánh giá sản phẩm</h1>
     <p class="review-product" th:text="|${trang.muc.tenSanPham} · ${trang.muc.tenBienThe}|"></p>
-    <p class="notice" role="status" th:if="${trang.khongTaiDuoc}">Tạm thời chưa tải được đánh giá trước đó. Bạn vẫn có thể gửi lại sau ít phút.</p>
+    <p class="notice" role="status" th:if="${trang.khongTaiDuoc}">Tạm thời chưa tải được đánh giá. Vui lòng thử lại sau.</p>
+    <p class="notice" role="status" th:if="${trang.hienTai != null and trang.hienTai.hienThi}">Đánh giá đang hiển thị trên trang sản phẩm.</p>
     <p class="notice" role="status" th:if="${trang.hienTai != null and !trang.hienTai.hienThi}">Đánh giá đang chờ duyệt hoặc đã ẩn. Sửa đánh giá sẽ gửi lại để duyệt.</p>
     <p class="form-error" role="alert" th:if="${loiLuu}" th:text="${loiLuu}"></p>
-    <form class="catalog-form review-form" method="post" th:action="@{${action}}" th:object="${form}" novalidate>
+    <div class="notice" role="alert" th:if="${trungDanhGia}">
+        Dòng sản phẩm này đã có đánh giá. <a class="text-link" th:href="@{${reviewPath}}">Xem/Sửa đánh giá</a>
+    </div>
+    <form class="catalog-form review-form" method="post" th:action="@{${action}}" th:object="${form}"
+          th:unless="${trungDanhGia == true or (trang.khongTaiDuoc and !coBanNhap)}" novalidate>
         <fieldset class="star-picker" th:attr="aria-describedby=${#fields.hasErrors('soSao')} ? 'soSao-error' : null">
             <legend>Số sao <span class="muted">(bắt buộc)</span></legend>
             <span class="star-option" th:each="sao : ${#numbers.sequence(1, 5)}">
@@ -17,15 +22,17 @@
                 <label th:for="${#ids.prev('soSao')}"><span aria-hidden="true">★</span><span class="visually-hidden" th:text="|${sao} sao|"></span></label>
             </span>
         </fieldset>
-        <p id="soSao-error" class="form-error" th:if="${#fields.hasErrors('soSao')}" th:errors="*{soSao}"></p>
+        <p id="soSao-error" class="form-error" role="alert" th:if="${#fields.hasErrors('soSao')}" th:errors="*{soSao}"></p>
         <label for="noiDung">Nhận xét <span class="muted">(không bắt buộc)</span></label>
         <textarea id="noiDung" th:field="*{noiDung}" th:maxlength="${noiDungToiDa}" rows="6" data-char-source
-                  aria-describedby="noiDung-count"></textarea>
+                  th:attr="aria-describedby=${#fields.hasErrors('noiDung') ? 'noiDung-count noiDung-error' : 'noiDung-count'},
+                           aria-invalid=${#fields.hasErrors('noiDung') ? 'true' : null}"></textarea>
         <p id="noiDung-count" class="hint" data-char-count aria-live="polite">
             <span data-char-current th:text="${form.noiDung == null ? 0 : #strings.length(form.noiDung)}">0</span>/<span th:text="${noiDungToiDa}">1000</span> ký tự
         </p>
-        <p class="form-error" th:if="${#fields.hasErrors('noiDung')}" th:errors="*{noiDung}"></p>
-        <button type="submit" class="btn btn--primary" th:text="${trang.hienTai == null ? 'Gửi đánh giá' : 'Lưu và gửi duyệt lại'}">Gửi đánh giá</button>
+        <p id="noiDung-error" class="form-error" role="alert" th:if="${#fields.hasErrors('noiDung')}" th:errors="*{noiDung}"></p>
+        <button type="submit" class="btn btn--primary" th:text="${sua ? 'Lưu và gửi duyệt lại' : 'Gửi đánh giá'}">Gửi đánh giá</button>
+        <p class="hint" role="status" data-review-submit-status></p>
     </form>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
