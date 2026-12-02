@@ -3,6 +3,7 @@ package com.beautyshop.service;
 import com.beautyshop.dto.DanhGia_Form;
 import com.beautyshop.repository.DanhGia_Repository;
 import com.beautyshop.repository.DanhGia_Repository.MucMua;
+import com.beautyshop.repository.DanhGia_Repository.MucDanhGia;
 import com.beautyshop.repository.DanhGia_Store;
 import com.beautyshop.repository.DoiTra_Repository;
 import com.beautyshop.repository.YeuThich_Repository;
@@ -15,6 +16,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataAccessResourceFailureException;
@@ -61,6 +64,22 @@ class SauMuaDanhGiaServiceTest {
         form.setSoSao(soSao);
         form.setNoiDung(noiDung);
         return form;
+    }
+
+    @Test
+    void mucDaGiaoPhanBietGuiMoiSuaVaLoiKho() {
+        var maDon = List.of(9L);
+        when(danhGia.mucDaGiaoCuaDon(KHACH, maDon)).thenReturn(List.of(
+            new MucDanhGia(9, MUC_DA_GIAO, "Serum", "30 ml"),
+            new MucDanhGia(9, 103, "Kem", "50 ml")));
+        service.luuDanhGia(KHACH, MUC_DA_GIAO, form(5, ""), false);
+        var trang = service.mucDanhGiaTheoDon(KHACH, maDon);
+        assertThat(trang.cuaDon(9)).hasSize(2);
+        assertThat(trang.cuaDon(10)).isEmpty();
+        assertThat(trang.nhan(MUC_DA_GIAO)).isEqualTo("Xem/Sửa đánh giá");
+        assertThat(trang.nhan(103)).isEqualTo("Đánh giá sản phẩm");
+        kho.loi = true;
+        assertThat(service.mucDanhGiaTheoDon(KHACH, maDon).nhan(MUC_DA_GIAO)).isEqualTo("Mở đánh giá");
     }
 
     @Test
@@ -168,7 +187,7 @@ class SauMuaDanhGiaServiceTest {
         // Ghi lỗi -> DataAccessException cho controller báo lỗi thân thiện; Admin nhận thông báo, không 500.
         assertThatThrownBy(() -> service.luuDanhGia(KHACH, MUC_DA_GIAO, form(5, ""), false))
             .isInstanceOf(DataAccessResourceFailureException.class);
-        assertThatThrownBy(() -> service.datHienThi("abc", false, null))
+        assertThatThrownBy(() -> service.datHienThi("abc", false, "0"))
             .isInstanceOf(IllegalStateException.class).hasMessageContaining("tải lại để kiểm tra trạng thái");
     }
 
@@ -205,6 +224,13 @@ class SauMuaDanhGiaServiceTest {
             kiemLoi();
             return Optional.ofNullable(theoMuc.get(maChiTietDonHang)).filter(d -> d.maNguoiDung == maNguoiDung)
                 .map(d -> new DanhGiaCuaKhach(d.ma, d.soSao, d.noiDung, d.hienThi));
+        }
+
+        @Override
+        public Set<Long> cacMucDaDanhGia(long maNguoiDung, Collection<Long> maMuc) {
+            kiemLoi();
+            return theoMuc.values().stream().filter(d -> d.maNguoiDung == maNguoiDung && maMuc.contains(d.maMuc))
+                .map(d -> d.maMuc).collect(Collectors.toSet());
         }
 
         @Override
@@ -268,7 +294,7 @@ class SauMuaDanhGiaServiceTest {
             kiemLoi();
             soLanGoiGhi++;
             var d = theoMuc.values().stream().filter(x -> x.ma.equals(ma)).findFirst().orElse(null);
-            if (d == null || (hienThi && !String.valueOf(d.phienBan).equals(phienBan))) {
+            if (d == null || !String.valueOf(d.phienBan).equals(phienBan)) {
                 return false;
             }
             d.hienThi = hienThi;
