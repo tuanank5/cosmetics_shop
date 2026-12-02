@@ -238,3 +238,9 @@ Tổng quan và thông tin giao hàng hiển thị bằng bảng hai cột trên
 ## Các nhánh nâng cấp ngày 02/12/2026
 
 Các phase 01–08 đã được ghép trên nhánh tích hợp BeautyShop. Nội dung chính sách còn chờ owner duyệt. Xem kết quả regression, migration và các gate bên ngoài trong [báo cáo tích hợp](reviews/09-INTEGRATION.md).
+
+Widget BeautyShop AI có linh vật SVG động trên storefront. [Báo cáo AI-ROBOT](reviews/AI-ROBOT-linh-vat.md).
+
+## VOUCHER-SCOPE-01 · Xem trước phạm vi mã giảm giá
+
+Form tạo và sửa mã hiển thị giao các nhóm sản phẩm, danh mục và thương hiệu theo catalog hiện tại. Admin xác nhận rõ ràng trước khi lưu phạm vi trống hoặc chưa khả dụng. [Báo cáo kiểm chứng](reviews/VOUCHER-SCOPE-01-xem-truoc-pham-vi.md).

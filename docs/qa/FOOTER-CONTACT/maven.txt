@@ -1,0 +1,7 @@
+﻿[INFO] Tests run: 512, Failures: 0, Errors: 0, Skipped: 209
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:50 min
+[INFO] Finished at: 2026-12-02T10:03:23+07:00
+[INFO] BUILD SUCCESS
+[INFO] Total time:  14.845 s
+[INFO] Finished at: 2026-12-02T10:03:40+07:00

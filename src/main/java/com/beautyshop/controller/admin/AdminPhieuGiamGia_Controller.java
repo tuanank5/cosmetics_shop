@@ -33,6 +33,14 @@ class AdminPhieuGiamGia_Controller {
         this.phieuGiamGiaService = phieuGiamGiaService;
     }
 
+    @PostMapping("/scope-preview")
+    @org.springframework.web.bind.annotation.ResponseBody
+    com.beautyshop.repository.PhieuGiamGia_Repository.XemPhamVi xemPhamVi(
+            @RequestParam(defaultValue = "") String sanPham, @RequestParam(defaultValue = "") String danhMuc,
+            @RequestParam(defaultValue = "") String thuongHieu) {
+        return phieuGiamGiaService.xemPhamVi(sanPham, danhMuc, thuongHieu);
+    }
+
     @GetMapping
     String danhSach(@RequestParam(defaultValue = "") String q, @RequestParam(required = false) Boolean active,
                      @RequestParam(defaultValue = "0") int page, Model model) {

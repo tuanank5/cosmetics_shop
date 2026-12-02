@@ -1,0 +1,11 @@
+[
+  "MoMo mock checkout and callback",
+  "Reorder from order history",
+  "Checkout COD with server-confirmed voucher",
+  "Create refund request for fixture payment pending refund",
+  "Approve and complete physical exchange",
+  "Admin edit SKU stock",
+  "Admin voucher scope preview",
+  "Admin account management",
+  "Chrome register, Mailpit OTP and sign in"
+]

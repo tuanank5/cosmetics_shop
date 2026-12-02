@@ -9,6 +9,12 @@
     button.setAttribute('aria-expanded', 'true');
   });
   dialog.querySelector('[data-contact-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
   dialog.addEventListener('close', () => {
     button.setAttribute('aria-expanded', 'false');
     button.focus();

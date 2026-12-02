@@ -1,0 +1,39 @@
+# docker compose -f docker-compose.yml -f compose.app.yml up --build app
+services:
+  app:
+    build: .
+    image: beautyshop-footer:local
+    ports:
+      - "127.0.0.1:${APP_PORT:-8081}:8080"
+    volumes:
+      - beautyshop_uploads:/app/uploads
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      mongodb:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      DB_URL: jdbc:mariadb://mariadb:3306/${DB_NAME:-beautyshop}
+      DB_USER: ${DB_USER:-beautyshop}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      MONGODB_URI: mongodb://mongodb:27017/${DB_NAME:-beautyshop}
+      REDIS_HOST: redis
+      MAIL_HOST: mailpit
+      AUTH_PUBLIC_URL: http://localhost:${APP_PORT:-8081}
+      SUPPORT_ALLOWED_ORIGINS: http://localhost:${APP_PORT:-8081}
+      SHOP_PREVIEW_ENABLED: ${SHOP_PREVIEW_ENABLED:-false}
+      SHOP_POLICIES_APPROVED: ${SHOP_POLICIES_APPROVED:-false}
+      BEAUTYSHOP_CONTACT_PHONE: ${BEAUTYSHOP_CONTACT_PHONE-0345749384}
+      BEAUTYSHOP_ZALO_URL: ${BEAUTYSHOP_ZALO_URL-https://zalo.me/0345749384}
+      BEAUTYSHOP_FACEBOOK_URL: ${BEAUTYSHOP_FACEBOOK_URL:-}
+      BEAUTYSHOP_INSTAGRAM_URL: ${BEAUTYSHOP_INSTAGRAM_URL:-}
+      BEAUTYSHOP_MESSENGER_URL: ${BEAUTYSHOP_MESSENGER_URL:-}
+      BEAUTYSHOP_CONTACT_EMAIL: ${BEAUTYSHOP_CONTACT_EMAIL:-}
+      BEAUTYSHOP_CONTACT_ADDRESS: ${BEAUTYSHOP_CONTACT_ADDRESS:-}
+      BEAUTYSHOP_GOOGLE_MAPS_URL: ${BEAUTYSHOP_GOOGLE_MAPS_URL:-}
+volumes:
+  beautyshop_uploads:

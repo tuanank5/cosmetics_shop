@@ -28,9 +28,10 @@ public class GiaoDien_Advice {
                          @Value("${BEAUTYSHOP_FACEBOOK_URL:}") String facebook,
                          @Value("${BEAUTYSHOP_INSTAGRAM_URL:}") String instagram,
                          @Value("${BEAUTYSHOP_MESSENGER_URL:}") String messenger,
-                         @Value("${BEAUTYSHOP_CONTACT_ADDRESS:}") String diaChi) {
+                         @Value("${BEAUTYSHOP_CONTACT_ADDRESS:}") String diaChi,
+                         @Value("${BEAUTYSHOP_GOOGLE_MAPS_URL:}") String googleMaps) {
         this.gioHangService = gioHangService;
-        this.lienHe = new LienHeCuaHang(dienThoai, email, zalo, facebook, instagram, messenger, diaChi);
+        this.lienHe = new LienHeCuaHang(dienThoai, email, zalo, facebook, instagram, messenger, diaChi, googleMaps);
     }
 
     @ModelAttribute
