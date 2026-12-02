@@ -2,6 +2,7 @@ package com.beautyshop.controller;
 
 import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.cart.GioKhach;
+import com.beautyshop.config.GioVietNam;
 import com.beautyshop.config.LienHeCuaHang;
 import com.beautyshop.repository.GioHang_Repository.MucGio;
 import com.beautyshop.security.PhienNguoiDung;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 public class GiaoDien_Advice {
     private final ObjectProvider<GioHang_Service> gioHangService;
     private final ObjectProvider<SauMua_Service> sauMuaService;
+    private final GioVietNam gioVietNam = new GioVietNam();
     private final LienHeCuaHang lienHe;
 
     public GiaoDien_Advice(ObjectProvider<GioHang_Service> gioHangService,
@@ -43,6 +45,7 @@ public class GiaoDien_Advice {
     public void khungTrang(HttpServletRequest request, @AuthenticationPrincipal PhienNguoiDung phien, Model model) {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         model.addAttribute("uiPath", path);
+        model.addAttribute("gioVietNam", gioVietNam);
         model.addAttribute("analyticsChoice", Analytics_Adapter.trangThaiLuaChon(request));
         model.addAttribute("lienHeCuaHang", lienHe);
         if (!"GET".equals(request.getMethod()) && !"POST".equals(request.getMethod())) return;

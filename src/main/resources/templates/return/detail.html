@@ -219,12 +219,12 @@
                         <dt>Cách ly khác</dt><dd th:text="${d.khac}"></dd>
                         <dt>Ghi chú</dt><dd th:text="${d.lyDo ?: '—'}"></dd>
                     </th:block>
-                    <dt>Người nhận</dt><dd th:text="|#${d.nguoiNhan} · ${T(com.beautyshop.dto.LanThanhToan_Dto).gioVietNam(d.lucNhan)}|"></dd>
+                    <dt>Người nhận</dt><dd th:text="|#${d.nguoiNhan} · ${gioVietNam.utc(d.lucNhan)}|"></dd>
                     <th:block th:if="${d.lucKiem != null}">
-                        <dt>Người kiểm</dt><dd th:text="|#${d.nguoiKiem} · ${T(com.beautyshop.dto.LanThanhToan_Dto).gioVietNam(d.lucKiem)}|"></dd>
+                        <dt>Người kiểm</dt><dd th:text="|#${d.nguoiKiem} · ${gioVietNam.utc(d.lucKiem)}|"></dd>
                     </th:block>
                     <th:block th:if="${d.daChot}">
-                        <dt>Đã xác nhận</dt><dd th:text="|#${d.nguoiChot} · ${T(com.beautyshop.dto.LanThanhToan_Dto).gioVietNam(d.lucChot)}|"></dd>
+                        <dt>Đã xác nhận</dt><dd th:text="|#${d.nguoiChot} · ${gioVietNam.utc(d.lucChot)}|"></dd>
                     </th:block>
                 </dl>
                 <form th:unless="${d.daChot}" method="post" th:action="@{/admin/returns/{id}/inspect(id=${yc.ma})}">

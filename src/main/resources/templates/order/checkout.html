@@ -102,7 +102,7 @@
                                         <span th:text="|${v.loai == 'PERCENT' ? v.giaTri + '%' : v.giaTri + ' ₫'} · dự kiến giảm ${v.soTien} ₫|"></span>
                                         <span th:text="${v.dieuKien}"></span>
                                         <button th:if="${v.slot == 'HANG'}" type="button" class="btn btn--secondary" data-select-voucher th:value="${v.ma}" hidden>Chọn mã</button>
-                                        <span th:text="|Hết hạn ${#temporals.format(v.hetHan.plusHours(7), 'dd/MM/yyyy HH:mm')} (giờ Việt Nam)|"></span>
+                                        <span th:text="|Hết hạn ${gioVietNam.utc(v.hetHan)} (giờ Việt Nam)|"></span>
                                     </li>
                                 </ul>
                             </details>

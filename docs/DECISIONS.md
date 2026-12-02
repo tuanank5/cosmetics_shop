@@ -232,3 +232,7 @@ Audit SUCCESS cùng giao dịch; FAILED sau rollback theo cơ chế D7 hiện c�
 ## AI-KNOWLEDGE-UX-01 · Xác nhận đối chiếu hàng loạt · 03/12/2026
 
 Owner duyệt qua prompt AI-KNOWLEDGE-UX-01 việc bổ sung xác nhận đối chiếu nguồn cho danh sách đã chọn, thay yêu cầu chỉ đánh dấu riêng từng trường của BULK-01. Chọn tất cả chỉ chọn tối đa 50 bản nháp trên trang. Admin xem toàn bộ nội dung, nguồn và số lượng, đánh dấu cam kết đã thực sự kiểm tra rồi mới đánh dấu kiểm chứng. Nếu danh sách có trường bị chặn hoặc ô kiểm chứng bị vô hiệu hóa, cần bỏ chọn hoặc xử lý trước khi xác nhận cả danh sách. Vẫn cho phép kiểm chứng riêng từng trường; bỏ chọn xóa dấu kiểm chứng. REJECT không yêu cầu kiểm chứng. Giữ nguyên backend và trang xác nhận cuối trước khi ghi. [Kết quả và giới hạn QA](reviews/AI-KNOWLEDGE-UX-01-chon-hang-loat-bo-loc.md).
+
+## BEAUTYSHOP-TIME-02 · Giờ hiển thị trên website
+
+Owner xác nhận ngày 03/12/2026 rằng website dùng Asia/Ho_Chi_Minh cho các thời điểm tuyệt đối và các cột đã xác minh có hợp đồng UTC. Ngày lịch, giờ địa phương và dữ liệu cũ chưa rõ nguồn giữ giá trị đồng hồ gốc. Quy ước ghi MariaDB, thời hạn nghiệp vụ và lịch chạy job theo main V33. V34 thử nghiệm chỉ thuộc các fixture của PR cũ. Với database đã chạy V34, giữ riêng và dùng bản sao lưu trước V34 hoặc đối soát theo nguồn trước khi chuyển phiên bản ứng dụng.

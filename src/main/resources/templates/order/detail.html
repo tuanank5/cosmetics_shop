@@ -161,12 +161,12 @@
     </div>
     <section th:unless="${#lists.isEmpty(butToanHoan)}" aria-labelledby="refund-ledger">
         <h2 id="refund-ledger">Sổ hoàn tiền</h2><div class="table-scroll"><table class="admin-table">
-        <thead><tr><th>Cổng</th><th>Trạng thái</th><th>Số tiền yêu cầu</th><th>Ngày tạo UTC</th><th>Ngày thực chi UTC</th><th>Chứng từ</th></tr></thead>
+        <thead><tr><th>Cổng</th><th>Trạng thái</th><th>Số tiền yêu cầu</th><th>Ngày tạo (giờ Việt Nam)</th><th>Ngày thực chi (giờ Việt Nam)</th><th>Chứng từ</th></tr></thead>
         <tbody><tr th:each="h : ${butToanHoan}">
           <td th:text="${h.cong == 'MOMO_MOCK' ? 'MoMo mô phỏng' : h.cong}"></td>
           <td th:text="${h.trangThai == 'PENDING' ? 'Chờ đối soát' : (h.trangThai == 'SUCCEEDED' ? 'Đã hoàn' : 'Thất bại')}"></td>
           <td><span th:replace="~{fragments/ui :: money(${h.soTien})}"></span></td>
-          <td th:text="${h.ngayTao}"></td><td th:text="${h.ngayThucChi ?: '—'}"></td><td th:text="${h.chungTu ?: '—'}"></td>
+          <td th:text="${gioVietNam.utc(h.ngayTao)}"></td><td th:text="${gioVietNam.utc(h.ngayThucChi) ?: '—'}"></td><td th:text="${h.chungTu ?: '—'}"></td>
         </tr></tbody></table></div>
     </section>
 </main>

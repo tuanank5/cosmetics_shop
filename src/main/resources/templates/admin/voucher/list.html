@@ -38,7 +38,7 @@
                         <th scope="col">Phạm vi</th>
                         <th scope="col" class="num">Giá trị giảm</th>
                         <th scope="col" class="num">Đơn tối thiểu</th>
-                        <th scope="col">Hiệu lực (UTC)</th>
+                        <th scope="col">Hiệu lực (giờ Việt Nam)</th>
                         <th scope="col" class="num">Lượt dùng / Giới hạn</th>
                         <th scope="col">Trạng thái</th>
                         <th scope="col">Thao tác</th>
@@ -57,8 +57,8 @@
                         </td>
                         <td class="num" th:text="|${#numbers.formatInteger(cauHinh.donToiThieu, 1, 'POINT')} ₫|"></td>
                         <td class="admin-voucher-list__dates">
-                            <div>Từ <time th:datetime="|${cauHinh.batDauLuc}Z|" th:text="${#temporals.format(cauHinh.batDauLuc, 'dd/MM/yyyy HH:mm:ss')}"></time></div>
-                            <div>Đến <time th:datetime="|${cauHinh.ketThucLuc}Z|" th:text="${#temporals.format(cauHinh.ketThucLuc, 'dd/MM/yyyy HH:mm:ss')}"></time></div>
+                            <div>Từ <time th:datetime="|${cauHinh.batDauLuc}Z|" th:text="${gioVietNam.utc(cauHinh.batDauLuc)}"></time></div>
+                            <div>Đến <time th:datetime="|${cauHinh.ketThucLuc}Z|" th:text="${gioVietNam.utc(cauHinh.ketThucLuc)}"></time></div>
                         </td>
                         <td class="num">
                             <strong th:text="|${#numbers.formatInteger(phieu.soLuotDaDung, 1, 'POINT')} / ${#numbers.formatInteger(cauHinh.gioiHanSuDung, 1, 'POINT')}|"></strong>

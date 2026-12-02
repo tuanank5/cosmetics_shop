@@ -35,7 +35,7 @@
         <table class="admin-table" data-analytics-daily>
           <thead><tr><th>Ngày</th><th>Phiên</th><th>Lượt xem trang</th><th>Lượt xem sản phẩm</th><th>Lượt thêm giỏ</th><th>Lượt mở checkout</th><th>Đơn ghi nhận</th></tr></thead>
           <tbody><tr th:each="d : ${baoCao.ngay}">
-            <th scope="row" th:text="${d.ngay}"></th><td th:text="${d.phien}"></td><td th:text="${d.luotXem}"></td>
+            <th scope="row" th:text="${gioVietNam.hienThi(d.ngay)}"></th><td th:text="${d.phien}"></td><td th:text="${d.luotXem}"></td>
             <td th:text="${d.xemSanPham}"></td><td th:text="${d.themGio}"></td><td th:text="${d.checkout}"></td><td th:text="${d.don}"></td>
           </tr></tbody>
         </table>

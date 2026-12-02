@@ -37,7 +37,7 @@
     <details><summary>Chi tiết theo ngày và phương thức</summary>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Dòng tiền theo ngày và cổng thanh toán">
       <table class="admin-table"><thead><tr><th>Ngày</th><th>Cổng</th><th>Thu</th><th>Hoàn</th><th>Chờ hoàn</th><th>Ròng</th></tr></thead>
-      <tbody><tr th:each="d : ${dongTien.ngay}"><td th:text="${d.ngay}"></td><td th:text="${d.cong}"></td><td><span th:replace="~{fragments/ui :: money(${d.thu})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.hoan})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.cho})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.rong()})}"></span></td></tr></tbody></table>
+      <tbody><tr th:each="d : ${dongTien.ngay}"><td th:text="${gioVietNam.hienThi(d.ngay)}"></td><td th:text="${d.cong}"></td><td><span th:replace="~{fragments/ui :: money(${d.thu})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.hoan})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.cho})}"></span></td><td><span th:replace="~{fragments/ui :: money(${d.rong()})}"></span></td></tr></tbody></table>
       </div>
     </details>
   </section>

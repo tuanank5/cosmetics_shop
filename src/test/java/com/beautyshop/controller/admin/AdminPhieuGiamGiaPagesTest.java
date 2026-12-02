@@ -69,7 +69,7 @@ class AdminPhieuGiamGiaPagesTest {
             .andExpect(content().string(containsString(">25.000 ₫</strong>")))
             .andExpect(content().string(containsString("Tối đa 50.000 ₫")))
             .andExpect(content().string(containsString(">100.000 ₫</td>")))
-            .andExpect(content().string(containsString("Hiệu lực (UTC)")))
+            .andExpect(content().string(containsString("Hiệu lực (giờ Việt Nam)")))
             .andExpect(content().string(containsString("datetime=\"" + utc.minusDays(2) + "Z\"")))
             .andExpect(content().string(containsString(">3 / 10</strong>")))
             .andExpect(content().string(containsString("Đang giữ 1 · Còn 6")))

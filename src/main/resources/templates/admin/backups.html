@@ -5,7 +5,7 @@
 <p th:unless="${allowed}">Cần có quyền vận hành và kho sao lưu đã cấu hình.</p>
 <p th:if="${#lists.isEmpty(jobs)}">Chưa có bản sao lưu.</p>
 <article class="admin-panel" th:each="j : ${jobs}"><h2 th:text="${j.trang_thai}"></h2>
-<p th:text="|${j.ngay_tao} UTC · ${j.ma}|"></p><p th:if="${j.nguon}" th:text="|${j.nguon} · ${j.dung_luong} byte · Flyway V${j.flyway}|"></p>
+<p th:text="|${gioVietNam.cotUtc(j.ngay_tao)} · ${j.ma}|"></p><p th:if="${j.nguon}" th:text="|${j.nguon} · ${j.dung_luong} byte · Flyway V${j.flyway}|"></p>
 <p th:text="${j.ghi_chu}"></p><form th:if="${allowed and j.sha256 != null}" method="post" th:action="@{/admin/backups/{id}/verify(id=${j.ma})}"><button>Kiểm tra tính toàn vẹn</button></form></article>
-<h2>Nhật ký thao tác</h2><ul><li th:each="e : ${log}" th:text="|${e.ngay} UTC · Admin #${e.ma_admin} · ${e.thao_tac} · ${e.tac_vu}|"></li></ul>
+<h2>Nhật ký thao tác</h2><ul><li th:each="e : ${log}" th:text="|${gioVietNam.cotUtc(e.ngay)} · Admin #${e.ma_admin} · ${e.thao_tac} · ${e.tac_vu}|"></li></ul>
 </main><div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>

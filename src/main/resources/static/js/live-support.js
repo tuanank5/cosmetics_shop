@@ -13,7 +13,17 @@
   const resolve = room?.querySelector('[data-live-resolve]');
   const audit = room?.querySelector('[data-live-audit]');
   const labels = { MOI: 'Mới', DA_TRA_LOI: 'Đã trả lời', DA_XU_LY: 'Đã xử lý' };
-  const time = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+  const time = new Intl.DateTimeFormat('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  });
+  function gioVietNam(iso) {
+    if (!iso || !/(?:Z|[+-]\d{2}:\d{2})$/i.test(iso)) return iso || '';
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return iso;
+    const p = Object.fromEntries(time.formatToParts(date).map(part => [part.type, part.value]));
+    return p.day + '/' + p.month + '/' + p.year + ' ' + p.hour + ':' + p.minute + ':' + p.second;
+  }
 
   let first = '';
   let last = '';
@@ -118,7 +128,7 @@
       author.textContent = message.tuAdmin ? 'Admin' : 'Khách hàng';
       const stamp = document.createElement('time');
       stamp.dateTime = message.ngay;
-      stamp.textContent = ' · ' + time.format(new Date(message.ngay));
+      stamp.textContent = ' · ' + gioVietNam(message.ngay);
       const text = document.createElement('p');
       text.textContent = message.text;
       li.append(author, stamp, text);
@@ -183,7 +193,7 @@
     audit.querySelector('[data-live-events]').replaceChildren(...events.map(event => {
       const li = document.createElement('li');
       li.textContent = labels[event.cu] + ' → ' + labels[event.moi] + ' · tài khoản #' + event.maNguoiThucHien
-        + ' · ' + time.format(new Date(event.ngay));
+        + ' · ' + gioVietNam(event.ngay);
       return li;
     }));
   }
