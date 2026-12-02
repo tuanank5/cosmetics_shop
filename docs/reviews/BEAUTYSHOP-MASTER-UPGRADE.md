@@ -49,6 +49,16 @@ Vector JSON trên MariaDB và embedding mock được kiểm dữ liệu, số c
 
 [CSV inspection](../qa/BEAUTYSHOP-MASTER-UPGRADE/csv-inspection.json): review có 32 dòng, research có 32 dòng, template chỉ có header; UTF-8/RFC4180 hợp lệ, không SKU trùng, URL có HTTPS. ShoppingAdvisor fixture đối chiếu SKU qua MariaDB khi preview dữ liệu review và kiểm không dùng DRAFT. `verified` của research không ánh xạ trạng thái duyệt. Không import/duyệt lên demo, không xác minh lại nội dung website hãng bằng kết quả fixture.
 
+## Phase 4 — ANALYTICS-UX
+
+Đã sửa form luôn hiện và redirect cố định. Notice và link quyền riêng tư mang đường dẫn xuất phát trong allowlist; server loại URL tuyệt đối, protocol-relative, mã hóa, backslash, query/fragment, admin và đường dẫn analytics để tránh vòng lặp/open redirect. Không mang truy vấn tìm kiếm vào return path. Thành công trở về trang xuất phát hợp lệ; truy cập trực tiếp privacy hiển thị xác nhận, trạng thái hiện tại và disclosure “Thay đổi lựa chọn” đóng mặc định, có nút “Về cửa hàng”. Lỗi DB/transaction không phát cookie hoặc success flash, giữ form thử lại và nguồn quay về.
+
+Trạng thái UI của cookie UUID được xác minh lại trong DB, nên UUID giả, consent hết hạn hoặc bị rút ở tab khác trở thành chưa chọn. Từ chối vẫn lưu cookie 30 ngày theo chính sách cũ. HttpOnly/SameSite=Lax, Secure khi HTTPS và CSRF được giữ. Rút đồng ý xóa consent/sự kiện theo cascade hiện hành; endpoint từ chối cookie cũ, queue vẫn kiểm hiệu lực dưới khóa trước ghi.
+
+`phase4-r4`: **101 PASS, 0 FAIL, 0 ERROR, 0 SKIPPED**. [Kết quả](../qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json). Test gồm guest/customer/admin, ban đầu/đã chọn, URL nguy hiểm, cookie không hợp lệ/hết hạn, rút ở tab khác, DB/transaction lỗi, CSRF và regression giao diện. Browser plugin không có browser khả dụng; dùng Chrome headless với profile QA mới trong project. [Bằng chứng browser](../qa/BEAUTYSHOP-MASTER-UPGRADE/analytics-browser.json) kiểm 390/768/1440px không overflow, form ẩn khi đã lưu, bàn phím mở disclosure, đổi on/off/on, hai tab, refresh/chuyển trang và đóng/mở browser còn lựa chọn.
+
+Ba ảnh WebP: `docs/ui/screenshots/BEAUTYSHOP-MASTER-UPGRADE/analytics-390.webp`, `analytics-768.webp`, `analytics-1440.webp`. Đã xem ảnh 390px. Áp dụng skill accessibility cho semantic disclosure, focus và vùng status/alert. Không suy ra toàn hệ thống đạt WCAG hoặc visual UAT từ ba trang này. Các lượt thử trước ghi nhận lỗi trong script QA (mock re-stubbing, phép đo phần tử ẩn và nhập Enter), giữ kết quả riêng; không thay nghiệp vụ để làm test xanh.
+
 ## Phụ thuộc bên ngoài
 
 MoMo SANDBOX/LIVE: BLOCKED_EXTERNAL khi chưa có merchant và IPN HTTPS được xác minh. OpenAI LIVE_NOT_TESTED; không dùng key hay ngân sách live. Kiến thức CSV không tự được APPROVED, nguồn và SKU phải đối chiếu. Hoàn COD thực chi giữ tắt khi chưa có nguồn chứng từ đủ điều kiện. Email thật, OAuth thật và chính sách cửa hàng chưa duyệt không được tuyên bố đã nghiệm thu.

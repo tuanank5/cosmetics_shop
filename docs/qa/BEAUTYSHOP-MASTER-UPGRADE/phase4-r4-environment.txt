@@ -1,0 +1,4 @@
+﻿schema=qa_master_20261203_063315
+MariaDB=127.0.0.1:33392
+AI=MOCK/OFF; live key not passed
+tests=AnalyticsConsentPagesTest,Analytics_MariaDb_Test,AnalyticsServiceTest,AdminAnalyticsTest,GiaoDienPagesTest,ThongTinCuaHang_ControllerTest

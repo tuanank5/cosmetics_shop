@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.Duration;
 import org.springframework.dao.DataAccessException;
+import org.springframework.transaction.TransactionException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -46,10 +47,14 @@ class Analytics_Controller {
                 cookie(request, response, service.taoDongY().toString());
             }
             flash.addFlashAttribute("analyticsMessage", "Đã lưu lựa chọn đo lường của bạn.");
-        } catch (DataAccessException loi) {
+        } catch (DataAccessException | TransactionException loi) {
             flash.addFlashAttribute("analyticsError", "Chưa thể lưu lựa chọn đo lường. Vui lòng thử lại.");
+            String retry=Analytics_ReturnPath.valid(request.getParameter("returnTo"));
+            if(retry!=null)flash.addAttribute("returnTo",retry);
+            return "redirect:/analytics/privacy#analytics";
         }
-        return "redirect:/analytics/privacy#analytics";
+        String target=Analytics_ReturnPath.valid(request.getParameter("returnTo"));
+        return "redirect:"+(target==null?"/analytics/privacy#analytics":target);
     }
 
     @PostMapping("/analytics/events/{widget:ai|support}")

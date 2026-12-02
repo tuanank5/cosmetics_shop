@@ -4,7 +4,7 @@
 <th:block th:fragment="analyticsNotice">
   <aside th:if="${analyticsChoice == 'unknown' and uiPath != '/shop/privacy' and uiPath != '/analytics/privacy'}" sec:authorize="isAnonymous() or hasRole('CUSTOMER')"
          class="analytics-notice" aria-label="Lựa chọn đo lường">
-    <p>Cho phép BeautyShop đo lượt xem và các bước mua sắm để cải thiện cửa hàng. <a th:href="@{/analytics/privacy}">Xem dữ liệu được sử dụng</a></p>
+    <p>Cho phép BeautyShop đo lượt xem và các bước mua sắm để cải thiện cửa hàng. <a th:href="@{/analytics/privacy(returnTo=${analyticsReturnTo})}">Xem dữ liệu được sử dụng</a></p>
     <form th:replace="~{fragments/analytics :: choices}"></form>
   </aside>
 </th:block>
@@ -17,6 +17,7 @@
   </span>
 </th:block>
 <form th:fragment="choices" class="analytics-choices" th:action="@{/analytics/consent}" method="post">
+  <input th:if="${analyticsReturnTo != null}" type="hidden" name="returnTo" th:value="${analyticsReturnTo}">
   <button type="submit" class="btn btn--secondary" name="choice" value="off">Từ chối đo lường</button>
   <button type="submit" class="btn btn--secondary" name="choice" value="on">Đồng ý đo lường</button>
 </form>
@@ -29,7 +30,13 @@
     <p th:if="${analyticsMessage}" th:text="${analyticsMessage}" role="status"></p>
     <p th:if="${analyticsError}" th:text="${analyticsError}" role="alert"></p>
     <p th:switch="${analyticsChoice}"><span th:case="'on'">Lựa chọn hiện tại là đồng ý.</span><span th:case="'off'">Lựa chọn hiện tại là từ chối.</span><span th:case="*">Bạn chưa chọn đo lường.</span></p>
-    <form th:replace="~{fragments/analytics :: choices}"></form>
+    <th:block th:if="${analyticsChoice == 'unknown' or analyticsError != null}">
+      <form th:replace="~{fragments/analytics :: choices}"></form>
+    </th:block>
+    <details th:unless="${analyticsChoice == 'unknown' or analyticsError != null}" class="analytics-change">
+      <summary>Thay đổi lựa chọn</summary>
+      <form th:replace="~{fragments/analytics :: choices}"></form>
+    </details>
   </th:block>
 </section>
 </body>

@@ -2530,16 +2530,78 @@
     },
     "rules": "opt-in;30 ngày;không PII;rút xóa sự kiện;CSRF",
     "existing_tests": [
+      "src/test/java/com/beautyshop/analytics/AnalyticsConsentPagesTest.java",
       "src/test/java/com/beautyshop/analytics/AnalyticsServiceTest.java",
       "src/test/java/com/beautyshop/analytics/Analytics_MariaDb_Test.java",
       "src/test/java/com/beautyshop/controller/admin/AdminAnalyticsTest.java"
     ],
     "test_evidence": [
       {
+        "test": "AnalyticsConsentPagesTest",
+        "runs": [
+          {
+            "phase": "phase4-r2",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r3",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r4",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4",
+            "tests": 16,
+            "failures": 0,
+            "errors": 1,
+            "skipped": 0
+          }
+        ]
+      },
+      {
         "test": "AnalyticsServiceTest",
         "runs": [
           {
             "phase": "baseline",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r2",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r3",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r4",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4",
             "tests": 2,
             "failures": 0,
             "errors": 0,
@@ -2556,6 +2618,34 @@
             "failures": 0,
             "errors": 0,
             "skipped": 5
+          },
+          {
+            "phase": "phase4-r2",
+            "tests": 7,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r3",
+            "tests": 7,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r4",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -2564,6 +2654,34 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r2",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r3",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r4",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -3008,6 +3126,34 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase4-r2",
+            "tests": 71,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r3",
+            "tests": 71,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r4",
+            "tests": 71,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4",
+            "tests": 71,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -3016,6 +3162,34 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r3",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4-r4",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase4",
             "tests": 4,
             "failures": 0,
             "errors": 0,
