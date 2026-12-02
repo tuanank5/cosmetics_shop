@@ -34,3 +34,7 @@ Demo ghi nhận V27 lúc 21:37:52 ngày 02/12/2026, trước thời điểm QA �
 Hai dump ở hai thời điểm khác nhau có chênh lệch ở biến thể, đơn, thanh toán và audit. Demo đã ghi đơn lúc 21:41 và audit lúc 21:41:59. Binary log và general log tắt. Không thể quy mọi thay đổi của toàn hệ thống đang phục vụ cho một tiến trình. Không thực hiện thao tác hoàn nguyên giao dịch. Chủ dự án duyệt dùng đối soát fixture để tiếp tục.
 
 Ollama vẫn dùng vector store bộ nhớ của luồng cũ. Worker bền vững JSON/native áp dụng cho OpenAI; khi thiếu provider sẽ hiển thị DISABLED và kiểm tra lại. Test phục hồi dùng lease quá hạn trên DB, chưa chạy thử tắt cưỡng bức JVM. Test timeout dùng mock, chưa đo giới hạn request hoặc chi phí trên tài khoản thật.
+
+## Tiếp quản ngày 02/12/2026
+
+Kiểm tra lại demo bằng SELECT/SHOW xác nhận V27, 31 READY, 1 INACTIVE, 31 vector sản phẩm và 4 vector FAQ. Trên MariaDB QA, scheduler tự lập chỉ mục ở JSON và native. Thử kill JVM thực khi đang embedding rồi khởi động JVM mới đã thu hồi lease và lưu vector. CSV được kiểm tra thêm với file quá cỡ, 201 dòng, UTF-8 lỗi, CSRF và quyền Customer. 140/140 checksum ảnh khớp. [Nghiệm thu và giới hạn](../OPENAI-06/FINAL-VERIFICATION.md).

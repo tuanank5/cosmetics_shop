@@ -24,13 +24,17 @@ class OpenAiShoppingAdvisorTest {
                 item=Map.of("type","function_call","call_id","call_qa","name",
                     stage.get().equals("badTool")?"unknown":"getPriceAndStock","arguments",json.writeValueAsString(Map.of("skus",List.of(sku))));
             }else{
-                String answer=json.writeValueAsString(Map.of("answer","Đã đối chiếu.","intent","price",
+                String answer=json.writeValueAsString(Map.of("answer","Đã đối chiếu.","intent",stage.get().equals("badType")?42:"price",
                     "products",List.of(Map.of("sku","DEMO-002","reason","Giá hiện tại","source","/products/demo-r002")),
                     "missing",List.of(),"followUp",""));
                 item=Map.of("type","message","role","assistant","content",List.of(Map.of("type","output_text",
                     "text",stage.get().equals("badJson")?"{":answer)));
             }
-            byte[] bytes=json.writeValueAsBytes(Map.of("status","completed","output",List.of(item)));
+            var output=new ArrayList<Object>();
+            output.add(item);
+            if(stage.get().equals("refusal")) output.add(Map.of("type","message","role","assistant","content",
+                List.of(Map.of("type","refusal","refusal","fixture"))));
+            byte[] bytes=json.writeValueAsBytes(Map.of("status","completed","output",output));
             exchange.getResponseHeaders().set("Content-Type","application/json");
             exchange.sendResponseHeaders(200,bytes.length);
             try(var out=exchange.getResponseBody()){out.write(bytes);}
@@ -48,9 +52,9 @@ class OpenAiShoppingAdvisorTest {
             assertThat(requests.getLast().at("/text/format/strict").asBoolean()).isTrue();
             assertThat(requests.getLast().get("input").toString()).contains("function_call_output","395000");
             assertThat(requests).allMatch(r->!r.get("store").asBoolean());
-            for(String error:List.of("badTool","badSku","badJson")){
+            for(String error:List.of("badTool","badSku","badJson","badType","refusal")){
                 stage.set(error);
-                assertThatThrownBy(()->adapter.select("Giá?",List.of("DEMO-002"),(name,skus)->List.of()))
+                assertThatThrownBy(()->adapter.select("Giá?",List.of("DEMO-002"),(name,skus)->Map.of("sku","DEMO-002","productUrl","/products/demo-r002")))
                     .isInstanceOf(IllegalArgumentException.class);
             }
         }finally{server.stop(0);}

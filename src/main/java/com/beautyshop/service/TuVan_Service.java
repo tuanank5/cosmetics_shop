@@ -387,7 +387,10 @@ public class TuVan_Service {
         }
         if(need.hieuQuaVoiMun())return thieuNguon(CATALOG_LABEL);
         var skus=chosen.stream().map(sp->sp.the().sku()).distinct().limit(3).toList();
-        var cards=catalog.theTheoSku(skus,need.nganSach()==null?null:need.nganSach().den());
+        var budget=need.nganSach();
+        var cards=catalog.locThe(skus,new com.beautyshop.repository.TriThuc_Repository.BoLoc(
+            budget==null?null:budget.tu(),budget==null?null:budget.den(),budget!=null && budget.tren(),
+            budget!=null && budget.duoi(),false,null,null));
         if(cards.isEmpty())return thieuNguon(CATALOG_LABEL);
         var reasons=new LinkedHashMap<Long,String>();
         var sources=new java.util.LinkedHashSet<String>();

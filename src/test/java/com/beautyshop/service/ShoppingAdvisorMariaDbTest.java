@@ -54,6 +54,13 @@ class ShoppingAdvisorMariaDbTest {
         assertThat(preview.errors()).isEmpty();
         var session=new org.springframework.mock.web.MockHttpSession();
         var mvc=org.springframework.test.web.servlet.result.MockMvcResultMatchers.status();
+        var endpoint="/admin/ai/knowledge/preview";
+        web.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart(endpoint)
+            .file(upload)).andExpect(mvc.isForbidden());
+        web.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart(endpoint)
+            .file(upload).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("buyer").roles("CUSTOMER"))
+            .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())).andExpect(mvc.isForbidden());
+        org.springframework.security.core.context.SecurityContextHolder.setContext(security);
         var page=web.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/admin/ai/knowledge/preview")
             .file(upload).session(session).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf()))
             .andExpect(mvc.isOk()).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content()
@@ -73,6 +80,7 @@ class ShoppingAdvisorMariaDbTest {
         assertThat(chat.hoi("Cách dùng DEMO-030?").noiDung()).contains("Chưa đủ");
         assertThat(chat.hoi("Thành phần DEMO-031?").noiDung()).contains("Chưa đủ");
         assertThat(chat.hoi("Loại da DEMO-031?").noiDung()).contains("Chưa đủ");
+        assertThat(chat.hoi("Thành phần DEMO-006 dưới 1 đồng?").products()).isEmpty();
         var comparison=chat.hoi("So sánh DEMO-026 và DEMO-026-B");
         assertThat(comparison.products()).extracting("sku").containsExactlyInAnyOrder("DEMO-026","DEMO-026-B");
         assertThat(comparison.products()).extracting("priceVnd").doesNotHaveDuplicates();
@@ -95,6 +103,12 @@ class ShoppingAdvisorMariaDbTest {
         assertThat(continued).contains("da dầu");
         var recommendations=chat.hoi(continued);
         assertThat(recommendations.products()).allMatch(p->p.priceVnd().intValue()<400000 && p.skin().contains("da dầu"));
+        var shortlist=context.next("Kem chống nắng dưới 400 nghìn.",recommendations);
+        var follow=shortlist.question("Trong những loại đó, loại nào phù hợp nhất?");
+        assertThat(follow).contains("chống nắng","dưới 400000","da dầu");
+        var last=shortlist.next("Trong những loại đó, loại nào phù hợp nhất?",chat.hoi(follow))
+            .question("Loại nào có thành phần niacinamide?");
+        assertThat(last).contains("chống nắng","dưới 400000","da dầu");
         assertThat(context.usable("B","thread")).isFalse();
         assertThat(context.usable("A","other")).isFalse();
         assertThat(context.next("so sánh",comparison).question("Loại nào nhẹ mặt nhất?")).contains("DEMO-026-B");

@@ -90,6 +90,11 @@ class KienThucMariaDbTest {
         assertThat(draft.fields()).hasSize(1);
         assertThat(preview(csv+row(sku2,"Khác")).errors()).isNotEmpty();
         assertThat(preview(csv+csv).errors()).isNotEmpty();
+        assertThatThrownBy(()->preview(csv.repeat(201))).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(()->service.preview(new MockMultipartFile("file","test.csv","text/csv",new byte[262145])))
+            .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(()->service.preview(new MockMultipartFile("file","bad.csv","text/csv",new byte[]{(byte)0xff})))
+            .isInstanceOf(java.io.IOException.class);
         var wrongBrand=(KienThucSanPham_Service.HEADER+",brand\n"+csv.strip()+",khác\n")
             .getBytes(StandardCharsets.UTF_8);
         assertThat(service.preview(new MockMultipartFile("file","bad.csv","text/csv",wrongBrand)).errors())

@@ -50,3 +50,7 @@ Giai đoạn B không thêm migration. So với snapshot DATA-AI-01, 140 checksu
 Nguồn cho kiến thức chuyên sâu cần quản trị viên duyệt từng trường. Hệ thống không tự phê duyệt CSV theo cờ verified. Câu trả lời so sánh mức độ như “nhẹ nhất” cần bằng chứng so sánh trực tiếp. Nhánh OpenAI bền vững đã thử với JSON/native; Ollama được kiểm tra trên HTTP mô phỏng theo chế độ bộ nhớ hiện hành. Hai ca WebKit phụ thuộc môi trường trình duyệt trong suite tương thích chưa chạy.
 
 Lần chạy suite cuối ghi nhận 549 test, 329 chạy, 220 skipped, 0 lỗi, 0 thất bại. Đóng gói JAR thành công. Kiểm tra HTTP bổ sung xác nhận hai tài khoản dùng cùng session thử nghiệm không chia sẻ loại da; phiên mới và thao tác reset xóa ảnh hưởng của lượt trước. Lần đọc cuối trên demo có 31 product chunk và 4 FAQ chunk của text-embedding-3-small, 1536 chiều. [Prompt bàn giao phần nghiệm thu vận hành](HANDOFF.md).
+
+## Nghiệm thu tiếp quản ngày 02/12/2026
+
+Xác nhận commit B có sẵn là 768d4f7. Đã sửa ép kiểu Structured Outputs, xử lý refusal, giữ ngân sách và danh mục qua lượt hỏi tiếp theo và lọc lại giá theo đúng hai cận. Suite cuối phát hiện 549 test, chạy đạt 331, bỏ qua 218. Native riêng chạy đạt 4/4. Package Java 21 và browser smoke trên fixture thành công. LIVE_NOT_TESTED. [Kiểm kê Git đầu phiên](TAKEOVER-AUDIT.md) · [Nghiệm thu chi tiết](FINAL-VERIFICATION.md).
