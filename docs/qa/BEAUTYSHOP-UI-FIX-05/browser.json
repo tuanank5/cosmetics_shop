@@ -1,0 +1,190 @@
+[
+  {
+    "name": "/admin/support 1440 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support 1440 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support/14 1440 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support/14 1440 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "room inbox layout 1440",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/returns/14 1440 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/returns/14 1440 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support 768 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support 768 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support/14 768 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support/14 768 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "room inbox layout 768",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/returns/14 768 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/returns/14 768 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support 390 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support 390 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support/14 390 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/support/14 390 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "room inbox layout 390",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/returns/14 390 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/admin/returns/14 390 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/account/returns/14 1440 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/account/returns/14 1440 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/checkout 1440 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/checkout 1440 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "checkout controls 1440",
+    "result": "PASS"
+  },
+  {
+    "name": "/chat 1440 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/chat 1440 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/account/returns/14 768 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/account/returns/14 768 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/checkout 768 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/checkout 768 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "checkout controls 768",
+    "result": "PASS"
+  },
+  {
+    "name": "/chat 768 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/chat 768 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/account/returns/14 390 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/account/returns/14 390 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "/checkout 390 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/checkout 390 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "checkout controls 390",
+    "result": "PASS"
+  },
+  {
+    "name": "/chat 390 no page overflow",
+    "result": "PASS"
+  },
+  {
+    "name": "/chat 390 visible heading",
+    "result": "PASS"
+  },
+  {
+    "name": "support message sent once and restored",
+    "result": "PASS"
+  },
+  {
+    "name": "successful chat clears textarea",
+    "result": "PASS"
+  },
+  {
+    "name": "chat reset cleared conversation",
+    "result": "PASS"
+  },
+  {
+    "name": "admin sees the customer message in the selected room",
+    "result": "PASS"
+  },
+  {
+    "name": "browser JS errors",
+    "result": "PASS"
+  }
+]
