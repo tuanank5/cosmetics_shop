@@ -1,0 +1,4 @@
+/ 200
+/products 200
+/login 200
+/admin 302
