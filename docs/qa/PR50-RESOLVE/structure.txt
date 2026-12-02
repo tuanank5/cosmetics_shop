@@ -1,0 +1,1 @@
+﻿PASS return template equals UI-FIX-05 after three UTC formatter substitutions; all forms and conditions preserved
