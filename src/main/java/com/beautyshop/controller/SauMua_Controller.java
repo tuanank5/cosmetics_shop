@@ -8,11 +8,11 @@ import com.beautyshop.dto.DoiTra_Form;
 import com.beautyshop.security.PhienNguoiDung;
 import com.beautyshop.service.SauMua_Service;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import org.springframework.dao.DataAccessException;
-import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -46,34 +46,40 @@ class SauMua_Controller {
             form.setNoiDung(trang.hienTai().noiDung());
         }
         model.addAttribute("form", form);
-        return hienDanhGia(id, trang, model);
+        model.addAttribute("coBanNhap", false);
+        return hienDanhGia(id, trang, trang.hienTai() != null, model);
     }
 
     @PostMapping({"/orders/items/{id}/review", "/orders/items/{id}/review/{action:edit}"})
     String luuDanhGia(@PathVariable long id, @PathVariable(required = false) String action,
                        @AuthenticationPrincipal PhienNguoiDung phien,
                        @Valid @ModelAttribute("form") DanhGia_Form form, BindingResult errors,
-                       Model model, RedirectAttributes flash) {
+                       Model model, RedirectAttributes flash, HttpServletResponse response) {
         if (!errors.hasErrors()) {
             try {
                 long maDon = sauMua.luuDanhGia(phien.getMaNguoiDung(), id, form, action != null);
-                flash.addFlashAttribute("message", "Đã gửi đánh giá để duyệt.");
+                flash.addFlashAttribute("message", action == null ? "Đã gửi đánh giá để duyệt."
+                    : "Đã lưu đánh giá. Nội dung thay đổi sẽ được duyệt lại.");
                 return "redirect:/orders/" + maDon;
             } catch (IllegalArgumentException exception) {
                 errors.rejectValue("noiDung", "review.invalid", exception.getMessage());
-            } catch (DuplicateKeyException exception) {
-                throw exception;
+            } catch (SauMua_Service.DanhGiaDaTonTai exception) {
+                response.setStatus(HttpStatus.CONFLICT.value());
+                model.addAttribute("trungDanhGia", true);
             } catch (DataAccessException exception) {
                 // Kho đánh giá (MongoDB) không phản hồi: giữ nguyên form để khách gửi lại sau.
                 model.addAttribute("loiLuu", SauMua_Service.LOI_KHO_DANH_GIA);
             }
         }
-        return hienDanhGia(id, sauMua.xemDanhGia(phien.getMaNguoiDung(), id), model);
+        model.addAttribute("coBanNhap", true);
+        return hienDanhGia(id, sauMua.xemDanhGia(phien.getMaNguoiDung(), id), action != null, model);
     }
 
-    private String hienDanhGia(long id, SauMua_Service.TrangDanhGia trang, Model model) {
+    private String hienDanhGia(long id, SauMua_Service.TrangDanhGia trang, boolean sua, Model model) {
         model.addAttribute("trang", trang);
-        model.addAttribute("action", "/orders/items/" + id + "/review" + (trang.hienTai() == null ? "" : "/edit"));
+        model.addAttribute("reviewPath", "/orders/items/" + id + "/review");
+        model.addAttribute("action", "/orders/items/" + id + "/review" + (sua ? "/edit" : ""));
+        model.addAttribute("sua", sua);
         model.addAttribute("noiDungToiDa", DanhGia_Document.NOI_DUNG_TOI_DA);
         return "order/review";
     }
