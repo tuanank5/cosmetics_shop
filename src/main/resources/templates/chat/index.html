@@ -103,7 +103,7 @@
                     <li><span data-chat-example>Làm sáng da</span><button type="button" class="btn btn--secondary" data-chat-prompt="BeautyShop có sản phẩm dưỡng sáng da nào?" hidden>Làm sáng da</button></li>
                 </ul>
             </div>
-            <form method="post" th:action="@{/chat/reset}"><button type="submit" class="btn btn--secondary">Bắt đầu tư vấn mới</button></form>
+            <form class="chat-reset" method="post" th:action="@{/chat/reset}"><button type="submit" class="btn btn--secondary">Bắt đầu tư vấn mới</button></form>
             <form method="post" th:action="@{/chat}" th:object="${form}" class="chat-composer" id="chat-composer" data-chat-form>
                 <input th:if="${historyId}" type="hidden" name="cuoc" th:value="${historyId}">
                 <input th:if="${historyKey}" type="hidden" name="khoa" th:value="${historyKey}">
@@ -113,7 +113,7 @@
                 </div>
                 <label for="cauHoi" class="visually-hidden">Câu hỏi</label>
                 <div class="chat-input-wrap">
-                    <textarea id="cauHoi" name="cauHoi" th:text="${cauHoiHienThi}" maxlength="500" rows="2" required
+                    <textarea id="cauHoi" name="cauHoi" th:text="${chatAccepted == true or (traLoi != null and traLoi.tuChoi()) ? '' : form.cauHoi}" maxlength="500" rows="2" required
                               placeholder="Nhập câu hỏi hoặc mô tả vấn đề da của bạn..."
                               th:attr="aria-invalid=${#fields.hasErrors('cauHoi') ? 'true' : null},
                                 aria-describedby=${#fields.hasErrors('cauHoi') ? 'chat-help cauHoi-error' : 'chat-help'}"></textarea>

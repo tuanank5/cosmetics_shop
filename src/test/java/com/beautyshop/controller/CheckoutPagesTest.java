@@ -112,8 +112,16 @@ class CheckoutPagesTest {
         var signed = (com.beautyshop.service.BaoGiaXacNhan) auto.getRequest().getSession().getAttribute("baoGiaCheckout");
         assertThat(signed.voucher()).isEqualTo("AUTO-HANG");
         assertThat(signed.ship()).isEqualTo("AUTO-SHIP");
+        assertThat(auto.getResponse().getContentAsString())
+            .doesNotContain("name=\"ship\"", "checkout-voucher-ship", "CLIENT-SHIP");
+        when(orders.datTheoBaoGia(7L, 1L, "AUTO-HANG", "AUTO-SHIP", "COD", signed)).thenReturn(903L);
+        mvc.perform(post("/checkout").with(user(customer)).with(csrf())
+                .session((org.springframework.mock.web.MockHttpSession) auto.getRequest().getSession())
+                .param("addressId","1").param("voucherMode","AUTO").param("voucher","AUTO-HANG")
+                .param("ship","CLIENT-SHIP").param("maBaoGia",signed.ma().toString()))
+            .andExpect(redirectedUrl("/orders/903"));
         mvc.perform(post("/checkout/quote").with(user(customer)).with(csrf())
-                .param("addressId", "1").param("voucherMode", "MANUAL").param("voucher", "PRIVATE"))
+                .param("addressId", "1").param("voucherMode", "MANUAL").param("voucher", "PRIVATE").param("ship", "CLIENT-SHIP"))
             .andExpect(status().isOk()).andExpect(model().attribute("voucherDaTinh", "PRIVATE"));
         mvc.perform(post("/checkout/quote").with(user(customer)).with(csrf())
                 .param("addressId", "1").param("voucherMode", "NONE").param("voucher", "IGNORE"))

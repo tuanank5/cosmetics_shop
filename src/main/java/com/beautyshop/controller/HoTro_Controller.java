@@ -20,20 +20,33 @@ class HoTro_Controller {
     HoTro_Controller(HoTro_Service support) { this.support = support; }
 
     @GetMapping({"/account/support/{id}","/admin/support/{id}"})
-    String room(@PathVariable long id, @AuthenticationPrincipal PhienNguoiDung phien, Model model) {
+    String room(@PathVariable long id, @RequestParam(defaultValue="") String q,
+                @RequestParam(defaultValue="all") String loc, @AuthenticationPrincipal PhienNguoiDung phien, Model model) {
         model.addAttribute("hoSo",support.hoSo(phien,id));
         model.addAttribute("phong",id);
-        model.addAttribute("adminSupport",support.nhanVien(phien));
-        if (support.nhanVien(phien)) model.addAttribute("inbox",support.inbox(phien,""));
+        boolean admin = support.nhanVien(phien);
+        model.addAttribute("adminSupport",admin);
+        if (admin) hopThu(phien, q, loc, id, model);
         return "support/room";
     }
 
     @GetMapping("/admin/support")
-    String inbox(@RequestParam(defaultValue="") String q,@AuthenticationPrincipal PhienNguoiDung phien,Model model) {
+    String inbox(@RequestParam(defaultValue="") String q, @RequestParam(defaultValue="all") String loc,
+                 @AuthenticationPrincipal PhienNguoiDung phien, Model model) {
         model.addAttribute("adminSupport",true);
-        model.addAttribute("q",q);
-        model.addAttribute("inbox",support.inbox(phien,q.length()>80 ? q.substring(0,80) : q));
+        hopThu(phien, q, loc, null, model);
         return "support/room";
+    }
+
+    private void hopThu(PhienNguoiDung phien, String q, String loc, Long id, Model model) {
+        String tuKhoa = q.substring(0, Math.min(q.length(), 80)).strip();
+        String boLoc = List.of("unread", "waiting", "resolved").contains(loc) ? loc : "all";
+        var inbox = support.inbox(phien, tuKhoa, boLoc, id);
+        model.addAttribute("q",tuKhoa);
+        model.addAttribute("loc",boLoc);
+        model.addAttribute("inbox",inbox);
+        if (id != null) inbox.stream().filter(p -> p.id() == id).findFirst()
+            .ifPresent(p -> model.addAttribute("cuocDangMo",p));
     }
 
     @GetMapping("/support/{id}/messages")
@@ -57,7 +70,7 @@ class HoTro_Controller {
     @PostMapping("/admin/support/{id}/resolve")
     String resolve(@PathVariable long id, @AuthenticationPrincipal PhienNguoiDung phien) {
         support.xuLy(phien,id);
-        return "redirect:/admin/support";
+        return "redirect:/admin/support/" + id;
     }
 
     @ExceptionHandler(DataAccessException.class)

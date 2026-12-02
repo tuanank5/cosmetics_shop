@@ -99,7 +99,7 @@ public class DoiTra_Repository {
     public List<MucTra> mucDaYeuCau(long maYeuCau) {
         return jdbc.sql("""
             SELECT dt.ma_chi_tiet_doi_tra AS ma, ct.ten_san_pham_khi_dat AS tenSanPham,
-                   ct.ten_bien_the_khi_dat AS tenBienThe, dt.so_luong AS soLuong,
+                   ct.ten_bien_the_khi_dat AS tenBienThe, ct.sku_khi_dat AS sku, dt.so_luong AS soLuong,
                    COALESCE(SUM(n.thuc_nhan),0) AS thucNhan,
                    COALESCE(SUM(IF(k.ma_xac_nhan IS NULL,0,q.du_ban)),0) AS duBan,
                    COALESCE(SUM(IF(k.ma_xac_nhan IS NULL,0,n.thuc_nhan-q.du_ban)),0) AS khongDu
@@ -108,13 +108,15 @@ public class DoiTra_Repository {
             LEFT JOIN ket_qua_kiem_doi_tra q ON q.ma_kiem=n.ma_kiem
             LEFT JOIN kien_doi_tra k ON k.ma_kien=n.ma_kien
             WHERE dt.ma_yeu_cau_doi_tra = ?
-            GROUP BY dt.ma_chi_tiet_doi_tra,ct.ma_chi_tiet_don_hang,ct.ten_san_pham_khi_dat,ct.ten_bien_the_khi_dat,dt.so_luong
+            GROUP BY dt.ma_chi_tiet_doi_tra,ct.ma_chi_tiet_don_hang,ct.ten_san_pham_khi_dat,ct.ten_bien_the_khi_dat,ct.sku_khi_dat,dt.so_luong
             ORDER BY ct.ma_chi_tiet_don_hang
             """).param(maYeuCau).query(MucTra.class).list();
     }
 
     public record DotNhan(java.time.LocalDateTime lucNhan, String bienThe, int soLuong,
-                          Integer duBan, Integer daMo, Integer hong, Integer cachLyKhac) {}
+                          Integer duBan, Integer daMo, Integer hong, Integer cachLyKhac) {
+        public String gioVietNam() { return com.beautyshop.dto.LanThanhToan_Dto.gioVietNam(lucNhan); }
+    }
 
     public List<DotNhan> dotNhanCuaKhach(long maYeuCau, long maNguoiDung) {
         return jdbc.sql("""
@@ -130,7 +132,20 @@ public class DoiTra_Repository {
             """).params(maYeuCau,maNguoiDung).query(DotNhan.class).list();
     }
 
-    public record Moc(String hanhDong, String ghiChu, java.time.LocalDateTime luc) {
+    public record Moc(String hanhDong, String ghiChu, java.time.LocalDateTime luc, String nguoiThucHien) {
+        public String gioVietNam() { return com.beautyshop.dto.LanThanhToan_Dto.gioVietNam(luc); }
+        public ReturnStatus trangThaiSau() {
+            return switch (hanhDong) {
+                case "RETURN_APPROVE" -> ReturnStatus.APPROVED;
+                case "RETURN_REJECT" -> ReturnStatus.REJECTED;
+                case "RETURN_INFO" -> ReturnStatus.NEED_INFO;
+                case "RETURN_CONTACT" -> ReturnStatus.CONTACTED;
+                case "RETURN_EXCHANGE" -> ReturnStatus.EXCHANGED;
+                case "RETURN_CLOSE" -> ReturnStatus.COMPLETED;
+                default -> null;
+            };
+        }
+
         public String nhan() {
             return switch (hanhDong) {
                 case "RETURN_APPROVE" -> "Đã duyệt";
@@ -150,10 +165,11 @@ public class DoiTra_Repository {
     }
     public List<Moc> tienTrinh(long ma, boolean admin) {
         return jdbc.sql("""
-            SELECT t.hanh_dong, CASE WHEN ? OR t.hanh_dong IN ('RETURN_INFO','RETURN_REJECT') THEN j.ghi_chu END AS ghi_chu,t.luc_ghi AS luc FROM thao_tac_doi_tra t
-            LEFT JOIN nhat_ky_xu_ly_doi_tra j USING(ma_thao_tac)
+            SELECT t.hanh_dong, CASE WHEN ? OR t.hanh_dong IN ('RETURN_INFO','RETURN_REJECT') THEN j.ghi_chu END AS ghi_chu,t.luc_ghi AS luc, CASE WHEN ? THEN u.ho_ten END AS nguoi_thuc_hien
+            FROM thao_tac_doi_tra t LEFT JOIN nguoi_dung u ON u.ma_nguoi_dung=t.ma_admin
+            LEFT JOIN nhat_ky_xu_ly_doi_tra j ON j.ma_thao_tac=t.ma_thao_tac
             WHERE t.ma_yeu_cau=? AND (? OR t.hanh_dong <> 'RETURN_STOCK') ORDER BY t.luc_ghi,t.ma_thao_tac
-            """).params(admin,ma,admin).query(Moc.class).list();
+            """).params(admin,admin,ma,admin).query(Moc.class).list();
     }
 
     public boolean chuyen(long maYeuCau, ReturnStatus hienTai, ReturnStatus dich) {
@@ -166,7 +182,7 @@ public class DoiTra_Repository {
     public record Muc(long maMuc, String tenSanPham, String tenBienThe, int daMua, int conLai) {}
     public record YeuCau(long ma, long maDon, String maHienThi, ReturnStatus trangThai, String maHoSo) {}
     public record ChiTiet(YeuCau yeuCau, String lyDo, Long phienBan, String loai, String thanhToan) {}
-    public record MucTra(long ma, String tenSanPham, String tenBienThe, int soLuong, int thucNhan, int duBan, int khongDu) {
+    public record MucTra(long ma, String tenSanPham, String tenBienThe, String sku, int soLuong, int thucNhan, int duBan, int khongDu) {
         public int chuaNhan() { return soLuong - thucNhan; }
         public int choKiem() { return thucNhan - duBan - khongDu; }
     }

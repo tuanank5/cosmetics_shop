@@ -13,6 +13,7 @@
     button.hidden = false;
   });
   document.querySelectorAll('[data-chat-example]').forEach(example => { example.hidden = true; });
+  const send = form.querySelector('button[type=submit]');
   let pending = false;
   question.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
@@ -22,9 +23,11 @@
   });
   form.addEventListener('submit', event => {
     if (pending) { event.preventDefault(); return; }
+    if (event.defaultPrevented) return;
     pending = true;
-    if (!event.defaultPrevented) status.textContent = 'BeautyShop đang xử lý câu hỏi…';
+    send.disabled = true;
+    status.textContent = 'BeautyShop đang xử lý câu hỏi…';
   });
-  window.addEventListener('pageshow', () => { pending = false; status.textContent = ''; });
+  window.addEventListener('pageshow', () => { pending = false; send.disabled = false; status.textContent = ''; });
   document.querySelector('[data-chat-answer]')?.focus();
 })();

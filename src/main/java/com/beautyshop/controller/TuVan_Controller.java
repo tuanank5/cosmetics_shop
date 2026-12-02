@@ -82,13 +82,14 @@ class TuVan_Controller {
                 }
                 model.addAttribute("traLoi", traLoi);
                 if (!traLoi.tuChoi()) {
-                    model.addAttribute("cauHoiHienThi", form.getCauHoi());
+                    model.addAttribute("cauHoiHienThi", input);
                     if (save) {
                         String key=KhoaLichSu.read(session,user.getMaNguoiDung(),"send/"+cuoc,khoa);
                         String notice=key==null ? "Biểu mẫu đã hết hiệu lực. Lượt này chưa lưu."
-                            : lichSu.orElseThrow().save(user,cuoc,UUID.fromString(key),form.getCauHoi().strip(),asked,traLoi);
+                            : lichSu.orElseThrow().save(user,cuoc,UUID.fromString(key),input,asked,traLoi);
                         model.addAttribute("historyNotice",notice);
                     }
+                    model.addAttribute("chatAccepted", true);
                 } else {
                     request.setAttribute(ChatMetrics_Config.REFUSED, Refusal.CONTENT);
                 }

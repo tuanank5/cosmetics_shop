@@ -62,7 +62,8 @@ class TuVan_ControllerTest {
                 .andExpect(content().string(containsString("Nguồn: Chính sách đổi trả")))
                 .andExpect(content().string(containsString("href=\"/account/returns\"")))
                 .andExpect(content().string(containsString("125.000 ₫")))
-                .andExpect(content().string(containsString("Đổi trả trong bao lâu?</textarea>")))
+                .andExpect(content().string(containsString("<p>Đổi trả trong bao lâu?</p>")))
+                .andExpect(content().string(not(containsString("Đổi trả trong bao lâu?</textarea>"))))
                 .andExpect(content().string(containsString("Số lượng còn mua được:")));
         verify(tuVanService).hoi("Đổi trả trong bao lâu?");
 
@@ -90,7 +91,7 @@ class TuVan_ControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(model().attributeHasFieldErrors("form", "cauHoi"))
                 .andExpect(content().string(containsString("Câu hỏi tối đa 500 ký tự.")))
-                .andExpect(content().string(not(containsString(email))));
+                .andExpect(content().string(containsString(email + "a".repeat(501) + "</textarea>")));
 
         verifyNoInteractions(tuVanService);
     }
@@ -113,7 +114,7 @@ class TuVan_ControllerTest {
     }
 
     @Test
-    void cauHoiVuotGioiHanKhongHienLaiHoacGoiService() throws Exception {
+    void cauHoiVuotGioiHanGiuNhapLieuVaKhongGoiService() throws Exception {
         var session = new MockHttpSession();
         String cauHoi = "Có hỗ trợ đổi trả?";
         when(tuVanService.hoi(cauHoi)).thenReturn(
@@ -128,7 +129,7 @@ class TuVan_ControllerTest {
                 .andExpect(status().isTooManyRequests())
                 .andExpect(header().string("Retry-After", "60"))
                 .andExpect(content().string(containsString("Bạn vừa gửi nhiều câu hỏi.")))
-                .andExpect(content().string(not(containsString(email))));
+                .andExpect(content().string(containsString(email + "</textarea>")));
 
         verify(tuVanService, times(6)).hoi(cauHoi);
         verifyNoMoreInteractions(tuVanService);

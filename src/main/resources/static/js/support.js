@@ -2,7 +2,7 @@
   const room = document.querySelector('[data-support-room]');
   if (!room) return;
   const form = room.querySelector('[data-support-form]');
-  const feed = room.querySelector('[data-support-status]').parentElement.querySelector('.support-feed');
+  const feed = room.querySelector('.support-feed');
   const status = room.querySelector('[data-support-status]');
   const error = room.querySelector('[data-support-error]');
   const old = room.querySelector('[data-support-older]');

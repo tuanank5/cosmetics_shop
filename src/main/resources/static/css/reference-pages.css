@@ -529,3 +529,10 @@ html:has(.site-header[data-storefront]) { scroll-padding-top: calc(var(--store-h
 .site-header[data-storefront] .nav-discovery-panel { max-height: 66svh; overflow-y: auto; }
 @media (max-width: 1099px) { .site-header[data-storefront]:has(details[open]) { max-height: 90svh; overflow-y: auto; } }
 @media (prefers-reduced-motion: reduce) { .site-header[data-storefront] { transition: none; } }
+
+.shop-chat .chat-reset { display: flex; justify-content: flex-end; margin: 0; padding: .5rem var(--reference-pad); }
+.shop-chat .chat-starters { border-block: 1px solid var(--color-border, #e6dcd0); }
+.checkout-voucher-field { align-items: stretch; }
+.checkout-voucher-field #voucher { width: 100%; height: 100%; min-height: 44px; }
+.checkout-voucher-field .btn { min-height: 44px; white-space: nowrap; }
+.checkout-voucher-control [data-select-voucher]:not([hidden]) { margin-block: .25rem; justify-self: start; }

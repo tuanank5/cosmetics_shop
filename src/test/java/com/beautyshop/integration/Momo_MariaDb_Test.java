@@ -390,25 +390,27 @@ class Momo_MariaDb_Test {
             VALUES (?, ?, 'Mock', ?, 2) RETURNING ma_bien_the
             """).params(sanPham, ma, gia).query(Long.class).single();
         long voucher = jdbc.sql("""
-            INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung, bat_dau_luc, ket_thuc_luc)
-            VALUES (?, 'FIXED', ?, 1, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 1 DAY)
+            INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung, cho_phep_goi_y, bat_dau_luc, ket_thuc_luc)
+            VALUES (?, 'FIXED', ?, 1, TRUE, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 1 DAY)
             RETURNING ma_phieu_giam_gia
             """).params(ma,hang).query(Long.class).single();
         String ship = "S-" + ma;
         long maShip = jdbc.sql("""
-            INSERT INTO phieu_giam_gia(ma_ap_dung,slot,loai_giam_gia,gia_tri_giam,gioi_han_su_dung,bat_dau_luc,ket_thuc_luc)
-            VALUES (?, 'VAN_CHUYEN', 'FIXED', ?, 1, UTC_TIMESTAMP()-INTERVAL 1 DAY,UTC_TIMESTAMP()+INTERVAL 1 DAY)
+            INSERT INTO phieu_giam_gia(ma_ap_dung,slot,loai_giam_gia,gia_tri_giam,gioi_han_su_dung,cho_phep_goi_y,bat_dau_luc,ket_thuc_luc)
+            VALUES (?, 'VAN_CHUYEN', 'FIXED', ?, 1, TRUE, UTC_TIMESTAMP()-INTERVAL 1 DAY,UTC_TIMESTAMP()+INTERVAL 1 DAY)
             RETURNING ma_phieu_giam_gia
             """).params(ship,phi).query(Long.class).single();
+        jdbc.sql("INSERT INTO pham_vi_phieu_nguoi_dung(ma_phieu_giam_gia,ma_nguoi_dung) VALUES (?,?),(?,?)")
+            .params(voucher,user.id(),maShip,user.id()).update();
         gioHang.themGioCustomer(user.id(), sku);
         mvc.perform(get("/checkout").session(session)).andExpect(status().isOk())
             .andExpect(content().string(containsString("MÔ PHỎNG - KHÔNG THU TIỀN")));
         var quote = mvc.perform(post("/checkout/quote").session(session).with(csrf())
-                .param("addressId", Long.toString(diaChi)).param("voucher", ma).param("ship", ship))
+                .param("addressId", Long.toString(diaChi)).param("voucherMode", "AUTO"))
             .andExpect(model().attribute("baoGiaHopLe", true)).andReturn().getModelAndView();
         String redirect = mvc.perform(post("/checkout").session(session).with(csrf())
                 .param("maBaoGia", quote.getModel().get("maBaoGia").toString())
-                .param("payment", "MOMO").param("addressId", Long.toString(diaChi)).param("voucher", ma).param("ship",ship))
+                .param("payment", "MOMO").param("addressId", Long.toString(diaChi)).param("voucher", ma).param("voucherMode", "AUTO"))
             .andExpect(status().is3xxRedirection()).andReturn().getResponse().getRedirectedUrl();
         assertThat(redirect).startsWith("/payment/momo/mock/");
         return new Don(Long.parseLong(redirect.substring(redirect.lastIndexOf('/') + 1)), sku, voucher, maShip, session);

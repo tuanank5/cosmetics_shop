@@ -61,7 +61,7 @@ class Checkout_Controller {
         if (!errors.hasErrors()) {
             try {
                 String hang = form.getVoucherMode() == VoucherMode.MANUAL || form.getVoucherMode() == null ? form.getVoucher() : "";
-                String ship = form.getVoucherMode() == VoucherMode.MANUAL || form.getVoucherMode() == null ? form.getShip() : "";
+                String ship = form.getVoucherMode() == VoucherMode.NONE ? "" : null;
                 var goiY = form.getVoucherMode() == null ? null : voucherService.goiYCheckout(khach, mucGio);
                 if (goiY != null) {
                     model.addAttribute("luaChonVoucher", goiY.luaChon());
@@ -90,7 +90,7 @@ class Checkout_Controller {
                 model.addAttribute("voucherDaTinh", baoGia.voucher());
                 model.addAttribute("shipDaTinh", baoGia.ship());
             } catch (PhieuGiamGia_Service.MaVanChuyenKhongHopLe exception) {
-                errors.rejectValue("ship", "checkout.ship", exception.getMessage());
+                errors.reject("checkout.shippingDiscount", "Ưu đãi phí giao hàng vừa thay đổi. Vui lòng xem lại báo giá.");
             } catch (IllegalArgumentException exception) {
                 errors.rejectValue("voucher", "checkout.voucher", exception.getMessage());
             } catch (IllegalStateException | ConcurrencyFailureException exception) {
@@ -130,7 +130,7 @@ class Checkout_Controller {
                     session.removeAttribute("baoGiaCheckout");
                 }
                 long maDon = donHangService.datTheoBaoGia(phien.getMaNguoiDung(), form.getAddressId(),
-                    form.getVoucher(), form.getShip(), payment, baoGia);
+                    form.getVoucher(), baoGia.ship().isEmpty() ? null : baoGia.ship(), payment, baoGia);
                 if ("MOMO".equals(payment)) return batDauMomo(maDon, flash);
                 Analytics_Adapter.doiChieuDon(maDon, phien.getMaNguoiDung());
                 flash.addFlashAttribute("message", "Đã đặt đơn COD.");

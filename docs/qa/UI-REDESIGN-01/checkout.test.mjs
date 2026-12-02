@@ -30,7 +30,7 @@ class Element extends EventTarget {
   focus() { this.focused = true; }
 }
 
-function response({ addressId = '1', voucher = '', total = '175.000 ₫', invalid = false, error = '' } = {}) {
+function response({ addressId = '1', voucher = '', total = '175.000 ₫', invalid = false, error = '', mode = 'MANUAL' } = {}) {
   const totals = new Element();
   totals.dataset.quoteValid = String(!invalid);
   totals.replaceWith = () => {};
@@ -38,7 +38,7 @@ function response({ addressId = '1', voucher = '', total = '175.000 ₫', invali
   amount.textContent = total;
   totals.children.set('[data-checkout-total]', amount);
   const order = new Element();
-  order.elements = { addressId: { value: invalid ? '' : addressId }, voucher: { value: invalid ? '' : voucher } };
+  order.elements = { addressId: { value: invalid ? '' : addressId }, voucher: { value: invalid ? '' : voucher }, voucherMode: { value: mode }, maBaoGia: { value: 'fixture' } };
   const errors = new Element();
   const renderedVoucher = new Element('voucher');
   if (error) renderedVoucher.setAttribute('aria-invalid', 'true');
@@ -63,13 +63,15 @@ function fixture() {
   const address = new Element('addressId');
   address.value = '1';
   const voucher = new Element('voucher');
-  quote.elements = { addressId: address, voucher };
+  const mode = new Element('voucherMode');
+  mode.value = 'MANUAL';
+  quote.elements = { addressId: address, voucher, voucherMode: mode };
   const errors = new Element();
   const fallback = new Element();
   quote.children.set('[data-quote-errors]', errors);
   quote.children.set('[data-quote-fallback]', fallback);
   const order = new Element();
-  order.elements = { addressId: { value: '1' }, voucher: { value: '' } };
+  order.elements = { addressId: { value: '1' }, voucher: { value: '' }, voucherMode: { value: 'MANUAL' }, maBaoGia: { value: 'fixture' } };
   const place = new Element();
   order.children.set('[data-place-order]', place);
   const status = new Element();
