@@ -74,7 +74,8 @@ record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, bool
         String da = tu(java.util.Objects.toString(sp.the().skin(), ""));
         var nhomDa = nhanLoai(da);
         if ((!loaiDa.isEmpty() && (!nhomDa.containsAll(loaiDa) || coCum(da, "khong", "tru", "tranh")))
-                || deNoiMun && loaiDa.isEmpty() && !coCum(da, "da de noi mun", "da hay noi mun", "da mun")) {
+                || deNoiMun && loaiDa.isEmpty() && !coCum(tu(java.util.Objects.toString(sp.the().concerns(),"")),
+                    "da de noi mun", "da hay noi mun", "da mun")) {
             return "skin_evidence";
         }
         if (!congDung.isEmpty() && (congDung.size() != 1 || congDung.stream().noneMatch(nhom -> nhom.khopDanhMuc(sp.danhMuc())))) {

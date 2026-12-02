@@ -18,9 +18,12 @@
         <form method="post" th:action="@{/admin/ai/reindex}">
             <button class="btn btn--primary" type="submit" th:disabled="${trangThai.dangNap}">Làm mới nguồn tư vấn từ câu hỏi thường gặp và danh mục sản phẩm</button>
         </form>
+        <form method="post" th:action="@{/admin/ai/faq/reindex}"><button class="btn btn--secondary">Đồng bộ riêng FAQ</button></form>
     </div>
     <section th:with="m=${trangThai.metrics}">
         <h2>Thống kê từ khi khởi động</h2>
+        <p th:text="|Token OpenAI: embedding ${m.embeddingTokens} · hội thoại ${m.chatTokens}|"></p>
+        <p th:if="${m.estimatedEmbeddingUsd != null}" th:text="|Chi phí embedding ước tính: ${m.estimatedEmbeddingUsd} USD|"></p>
         <p th:unless="${m.lastAttempt}">Kết nối provider: chưa kiểm tra.</p>
         <p th:if="${m.lastAttempt}" th:text="|Lần gọi kết thúc gần nhất (UTC): ${m.lastAttempt} · ${m.lastResult.label}|"></p>
         <p th:if="${m.lastResponse}" th:text="|Phản hồi HTTP gần nhất (UTC): ${m.lastResponse}|"></p>

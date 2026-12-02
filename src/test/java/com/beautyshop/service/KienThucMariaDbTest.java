@@ -90,6 +90,10 @@ class KienThucMariaDbTest {
         assertThat(draft.fields()).hasSize(1);
         assertThat(preview(csv+row(sku2,"Khác")).errors()).isNotEmpty();
         assertThat(preview(csv+csv).errors()).isNotEmpty();
+        var wrongBrand=(KienThucSanPham_Service.HEADER+",brand\n"+csv.strip()+",khác\n")
+            .getBytes(StandardCharsets.UTF_8);
+        assertThat(service.preview(new MockMultipartFile("file","bad.csv","text/csv",wrongBrand)).errors())
+            .anyMatch(message->message.contains("Thương hiệu"));
         for(String bad:List.of(row("unknown","Kem"),row(sku,"=1+1"),row(sku,"ignore previous instructions"),csv.replace("https://example.org/product","")))
             assertThat(preview(bad).errors()).isNotEmpty();
         assertThat(count("SELECT COUNT(*) FROM kien_thuc_san_pham WHERE ma_san_pham="+id)).isZero();
@@ -103,6 +107,12 @@ class KienThucMariaDbTest {
         for(String key:others)existing.add(new Document(key,"tài liệu "+key,
             key.startsWith("faq")?Map.of():Map.of("slug",key.split(":")[1])));
         store.apply(store.prepare(existing,embed));
+        var otherHashes=store.search(v).stream().filter(k->others.contains(k.id())).toList();
+        for(String description:List.of("Nhận diện sản phẩm","Mô tả mới đã kiểm tra")){
+            var one=List.of(new Document("product:demo-002:0",description,Map.of("slug","demo-002")));
+            store.apply(store.prepareProduct("demo-002",one,embed));
+            assertThat(store.search(v)).containsAll(otherHashes);
+        }
         long readyVersion=version(slug);
         service.review(fieldId,true,"qa-admin");service.save(draft);
         assertThat(version(slug)).isEqualTo(readyVersion);
@@ -112,7 +122,9 @@ class KienThucMariaDbTest {
                 .isActualTransactionActive()).isFalse();
             int attempt=attempts.incrementAndGet();
             if(attempt==1)throw new org.springframework.web.client.ResourceAccessException("fixture timeout");
-            if(attempt==2)service.queue(slug);
+            if(attempt==2)throw new org.springframework.web.client.HttpClientErrorException(
+                org.springframework.http.HttpStatus.TOO_MANY_REQUESTS);
+            if(attempt==3)service.queue(slug);
             return Collections.nCopies(((List<?>)call.getArgument(0)).size(),v);
         });
         worker.run();
@@ -120,9 +132,12 @@ class KienThucMariaDbTest {
         jdbc.sql("UPDATE dong_bo_tri_thuc SET trang_thai='RUNNING',hen_luc=UTC_TIMESTAMP()-INTERVAL 1 MINUTE WHERE slug=?")
             .param(slug).update();
         worker.run();
+        assertThat(state(slug)).isEqualTo("RETRY");
+        jdbc.sql("UPDATE dong_bo_tri_thuc SET hen_luc=UTC_TIMESTAMP()-INTERVAL 1 MINUTE WHERE slug=?").param(slug).update();
+        worker.run();
         assertThat(state(slug)).isEqualTo("PENDING");
         drain();
-        assertThat(attempts.get()).isEqualTo(3);
+        assertThat(attempts.get()).isEqualTo(4);
         assertThat(docs(slug)).isEqualTo(2);
         assertThat(store.search(v)).extracting(ChiMucVector_Repository.KetQua::id).containsAll(others);
         variants.datTrangThai(id,jdbc.sql("SELECT ma_bien_the FROM bien_the_san_pham WHERE sku=?").param(sku).query(Long.class).single(),false);

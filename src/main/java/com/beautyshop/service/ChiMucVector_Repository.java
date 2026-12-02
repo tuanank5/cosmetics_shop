@@ -48,6 +48,13 @@ class ChiMucVector_Repository {
         jdbc.sql("SELECT slug FROM dong_bo_tri_thuc ORDER BY slug FOR UPDATE").query(String.class).list();
     }
 
+    @org.springframework.transaction.annotation.Transactional
+    public void ghiFaq(ThayDoi changes,List<Document> snapshot,java.util.function.Supplier<List<Document>> latest) {
+        khoaDoiSoat();
+        if(!snapshot.equals(latest.get()))throw new IllegalStateException("FAQ đã đổi trong lúc chuẩn bị. Vui lòng thử lại.");
+        apply(changes);
+    }
+
     static String hash(String text) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));

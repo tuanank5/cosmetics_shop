@@ -1,0 +1,42 @@
+﻿{
+    "schema":  "beautyshop_demo_20261202",
+    "flyway":  "27",
+    "products":  32,
+    "skus":  32,
+    "compared_to":  "docs/qa/DATA-AI-01/after.tsv",
+    "checked_columns":  [
+                            "ma_san_pham",
+                            "duong_dan",
+                            "ma_thuong_hieu",
+                            "ma_danh_muc",
+                            "url_anh_dai_dien",
+                            "ma_bien_the",
+                            "sku",
+                            "gia_ban",
+                            "url_hinh_anh",
+                            "mo_ta",
+                            "thanh_phan",
+                            "loai_da_phu_hop",
+                            "huong_dan_su_dung"
+                        ],
+    "different_rows":  0,
+    "stock_changes_since_DATA_AI_01":  [
+                                           "DEMO-031"
+                                       ],
+    "image_files":  140,
+    "image_checksum_differences":  0,
+    "jobs":  [
+                 {
+                     "trang_thai":  "INACTIVE",
+                     "jobs":  "1",
+                     "chunks":  "0"
+                 },
+                 {
+                     "trang_thai":  "READY",
+                     "jobs":  "31",
+                     "chunks":  "31"
+                 }
+             ],
+    "api_fixture":  "loopback",
+    "live_budget_test":  "not run"
+}

@@ -31,7 +31,7 @@ public class KienThucSanPham_Service {
                         String market,LocalDate date) {
         String hash(){return ChiMucVector_Repository.hash(String.join("\n",value,url,market,date.toString()));}
     }
-    public record Preview(List<Field> fields,List<String> errors) {}
+    public record Preview(List<Field> fields,List<String> errors,List<String> validSkus) {}
     private record Product(long id,String brand) {}
 
     @Transactional(readOnly=true)
@@ -42,6 +42,7 @@ public class KienThucSanPham_Service {
         String input=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(file.getBytes())).toString();
         var fields=new LinkedHashMap<String,Field>();
         var errors=new ArrayList<String>();
+        var validSkus=new ArrayList<String>();
         var seen=new HashSet<String>();
         try(var csv=CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true).get()
                 .parse(new java.io.StringReader(input.replaceFirst("^\uFEFF","")))){
@@ -88,15 +89,17 @@ public class KienThucSanPham_Service {
                         count++;
                     }
                     if(count==0)throw new IllegalArgumentException("Dòng trống kiến thức.");
+                    validSkus.add(sku);
                 }catch(RuntimeException ex){
                     String message=ex instanceof IllegalArgumentException && ex.getClass()==IllegalArgumentException.class
                         && ex.getCause()==null ? ex.getMessage() : "Dữ liệu hoặc ngày đối chiếu không hợp lệ.";
-                    errors.add("Dòng "+(row.getRecordNumber()+1)+": "+message);
+                    String sku=row.isSet("sku")?row.get("sku").strip():"";
+                    errors.add("Dòng "+(row.getRecordNumber()+1)+(sku.matches("[A-Za-z0-9_-]{1,100}")?" ("+sku+")":"")+": "+message);
                 }
             }
         }
         if(seen.isEmpty())errors.add("CSV chưa có dữ liệu.");
-        return new Preview(List.copyOf(fields.values()),List.copyOf(errors));
+        return new Preview(List.copyOf(fields.values()),List.copyOf(errors),List.copyOf(validSkus));
     }
 
     private Product product(String sku) {

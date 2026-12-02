@@ -31,7 +31,8 @@ public class AiMetrics implements ObservationHandler<ClientRequestObservationCon
     public record Row(Operation operation, long total, long success, long rejected, long errors,
                       long timeouts, long rateLimited, long averageMs) {}
     public record Snapshot(List<Row> rows, Instant lastAttempt, Result lastResult, Instant lastResponse,
-                           long busy, long deadline, long workerErrors, long invalid, long sensitive, long denied) {}
+                           long busy, long deadline, long workerErrors, long invalid, long sensitive, long denied,
+                           long embeddingTokens,long chatTokens,java.math.BigDecimal estimatedEmbeddingUsd) {}
     private static final class Counts {
         final long[] results = new long[Result.values().length];
         long elapsed;
@@ -45,6 +46,22 @@ public class AiMetrics implements ObservationHandler<ClientRequestObservationCon
     private Instant lastAttempt;
     private Instant lastResponse;
     private Result lastResult;
+    private long embeddingTokens;
+    private long chatTokens;
+    @org.springframework.beans.factory.annotation.Value("${app.ai.openai.embedding-usd-per-million:0}")
+    private java.math.BigDecimal unitCost=java.math.BigDecimal.ZERO;
+
+    synchronized void tokens(boolean embedding,long amount) {
+        if(amount<0)return;
+        if(embedding)embeddingTokens+=amount; else chatTokens+=amount;
+    }
+
+    void openAiRequest(boolean embedding,int status,long nanos) {
+        var operation=embedding?(Boolean.TRUE.equals(indexing.get())?Operation.INDEX:Operation.QUERY):Operation.CHAT;
+        var result=status==429?Result.RATE_LIMIT:status==408 || status==504?Result.TIMEOUT:
+            status>=200 && status<300?Result.SUCCESS:Result.ERROR;
+        record(operation,result,nanos,status>0);
+    }
 
     public AiMetrics() {
         for (var operation : Operation.values()) counts.put(operation, new Counts());
@@ -85,7 +102,8 @@ public class AiMetrics implements ObservationHandler<ClientRequestObservationCon
         }).toList();
         return new Snapshot(rows, lastAttempt, lastResult, lastResponse, workerFailures[WorkerFailure.BUSY.ordinal()],
             workerFailures[WorkerFailure.TIMEOUT.ordinal()], workerFailures[WorkerFailure.ERROR.ordinal()],
-            refusals[Refusal.VALIDATION.ordinal()], refusals[Refusal.CONTENT.ordinal()], refusals[Refusal.ACCESS.ordinal()]);
+            refusals[Refusal.VALIDATION.ordinal()], refusals[Refusal.CONTENT.ordinal()], refusals[Refusal.ACCESS.ordinal()],
+            embeddingTokens,chatTokens,unitCost.signum()>0?unitCost.multiply(java.math.BigDecimal.valueOf(embeddingTokens,6)):null);
     }
 
     @Override public boolean supportsContext(Observation.Context context) {

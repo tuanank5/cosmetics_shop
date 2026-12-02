@@ -439,3 +439,21 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .scope-thumb { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; }
 .scope-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: .35rem; }
 .voucher-scope [hidden] { display: none; }
+
+.ai-knowledge section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-4);
+    margin-block: var(--space-6);
+}
+.ai-knowledge section > :not(article) { grid-column: 1 / -1; }
+.ai-knowledge article {
+    min-width: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow-wrap: anywhere;
+}
+.ai-knowledge form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.ai-knowledge input[type=file] { max-width: 100%; }

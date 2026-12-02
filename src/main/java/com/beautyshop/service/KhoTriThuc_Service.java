@@ -36,9 +36,13 @@ class KhoTriThuc_Service {
     }
 
     List<Nguon> daDuyet() {
-        return repository.daDuyet().stream().filter(k -> NoiDungTuVan.choPhep(k.noiDung(), 4000))
+        return duLieuDaDuyet().stream()
             .map(k -> new Nguon("product:" + k.slug() + ":" + k.truong(), k.ten(),
                 k.truong() + ": " + k.noiDung(), k.url(), null, k.slug())).toList();
+    }
+
+    List<TriThuc_Repository.KienThuc> duLieuDaDuyet() {
+        return repository.daDuyet().stream().filter(k -> NoiDungTuVan.choPhep(k.noiDung(),4000)).toList();
     }
 
     List<SanPham> sanPham(List<TriThuc_Repository.TheSanPham> cards) {

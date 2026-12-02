@@ -2,6 +2,7 @@ package com.beautyshop.controller;
 
 import com.beautyshop.dto.TuVan_Form;
 import com.beautyshop.service.TuVan_Service;
+import com.beautyshop.service.NguCanhTuVan;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.HttpServletRequest;
 import com.beautyshop.ai.ChatMetrics_Config;
@@ -27,6 +28,7 @@ import org.springframework.web.util.WebUtils;
 @RequestMapping("/chat")
 class TuVan_Controller {
     private static final String SESSION_KEY = TuVan_Controller.class.getName() + ".rate";
+    private static final String CONTEXT = TuVan_Controller.class.getName() + ".context";
     private final TuVan_Service tuVanService;
     private CuaSo toanUngDung = new CuaSo(0, 0);
 
@@ -63,7 +65,21 @@ class TuVan_Controller {
         boolean save = composer(user,cuoc,session,model);
         if (!errors.hasErrors()) {
             if (choPhep(session)) {
-                var traLoi = tuVanService.hoi(form.getCauHoi().strip());
+                String input=form.getCauHoi().strip();
+                String owner=user!=null?"account:"+user.getMaNguoiDung():request.getUserPrincipal()==null?"guest":
+                    "principal:"+UUID.nameUUIDFromBytes(request.getUserPrincipal().getName().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                String thread=cuoc!=null && cuoc.matches("[a-f0-9]{24}")?cuoc:"";
+                NguCanhTuVan context;
+                synchronized(WebUtils.getSessionMutex(session)){
+                    context=session.getAttribute(CONTEXT) instanceof NguCanhTuVan c && c.usable(owner,thread)
+                        ? c : NguCanhTuVan.start(owner,thread);
+                    session.setAttribute(CONTEXT,context);
+                }
+                var traLoi = tuVanService.hoi(context.question(input));
+                synchronized(WebUtils.getSessionMutex(session)){
+                    if(!traLoi.tuChoi() && session.getAttribute(CONTEXT)==context)
+                        session.setAttribute(CONTEXT,context.next(input,traLoi));
+                }
                 model.addAttribute("traLoi", traLoi);
                 if (!traLoi.tuChoi()) {
                     model.addAttribute("cauHoiHienThi", form.getCauHoi());
@@ -97,6 +113,12 @@ class TuVan_Controller {
             session.setAttribute(SESSION_KEY, new CuaSo(cucBo.hetLuc(), cucBo.soLuong() + 1));
             return true;
         }
+    }
+
+    @PostMapping("/reset")
+    String reset(HttpSession session){
+        synchronized(WebUtils.getSessionMutex(session)){session.removeAttribute(CONTEXT);}
+        return "redirect:/chat";
     }
 
     private synchronized boolean choPhepToanUngDung(long bayGio) {
