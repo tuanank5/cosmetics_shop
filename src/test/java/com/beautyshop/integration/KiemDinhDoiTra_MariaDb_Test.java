@@ -52,6 +52,48 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
     }
 
     @Test
+    void hopThuDoiHangTimLocXacNhanDaDocVaKhongGuiTrung() throws Exception {
+        var chu = taiKhoan("CUSTOMER");
+        var khac = taiKhoan("CUSTOMER");
+        var admin = taiKhoan("ADMIN");
+        jdbc.sql("UPDATE nguoi_dung SET ho_ten='Khach Inbox Fixture' WHERE ma_nguoi_dung=?").param(chu.id()).update();
+        long don = taoDon(chu.id(),"DELIVERED",1);
+        long id = sauMua.yeuCau(chu.id(),don,doiTra(themMuc(don,taoSku().id()),1));
+        String room = "/admin/support/" + id;
+        String messages = "/support/" + id + "/messages";
+        String ma = sauMua.chiTiet(id,chu.id()).chiTiet().yeuCau().maHoSo();
+        var ten = org.hamcrest.Matchers.containsString("Khach Inbox Fixture");
+        var tin = org.hamcrest.Matchers.containsString("Hẹn đổi hàng");
+        mvc.perform(get(room).session(admin.session())).andExpect(status().isOk()).andExpect(content().string(ten))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Chưa mở hội thoại")));
+        mvc.perform(get("/account/support/" + id).session(khac.session())).andExpect(status().isNotFound());
+        mvc.perform(get(messages).session(khac.session())).andExpect(status().isNotFound());
+        String khoa = java.util.UUID.randomUUID().toString();
+        for (int i=0; i<2; i++) {
+            mvc.perform(post(messages).session(chu.session()).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())
+                .param("requestId",khoa).param("text","Hẹn đổi hàng")).andExpect(status().isOk());
+        }
+        mvc.perform(get(messages).session(admin.session())).andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(1));
+        mvc.perform(get("/admin/support").session(admin.session()).param("q","inbox fixture").param("loc","unread"))
+            .andExpect(status().isOk()).andExpect(content().string(tin))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("1 chưa đọc")));
+        mvc.perform(get("/admin/support").session(admin.session()).param("q",ma).param("loc","waiting"))
+            .andExpect(status().isOk()).andExpect(content().string(ten));
+        long last = jdbc.sql("SELECT ma_tin FROM tin_ho_tro WHERE ma_yeu_cau=?").param(id).query(Long.class).single();
+        mvc.perform(post("/support/" + id + "/read").session(admin.session())
+            .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())
+            .param("last",Long.toString(last))).andExpect(status().isNoContent());
+        mvc.perform(get("/admin/support").session(admin.session()).param("q",ma).param("loc","unread"))
+            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.not(ten)));
+        mvc.perform(post(room + "/resolve").session(admin.session())
+            .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf()))
+            .andExpect(redirectedUrl(room));
+        mvc.perform(get("/admin/support").session(admin.session()).param("q",ma).param("loc","resolved"))
+            .andExpect(status().isOk()).andExpect(content().string(tin));
+    }
+
+    @Test
     void doiHangMoiChiChinhKhoBangLenhRieng() throws Exception {
         var chu=taiKhoan("CUSTOMER");
         var admin=taiKhoan("ADMIN");
