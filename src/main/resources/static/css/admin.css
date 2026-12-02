@@ -12,6 +12,30 @@
 .catalog-form fieldset { min-width: 0; margin: 0; border: 1px solid var(--color-border); padding: var(--space-4); }
 .catalog-form label { display: grid; gap: var(--space-2); }
 .catalog-form .catalog-checkbox { display: flex; align-items: center; }
+.catalog-import { display: grid; gap: var(--space-4); }
+.catalog-import > * { min-width: 0; }
+.catalog-import > .btn { justify-self: start; }
+.catalog-import .catalog-form input[type="file"] { width: 100%; min-width: 0; }
+.catalog-import-lookup { margin-top: var(--space-4); }
+.catalog-import-lookups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-4); }
+.catalog-import-actions { margin-block: var(--space-3); }
+#catalog-import-preview { scroll-margin-top: 5rem; }
+.catalog-import-table .admin-table { min-width: 44rem; }
+.catalog-import-copy { white-space: pre-wrap; overflow-wrap: anywhere; }
+.catalog-import-copy dd { margin: 0 0 var(--space-2); }
+@media (max-width: 640px) {
+    .catalog-import-table .admin-table { display: block; min-width: 0; }
+    .catalog-import-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .catalog-import-table tbody { display: block; }
+    .catalog-import-table .admin-table tbody tr {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto; gap: .55rem .75rem; padding: .85rem; border-bottom: 1px solid var(--color-border);
+    }
+    .catalog-import-table tbody tr:last-child { border-bottom: 0; }
+    .catalog-import-table tbody th, .catalog-import-table tbody td { display: block; min-width: 0; padding: 0; border: 0; }
+    .catalog-import-table tbody td::before { display: block; content: attr(data-label); color: var(--color-muted); font-size: .75rem; }
+    .catalog-import-table tbody th, .catalog-import-table .catalog-import-detail { grid-column: 1 / -1; }
+}
 .order-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-4); }
 .order-summary div { padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); }
 .order-summary dt { color: var(--color-muted); }

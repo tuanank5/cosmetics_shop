@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  "32",
+    "upgradedFrom":  "27",
+    "parallelMigrationsValidated":  [
+                                        "28",
+                                        "29",
+                                        "30",
+                                        "32"
+                                    ],
+    "demoProducts":  31,
+    "demoSkus":  32,
+    "comparedFields":  [
+                           "id",
+                           "slug",
+                           "name",
+                           "productImageUrl",
+                           "sku",
+                           "skuImageUrl",
+                           "price",
+                           "stock",
+                           "reserved",
+                           "variantActive",
+                           "productActive"
+                       ],
+    "catalogSha256BeforeAndAfter":  "F90817F238EA5BD2A5F9192444040FD99440DDC17ADC3AE3199FFFC2E203B6E0",
+    "imageFiles":  129,
+    "imageManifestSha256BeforeAndAfter":  "A89AEB631ACB592C5CDC2CC977AF2816B08253493F0012364CEDBE126839C16F",
+    "status":  "PASS"
+}
