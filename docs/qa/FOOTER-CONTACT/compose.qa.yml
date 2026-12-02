@@ -1,0 +1,12 @@
+services:
+  mariadb:
+    ports: !reset []
+  mailpit:
+    ports: !reset []
+  mongodb:
+    ports: !reset []
+  redis:
+    container_name: beautyshop-footer-qa-redis
+    ports: !reset []
+  app:
+    image: beautyshop-footer:qa

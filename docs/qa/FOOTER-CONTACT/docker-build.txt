@@ -1,0 +1,5 @@
+﻿#13 21.15 [INFO] BUILD SUCCESS
+#16 exporting config sha256:82a060f91ef90080bf24077e7e3f797e4eb47410eab200635fadd921030d0659 0.0s done
+#16 naming to docker.io/library/beautyshop-footer:qa
+#16 naming to docker.io/library/beautyshop-footer:qa 0.0s done
+#16 unpacking to docker.io/library/beautyshop-footer:qa 9.4s done
