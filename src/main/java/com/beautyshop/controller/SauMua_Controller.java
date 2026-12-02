@@ -139,6 +139,7 @@ class SauMua_Controller {
             return "redirect:/account/wishlist";
         }
         model.addAttribute("yeuThich", trang.getContent());
+        model.addAttribute("uiWishlistCount", trang.getTotalElements());
         model.addAttribute("wishlistFields", page == 0 ? Map.of() : Map.of("wishlistPage", Integer.toString(page)));
         model.addAttribute("pager", PhanTrang.tu(trang, so -> NguonDieuHuong.trangDanhSach("/account/wishlist", Map.of(), so)));
         return "auth/wishlist";
@@ -162,6 +163,12 @@ class SauMua_Controller {
             sauMua.daYeuThich(phien.getMaNguoiDung(), ids).stream().map(String::valueOf).toList());
     }
 
+    @GetMapping(path = "/account/wishlist/count", produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<SoLuongYeuThich> demSanPhamYeuThich(@AuthenticationPrincipal PhienNguoiDung phien) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+            .body(new SoLuongYeuThich(sauMua.demSanPhamYeuThich(phien.getMaNguoiDung())));
+    }
+
     @PostMapping(path = {"/account/wishlist/{id}", "/account/wishlist/{id}/{action:delete}"}, headers = "!X-Wishlist-Partial")
     String datYeuThich(@PathVariable long id, @PathVariable(required = false) String action,
                        @AuthenticationPrincipal PhienNguoiDung phien, @RequestParam Map<String, String> nguon,
@@ -178,9 +185,11 @@ class SauMua_Controller {
         var hienTai = sauMua.datYeuThich(phien.getMaNguoiDung(), id, action == null);
         boolean biTuChoi = action == null && (!hienTai.dangBan() || !hienTai.daLuu());
         return ResponseEntity.status(biTuChoi ? HttpStatus.CONFLICT : HttpStatus.OK).cacheControl(CacheControl.noStore())
-            .body(new KetQuaYeuThich(hienTai.daLuu(), biTuChoi ? LOI_YEU_THICH : null));
+            .body(new KetQuaYeuThich(hienTai.daLuu(), biTuChoi ? LOI_YEU_THICH : null,
+                sauMua.demSanPhamYeuThich(phien.getMaNguoiDung())));
     }
 
     private static final String LOI_YEU_THICH = "Sản phẩm hiện không còn hiển thị. Không thể lưu yêu thích.";
-    record KetQuaYeuThich(boolean saved, String message) {}
+    record KetQuaYeuThich(boolean saved, String message, long count) {}
+    record SoLuongYeuThich(long count) {}
 }

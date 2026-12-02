@@ -145,6 +145,10 @@ public class SauMua_Service {
         return yeuThich.daLuu(maNguoiDung, maSanPham);
     }
 
+    public long demSanPhamYeuThich(long maNguoiDung) {
+        return yeuThich.demSanPham(maNguoiDung);
+    }
+
     public YeuThich_Repository.TrangThai trangThaiYeuThich(long maNguoiDung, long maSanPham) {
         return yeuThich.trangThai(maNguoiDung, maSanPham);
     }
