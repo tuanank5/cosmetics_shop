@@ -10,7 +10,7 @@
     <ul th:unless="${#lists.isEmpty(cacThongBao)}" class="commerce-stack">
         <li th:each="tin : ${cacThongBao}" class="card">
             <span th:text="${tin.ngayDoc == null ? 'Chưa đọc' : 'Đã đọc'}"></span>
-            <time th:text="${#temporals.format(tin.ngayGui.plusHours(7),'dd/MM/yyyy HH:mm')}"></time>
+            <time th:text="${gioVietNam.utc(tin.ngayGui)}"></time>
             <p th:text="${#strings.abbreviate(tin.noiDung,120)}"></p>
             <a class="text-link" th:href="@{/account/notifications/{ma}(ma=${tin.maChienDich})}" th:text="${tin.tieuDe}"></a>
         </li>

@@ -111,7 +111,7 @@
                                         <strong th:text="${v.ma}"></strong>
                                         <span th:text="|${v.loai == 'PERCENT' ? v.giaTri + '%' : v.giaTri + ' ₫'} · dự kiến giảm ${v.soTien} ₫|"></span>
                                         <span th:text="${v.dieuKien}"></span>
-                                        <span th:text="|Hết hạn ${#temporals.format(v.hetHan.plusHours(7), 'dd/MM/yyyy HH:mm')} (giờ Việt Nam)|"></span>
+                                        <span th:text="|Hết hạn ${gioVietNam.utc(v.hetHan)} (giờ Việt Nam)|"></span>
                                     </li>
                                 </ul>
                             </details>

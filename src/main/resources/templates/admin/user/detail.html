@@ -68,7 +68,7 @@
                 <table class="admin-table admin-user-detail__history" aria-labelledby="account-history-title">
                     <thead>
                         <tr>
-                            <th scope="col">Thời gian (UTC)</th>
+                            <th scope="col">Giờ Việt Nam</th>
                             <th scope="col">Người thực hiện</th>
                             <th scope="col">Lý do</th>
                             <th scope="col">Kết quả gửi thư</th>
@@ -78,7 +78,7 @@
                     </thead>
                     <tbody>
                         <tr th:each="muc : ${lichSuTrangThai}" th:if="${muc != null}">
-                            <td th:text="${muc.utc == null ? thieu : #temporals.format(muc.utc, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${muc.utc == null ? thieu : gioVietNam.utc(muc.utc)}"></td>
                             <td th:text="${muc.admin > 0 ? 'Admin #' + muc.admin : thieu}"></td>
                             <td>
                                 <strong th:if="${muc.lyDo != null}" th:text="${muc.lyDo.moKhoa ? 'Mở khóa' : 'Khóa'}"></strong>

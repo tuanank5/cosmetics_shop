@@ -50,7 +50,7 @@
 <dt>Thị trường · ngày đối chiếu khai báo</dt><dd th:text="|${k.thi_truong} · ${k.ngay_doi_chieu}|"></dd>
 <dt>Trạng thái</dt><dd th:text="${k.trang_thai}"></dd>
 <dt>Kiểm chứng</dt><dd th:if="${k.trang_thai == 'DRAFT'}" class="knowledge-verification-reason" th:attr="data-blocked-reason=${k.blocked_reason}" th:text="${k.blocked_reason.empty ? 'Chờ Admin đối chiếu thực tế; CSV chưa phải bằng chứng duyệt.' : k.blocked_reason}"></dd>
-<dd th:unless="${k.trang_thai == 'DRAFT'}" th:text="|${k.nguoi_duyet ?: 'Chưa có người duyệt'} · ${k.ngay_duyet ?: 'Chưa có ngày duyệt'}|"></dd></dl>
+<dd th:unless="${k.trang_thai == 'DRAFT'}" th:text="|${k.nguoi_duyet ?: 'Chưa có người duyệt'} · ${gioVietNam.cotUtc(k.ngay_duyet) ?: 'Chưa có ngày duyệt'}|"></dd></dl>
 <div th:if="${k.trang_thai == 'DRAFT'}" class="knowledge-choices">
 <input type="hidden" th:name="|items[${k.form_index}].id|" th:value="${k.ma}">
 <input type="hidden" th:name="|items[${k.form_index}].snapshot|" th:value="${k.snapshot}">
@@ -96,6 +96,6 @@
 <p th:if="${jobs.empty}">Không có job khớp bộ lọc.</p>
 <article class="knowledge-field" th:each="j : ${jobs}"><h3 th:text="${j.ten_san_pham ?: j.slug}"></h3>
 <p th:text="${j.skus}"></p><p th:text="|${j.trang_thai} · ${j.so_doan} đoạn|"></p>
-<p th:text="|Phiên bản ${j.phien_ban} · Lần thử ${j.lan_thu}|"></p><p th:text="${j.mo_hinh}"></p><p th:text="${j.cap_nhat}"></p><p th:text="${j.loi}"></p>
+<p th:text="|Phiên bản ${j.phien_ban} · Lần thử ${j.lan_thu}|"></p><p th:text="${j.mo_hinh}"></p><p th:text="${gioVietNam.cotUtc(j.cap_nhat)}"></p><p th:text="${j.loi}"></p>
 <form method="post" th:action="@{/admin/ai/knowledge/retry}"><input type="hidden" name="slug" th:value="${j.slug}"><button>Đồng bộ lại sản phẩm</button></form>
 </article></section></main><script defer th:src="@{/js/ai-knowledge.js}"></script></body></html>

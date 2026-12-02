@@ -14,7 +14,7 @@
     <p th:if="${trangThai.dangNap}" role="status">Đang nạp chỉ mục.</p>
     <div th:if="${trangThai.coProvider}">
         <p th:text="|Số đoạn thông tin đã chuẩn bị cho tư vấn AI: ${trangThai.soDoan}|"></p>
-        <p th:if="${trangThai.capNhat}" th:text="|Cập nhật nguồn lần gần nhất (giờ UTC): ${trangThai.capNhat}|"></p>
+        <p th:if="${trangThai.capNhat}" th:text="|Cập nhật nguồn lần gần nhất (giờ Việt Nam): ${gioVietNam.hienThi(trangThai.capNhat)}|"></p>
         <form method="post" th:action="@{/admin/ai/reindex}">
             <button class="btn btn--primary" type="submit" th:disabled="${trangThai.dangNap}">Làm mới nguồn tư vấn từ câu hỏi thường gặp và danh mục sản phẩm</button>
         </form>
@@ -25,8 +25,8 @@
         <p th:text="|Token OpenAI: embedding ${m.embeddingTokens} · hội thoại ${m.chatTokens}|"></p>
         <p th:if="${m.estimatedEmbeddingUsd != null}" th:text="|Chi phí embedding ước tính: ${m.estimatedEmbeddingUsd} USD|"></p>
         <p th:unless="${m.lastAttempt}">Kết nối provider: chưa kiểm tra.</p>
-        <p th:if="${m.lastAttempt}" th:text="|Lần gọi kết thúc gần nhất (UTC): ${m.lastAttempt} · ${m.lastResult.label}|"></p>
-        <p th:if="${m.lastResponse}" th:text="|Phản hồi HTTP gần nhất (UTC): ${m.lastResponse}|"></p>
+        <p th:if="${m.lastAttempt}" th:text="|Lần gọi kết thúc gần nhất (giờ Việt Nam): ${gioVietNam.hienThi(m.lastAttempt)} · ${m.lastResult.label}|"></p>
+        <p th:if="${m.lastResponse}" th:text="|Phản hồi HTTP gần nhất (giờ Việt Nam): ${gioVietNam.hienThi(m.lastResponse)}|"></p>
         <p th:if="${m.lastAttempt != null and m.lastResponse == null}">Chưa nhận phản hồi HTTP từ provider.</p>
         <div class="table-scroll"><table>
             <caption>Yêu cầu và lần gọi đã kết thúc</caption>

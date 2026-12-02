@@ -18,11 +18,11 @@
     </form>
     <p data-scroll-list-start="audit" tabindex="-1" th:text="${pager.moTa('sự kiện')}"></p>
     <div class="admin-table-scroll"><table class="admin-table"><thead><tr>
-        <th>ID</th><th>Thời gian UTC</th><th>Hành động</th><th>Đối tượng</th><th>Kết quả</th>
+        <th>ID</th><th>Giờ Việt Nam</th><th>Hành động</th><th>Đối tượng</th><th>Kết quả</th>
     </tr></thead><tbody>
         <tr th:each="r : ${rows}" th:id="|audit-${r.id}|" data-scroll-row tabindex="-1">
             <td><a data-scroll-entry th:href="@{|/admin/audit/${r.id}${query}|}" th:text="${r.id}"></a></td>
-            <td th:text="${r.utc}"></td><td th:text="${r.action}"></td>
+            <td th:text="${gioVietNam.utc(r.utc)}"></td><td th:text="${r.action}"></td>
             <td th:text="|${r.loai} #${r.target}|"></td><td th:text="${r.result}"></td>
         </tr>
     </tbody></table></div>

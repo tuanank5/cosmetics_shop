@@ -32,7 +32,7 @@
             </div>
             <p class="order-metadata">
                 <span th:if="${don.ngayTao != null}">Đặt lúc
-                    <time th:datetime="|${don.ngayTao}Z|" th:text="${#temporals.format(don.ngayTao.plusHours(7), 'dd/MM/yyyy, HH:mm')}"></time> (giờ Việt Nam)
+                    <time th:datetime="|${don.ngayTao}Z|" th:text="${gioVietNam.utc(don.ngayTao)}"></time> (giờ Việt Nam)
                 </span>
                 <span th:text="|${soSanPham} sản phẩm|"></span>
             </p>

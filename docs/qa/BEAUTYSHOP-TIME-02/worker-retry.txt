@@ -1,0 +1,1 @@
+PASS PENDING immediate; future retry deferred; due retry claimed; provider unavailable, retry in 59s
