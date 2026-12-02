@@ -1,5 +1,6 @@
 package com.beautyshop.service;
 
+import com.beautyshop.dto.AnhSanPham_Dto;
 import com.beautyshop.model.BienTheSanPham;
 import com.beautyshop.model.SanPham;
 import com.beautyshop.repository.BienTheSanPham_Repository;
@@ -62,7 +63,8 @@ public class CuaHang_Service {
             ? bienThe.stream().filter(sku -> sku.getSoLuongKhaDung() > 0).findFirst().orElse(bienThe.getFirst())
             : bienThe.stream().filter(sku -> variant.equals(sku.getMaBienThe())).findFirst()
                 .orElseThrow(CuaHang_Service::khongTimThay);
-        return new ChiTiet(sanPham, bienThe, dangChon);
+        var anh = sanPham.getAnhSanPham().stream().map(AnhSanPham_Dto::tu).toList();
+        return new ChiTiet(sanPham, bienThe, dangChon, anh);
     }
 
     private String mauTimKiem(String giaTri) {
@@ -78,5 +80,10 @@ public class CuaHang_Service {
     }
 
     public record TuyChon(String duongDan, String ten) {}
-    public record ChiTiet(SanPham sanPham, List<BienTheSanPham> bienThe, BienTheSanPham dangChon) {}
+    public record ChiTiet(SanPham sanPham, List<BienTheSanPham> bienThe, BienTheSanPham dangChon,
+                          List<AnhSanPham_Dto> anhSanPham) {
+        public ChiTiet(SanPham sanPham, List<BienTheSanPham> bienThe, BienTheSanPham dangChon) {
+            this(sanPham, bienThe, dangChon, List.of());
+        }
+    }
 }

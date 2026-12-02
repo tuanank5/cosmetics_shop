@@ -139,6 +139,14 @@
     background: var(--color-surface-alt);
 }
 .pdp-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pdp-gallery { display: grid; gap: var(--space-3); min-width: 0; }
+.pdp-gallery-thumbs:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.pdp-gallery-thumbs button { padding: 3px; border: 1px solid var(--color-border); background: var(--color-surface); cursor: pointer; }
+.pdp-gallery-thumbs button[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+.pdp-gallery-thumbs button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.pdp-gallery-thumbs img, .pdp-sku-photo img { display: block; object-fit: contain; background: var(--color-surface-alt); }
+.pdp-sku-photo { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); color: var(--color-muted); font-size: .875rem; }
+.pdp-sku-photo:has(img[hidden]) { display: none; }
 .pdp-media .store-placeholder:not([hidden]) {
     display: grid;
     justify-items: center;

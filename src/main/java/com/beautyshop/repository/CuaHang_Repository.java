@@ -105,7 +105,7 @@ public interface CuaHang_Repository extends Repository<SanPham, Long> {
         """)
     List<DanhMucDangBan> demDanhMucDangBan();
 
-    @EntityGraph(attributePaths = {"thuongHieu", "danhMuc"})
+    @EntityGraph(attributePaths = {"thuongHieu", "danhMuc", "anhSanPham"})
     @Query("""
         select s from SanPham s where s.duongDan = :slug and s.dangHoatDong = true
           and s.thuongHieu.dangHoatDong = true and s.danhMuc.dangHoatDong = true

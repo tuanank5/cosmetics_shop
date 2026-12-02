@@ -2,6 +2,7 @@ package com.beautyshop.service;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import com.beautyshop.domain.catalog.NhomDanhMucSanPhamThuongHieu;
+import com.beautyshop.dto.AnhSanPham_Dto;
 import com.beautyshop.dto.DanhMucSanPhamThuongHieu_Form;
 import com.beautyshop.dto.MucCatalogAdmin;
 import com.beautyshop.model.ThuongHieu;
@@ -26,7 +27,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 import org.springframework.validation.Errors;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -39,16 +39,19 @@ public class DanhMucSanPhamThuongHieu_Service {
     private final SanPham_Repository sanPhamRepository;
     private final NgungHoatDongCatalog_Service ngungHoatDong;
     private final AnhBienTheSanPham_Service anhService;
+    private final ThuVienAnhSanPham_Service thuVienAnh;
 
     DanhMucSanPhamThuongHieu_Service(DanhMuc_Repository danhMucRepository, ThuongHieu_Repository thuongHieuRepository,
                                     SanPham_Repository sanPhamRepository, NgungHoatDongCatalog_Service ngungHoatDong,
-                                    SuKienQuanTri_Service audit, AnhBienTheSanPham_Service anhService) {
+                                    SuKienQuanTri_Service audit, AnhBienTheSanPham_Service anhService,
+                                    ThuVienAnhSanPham_Service thuVienAnh) {
         this.audit = audit;
         this.danhMucRepository = danhMucRepository;
         this.thuongHieuRepository = thuongHieuRepository;
         this.sanPhamRepository = sanPhamRepository;
         this.ngungHoatDong = ngungHoatDong;
         this.anhService = anhService;
+        this.thuVienAnh = thuVienAnh;
     }
 
     @Transactional(readOnly = true)
@@ -72,7 +75,10 @@ public class DanhMucSanPhamThuongHieu_Service {
 
     @Transactional(readOnly = true)
     public DanhMucSanPhamThuongHieu_Form edit(NhomDanhMucSanPhamThuongHieu nhom, long ma) {
-        return DanhMucSanPhamThuongHieu_Form.from(find(repository(nhom), ma));
+        var muc = nhom == NhomDanhMucSanPhamThuongHieu.SAN_PHAM
+            ? sanPhamRepository.timBieuMau(ma).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND))
+            : find(repository(nhom), ma);
+        return DanhMucSanPhamThuongHieu_Form.from(muc);
     }
 
     @Transactional(readOnly = true)
@@ -120,15 +126,32 @@ public class DanhMucSanPhamThuongHieu_Service {
             return;
         }
         var tapTin = form.getHinhAnh();
-        boolean coAnhMoi = tapTin != null && (!tapTin.isEmpty() || StringUtils.hasText(tapTin.getOriginalFilename()));
+        boolean coAnhMoi = ThuVienAnhSanPham_Service.coTep(tapTin);
         if (coAnhMoi && form.isXoaHinhAnh()) {
             errors.rejectValue("hinhAnh", "catalog.image.action", "Chọn thay ảnh hoặc xóa ảnh hiện có.");
             return;
         }
         String anhCu = sanPham.getUrlAnhDaiDien();
         boolean doiAnh = coAnhMoi || (form.isXoaHinhAnh() && anhCu != null);
+        ThuVienAnhSanPham_Service.KeHoach keHoach;
+        try {
+            if (form.getGalleryRevision() == null) {
+                if (form.getGalleryPrimary() != null || form.getGallerySlots() == null || form.getGallerySlots().stream().anyMatch(o -> o != null &&
+                        (o.isRemove() || o.getPosition() != null || ThuVienAnhSanPham_Service.coTep(o.getFile())))) {
+                    throw new IllegalArgumentException("Thiếu phiên bản ảnh. Hãy tải lại biểu mẫu.");
+                }
+                keHoach = null;
+            } else {
+                if (coAnhMoi) throw new IllegalArgumentException("Chọn ảnh mới trong các ô ảnh sản phẩm chung.");
+                keHoach = thuVienAnh.lapKeHoach(sanPham, form);
+            }
+        } catch (IllegalArgumentException exception) {
+            errors.reject("catalog.gallery", exception.getMessage());
+            return;
+        }
+        boolean doiThuVien = keHoach != null && keHoach.thayDoi();
         if (ma != null && cungThongTin(sanPham, form)
-                && !doiAnh
+                && !doiAnh && !doiThuVien
                 && danhMuc.getMa().equals(sanPham.getDanhMuc().getMa())
                 && thuongHieu.getMa().equals(sanPham.getThuongHieu().getMa())
                 && Objects.equals(sanPham.getMoTa(), form.getDescription())
@@ -144,11 +167,23 @@ public class DanhMucSanPhamThuongHieu_Service {
                 || (!thuongHieu.isDangHoatDong() && !thuongHieu.getMa().equals(sanPham.getThuongHieu().getMaThuongHieu())))) {
             ngungHoatDong.kiemTra(PhamVi.SAN_PHAM, ma);
         }
+        List<AnhSanPham_Dto> anhMoi = List.of();
+        if (doiThuVien) {
+            try {
+                anhMoi = thuVienAnh.chuanBi(keHoach);
+            } catch (IllegalArgumentException exception) {
+                errors.reject("catalog.gallery", exception.getMessage());
+                return;
+            } catch (UncheckedIOException exception) {
+                errors.reject("catalog.gallery.storage", "Hiện không thể lưu ảnh. Vui lòng thử lại.");
+                return;
+            }
+        }
         if (doiAnh) {
             try {
-                String anhMoi = coAnhMoi ? anhService.luu(tapTin) : null;
-                anhService.theoDoiThayAnh(anhCu, anhMoi);
-                sanPham.doiAnhDaiDien(anhMoi);
+                String daiDien = coAnhMoi ? anhService.luu(tapTin) : null;
+                anhService.theoDoiThayAnh(anhCu, daiDien);
+                sanPham.doiAnhDaiDien(daiDien);
             } catch (IllegalArgumentException exception) {
                 errors.rejectValue("hinhAnh", "catalog.image", exception.getMessage());
                 return;
@@ -159,6 +194,7 @@ public class DanhMucSanPhamThuongHieu_Service {
         }
         sanPham.update(form, danhMuc, thuongHieu);
         sanPhamRepository.saveAndFlush(sanPham);
+        if (doiThuVien) thuVienAnh.luu(sanPham, keHoach.hienTai(), anhMoi);
         audit.thanhCong(suKien, sanPham.getMa(), truoc, form.isActive());
     }
 
