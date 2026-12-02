@@ -1,14 +1,64 @@
-﻿.contact-widget {position:fixed;inset:auto auto max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));z-index:24}
-.contact-widget--inline {position:static;margin:1rem}
-.contact-launch {min-height:44px;padding:.65rem 1rem;border:1px solid #b89167;border-radius:2rem;background:#382632;color:#fff}
-.contact-zalo {display:inline-flex;align-items:center;justify-content:center;border-radius:.45rem;padding:.2rem .35rem;background:#0759c7;color:#fff;font-weight:700}
-#contact-panel {position:fixed;inset:auto auto 1rem 1rem;margin:0;width:min(22rem,calc(100vw - 2rem));max-height:85dvh;overflow:auto;border:1px solid #c3a18a;border-radius:1rem;background:#fffcfa;color:#36252d;color-scheme:light}
-#contact-panel::backdrop {background:#26162166}
-#contact-panel header,#contact-panel a {display:flex;align-items:center;gap:.65rem}
-#contact-panel header {justify-content:space-between}
-#contact-panel h2 {font-size:1.25rem;margin:0;color:inherit}
-#contact-panel button {min-width:44px;min-height:44px;background:transparent;color:inherit;border:0;font-size:1.4rem}
-#contact-panel ul {padding:0;list-style:none}
-#contact-panel a {min-height:44px;color:#653044;text-decoration:underline}
-#contact-panel svg {width:1.5rem;height:1.5rem;fill:none;stroke:currentColor}
-#contact-panel :focus-visible,.contact-launch:focus-visible {outline:3px solid #885721;outline-offset:2px}
+.site-footer {
+  --champagne: #e1c493;
+  background: #171715;
+  color: #f6f1e7;
+  border-top: 1px solid #867452;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem) 0;
+}
+.footer-grid, .footer-bottom { max-width: 86rem; margin-inline: auto; }
+.footer-grid { display: grid; gap: 1.75rem; }
+.footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.site-footer h2, #contact-title {
+  font: 500 1.35rem/1.25 var(--font-heading, Georgia, serif);
+  color: var(--champagne, #57432b); margin: 0 0 .7rem;
+}
+.site-footer a, .footer-account summary {
+  color: #e5ded2; display: flex; align-items: center; min-height: 32px;
+  font-size: .925rem; line-height: 1.4; text-decoration: none;
+}
+.site-footer a:hover, .footer-account summary:hover { color: var(--champagne); text-decoration: underline; }
+.site-footer .footer-brand { max-width: 13rem; }
+.footer-brand img { width: 100%; height: auto; }
+.footer-about p { max-width: 28ch; margin: .6rem 0 1rem; color: #cbc4b8; }
+.footer-social { display: flex; gap: .45rem; }
+.footer-social > * { display: grid; place-content: center; width: 44px; height: 44px; border: 1px solid #776c58; border-radius: 50%; }
+.footer-social > a { display: grid; color: var(--champagne); }
+.footer-social > a:hover { background: #383228; }
+.footer-social > span { color: #a49f94; border-style: dashed; }
+.channel-icon { width: 1.3rem; height: 1.3rem; flex: none; }
+.zalo-icon { filter: brightness(0) invert(1); width: 1.6rem; }
+.policy-links { display: grid; column-gap: 1rem; }
+.footer-account summary { display: list-item; cursor: pointer; padding-block: .4rem; color: var(--champagne); }
+.contact-channels { list-style: none; padding: 0; margin: 0; }
+.contact-channels a, .footer-contact address { display: flex; align-items: center; gap: .65rem; }
+.contact-channels strong { font-weight: 500; }
+.contact-channels small { display: block; }
+.footer-contact .channel-icon { color: var(--champagne); }
+.footer-contact address { font-style: normal; margin-block: .5rem; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; border-top: 1px solid #474239; margin-top: 1.5rem; padding: 1rem 0 4.5rem; }
+.footer-bottom p { margin: 0; font-size: .8rem; color: #c5bfb3; }
+@media (min-width: 600px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .footer-grid { grid-template-columns: 1.1fr .7fr 1.85fr 1fr; }
+  .policy-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.contact-widget { position: fixed; inset: auto auto max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); z-index: 24; }
+.contact-widget--inline { position: static; margin: 1rem; }
+.contact-launch { display: inline-flex; align-items: center; gap: .5rem; min-width: 44px; min-height: 46px; padding: .55rem 1rem; cursor: pointer; border: 1px solid #bca473; border-radius: 2rem; background: #25231f; color: #fff1d5; box-shadow: 0 3px 14px #0003; }
+.contact-launch[hidden] { display: none; }
+.contact-launch:hover { background: #41382b; }
+#contact-panel { inset: auto auto max(1rem, env(safe-area-inset-bottom)) 1rem; margin: 0; width: min(22rem, calc(100vw - 2rem)); max-height: 80dvh; overflow: auto; padding: 1rem; border: 1px solid #c9b590; border-radius: 1rem; background: #fffaf2; color: #28251f; color-scheme: light; box-shadow: 0 12px 48px #18150e33; }
+#contact-panel::backdrop { background: #17161077; }
+#contact-panel header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ded3c0; margin-bottom: .5rem; }
+#contact-title { margin: 0; }
+#contact-panel button { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.6rem; cursor: pointer; }
+#contact-panel a { min-height: 48px; padding: .35rem .45rem; color: inherit; text-decoration: none; border-radius: .5rem; }
+#contact-panel a:hover { background: #f1e8d8; }
+#contact-panel .zalo-icon { filter: none; }
+#contact-panel small { color: #62594c; }
+.site-footer :focus-visible, .contact-launch:focus-visible, #contact-panel :focus-visible { outline: 2px solid #b08b4d; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-launch, .footer-social a, #contact-panel a { transition: background-color .16s ease; }
+}

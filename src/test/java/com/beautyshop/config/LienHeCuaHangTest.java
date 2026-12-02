@@ -25,4 +25,22 @@ class LienHeCuaHangTest {
         assertThat(lienHe.facebook()).isNull();
         assertThat(lienHe.instagram()).isNull();
     }
+    @Test
+    void chiChapNhanLienKetDiaDiemGoogleMapsQuaHttps() {
+        for (String url : java.util.List.of("https://maps.app.goo.gl/Fixture123",
+                "https://www.google.com/maps/dir/?api=1&destination=fixture",
+                "https://www.google.com/maps/place/fixture")) {
+            assertThat(banDo(url)).isEqualTo(url);
+        }
+        for (String url : java.util.List.of("", "javascript:void(0)", "http://maps.app.goo.gl/fixture",
+                "https://www.google.com/url?q=fixture", "https://www.google.com/maps/",
+                "https://google.com.evil.invalid/maps/place/fixture",
+                "https://user@maps.app.goo.gl/fixture", "https://maps.app.goo.gl:8000/fixture")) {
+            assertThat(banDo(url)).isNull();
+        }
+    }
+
+    private String banDo(String url) {
+        return new LienHeCuaHang("", "", "", "", "", "", "", url).googleMaps();
+    }
 }
