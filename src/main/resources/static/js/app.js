@@ -271,6 +271,7 @@
   }
 
   document.querySelectorAll('form[method="post"], form[method="POST"]').forEach((form) => {
+    if (form.hasAttribute('data-async-submit')) return;
     form.addEventListener('submit', (event) => {
       if (form.dataset.submitting) { event.preventDefault(); return; }
       const submitter = event.submitter;

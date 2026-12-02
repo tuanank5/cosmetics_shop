@@ -60,6 +60,7 @@
       </nav>
       <section class="footer-contact" aria-labelledby="footer-contact">
         <h2 id="footer-contact">Liên hệ</h2>
+        <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/account/live-support}">Chat với Admin</a>
         <ul th:replace="~{fragments/contact :: channels(false)}"></ul>
         <address th:if="${lienHe?.diaChi}"><svg class="channel-icon" aria-hidden="true"><use th:href="@{/img/contact-icons.svg#maps}"></use></svg> <span th:text="${lienHe.diaChi}"></span></address>
         <a th:if="${uiShopPreview}" th:href="@{/shop/contact}">Thông tin liên hệ</a>
@@ -71,7 +72,7 @@
     </div>
   </footer>
   <th:block th:unless="${admin or uiPath == '/chat' or #strings.startsWith(uiPath ?: '', '/account/support/')}">
-    <a class="assistant-launch" th:classappend="${uiPath == '/cart' or uiPath == '/checkout' or #strings.startsWith(uiPath ?: '', '/products/') ? 'assistant-launch--inline' : ''}"
+    <a class="assistant-launch" th:classappend="${uiPath == '/cart' or uiPath == '/checkout' or uiPath == '/account/live-support' or #strings.startsWith(uiPath ?: '', '/products/') ? 'assistant-launch--inline' : ''}"
        th:href="@{/chat}" aria-label="Mở trợ lý BeautyShop AI" aria-expanded="false" data-state="idle" aria-haspopup="dialog" aria-controls="assistant-panel">
       <svg th:replace="~{fragments/assistant-robot :: robot(true)}"></svg>
     </a>

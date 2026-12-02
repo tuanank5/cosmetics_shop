@@ -11,11 +11,15 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.access.expression.WebExpressionAuthorizationManager;
 import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.security.web.util.matcher.OrRequestMatcher;
 import org.springframework.web.util.HttpSessionMutexListener;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter;
@@ -79,6 +83,11 @@ public class Security_Config {
                     response.sendRedirect(request.getContextPath() + path);
                 }));
         }
+        var liveSupport = new OrRequestMatcher(
+            PathPatternRequestMatcher.withDefaults().matcher("/live-support/api/**"),
+            PathPatternRequestMatcher.withDefaults().matcher("/live-support-socket"));
+        var apiLogin = new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED);
+        var formLogin = new LoginUrlAuthenticationEntryPoint("/login");
         return http
                 .addFilterBefore(new TrangThaiTaiKhoan_Filter(nguoiDungRepository), AuthorizationFilter.class)
                 .authorizeHttpRequests(auth -> auth
@@ -95,9 +104,14 @@ public class Security_Config {
                     .requestMatchers(HttpMethod.POST, "/payment/momo/ipn").permitAll()
                     .requestMatchers(HttpMethod.GET, "/payment/momo/return").permitAll()
                     .requestMatchers("/payment/momo/mock/**").hasRole("CUSTOMER")
+                    .requestMatchers("/live-support/api/admin/**").hasRole("ADMIN")
+                    .requestMatchers("/live-support/api/customer/**").hasRole("CUSTOMER")
+                    .requestMatchers("/live-support/api/**", "/live-support-socket").hasAnyRole("CUSTOMER", "ADMIN")
                     .requestMatchers("/admin/**").hasRole("ADMIN")
                     .requestMatchers("/checkout/**", "/orders/**", "/account/**").hasRole("CUSTOMER")
                     .anyRequest().authenticated())
+                .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, failure) ->
+                    (liveSupport.matches(request) ? apiLogin : formLogin).commence(request, response, failure)))
                 .formLogin(form -> form.loginPage("/login").successHandler(loginSuccess).permitAll())
                 .logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/?logout").invalidateHttpSession(true))
                 .build();

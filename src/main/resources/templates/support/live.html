@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Chat hỗ trợ chung · BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" class="page-content" tabindex="-1">
+  <h1>Chat hỗ trợ chung</h1>
+  <form th:if="${!adminSupport and phong == null}" method="post" th:action="@{/account/live-support}">
+    <button type="submit" class="btn btn--primary">Bắt đầu chat với Admin</button>
+  </form>
+
+  <div th:if="${adminSupport or phong != null}" class="support-layout live-support"
+       th:classappend="${adminSupport ? 'support-layout--admin' : ''}" data-live-support
+       th:attr="data-socket=@{/live-support-socket},data-csrf-header=${_csrf.headerName},data-csrf-token=${_csrf.token}">
+    <aside th:if="${adminSupport}" class="card" data-live-inbox
+           th:attr="data-source=@{/live-support/api/admin/inbox(loc=${loc},trang=${trang})},data-base=@{/admin/live-support},data-page=${trang}">
+      <h2>Hộp thư chung</h2>
+      <p th:if="${phong == null}" role="status" data-live-connection>Đang kết nối…</p>
+      <p><strong data-live-unread th:text="${inbox.chuaDoc}">0</strong> tin chưa đọc</p>
+      <form method="get" th:action="${phong == null} ? @{/admin/live-support} : @{/admin/live-support/{id}(id=${phong.maCuoc})}">
+        <label for="live-filter">Trạng thái</label>
+        <select id="live-filter" name="loc">
+          <option th:each="boLoc : ${cacBoLoc}" th:value="${boLoc.name()}" th:text="${boLoc.nhan()}"
+                  th:selected="${boLoc == loc}"></option>
+        </select>
+        <button type="submit" class="btn">Lọc</button>
+      </form>
+      <p data-live-inbox-empty th:hidden="${!#lists.isEmpty(inbox.phong)}">Chưa có cuộc hỗ trợ.</p>
+      <ul data-live-rooms>
+        <li th:each="cuoc : ${inbox.phong}">
+          <a th:href="@{/admin/live-support/{id}(id=${cuoc.maCuoc},loc=${loc},trang=${trang})}"
+             th:attr="aria-current=${phong != null and phong.maCuoc == cuoc.maCuoc ? 'page' : null}"
+             th:text="|Cuộc chat ${#strings.substring(cuoc.maCuoc,0,8)}|"></a>
+          <p th:text="|${cuoc.trangThai.nhan()} · ${cuoc.chuaDoc} chưa đọc|"></p>
+        </li>
+      </ul>
+      <nav class="live-support-pager" aria-label="Trang hộp thư">
+        <a th:if="${trang > 0}" th:href="${phong == null} ? @{/admin/live-support(loc=${loc},trang=${trang - 1})} : @{/admin/live-support/{id}(id=${phong.maCuoc},loc=${loc},trang=${trang - 1})}">Trang trước</a>
+        <a data-live-next th:hidden="${!inbox.conTrang}" th:href="${phong == null} ? @{/admin/live-support(loc=${loc},trang=${trang + 1})} : @{/admin/live-support/{id}(id=${phong.maCuoc},loc=${loc},trang=${trang + 1})}">Trang sau</a>
+      </nav>
+    </aside>
+
+    <section th:if="${phong != null}" class="card" data-live-room
+             th:with="dong=${phong.trangThai.name() == 'DA_XU_LY'}"
+             th:attr="data-room=${phong.maCuoc},data-state=${phong.trangThai.name()},
+                      data-history=${adminSupport} ? @{/live-support/api/admin/{id}/messages(id=${phong.maCuoc})} : @{/live-support/api/customer/{id}/messages(id=${phong.maCuoc})},
+                      data-read=@{/live-support/api/rooms/{id}/read(id=${phong.maCuoc})},
+                      data-reopen=@{/live-support/api/rooms/{id}/reopen(id=${phong.maCuoc})},
+                      data-resolve=${adminSupport} ? @{/live-support/api/admin/{id}/resolve(id=${phong.maCuoc})} : null">
+      <h2 th:text="${adminSupport} ? |Cuộc chat ${#strings.substring(phong.maCuoc,0,8)}| : 'Chat với Admin'"></h2>
+      <p><strong data-live-state th:text="${phong.trangThai.nhan()}"></strong></p>
+      <p role="status" data-live-connection>Đang kết nối…</p>
+      <button type="button" class="btn" data-live-older hidden>Xem tin cũ</button>
+      <ol class="support-feed" role="log" tabindex="0" aria-label="Tin nhắn hỗ trợ"></ol>
+      <p data-live-empty>Chưa có tin nhắn.</p>
+      <form method="post" th:action="@{/live-support/api/rooms/{id}/messages(id=${phong.maCuoc})}"
+            data-live-compose data-async-submit th:hidden="${dong}">
+        <label for="live-text">Tin nhắn</label>
+        <textarea id="live-text" name="text" maxlength="1000" rows="3" required></textarea>
+        <button type="submit" class="btn btn--primary">Gửi tin</button>
+      </form>
+      <p role="alert" data-live-error></p>
+      <button type="button" class="btn btn--secondary" data-live-reopen th:hidden="${!dong}">Mở lại cuộc chat</button>
+      <button th:if="${adminSupport}" type="button" class="btn btn--secondary" data-live-resolve th:hidden="${dong}">Đánh dấu đã xử lý</button>
+      <details th:if="${adminSupport}" class="live-support-audit" data-live-audit
+               th:attr="data-source=@{/live-support/api/admin/{id}/audit(id=${phong.maCuoc})}">
+        <summary>Nhật ký nội bộ</summary>
+        <h3>Người gửi các tin đã tải</h3>
+        <ol data-live-senders></ol>
+        <h3>Thay đổi trạng thái gần đây</h3>
+        <ul data-live-events></ul>
+      </details>
+    </section>
+    <p th:if="${adminSupport and phong == null}">Chọn cuộc chat để đọc và trả lời.</p>
+  </div>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+<script th:if="${adminSupport or phong != null}" defer th:src="@{/js/live-support.js}"></script>
+</body>
+</html>
