@@ -1,5 +1,7 @@
 # Kiểm toán schema MariaDB
 
+**Mốc đối chiếu OOAD.** Checkout `main` tại `626c413`, nguồn ứng dụng `444e429`. Migration chính kết thúc ở V26, location vector tùy chọn kết thúc ở V25. V27 có trên ref `origin/main` tại `e4c7d3d`, với cùng nội dung đã đối chiếu ở `3cb40d5`. Số liệu bên dưới áp dụng cho checkout V26/V25. Hai cột OAuth V6 cùng CHECK/UNIQUE đã được thay bởi snapshot V26. Ba cột metadata vector native đã bị bỏ ở V25, còn bảng JSON V24 giữ chúng. [Kiểm kê lớp và bằng chứng theo tầng](ooad_class_inventory.md) · [Quy luật cấp ID](08_DATABASE_ID_GENERATION.md) · [CSV đang dùng](database_column_inventory.csv)
+
 Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng bên dưới có một bản ghi CSV cùng khóa (bảng, cột). CSV lưu đường dẫn đầy đủ tới các literal SQL, khai báo JPA, test, script, migration và ràng buộc. Số dòng SQL trỏ tới đầu literal. Dấu “?” nghĩa là chưa phân giải được luồng đó. ORM chỉ chứng minh ánh xạ, không chứng minh một giá trị được hiển thị hoặc ảnh hưởng quyết định. Không suy ra kết luận xóa từ số lần xuất hiện.
 
 
@@ -18,8 +20,6 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 | kich_hoat · Cho phép đăng nhập | KEEP | QuanLySaoLuu_Service.java:91 / ? · ORM NguoiDung.java:33 · DB V1__khoi_tao_co_so_du_lieu.sql:12 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | ngay_tao · Mốc tạo tài khoản | KEEP | ThongKe_Repository.java:91 / ? · DB V16__ma_khach_hang_va_thanh_toan.sql:4 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | phien_ban_xac_thuc · Vô hiệu phiên cũ sau thay đổi bảo mật | KEEP | HoanTien_Repository.java:76 / ? · ORM NguoiDung.java:36 · DB V4__them_phien_ban_xac_thuc.sql:2 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
-| nha_cung_cap_oauth · Provider lưu theo mô hình V6 | REDUNDANT | ? / ? · V7__xac_thuc_da_phuong_thuc.sql:17 | Ảnh hưởng snapshot V6, CHECK/UNIQUE và rollback |
-| ma_danh_tinh_oauth · Subject của provider theo V6 | REDUNDANT | ? / ? · V7__xac_thuc_da_phuong_thuc.sql:17 | Ảnh hưởng snapshot V6, CHECK/UNIQUE và rollback |
 | ngay_xac_minh_email · Mốc xác minh để cho phép thao tác cần email tin cậy | KEEP | ThuQuangCao_Service.java:89 / ? · ORM NguoiDung.java:39 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | ma_hien_thi · Mã nghiệp vụ hiển thị cho khách | KEEP | LuaChonQuanTri_Repository.java:35 / ? · ORM NguoiDung.java:14 · DB V16__ma_khach_hang_va_thanh_toan.sql:6 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 
@@ -74,11 +74,11 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 | mo_ta · Mô tả công khai | KEEP | YeuThich_Repository.java:35 / ? · ORM SanPham.java:42 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | thanh_phan · Danh sách thành phần công bố | KEEP | ? / ? · ORM SanPham.java:45 · DanhMucSanPhamThuongHieu_Form.java:42 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | huong_dan_su_dung · Hướng dẫn dùng | KEEP | ? / ? · ORM SanPham.java:48 · DanhMucSanPhamThuongHieu_Form.java:42 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
-| loai_da_phu_hop · Loại da phù hợp | KEEP | TriThuc_Repository.java:37 / ? · ORM SanPham.java:51 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
+| loai_da_phu_hop · Loại da phù hợp | KEEP | TriThuc_Repository.java:45 / ? · ORM SanPham.java:51 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | dang_hoat_dong · Cho phép xuất hiện trong catalog | KEEP | ThongKe_Repository.java:35 / ? · ORM MucDanhMucSanPhamThuongHieu.java:15 · DB V1__khoi_tao_co_so_du_lieu.sql:54 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | ngay_tao · Ngày tạo dùng cả khi cấp mã | KEEP | GoiYSanPham_Repository.java:28 / ? · ORM SanPham.java:66 · DB V16__ma_khach_hang_va_thanh_toan.sql:1 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | ma_hien_thi · Mã nghiệp vụ sản phẩm | KEEP | ? / ? · ORM MucDanhMucSanPhamThuongHieu.java:9 · DB V15__ma_nghiep_vu.sql:23 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
-| url_anh_dai_dien · Ảnh đại diện dùng chung các SKU | KEEP | TriThuc_Repository.java:37 / ? · ORM SanPham.java:54 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
+| url_anh_dai_dien · Ảnh đại diện dùng chung các SKU | KEEP | TriThuc_Repository.java:45 / ? · ORM SanPham.java:54 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | so_thu_tu_bien_the · Số cuối đã cấp để tạo SKU tiếp theo | KEEP | ? / ? · ORM SanPham.java:57 · DB V20__ma_bien_the_tu_dong.sql:6 · BienTheSanPham_Service.java:147 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 
 ## bien_the_san_pham
@@ -90,8 +90,8 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 | ma_bien_the · Khóa dòng tồn | KEEP | DanhGia_Repository.java:27 / ? · ORM BienTheSanPham.java:13 · DB V1__khoi_tao_co_so_du_lieu.sql:64 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | ma_san_pham · Sản phẩm cha | KEEP | DanhGia_Repository.java:27 / ? · ORM BienTheSanPham.java:17 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | sku · Mã SKU cố định | KEEP | LuaChonQuanTri_Repository.java:46 / ? · ORM BienTheSanPham.java:20 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
-| ten_bien_the · Tên lựa chọn cụ thể | KEEP | TriThuc_Repository.java:37 / ? · ORM BienTheSanPham.java:23 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
-| gia_ban · Giá bán hiện hành | KEEP | TriThuc_Repository.java:37 / ? · ORM BienTheSanPham.java:26 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
+| ten_bien_the · Tên lựa chọn cụ thể | KEEP | TriThuc_Repository.java:45 / ? · ORM BienTheSanPham.java:23 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
+| gia_ban · Giá bán hiện hành | KEEP | TriThuc_Repository.java:45 / ? · ORM BienTheSanPham.java:26 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | so_luong_trong_kho · Số đơn vị trong kho | KEEP | GoiYSanPham_Repository.java:40 / KiemDinhDoiTra_Service.java:132 · ORM BienTheSanPham.java:29 · DB V1__khoi_tao_co_so_du_lieu.sql:69 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | so_luong_tam_giu · Phần đã giữ cho thanh toán online | KEEP | GoiYSanPham_Repository.java:40 / ? · ORM BienTheSanPham.java:32 · DB V1__khoi_tao_co_so_du_lieu.sql:70 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
 | url_hinh_anh · Ảnh theo biến thể | KEEP | DonHang_Repository.java:66 / ? · ORM BienTheSanPham.java:35 | Phải sửa ánh xạ và kiểm tra Hibernate validate, truy vấn và binding |
@@ -215,13 +215,13 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
-| ma_lan_thanh_toan · Khóa lần thanh toán | KEEP | DoiTra_Repository.java:90 / ? · DB V1__khoi_tao_co_so_du_lieu.sql:192 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_don_hang · Đơn cần thu | KEEP | DoiTra_Repository.java:90 / DonHang_Repository.java:239 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_lan_thanh_toan · Khóa lần thanh toán | KEEP | DoiTra_Repository.java:86 / ? · DB V1__khoi_tao_co_so_du_lieu.sql:192 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_don_hang · Đơn cần thu | KEEP | DoiTra_Repository.java:86 / DonHang_Repository.java:239 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_yeu_cau · Định danh yêu cầu duy nhất | KEEP | DonHang_Repository.java:250 / DonHang_Repository.java:239 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_giao_dich_cong · Mã giao dịch phía cổng | KEEP | HoanTien_Repository.java:22 / ThanhToanMomo_Repository.java:95 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | cong_thanh_toan · Phân biệt COD và gateway | KEEP | DonHangCatalog_Repository.java:40 / DonHang_Repository.java:239 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | so_tien · Số tiền cần đối chiếu | KEEP | DonHangCatalog_Repository.java:40 / DonHang_Repository.java:239 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| trang_thai · Kết quả lần thu | KEEP | DoiTra_Repository.java:90 / DonHang_Repository.java:239 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| trang_thai · Kết quả lần thu | KEEP | DoiTra_Repository.java:86 / DonHang_Repository.java:239 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ngay_tao · Mốc tạo attempt | KEEP | ThanhToanMomo_Repository.java:52 / DonHang_Repository.java:239 · DB V16__ma_khach_hang_va_thanh_toan.sql:11 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ngay_thanh_toan · Mốc đã thu để thống kê | KEEP | HoanTien_Repository.java:22 / DonHang_Repository.java:255 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_hien_thi · Mã tra cứu lần thanh toán | KEEP | HoanTien_Repository.java:22 / ? · DB V16__ma_khach_hang_va_thanh_toan.sql:13 | Truy vấn hoặc điều kiện đọc phải thay đổi |
@@ -261,7 +261,7 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 |---|---|---|---|
 | ma_yeu_thich · Khóa mục lưu | KEEP | YeuThich_Repository.java:35 / ? · DB V1__khoi_tao_co_so_du_lieu.sql:237 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_nguoi_dung · Người lưu | KEEP | YeuThich_Repository.java:28 / YeuThich_Repository.java:61 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_san_pham · Sản phẩm đã lưu | KEEP | TriThuc_Repository.java:63 / YeuThich_Repository.java:61 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_san_pham · Sản phẩm đã lưu | KEEP | TriThuc_Repository.java:71 / YeuThich_Repository.java:61 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
 ## yeu_cau_doi_tra
 
@@ -270,14 +270,14 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
 | ma_yeu_cau_doi_tra · Khóa hồ sơ hậu mãi | KEEP | DoiTra_Repository.java:28 / ? · DB V1__khoi_tao_co_so_du_lieu.sql:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_don_hang · Đơn nguồn | KEEP | DoiTra_Repository.java:70 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_nguoi_dung · Chủ hồ sơ | KEEP | DoiTra_Repository.java:125 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_don_hang · Đơn nguồn | KEEP | DoiTra_Repository.java:66 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_nguoi_dung · Chủ hồ sơ | KEEP | DoiTra_Repository.java:121 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | trang_thai · Trạng thái xử lý | KEEP | DoiTra_Repository.java:28 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ly_do · Lý do khách cung cấp | KEEP | DoiTra_Repository.java:90 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ly_do · Lý do khách cung cấp | KEEP | DoiTra_Repository.java:86 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ngay_yeu_cau · Mốc mở yêu cầu | KEEP | HoanTien_Repository.java:37 / DoiTra_Repository.java:41 · DB V1__khoi_tao_co_so_du_lieu.sql:252 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| phien_ban_kiem · Phiên bản kiểm định và nhận diện hồ sơ cũ | KEEP | DoiTra_Repository.java:90 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_hien_thi · Mã tra cứu hồ sơ | KEEP | DoiTra_Repository.java:70 / ? · DB V15__ma_nghiep_vu.sql:28 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| loai_yeu_cau · Đổi thực tế hay trả toàn bộ | KEEP | DoiTra_Repository.java:90 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| phien_ban_kiem · Phiên bản kiểm định và nhận diện hồ sơ cũ | KEEP | DoiTra_Repository.java:86 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_hien_thi · Mã tra cứu hồ sơ | KEEP | DoiTra_Repository.java:66 / ? · DB V15__ma_nghiep_vu.sql:28 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| loai_yeu_cau · Đổi thực tế hay trả toàn bộ | KEEP | DoiTra_Repository.java:86 / DoiTra_Repository.java:41 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
 ## chi_tiet_doi_tra
 
@@ -285,7 +285,7 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
-| ma_chi_tiet_doi_tra · Khóa dòng yêu cầu | KEEP | DoiTra_Repository.java:105 / ? · DB V1__khoi_tao_co_so_du_lieu.sql:260 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_chi_tiet_doi_tra · Khóa dòng yêu cầu | KEEP | DoiTra_Repository.java:101 / ? · DB V1__khoi_tao_co_so_du_lieu.sql:260 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_yeu_cau_doi_tra · Hồ sơ chứa dòng | KEEP | DoiTra_Repository.java:28 / DoiTra_Repository.java:48 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_chi_tiet_don_hang · Dòng mua gốc | KEEP | DoiTra_Repository.java:28 / DoiTra_Repository.java:48 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | so_luong · Lượng cần xử lý | KEEP | DoiTra_Repository.java:28 / DoiTra_Repository.java:48 | Truy vấn hoặc điều kiện đọc phải thay đổi |
@@ -442,12 +442,12 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
-| ma_thao_tac · Khóa retry thao tác quản trị | KEEP | DoiTra_Repository.java:125 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_yeu_cau · Hồ sơ mục tiêu | KEEP | DoiTra_Repository.java:157 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_thao_tac · Khóa retry thao tác quản trị | KEEP | DoiTra_Repository.java:121 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_yeu_cau · Hồ sơ mục tiêu | KEEP | DoiTra_Repository.java:153 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_admin · Admin thực hiện | KEEP | KiemDinhDoiTra_Service.java:54 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| hanh_dong · Tên lệnh | KEEP | DoiTra_Repository.java:157 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| hanh_dong · Tên lệnh | KEEP | DoiTra_Repository.java:153 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | dau_vao · Digest đầu vào để nhận ra retry khác nội dung | KEEP | KiemDinhDoiTra_Service.java:354 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| luc_ghi · Thời điểm ghi lệnh | KEEP | DoiTra_Repository.java:125 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| luc_ghi · Thời điểm ghi lệnh | KEEP | DoiTra_Repository.java:121 / KiemDinhDoiTra_Service.java:370 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
 ## kien_doi_tra
 
@@ -455,15 +455,15 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
-| ma_kien · Khóa kiện hàng | KEEP | DoiTra_Repository.java:105 / ? · DB V11__kiem_dinh_hang_tra.sql:16 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_kien · Khóa kiện hàng | KEEP | DoiTra_Repository.java:101 / ? · DB V11__kiem_dinh_hang_tra.sql:16 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | tham_chieu · Tham chiếu kiện | KEEP | KiemDinhDoiTra_Service.java:54 / KiemDinhDoiTra_Service.java:170 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_nhan · Lệnh ghi nhận nhận hàng | KEEP | DoiTra_Repository.java:125 / KiemDinhDoiTra_Service.java:170 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_nhan · Lệnh ghi nhận nhận hàng | KEEP | DoiTra_Repository.java:121 / KiemDinhDoiTra_Service.java:170 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | luong_lech · Số lượng lệch | KEEP | KiemDinhDoiTra_Service.java:152 / KiemDinhDoiTra_Service.java:170 · DB V11__kiem_dinh_hang_tra.sql:19 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ly_do_lech · Phân loại chênh lệch | KEEP | KiemDinhDoiTra_Service.java:152 / KiemDinhDoiTra_Service.java:170 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_doi_chieu · Lệnh đối chiếu | KEEP | KiemDinhDoiTra_Service.java:263 / KiemDinhDoiTra_Service.java:204 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | chung_tu_lech · Chứng từ xử lý chênh lệch | KEEP | KiemDinhDoiTra_Service.java:152 / KiemDinhDoiTra_Service.java:204 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | luong_khop_bo_sung · Lượng đã khớp bổ sung | KEEP | KiemDinhDoiTra_Service.java:152 / KiemDinhDoiTra_Service.java:204 · DB V11__kiem_dinh_hang_tra.sql:23 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_xac_nhan · Lệnh xác nhận | KEEP | DoiTra_Repository.java:105 / KiemDinhDoiTra_Service.java:292 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_xac_nhan · Lệnh xác nhận | KEEP | DoiTra_Repository.java:101 / KiemDinhDoiTra_Service.java:292 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
 ## dong_nhan_doi_tra
 
@@ -471,11 +471,11 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
-| ma_dong_nhan · Khóa dòng nhận | KEEP | DoiTra_Repository.java:125 / ? · DB V11__kiem_dinh_hang_tra.sql:35 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_kien · Kiện đã nhận | KEEP | DoiTra_Repository.java:105 / KiemDinhDoiTra_Service.java:226 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_dong_tra · Dòng khách yêu cầu trả | KEEP | DoiTra_Repository.java:105 / KiemDinhDoiTra_Service.java:226 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| thuc_nhan · Số lượng thực nhận | KEEP | DoiTra_Repository.java:105 / KiemDinhDoiTra_Service.java:226 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_kiem · Lần kiểm đang có hiệu lực | KEEP | DoiTra_Repository.java:105 / KiemDinhDoiTra_Service.java:251 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_dong_nhan · Khóa dòng nhận | KEEP | DoiTra_Repository.java:121 / ? · DB V11__kiem_dinh_hang_tra.sql:35 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_kien · Kiện đã nhận | KEEP | DoiTra_Repository.java:101 / KiemDinhDoiTra_Service.java:226 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_dong_tra · Dòng khách yêu cầu trả | KEEP | DoiTra_Repository.java:101 / KiemDinhDoiTra_Service.java:226 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| thuc_nhan · Số lượng thực nhận | KEEP | DoiTra_Repository.java:101 / KiemDinhDoiTra_Service.java:226 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_kiem · Lần kiểm đang có hiệu lực | KEEP | DoiTra_Repository.java:101 / KiemDinhDoiTra_Service.java:251 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
 ## ket_qua_kiem_doi_tra
 
@@ -483,12 +483,12 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
-| ma_kiem · Khóa lần kiểm | KEEP | DoiTra_Repository.java:105 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_kiem · Khóa lần kiểm | KEEP | DoiTra_Repository.java:101 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_dong_nhan · Dòng được kiểm | KEEP | HoanTien_Repository.java:37 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| du_ban · Lượng đủ điều kiện bán | KEEP | DoiTra_Repository.java:105 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| da_mo · Lượng đã mở | KEEP | DoiTra_Repository.java:125 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| hong · Lượng hư hỏng | KEEP | DoiTra_Repository.java:125 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| khac · Lượng thuộc nhóm khác | KEEP | DoiTra_Repository.java:125 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| du_ban · Lượng đủ điều kiện bán | KEEP | DoiTra_Repository.java:101 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| da_mo · Lượng đã mở | KEEP | DoiTra_Repository.java:121 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| hong · Lượng hư hỏng | KEEP | DoiTra_Repository.java:121 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| khac · Lượng thuộc nhóm khác | KEEP | DoiTra_Repository.java:121 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ly_do_khac · Giải thích nhóm khác | KEEP | KiemDinhDoiTra_Service.java:54 / KiemDinhDoiTra_Service.java:247 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | dat_checklist · Có đạt checklist cho hàng bán lại | KEEP | ? / KiemDinhDoiTra_Service.java:247 | Phải thiết kế lại khóa, chỉ mục hoặc ràng buộc liên quan |
 
@@ -710,12 +710,12 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
-| ma_tep · ID tệp lưu riêng | KEEP | BangChungDoiTra_Service.java:95 / BangChungDoiTra_Service.java:72 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ma_yeu_cau · Hồ sơ sở hữu tệp | KEEP | BangChungDoiTra_Service.java:95 / BangChungDoiTra_Service.java:72 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| mime · MIME đã nhận diện | KEEP | BangChungDoiTra_Service.java:95 / BangChungDoiTra_Service.java:72 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| so_byte · Kích thước chứng cứ | INFRASTRUCTURE | ? / BangChungDoiTra_Service.java:72 · BangChungDoiTra_Service.java:72 | Mất dữ liệu phục vụ: Ghi nhận kích thước và dấu vân tay của bằng chứng tại thời điểm tiếp nhận |
-| sha256 · Digest của file gốc | INFRASTRUCTURE | ? / BangChungDoiTra_Service.java:72 · BangChungDoiTra_Service.java:72 | Mất dữ liệu phục vụ: Ghi nhận kích thước và dấu vân tay của bằng chứng tại thời điểm tiếp nhận |
-| ngay_gui · Mốc tiếp nhận | KEEP | BangChungDoiTra_Service.java:95 / ? · DB V21__loai_yeu_cau_doi_tra.sql:11 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_tep · ID tệp lưu riêng | KEEP | BangChungDoiTra_Service.java:94 / BangChungDoiTra_Service.java:71 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_yeu_cau · Hồ sơ sở hữu tệp | KEEP | BangChungDoiTra_Service.java:94 / BangChungDoiTra_Service.java:71 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| mime · MIME đã nhận diện | KEEP | BangChungDoiTra_Service.java:94 / BangChungDoiTra_Service.java:71 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| so_byte · Kích thước chứng cứ | INFRASTRUCTURE | ? / BangChungDoiTra_Service.java:71 · BangChungDoiTra_Service.java:72 | Mất dữ liệu phục vụ: Ghi nhận kích thước và dấu vân tay của bằng chứng tại thời điểm tiếp nhận |
+| sha256 · Digest của file gốc | INFRASTRUCTURE | ? / BangChungDoiTra_Service.java:71 · BangChungDoiTra_Service.java:72 | Mất dữ liệu phục vụ: Ghi nhận kích thước và dấu vân tay của bằng chứng tại thời điểm tiếp nhận |
+| ngay_gui · Mốc tiếp nhận | KEEP | BangChungDoiTra_Service.java:94 / ? · DB V21__loai_yeu_cau_doi_tra.sql:11 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
 ## nhat_ky_xu_ly_doi_tra
 
@@ -724,7 +724,7 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
 | ma_thao_tac · Lệnh xử lý liên quan | KEEP | KiemDinhDoiTra_Service.java:135 / KiemDinhDoiTra_Service.java:94 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| ghi_chu · Ghi chú nghiệp vụ | KEEP | DoiTra_Repository.java:157 / KiemDinhDoiTra_Service.java:94 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ghi_chu · Ghi chú nghiệp vụ | KEEP | DoiTra_Repository.java:153 / KiemDinhDoiTra_Service.java:94 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_bien_the · SKU được điều chỉnh | KEEP | ? / KiemDinhDoiTra_Service.java:135 | Phải thiết kế lại khóa, chỉ mục hoặc ràng buộc liên quan |
 | ton_truoc · Tồn trước điều chỉnh | INFRASTRUCTURE | ? / KiemDinhDoiTra_Service.java:135 · KiemDinhDoiTra_Service.java:135 | Mất dữ liệu phục vụ: Ghi chênh lệch tồn trước và sau lệnh điều chỉnh thủ công của quản trị |
 | ton_sau · Tồn sau điều chỉnh | INFRASTRUCTURE | ? / KiemDinhDoiTra_Service.java:135 · KiemDinhDoiTra_Service.java:135 | Mất dữ liệu phục vụ: Ghi chênh lệch tồn trước và sau lệnh điều chỉnh thủ công của quản trị |
@@ -736,18 +736,15 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 | Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
 |---|---|---|---|
 | ma_vector · Khóa vật lý của dòng vector | KEEP | ? / ? · DB V22__chi_muc_tu_van.sql:2 | Phải thiết kế lại khóa, chỉ mục hoặc ràng buộc liên quan |
-| ma_doan · Định danh đoạn dùng đối chiếu và trả kết quả | KEEP | ChiMucVector_Repository.java:48 / ChiMucVector_Repository.java:69 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| loai_nguon · Loại nguồn tách từ ID | REDUNDANT | ? / ChiMucVector_Repository.java:69 · ChiMucVector_Repository.java:68 | Đổi cấu trúc chỉ mục và công cụ kiểm tra nguồn |
-| ma_nguon · Phần mã nguồn của ID đoạn | REDUNDANT | ? / ChiMucVector_Repository.java:69 · ChiMucVector_Repository.java:68 | Đổi cấu trúc chỉ mục và công cụ kiểm tra nguồn |
-| sku · SKU gắn với đoạn | UNCERTAIN | ? / ChiMucVector_Repository.java:69 · ChiMucVector_Repository.java:69 | Cần xác minh đường sử dụng trước khi thay schema |
-| slug · Slug sản phẩm gắn với đoạn | UNCERTAIN | ? / ChiMucVector_Repository.java:69 · ChiMucVector_Repository.java:69 | Cần xác minh đường sử dụng trước khi thay schema |
-| thu_tu · Vị trí đoạn trong nguồn | REDUNDANT | ? / ChiMucVector_Repository.java:69 · ChiMucVector_Repository.java:68 | Đổi cấu trúc chỉ mục và công cụ kiểm tra nguồn |
-| bam_noi_dung · Digest để bỏ qua nội dung chưa đổi | KEEP | ChiMucVector_Repository.java:54 / ChiMucVector_Repository.java:69 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| cap_nhat · Mốc tái lập chỉ mục | UNCERTAIN | ? / ChiMucVector_Repository.java:69 · ChiMucVector_Repository.java:69 | Cần xác minh đường sử dụng trước khi thay schema |
-| mo_hinh · Mô hình tạo embedding | KEEP | ChiMucVector_Repository.java:54 / ChiMucVector_Repository.java:69 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| so_chieu · Số chiều để kiểm tra tương thích | KEEP | ChiMucVector_Repository.java:54 / ChiMucVector_Repository.java:69 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| cong_khai · Cho phép truy hồi nguồn công khai | KEEP | ChiMucVector_Repository.java:81 / ChiMucVector_Repository.java:69 | Truy vấn hoặc điều kiện đọc phải thay đổi |
-| vector_nguon · Embedding cho tìm kiếm cosine | KEEP | ChiMucVector_Repository.java:81 / ChiMucVector_Repository.java:69 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| ma_doan · Định danh đoạn dùng đối chiếu và trả kết quả | KEEP | ChiMucVector_Repository.java:123 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| sku · SKU gắn với đoạn | UNCERTAIN | ? / ChiMucVector_Repository.java:88 · ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| slug · Slug sản phẩm gắn với đoạn | UNCERTAIN | ? / ChiMucVector_Repository.java:88 · ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| bam_noi_dung · Digest để bỏ qua nội dung chưa đổi | KEEP | ChiMucVector_Repository.java:123 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| cap_nhat · Mốc tái lập chỉ mục | UNCERTAIN | ? / ChiMucVector_Repository.java:88 · ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| mo_hinh · Mô hình tạo embedding | KEEP | ChiMucVector_Repository.java:123 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| so_chieu · Số chiều để kiểm tra tương thích | KEEP | ChiMucVector_Repository.java:123 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| cong_khai · Cho phép truy hồi nguồn công khai | KEEP | ChiMucVector_Repository.java:123 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| vector_nguon · Embedding cho tìm kiếm cosine | KEEP | ChiMucVector_Repository.java:123 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
 ## cuoc_ho_tro
 
@@ -783,20 +780,51 @@ Phạm vi là bảng ứng dụng trong SQL do dự án quản lý. Mỗi hàng 
 | ma_nguoi_doc · Người đọc | KEEP | HoTro_Service.java:65 / HoTro_Service.java:121 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 | ma_tin_cuoi · Mốc tin cuối đã đọc | KEEP | HoTro_Service.java:65 / HoTro_Service.java:121 | Truy vấn hoặc điều kiện đọc phải thay đổi |
 
+## chi_muc_tu_van_json
+
+**KEEP ở cấp bảng.** Chỉ mục tư vấn lưu embedding JSON khi dùng chế độ JSON. Khai báo tại src/main/resources/db/migration/V24__chi_muc_tu_van_json.sql:2. Màn hình của quy trình: src/main/resources/templates/chat/index.html.
+
+| Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
+|---|---|---|---|
+| ma_vector · Khóa vật lý của dòng vector | KEEP | ? / ? · DB V24__chi_muc_tu_van_json.sql:2 | Phải thiết kế lại khóa, chỉ mục hoặc ràng buộc liên quan |
+| ma_doan · Định danh đoạn dùng đối chiếu và trả kết quả | KEEP | ChiMucVector_Repository.java:117 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| loai_nguon · Loại nguồn tách từ ID | UNCERTAIN | ? / ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| ma_nguon · Phần mã nguồn của ID đoạn | UNCERTAIN | ? / ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| sku · SKU gắn với đoạn | UNCERTAIN | ? / ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| slug · Slug sản phẩm gắn với đoạn | UNCERTAIN | ? / ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| thu_tu · Vị trí đoạn trong nguồn | UNCERTAIN | ? / ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| bam_noi_dung · Digest để bỏ qua nội dung chưa đổi | KEEP | ChiMucVector_Repository.java:117 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| cap_nhat · Mốc tái lập chỉ mục | UNCERTAIN | ? / ChiMucVector_Repository.java:88 | Cần xác minh đường sử dụng trước khi thay schema |
+| mo_hinh · Mô hình tạo embedding | KEEP | ChiMucVector_Repository.java:117 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| so_chieu · Số chiều để kiểm tra tương thích | KEEP | ChiMucVector_Repository.java:117 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| cong_khai · Cho phép truy hồi nguồn công khai | KEEP | ChiMucVector_Repository.java:117 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+| vector_nguon · Embedding JSON dùng cho tìm kiếm cosine | KEEP | ChiMucVector_Repository.java:117 / ChiMucVector_Repository.java:88 | Truy vấn hoặc điều kiện đọc phải thay đổi |
+
+## luu_tru_oauth_v6
+
+**INFRASTRUCTURE ở cấp bảng.** Ảnh chụp danh tính OAuth V6 trước khi bỏ cột legacy. Khai báo tại src/main/resources/db/migration/V26__luu_tru_va_bo_oauth_legacy.sql:3. Dữ liệu hậu trường.
+
+| Cột và mục đích | Phân loại | Đọc / ghi tĩnh | Tác động khi bỏ |
+|---|---|---|---|
+| ma_nguoi_dung · ID tài khoản chép từ nguoi_dung | INFRASTRUCTURE | ? / ? | Mất snapshot OAuth V6 được lưu bằng migration |
+| vai_tro · Vai trò ở thời điểm lưu trữ | INFRASTRUCTURE | ? / ? | Mất snapshot OAuth V6 được lưu bằng migration |
+| nha_cung_cap · Provider trong schema V6 | INFRASTRUCTURE | ? / ? | Mất snapshot OAuth V6 được lưu bằng migration |
+| ma_dinh_danh_nha_cung_cap · Subject của provider trong schema V6 | INFRASTRUCTURE | ? / ? | Mất snapshot OAuth V6 được lưu bằng migration |
+
 ## Đối tượng do framework quản lý và dữ liệu MongoDB
 
 ### Hạ tầng MariaDB
 
-Có 22 script trong location Flyway chính, đánh số V1–V21 và V23. V5 nạp dữ liệu FAQ. V22 thuộc location vector riêng có điều kiện trong `src/main/java/com/beautyshop/service/ChiMucVector_Repository.java:24–34`. Bản mặc định có 57 bảng và 361 cột do dự án khai báo, khi bật vector và máy chủ đạt điều kiện có thêm 1 bảng, 13 cột. Các bảng metadata do framework tạo và các sequence được thống kê riêng với 58 bảng ứng dụng.
+Location chính có 24 migration tới V26. Location tùy chọn db/vector có V22 và V25, với journal riêng. Tại mốc này có 59 bảng và 376 cột mặc định, hoặc 60 bảng và 386 cột khi thêm native vector. Bảng metadata Flyway và sequence được ghi riêng.
 
-- **INFRASTRUCTURE**. `flyway_schema_history` ghi thứ tự áp dụng, version, description, type, script, checksum, người và mốc cài đặt, thời gian chạy và success. Backup đọc version cuối thành công theo installed_rank tại `scripts/backup/archive.py:45`. `lich_su_vector` là journal độc lập mà Flyway được cấu hình tại `ChiMucVector_Repository.java:34`. Bỏ bất kỳ journal nào có thể làm sai quyết định baseline, validate hoặc migrate sau restore. Hình dạng vật lý của bảng framework trên deployment chưa được đối chiếu bằng SHOW CREATE TABLE.
+- **INFRASTRUCTURE**. `flyway_schema_history` ghi thứ tự áp dụng, version, description, type, script, checksum, người và mốc cài đặt, thời gian chạy và success. Backup đọc version cuối thành công theo installed_rank tại `scripts/backup/archive.py:45`. `lich_su_vector` là journal độc lập mà Flyway được cấu hình tại `ChiMucVector_Repository.java:38`. Bỏ bất kỳ journal nào có thể làm sai quyết định baseline, validate hoặc migrate sau restore. Hình dạng vật lý của bảng framework trên deployment chưa được đối chiếu bằng SHOW CREATE TABLE.
 - **INFRASTRUCTURE**. 8 sequence và 8 trigger BEFORE INSERT của V15–V16 cấp mã nghiệp vụ. Hàm định dạng ở `V15__ma_nghiep_vu.sql:2`, trigger đơn ở dòng 8. V20:2–6 dùng lại hàm và sequence sản phẩm để backfill trước khi cấp mã SKU. Khoảng trống số sau rollback được chấp nhận theo CORE-01. Không đồng nhất mã hiển thị với PK/FK.
 - **KEEP**. `application-dev.properties` và `application-prod.properties` bật Flyway và Hibernate validate. `@Column(insertable=false,updatable=false)` có thể biểu thị phía DB cấp giá trị. Ví dụ `model/MucDanhMucSanPhamThuongHieu.java:9`. Các trường của superclass áp dụng cho danh_muc, thuong_hieu và san_pham.
 - **SQL động**. `PhieuGiamGia_Repository.java:268–291` sinh tên bảng/cột từ enum bốn chiều. `GioHang_Repository.java:14–24,41–58` ghép SELECT, nguồn JOIN và điều kiện hiển thị. `QuanLySaoLuu_Service.java:41` dùng SELECT * cho màn hình backup. CSV tách đọc/ghi có thể quy về bảng khỏi các tham chiếu cùng literal còn mơ hồ. Trường rỗng trong cột bằng chứng là chưa phát hiện bằng phương pháp đó. Với INSERT/UPDATE tài liệu liệt kê các cột đích; DELETE nguyên hàng có tác động tới toàn bộ cột. Đường dẫn đến literal trong test hoặc migration không được tính thành consumer runtime.
 
 ### MongoDB
 
-Mongo dùng document động. Danh mục sau mô tả các trường ứng dụng tạo hoặc dùng trong repository, không suy diễn field từ database người dùng. Bộ đếm 374 cột áp dụng cho MariaDB.
+Mongo dùng document động. Danh mục sau mô tả các trường ứng dụng tạo hoặc dùng trong repository, không suy diễn field từ database người dùng. Các số liệu cột ở trên áp dụng cho MariaDB.
 
 | Collection và trường | Đọc và tác dụng | Ghi, ràng buộc và ảnh hưởng nếu bỏ |
 |---|---|---|
