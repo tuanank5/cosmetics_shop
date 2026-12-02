@@ -215,3 +215,9 @@ Khoản thu theo ngày ghi nhận thanh toán; khoản hoàn thành công có ch
 ## 04-AI · Provider và chỉ mục tư vấn
 
 Theo prompt 04, OpenAI Responses API thay Ollama làm provider mặc định khi bật AI. Ollama vẫn khả dụng khi chọn rõ để chạy fixture cũ. Thiếu key dùng FAQ/catalog. D20 và D30 được mở rộng cho phép chỉ mục MariaDB native tùy chọn, lịch sử trò chuyện vẫn ngoài nguồn embedding. Admin nạp thay đổi bằng thao tác reindex có audit.
+
+## AI-KNOWLEDGE-BULK-01 · Duyệt kiến thức hàng loạt · 03/12/2026
+
+Theo task của owner, chỉ làm việc trong repository root hiện tại theo AGENTS.md. Giữ cấm worktree, clone, reset, clean và sao chép mã nguồn. Phê duyệt kiến thức cần Admin đánh dấu đối chiếu riêng từng trường và xác nhận lô trên trang kế tiếp; CSV chỉ tạo DRAFT. Mỗi lô tối đa 50 trường trên trang hiện tại. Thiếu nguồn, nội dung ghi chưa kiểm chứng, lựa chọn đã đổi hoặc nhiều bản nháp cùng sản phẩm/trường trong một lô duyệt đều bị chặn. Một bản nháp được chọn có thể thay thế bằng chứng APPROVED cũ của đúng trường đó, giữ lịch sử SUPERSEDED.
+
+Audit SUCCESS cùng giao dịch; FAILED sau rollback theo cơ chế D7 hiện có. Snapshot so cả nội dung, nguồn, trạng thái và bằng chứng APPROVED trước đó, kết hợp khóa sản phẩm theo thứ tự và cập nhật có điều kiện. Mỗi sản phẩm thay đổi chỉ tăng phiên bản hàng đợi một lần trong giao dịch. Giữ worker và V27. Kiểm thử ghi dùng schema QA riêng; không duyệt hoặc ghi dữ liệu vào `beautyshop_demo_20261202`. [Triển khai và giới hạn](reviews/AI-KNOWLEDGE-BULK-01-duyet-kien-thuc-hang-loat.md).

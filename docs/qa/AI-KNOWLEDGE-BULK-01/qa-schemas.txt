@@ -1,0 +1,4 @@
+﻿qa_schema	flyway_version	failed_migrations
+qa_ai_knowledge_bulk_01_20261203	27	0
+qa_schema	flyway_version	failed_migrations
+qa_data_ai02_bulk_20261203	27	0
