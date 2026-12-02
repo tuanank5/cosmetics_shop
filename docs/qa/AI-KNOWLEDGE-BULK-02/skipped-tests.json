@@ -1,0 +1,1107 @@
+[
+  {
+    "class": "com.beautyshop.ai.OpenAi04WebsiteTest",
+    "test": "catalogEvidenceAndCartRenderThroughChat",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/openai04_qa]"
+  },
+  {
+    "class": "com.beautyshop.ai.OpenAiWebsiteTest",
+    "test": "reindexAndAnswerThroughWebsite",
+    "reason": "Environment variable [QA_OPENAI_WEBSITE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+    "test": "nangCapV19CapMaSanPhamCuVaGiuSku",
+    "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+    "test": "nangCapV17GiuMaVoucherDonHangVaLichSu",
+    "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+    "test": "nangCapV18GiuDuongDanAnhBienThe",
+    "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+    "test": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)",
+    "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+    "test": "tuChoiChecksumKhongKhopTruocKhiChayBanMoi",
+    "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+    "test": "tuChoiSchemaCuKhongCoLichSu",
+    "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+    "test": "blocksEmptyMismatchBeforeHistoryCreation",
+    "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+    "test": "recognizesRealFailedMigrationAndPreservesPartialDdl",
+    "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+    "test": "usesExistingParentAtV16AndVerifiesCompletedV17",
+    "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+    "test": "locNgayTheoGioVietNamVaGiuKhoangNgayKhiQuayLai",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+    "test": "phanTrangOnDinhVaGiuBoLocQuaPost",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+    "test": "locHieuLucVaDemCungMotTapDon",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+    "test": "trinhDuyetThucUploadXemTruocVaResponsive",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+    "test": "kiemTraNoiDungKichThuocVaQuyenGhi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+    "test": "taoThayXoaAnhVaHienThiTheoBienThe",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+    "test": "loiLuuDatabaseDonAnhMoiVaGiuAnhCu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+    "test": "commitRollbackVaKetQuaRieng",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+    "test": "adminKhongDuocPhanCong",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+    "test": "batchBoundaryBaoLuuReplayVaRollback",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+    "test": "dryRunKhongTinhHoSoChuaCoNguonDuyet",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+    "test": "luuLaiDanhMucKhongSinhSuccess",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+    "test": "rangBuocCorrelationActionVaBaoLuuDonChoDoiSoat",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BanSaoFixture_MariaDb_Test",
+    "test": "dumpVaPhucHoiSqlBsonIndexVaAnhSangDichRieng",
+    "reason": "Environment variable [BACKUP_SYNTHETIC_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "rollbackCheckoutHoanCaTonVaDauGhiNhan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "customerKhongDuocQuanTriSku",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "giuChotVaTraHangCoIdempotencyVaKhongTuGiaiPhongKhiHetHan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "crudSkuVaAnhKiemTraQuyenSoHuuBienTheVaTonDangGiu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "maDaBiChiemVaSanPhamThieuMaDuocXuLyAnToan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "checkoutDaDocSkuVanDungSoTonMoiNhatSauKhiKhoa",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+    "test": "haiMuoiYeuCauDongThoiCapLienTiepTheoCungSanPham",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+    "test": "kiemTraToanBoSkuVaCacDuongLuuTrangThai",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+    "test": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+    "test": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+    "test": "donKetThucVanChanNeuTonThanhToanHoacDoiTraConTreo",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+    "test": "locTiengVietSapXepTheoSkuVaPhanTrang",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+    "test": "chonSkuDocGiaTonVaAnhHienHanh",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+    "test": "mucChuaCoSanPhamVanGiuBanGhiVaGanTrangThaiLap",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+    "test": "catalogCrudUsesV1ConstraintsAndPreservesProducts",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+    "test": "trangThaiChaChiDoiVisibilityVaGiuSkuFkCungSnapshotDon",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DocView_MariaDb_Test",
+    "test": "doCotSoTruyVanVaHtmlCuaNhungDuongDoc",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DocView_MariaDb_Test",
+    "test": "gioKhachDocNhieuSkuTrongMotTruyVan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "haiPostMuaLaiCungYeuCauChiGhiMotLan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "xacNhanLaiGiaVaBaoToanDonGoc(int)",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "checkoutHetHangGiuNguyenMucKhacVaAdminHuyHoanTonMotLan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "haiCustomerTranhSkuVaRollbackKhoVoucherVaGio",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "formMuaLaiChiApDungChoDonVaPhienDaCap",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "locDonCustomerCungPredicateChoCountVaTrang",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "checkoutHuyVaGiaoCodEndToEnd",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "voucherConMotLuotChiChoMotDonKhiHaiSkuKhacNhau",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "rollbackRetryVaHaiYeuCauTranhDonViCuoi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "skuMoiVaDemoGiuMaQuaGioVaDatCod",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "bangLichSuThanhToanGiuQuyenHienThiVaLienKetHoanTien",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "khoaTrangThaiSanPhamDenKhiGhiGioHoanTat",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+    "test": "quotaKhachVaRollbackHaiSlot",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+    "test": "inBangDiemTop5",
+    "reason": "Environment variable [P21_DEMO_REPORT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.GoiYSanPham_MariaDb_Test",
+    "test": "demBanDanhGiaYeuThichDungDieuKien",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "soTienThangThuVaThangHoanDocLap",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "webKitRefundSsr",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "haiAdminKhacKhoaMotAttemptVaKhoaDungLaiChoDonKhac",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "codChuaThuHuyDongThoiVaPaidThieuMocThuBiChan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "mariaDbChanVuotTranSaiAttemptVaHaiNghiaVu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "momoDenMuonCallbackLapVaGiuNguyenHangVaVoucherDangHeld",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "haiYeuCauDongThoiCungChungTuChiMotYeuCauThanhCong",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "rollbackGiuLedgerVaAuditNguyenTu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "haiHoSoChiTaoYeuCauKhiDuVaBaoGomPhiThucTra",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "cungAdminXacMinhCoChungTuVaReplayChiGhiAuditMotLan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "cungKhoaDongThoiTraCungMaVaThuLaiKhiMatPhanHoi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "xacMinhCodRollbackCungAuditVaChanPhienAdminCu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "thuLaiGiuPendingKhiNguonLoiMockHoacChungTuKhongKhop",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+    "test": "codDaThuChoDoiSoatReplayVaKiemQuyenCsrf",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+    "test": "freshTuV1VaValidate",
+    "reason": "Environment variable [REFUND_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+    "test": "nangV11CoAttemptVaV12CoYeuCauCho",
+    "reason": "Environment variable [REFUND_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.HttpLoi_MariaDb_Test",
+    "test": "httpThucGiuStatusSoHuuRoleCsrfVaErrorDispatch",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "nangCapV16KhongBatConsentCu",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "chienDichVoucherChiGuiNhomDaChon",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "backupCanAllowlistVaCsrf",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "xacNhanGuiThuVaHopThuTheoChu",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "hanMucVaTuChoiXacThucSmtp",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+    "test": "retryHanMucVaMatPhanHoi",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "nhieuDotReplayVaChungTuNghiaVu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "webKitKiemDinhVaXemTheoChu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "traDuChiDoiChieuKhongNhapKho",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "bienBayNgayVaHoSoCu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "giuChungTuHaiSlotVaAttempt(String)",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "haiAdminVaRollbackGiuaHaiDong",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "kienSaiChuaNhanVaHaiPostCungMa",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "doiHangMoiChiChinhKhoBangLenhRieng",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+    "test": "bangChungRiengTuCoGioiHanVaKiemNoiDung",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "listCursorSurvivesInsertAndDelete",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "boundsCursorAndExpiry",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "concurrentReplayAndDeletion",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "ownerGuardProviderAndCsrf",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "crashAfterSlotAndRecover",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "webKitHistory",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "topologyFlywayAndJpa",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "permissionRotationAndDisabledWriter",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "ledgerConfigurationFailsClosedBeforeNamespaceWrites",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "validationAccessAndOutputBoundaries",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "restoreDeletedAndExpired",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "repairDerivedMetadataAndReportLateDeletion",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+    "test": "stalledPublisherCannotResurrectDeletedConversation",
+    "reason": "Environment variable [AI_HISTORY_IT] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+    "test": "capMaQuaNgayRollbackVaNhieuKetNoi",
+    "reason": "Environment variable [CORE01_FRESH_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "callbackDongThoiVaAttemptCuSauKhiDaChot",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "haiRetrySauFailedChiTaoMotLanMoi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "ipnKySaiSaiSoTienVaReplayKhongTruTonHaiLan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "rollbackSauKhiGiuSlotDau",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "retryTransportGiuMaCuRetrySauTuChoiCoMaMoiVaDoiSoat",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "giuQuotaKhachVaChoDoiSoatKhoanDaThu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "doiSoatHaiSlotDenGatewayVaRangBuocSql",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "huyVaCallbackChayDuaKhongTraQuaLuot",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+    "test": "chiGiaiPhongKhiCongXacNhanHetHanVaDanhDauThanhCongMuon",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+    "test": "trangChinhVanChayKhiMongoTat",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "webKitKhoaMoBaPhuongThuc",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "callbackDenMuonVaThuHoiPhien(String)",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "oauthChuaCoMatKhauCanCallbackDungDanhTinhVaOtpDeThietLap",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "googleOidcKiemChuKyNonceVaEmailDaXacMinh",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "baCachLoginCungIdVaMoiPhienGopGioDungMotLan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "callbackDoiCodeKiemStateVaDangNhapBangUserId",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+    "test": "haiPhienGoDongThoiVanConMotDuongDangNhap",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "chonRongKhongMoRongVaLuuKhongGuiThongBao",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "kiemTraThoiGianDieuKienDonVaTranGiam",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "adminCrudGiuMaVaKhoaQuyenGhi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "endpointPhamViChiDocVaKiemTraDauVao",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "capMaTheoNgayVietNamVaRollbackKhongMatSo",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "maTranPhamViVaCheckout",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "taoDongThoiVaGuiLaiCungMotForm",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+    "test": "luuPhamViQuotaVaAuditChiGhiKhiThayDoi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+    "test": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+    "test": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+    "test": "timTaiChoTheoChuVaChongThanhCongGiaKhiSkuDaTat",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+    "test": "yeuThichYeuCauDangNhapIdempotentVaChiThayGioCuaMinh",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+    "test": "danhGiaDaGiaoChiChuMucVaChiCongKhaiSauDuyet",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+    "test": "adminChiMoDonKhopVaQuayLaiDungBoLoc",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "webKitSoanGuiVaDocHaiTabKhongJs",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "chanDichNgoaiVaCustomerKhongDuocSoan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "toanBoCustomerRollbackVaGuiLai",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "thayDoiNguoiNhanVaQuyenDocHaiTab",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "chanSanPhamNgungBanTruocKhiGui",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+    "test": "luaChonTuCatalogVaCacTrangTaiKhoan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+    "test": "trangDashboardRenderTrenMariaDb",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+    "test": "doanhThuTheoNgayVietNamLoaiDonHuyVaCustomerBiChan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+    "test": "webKitDiTuFooterDenChinTrangVaTimBangBanPhim",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+    "test": "shippingLienHeNoIndexVaKhongCoThaoTacGhi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+    "test": "faqVaChatDocCungBanCapNhatChiTuNguonHopLe",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+    "test": "faqGioiHanDauVaoVaEscapeTuKhoa",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+    "test": "duongDanTuVanCuDaGo",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+    "test": "webKitFaqVaTrangThaiChuaKiem",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+    "test": "faqTimTiengVietLocNguonVaEscapeHtml",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+    "test": "csrfGioiHanKyTuVaTanSuat",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+    "test": "faqMauVeBienTheDungCungNoiDungTrongMariaDbVaTrangTuVan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+    "test": "ragCoNguonGiaTonMoiVaFallbackKhiModelSaiHoacLoi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+    "test": "haiWorkerQuaHanVaYeuCauThuBaDungFaq",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+    "test": "webKitReindexAdmin",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+    "test": "customerKhongDuocNapChiMuc",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+    "test": "cauHoiChuaDuLieuCaNhanKhongGoiEmbeddingHayChat",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+    "test": "phanBietIndexQueryChatVaAuditKhiRollback",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "haiRequestGopCungSnapshotKhongCongHaiLan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "gioiHanMuoiDiaChiTuMayChuVanChoPhepSua",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "hoSoVaDiaChiChiChoPhepChuTaiKhoan",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "haiThietBiCungTaiKhoanMoiSnapshotGopMotLanVaCoNoticeRieng",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "luuDiaChiSongSongChiCoMotMacDinh",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "gioGuestGopMotLanVaKiemTraTonLai",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "customerVaAdminDangNhapDungQuyenVaLogoutCoCsrf",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "dangKyBcryptEmailDuyNhatVaKhongNhanVaiTroTuClient",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "noticeCheckoutChiDungMotLanQuaHaiTabVaChiTietTonDuong",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "rollbackGopKhongPhatNoticeVaThuLaiCungSnapshot",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "adminTimPhanTrangKhoaMoVaThuHoiPhienCu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+    "test": "serviceChiChoPhepChuDon",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "adminGuiLinkKhachTuDatTokenChiMotLanVaPhienCuBiThuHoi",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "goCanPhuongThucConLaiVaHaiProviderDungCungNguoiDung",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "taiKhoanChiCoOAuthDaXacMinhEmailVanCanQuyenTaiProvider",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "doiMatKhauTuChoiTrungVaChoThuLaiCungPhien",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "haiCustomerTranhCungDanhTinhChiGhiNhanChoMotChu",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "smtpThatBaiKhongDoiHashVaHetHanLink",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "guestThayCungPhanHoiVaPostCanCsrf",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "oauthGiuaCacLanDangNhapNhanDungIdVaKhongGhiDeEmail",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+    "test": "capLinkMoiVoHieuLinkCuVaChiChoDungTrongMuoiLamPhut",
+    "reason": "Environment variable [P01_MARIADB_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+    "test": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)",
+    "reason": "Environment variable [AUTH_02_MIGRATION_FIXTURE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "phanTrangAdminVaCongKhaiMoiNhatTruoc",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "taoMauSaoLuu",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "findAndModifyTheoPhienBanVaTrangThaiLocAdmin",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "indexSaiChanGhiVaKhongSuaDuLieu",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "khiTrungThoiDiemThiSapTheoIdVaDemDungBoLocQuaCacTrang",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "aggregationTrungBinhPhanBoNhieuSanPhamVaToanCuaHang",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "haiNguoiGhiCungMucChiMotLanThanhCong",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "indexDuocTaoVaKhoaDuyNhatChanTrungDongDon",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+    "test": "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+    "reason": "Environment variable [P23_MONGO_TEST] does not exist"
+  },
+  {
+    "class": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+    "test": "documentRoundTripAcrossPackageVersions",
+    "reason": "Environment variable [ARCH_01_BSON_PHASE] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+    "test": "archiveKhongCapQuyenOauthChoAdmin",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh]"
+  },
+  {
+    "class": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+    "test": "dangNhapVaChuyenPhuongThucTrenSchemaMoi",
+    "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh]"
+  },
+  {
+    "class": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+    "test": "schedulerFindsCommittedProductWithoutAdminReindex",
+    "reason": "Environment variable [QA_KNOWLEDGE] with value [false] does not match regular expression [true]"
+  },
+  {
+    "class": "com.beautyshop.service.KienThucMariaDbTest",
+    "test": "committedCatalogAndModeratedImport",
+    "reason": "Environment variable [QA_KNOWLEDGE] with value [false] does not match regular expression [true]"
+  },
+  {
+    "class": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+    "test": "approvedCatalogAndLivePrices",
+    "reason": "Environment variable [QA_SHOPPING_ADVISOR] with value [false] does not match regular expression [true]"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "chanThayDoiQuanTriVienDuoiKhoa",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "replayDongThoiVaThuHoiQuyenAdmin",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "rollbackTheoTungDiemVaRetry(String)",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "leaseNguoiNhanVaKetQuaGui",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "workerChiThayEventSauCommitVaGiuThuTu",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "haiAdminVaRollback",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "workerHetLeaseTruocKhiGhiKetQua",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "thuLaiDungLichVaDungSauBonLan",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "sauSmtpMatKetNoiKhiGhiSent",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "khoaAdminTrongKhiGhi",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "workerCuTraVeSauKhiPollerDaThuHoiLease",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "phanBietKhongDoiVaFormCuSauKhoaMo",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+    "test": "hetLeaseKhongGuiLai",
+    "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist"
+  },
+  {
+    "class": "com.beautyshop.service.VectorMariaDbTest",
+    "test": "fixture",
+    "reason": "Environment variable [QA_VECTOR_NATIVE] does not exist"
+  }
+]
