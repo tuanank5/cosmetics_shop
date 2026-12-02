@@ -1,0 +1,9 @@
+04:12:37.033 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mariadb://127.0.0.1:53362/fi03_upgrade?user=fi03_upgrade&password=******** (MariaDB 11.4)
+04:12:37.155 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.072s)
+04:12:38.660 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 28 migrations to schema `fi03_upgrade`, now at version v30 (execution time 00:00.729s)
+04:12:38.704 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mariadb://127.0.0.1:53362/fi03_upgrade?user=fi03_upgrade&password=******** (MariaDB 11.4)
+04:12:38.742 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.027s)
+04:12:38.783 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `fi03_upgrade`, now at version v32 (execution time 00:00.004s)
+04:12:38.827 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.020s)
+04:12:38.874 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.023s)
+PASS V30 -> V32; validate; second migrate zero; catalog fixture preserved

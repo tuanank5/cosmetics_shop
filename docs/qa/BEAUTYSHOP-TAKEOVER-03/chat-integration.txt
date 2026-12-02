@@ -1,0 +1,6 @@
+﻿[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.45 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.987 s -- in com.beautyshop.integration.HoTroChung_MariaDb_Test
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 5.522 s -- in com.beautyshop.integration.NhapCatalog_MariaDb_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.beautyshop.service.HoTroChungServiceTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS

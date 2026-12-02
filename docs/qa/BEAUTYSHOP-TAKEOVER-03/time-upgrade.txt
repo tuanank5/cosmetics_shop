@@ -1,0 +1,11 @@
+04:28:22.076 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.045s)
+04:28:23.305 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 30 migrations to schema `fi03_vn_time`, now at version v33 (execution time 00:00.449s)
+04:28:23.364 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.026s)
+FROM V33
+before qa-local@example.invalid 2026-11-30 20:15:00.000000
+before qa-utc@example.invalid 2026-11-30 20:15:00.000000
+04:28:23.589 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 31 migrations (execution time 00:00.030s)
+04:28:23.721 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `fi03_vn_time`, now at version v34 (execution time 00:00.084s)
+04:28:23.788 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 31 migrations (execution time 00:00.028s)
+PASS after qa-local@example.invalid expected 2026-12-01 03:15:00 actual 2026-12-01 03:15:00.000000
+PASS after qa-utc@example.invalid expected 2026-12-01 03:15:00 actual 2026-12-01 03:15:00.000000
