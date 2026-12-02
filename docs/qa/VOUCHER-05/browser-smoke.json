@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Đăng ký qua HTTP",
+    "result": "PASS"
+  },
+  {
+    "name": "Xác minh OTP fixture",
+    "result": "PASS"
+  },
+  {
+    "name": "Đăng nhập Customer",
+    "result": "PASS"
+  },
+  {
+    "name": "Auto chọn cả hai slot ở 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "Combobox có gợi ý phù hợp ở 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "Mã riêng không xuất hiện ở 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "Checkout không tràn ngang ở 1440px",
+    "result": "PASS"
+  },
+  {
+    "name": "Auto chọn cả hai slot ở 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "Combobox có gợi ý phù hợp ở 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "Mã riêng không xuất hiện ở 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "Checkout không tràn ngang ở 390px",
+    "result": "PASS"
+  },
+  {
+    "name": "Bàn phím chuyển sang không dùng mã",
+    "result": "PASS"
+  },
+  {
+    "name": "Nhập mã riêng giữ chế độ thủ công",
+    "result": "PASS"
+  },
+  {
+    "name": "Chọn lại AUTO khôi phục tổng tốt nhất",
+    "result": "PASS"
+  },
+  {
+    "name": "Chrome không báo lỗi JavaScript",
+    "result": "PASS"
+  }
+]

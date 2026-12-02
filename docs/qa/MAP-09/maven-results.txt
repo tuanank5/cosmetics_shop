@@ -1,0 +1,30 @@
+Java 21
+
+mvn -B test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.608 s -- in com.beautyshop.ai.OpenAiRagTest
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.41 s -- in com.beautyshop.controller.CheckoutPagesTest
+[INFO] Tests run: 70, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.04 s -- in com.beautyshop.controller.GiaoDienPagesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.96 s -- in com.beautyshop.controller.GioHangPagesTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.53 s -- in com.beautyshop.controller.TrangChuPagesTest
+[INFO] Tests run: 550, Failures: 0, Errors: 0, Skipped: 221
+[INFO] BUILD SUCCESS
+
+mvn -B -DskipTests package
+[INFO] BUILD SUCCESS
+
+mvn -o -B test (P01_MARIADB_TEST=true, P23_MONGO_TEST=true)
+2026-12-03T00:52:55.783+07:00  INFO 19888 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 25 migrations to schema `beautyshop_map09_suite`, now at version v27 (execution time 00:05.029s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.792 s -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.49 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[WARNING] Tests run: 16, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 21.79 s -- in com.beautyshop.integration.HoanTien_MariaDb_Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.52 s -- in com.beautyshop.integration.SauMua_MongoDanhGia_Test
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 7.229 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 1, Time elapsed: 30.24 s <<< FAILURE! -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.14 s -- in com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test
+[ERROR] Tests run: 577, Failures: 1, Errors: 0, Skipped: 69
+[ERROR] BUILD FAILURE
+Remaining failure: TuVanRag_MariaDb_Test.ragCoNguonGiaTonMoiVaFallbackKhiModelSaiHoacLoi (line 131).
+
+mvn -o -B -Dtest=TuVanRag_MariaDb_Test test (isolated schema)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS

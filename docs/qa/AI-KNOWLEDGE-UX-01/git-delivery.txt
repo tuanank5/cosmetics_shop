@@ -1,0 +1,17 @@
+Task: AI-KNOWLEDGE-UX-01
+Branch: feat/ai-knowledge-bulk-01
+Baseline/current HEAD: 452aa46342c322238e789a88f7f903f37316e27d
+git add (explicit task file allowlist): FAIL
+Reason: Unable to create .git/index.lock: Permission denied
+Task commit SHA: NONE
+git diff --cached --name-only after failure: empty
+Push: NOT RUN (no task commit; Git metadata is not writable in this session)
+No permissions, Git config or alternate metadata changed.
+PR #44: OPEN, DRAFT, not merged; head remains the baseline.
+GitHub Actions on BASELINE, not the uncommitted UX changes:
+pull_request Maven CI #182 SUCCESS: https://github.com/tuanank5/cosmetics_shop/actions/runs/46937243498
+pull_request Docker team stack #36 SUCCESS: https://github.com/tuanank5/cosmetics_shop/actions/runs/46937243896
+push Maven CI #179 SUCCESS: https://github.com/tuanank5/cosmetics_shop/actions/runs/46935377373
+push Docker team stack #33 SUCCESS: https://github.com/tuanank5/cosmetics_shop/actions/runs/46935377317
+Pre-existing untracked paths remain present and unstaged.
+Handoff: run publish.ps1 in a session with normal Git write permissions after reviewing the task files.

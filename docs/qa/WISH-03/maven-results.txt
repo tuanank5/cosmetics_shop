@@ -1,0 +1,9 @@
+Java 21.0.12.1, Maven 3.10.2
+
+mvn -B test
+[INFO] Tests run: 70, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.17 s -- in com.beautyshop.controller.GiaoDienPagesTest
+[INFO] Tests run: 553, Failures: 0, Errors: 0, Skipped: 224
+[INFO] BUILD SUCCESS
+
+mvn -B -DskipTests package
+[INFO] BUILD SUCCESS

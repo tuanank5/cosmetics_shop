@@ -8,4 +8,15 @@
   // aria-live đọc lại sau khi người dùng ngừng gõ, tránh đọc từng phím.
   source.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 400); });
   update();
+  const form = source.form;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitStatus = form.querySelector('[data-review-submit-status]');
+  form.addEventListener('submit', () => {
+    submitButton.disabled = true;
+    submitStatus.textContent = 'Đang gửi đánh giá…';
+  });
+  window.addEventListener('pageshow', () => {
+    submitButton.disabled = false;
+    submitStatus.textContent = '';
+  });
 })();

@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -21,6 +22,8 @@ public interface DanhGia_Store {
     /** Đánh giá của chính chủ dòng đơn (để mở form sửa). */
     Optional<DanhGiaCuaKhach> cuaChuMuc(long maChiTietDonHang, long maNguoiDung);
 
+    Set<Long> cacMucDaDanhGia(long maNguoiDung, Collection<Long> maMuc);
+
     /** Tạo mới ở trạng thái chờ duyệt. Dòng đơn đã có đánh giá -> {@link org.springframework.dao.DuplicateKeyException}. */
     void tao(DanhGiaMoi moi);
 
@@ -34,7 +37,7 @@ public interface DanhGia_Store {
     Page<DanhGiaAdmin> danhSachAdmin(BoLocDanhGia boLoc, Pageable pageable);
 
     /**
-     * Duyệt ({@code hienThi = true}) chỉ thành công khi {@code phienBan} đúng phiên bản Admin đã xem; ẩn không cần phiên bản.
+     * Duyệt và ẩn chỉ thành công khi {@code phienBan} đúng phiên bản Admin đã xem.
      * Trả false khi không tìm thấy hoặc phiên bản đã đổi.
      */
     boolean datHienThi(String ma, boolean hienThi, String phienBan);

@@ -1,0 +1,9 @@
+{
+  "status": "NOT RUN",
+  "viewports": [1440, 768, 390],
+  "runtimeSelection": "getForUrl(http://localhost:8080/admin/ai/knowledge)",
+  "selectionResult": "No browser is available",
+  "troubleshooting": "Read bootstrap-troubleshooting; browsers.list() returned []",
+  "screenshots": [],
+  "unverified": ["visual alignment", "horizontal overflow", "native keyboard interaction", "focus trap and restoration"]
+}

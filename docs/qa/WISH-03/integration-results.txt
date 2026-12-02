@@ -1,0 +1,21 @@
+MariaDB 12.2.2, MongoDB 8.0.12, Java 21.0.12.1
+Flyway: 25 existing migrations applied to empty fixture schema, current version v27.
+
+mvn -B test (selected integration suites with P01_MARIADB_TEST and P23_MONGO_TEST)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 100.1 s -- in com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.66 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[WARNING] Tests run: 11, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 24.48 s -- in com.beautyshop.integration.OAuth2Callback_MariaDb_Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.740 s -- in com.beautyshop.integration.SauMua_MongoDanhGia_Test
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 44.17 s -- in com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 16.89 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 36.55 s -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.52 s -- in com.beautyshop.integration.WishlistBadge_MariaDb_Test
+[INFO] Tests run: 56, Failures: 0, Errors: 0, Skipped: 5
+[INFO] BUILD SUCCESS
+
+Skipped test configuration:
+OAuth2Callback_MariaDb_Test.webKitKhoaMoBaPhuongThuc -- Environment variable [ACCOUNT_BROWSER_SCRIPT] does not exist
+OAuth2Callback_MariaDb_Test.webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab -- Environment variable [AUTH_BROWSER_SCRIPT] does not exist
+ThongBaoKhuyenMai_MariaDb_Test.webKitSoanGuiVaDocHaiTabKhongJs -- Environment variable [NOTIFY_BROWSER_SCRIPT] does not exist
+TuVanFaq_MariaDb_Test.webKitFaqVaTrangThaiChuaKiem -- Environment variable [AI_OPS_BROWSER] does not exist
+TuVanRag_MariaDb_Test.webKitReindexAdmin -- Environment variable [AI_OPS_BROWSER] does not exist

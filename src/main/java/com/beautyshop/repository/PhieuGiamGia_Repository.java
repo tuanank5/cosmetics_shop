@@ -37,6 +37,31 @@ public class PhieuGiamGia_Repository {
         return jdbc.sql(DOC_PHIEU + " ORDER BY ma_phieu_giam_gia DESC").query(ANH_XA_PHIEU).list();
     }
 
+    public List<ThongTin> coTheGoiY(long khach, int gioiHan) {
+        return jdbc.sql(DOC_PHIEU + """
+            WHERE cho_phep_goi_y = TRUE AND dang_hoat_dong = TRUE
+              AND bat_dau_luc <= UTC_TIMESTAMP(6) AND ket_thuc_luc > UTC_TIMESTAMP(6)
+              AND so_luot_da_dung + so_luot_tam_giu < gioi_han_su_dung
+              AND (NOT EXISTS (SELECT 1 FROM pham_vi_phieu_nguoi_dung t
+                                WHERE t.ma_phieu_giam_gia = phieu_giam_gia.ma_phieu_giam_gia)
+                OR EXISTS (SELECT 1 FROM pham_vi_phieu_nguoi_dung t
+                            WHERE t.ma_phieu_giam_gia = phieu_giam_gia.ma_phieu_giam_gia AND t.ma_nguoi_dung = :khach))
+            ORDER BY ma_phieu_giam_gia LIMIT :gioiHan
+            """).param("khach", khach).param("gioiHan", gioiHan).query(ANH_XA_PHIEU).list();
+    }
+
+    public boolean choPhepGoiY(long ma) {
+        return jdbc.sql("SELECT cho_phep_goi_y FROM phieu_giam_gia WHERE ma_phieu_giam_gia = ?")
+            .param(ma).query(Boolean.class).single();
+    }
+
+    public boolean datChoPhepGoiY(long ma, boolean choPhep) {
+        return jdbc.sql("""
+            UPDATE phieu_giam_gia SET cho_phep_goi_y = ?
+            WHERE ma_phieu_giam_gia = ? AND cho_phep_goi_y <> ?
+            """).params(choPhep, ma, choPhep).update() == 1;
+    }
+
     public Page<ThongTin> docTrang(String mauTim, Boolean active, Pageable pageable) {
         String loc = """
             WHERE (:q = '' OR LOWER(ma_ap_dung) LIKE :q ESCAPE '!')

@@ -11,6 +11,10 @@ import java.util.UUID;
 import org.springframework.format.annotation.DateTimeFormat;
 
 public class PhieuGiamGia_Form {
+    private boolean choPhepGoiY;
+
+    public boolean isChoPhepGoiY() { return choPhepGoiY; }
+    public void setChoPhepGoiY(boolean choPhepGoiY) { this.choPhepGoiY = choPhepGoiY; }
     private UUID maYeuCau;
 
     @NotNull(message = "Chọn loại giảm giá.")
