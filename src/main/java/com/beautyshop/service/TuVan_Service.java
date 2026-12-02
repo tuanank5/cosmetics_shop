@@ -241,7 +241,7 @@ public class TuVan_Service {
     private TraLoi chonSanPham(RagProvider ai, String cauHoi, TraCuu traCuu,
             Map<String, Doan> doan, Map<String, Double> diem) {
         var ungVien = ungVien(traCuu);
-        if (ungVien.isEmpty()) return thieuNguon(RAG_LABEL);
+        if (ungVien.isEmpty()) return traSanPham(RAG_LABEL, traCuu, List.of());
         var diemTheoSanPham = new LinkedHashMap<String, Double>();
         diem.forEach((id, score) -> diemTheoSanPham.merge(doan.get(id).nguon().ma(), score, Math::max));
         var xepHang = ungVien.stream().sorted(java.util.Comparator.comparingDouble((SanPham sp) ->
@@ -314,10 +314,15 @@ public class TuVan_Service {
     }
 
     private TraLoi traSanPham(String nhan, TraCuu traCuu, List<SanPham> chon) {
-        if (chon.isEmpty()) return thieuNguon(nhan);
+        if (chon.isEmpty()) {
+            String lyDo = traCuu.nhuCau().hieuQuaVoiMun()
+                ? "Catalog chưa có bằng chứng đã kiểm tra về công dụng đối với mụn để đề xuất sản phẩm theo yêu cầu."
+                : "Chưa tìm thấy sản phẩm có đủ thông tin catalog và đáp ứng các điều kiện bạn hỏi.";
+            return thieuNguon(nhan).voiThe(THIEU_NGUON + " " + lyDo, List.of(), null, Map.of());
+        }
         var lyDo = chon.stream().collect(Collectors.toMap(sp -> sp.the().id(), traCuu.nhuCau()::lyDo));
         var the = chon.stream().map(SanPham::the).toList();
-        String text = traCuu.nhuCau().deNoiMun()
+        String text = traCuu.nhuCau().deNoiMun() || traCuu.nhuCau().hieuQuaVoiMun()
             ? "Các gợi ý dựa trên loại da ghi trong catalog. BeautyShop chưa có căn cứ ở đây để xác nhận hiệu quả đối với mụn."
             : "Sản phẩm khớp với thông tin bạn hỏi trong danh mục BeautyShop.";
         return thieuNguon(nhan).voiThe(text, the, null, lyDo);

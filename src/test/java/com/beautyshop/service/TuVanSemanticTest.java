@@ -90,6 +90,30 @@ class TuVanSemanticTest {
         assertThat(service.hoi("Sữa rửa mặt cho da nhờn dưới 250k").products()).extracting(TheSanPham::sku).containsExactly("OIL-1");
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"Tôi cần sản phẩm cho da dầu.", "Da thường, da dầu nên dùng sản phẩm nào?",
+        "Da dầu dễ nổi mụn nên dùng gì?", "Da dau mun dung san pham nao de giam mun?",
+        "Da hay đổ dầu và dễ nổi mụn chọn gì?", "Da dầu nên dùng gì để giảm mụn?"})
+    void onlySuggestsDocumentedSkinMatch(String question) {
+        var verified = product(8, "QA05-OIL", "Fixture Face Wash", "QA05", "Da thường, da dầu", 430000, 9);
+        when(catalog.bienTheCongKhai()).thenReturn(List.of(verified, catalogFixture.get(4), catalogFixture.get(5)));
+        var answer = service.hoi(question);
+        assertThat(answer.products()).containsExactly(verified);
+        assertThat(answer.productReasons().get(8L)).contains("Da thường, da dầu");
+        if (NhuCauTuVan.tu(question).contains("mun")) {
+            assertThat(answer.noiDung()).contains("chưa có căn cứ").doesNotContain("giúp giảm mụn");
+        }
+    }
+
+    @Test void bothSkinTypesBudgetAndUnsupportedClaim() {
+        assertThat(service.hoi("Tôi có da khô và nhạy cảm.").products()).extracting(TheSanPham::sku).containsExactly("VAN-4");
+        assertThat(service.hoi("Sản phẩm dưỡng ẩm dưới 300.000 đồng.").products()).extracting(TheSanPham::sku)
+            .containsExactlyInAnyOrder("VAN-4","UNK-1");
+        var unsupported = service.hoi("Sản phẩm nào giúp giảm mụn?");
+        assertThat(unsupported.products()).isEmpty();
+        assertThat(unsupported.noiDung()).contains("chưa có bằng chứng");
+    }
+
     @Test void appliesBudgetBoundsAndSelectsLiveVariants() {
         assertThat(service.hoi("Có sản phẩm dưới 200.000đ?").products()).extracting(TheSanPham::sku).containsExactly("OIL-1");
         assertThat(service.hoi("Tìm mỹ phẩm từ 200 đến 250 nghìn.").products())
@@ -106,7 +130,7 @@ class TuVanSemanticTest {
     }
 
     @Test void failsClosedForUnsupportedQuestionsAndStockChanges() {
-        for (String text : List.of("Quỹ đạo Sao Hải Vương?", "Sữa rửa mặt giúp trị mụn cho da dầu?",
+        for (String text : List.of("Quỹ đạo Sao Hải Vương?", "Sản phẩm nào giúp giảm mụn?",
                 "Kem kiềm dầu cho da dầu", "Kem dưỡng dành cho da dầu không chứa retinol?", "Có gì cho da dễ nổi mụn?")) {
             assertThat(service.hoi(text).products()).isEmpty();
         }
