@@ -119,6 +119,9 @@
       <nav th:replace="~{fragments/admin-nav :: adminNav(${path})}"></nav>
     </details>
   </th:block>
+  <th:block th:unless="${admin}">
+    <th:block th:replace="~{fragments/analytics :: analyticsNotice}"></th:block>
+  </th:block>
   <th:block th:if="${path != '/cart' and path != '/checkout'}">
     <div th:replace="~{fragments/ui :: cartMergeNotice(${gopGioNotice})}"></div>
   </th:block>

@@ -1,0 +1,10 @@
+Java 21.0.12.1, Maven 3.10.2
+
+mvn -B test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.640 s -- in com.beautyshop.analytics.AnalyticsServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.753 s -- in com.beautyshop.controller.admin.AdminAnalyticsTest
+[INFO] Tests run: 557, Failures: 0, Errors: 0, Skipped: 226
+[INFO] BUILD SUCCESS
+
+mvn -B -DskipTests package
+[INFO] BUILD SUCCESS

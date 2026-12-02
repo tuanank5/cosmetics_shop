@@ -1,5 +1,6 @@
 package com.beautyshop.controller;
 
+import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.dto.Checkout_Form;
 import com.beautyshop.dto.Checkout_Form.VoucherMode;
 import com.beautyshop.repository.GioHang_Repository.MucGio;
@@ -131,6 +132,7 @@ class Checkout_Controller {
                 long maDon = donHangService.datTheoBaoGia(phien.getMaNguoiDung(), form.getAddressId(),
                     form.getVoucher(), form.getShip(), payment, baoGia);
                 if ("MOMO".equals(payment)) return batDauMomo(maDon, flash);
+                Analytics_Adapter.doiChieuDon(maDon, phien.getMaNguoiDung());
                 flash.addFlashAttribute("message", "Đã đặt đơn COD.");
                 return "redirect:/orders/" + maDon;
             } catch (IllegalArgumentException | IllegalStateException exception) {

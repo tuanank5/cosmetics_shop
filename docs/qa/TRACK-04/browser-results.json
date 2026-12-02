@@ -1,0 +1,9 @@
+{
+  "browser": "Chrome/158.0.8127.107",
+  "checks": [
+    "Consent choices are visible at 1440px and 390px, with no collection script before consent or after refusal",
+    "Guest can opt in from privacy settings and opening an assistant emits a first-party signal",
+    "Admin can read daily counts, a funnel and top products at 1440px and 390px",
+    "Withdrawal removes the browser’s existing events and Admin sees the empty state"
+  ]
+}

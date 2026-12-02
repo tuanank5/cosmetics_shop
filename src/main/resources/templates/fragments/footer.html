@@ -81,6 +81,7 @@
     </div>
     <div class="footer-bottom">
       <p>© 2026 BeautyShop</p>
+      <a th:href="@{/analytics/privacy}" sec:authorize="isAnonymous() or hasRole('CUSTOMER')">Lựa chọn đo lường</a>
       <p>Công dụng sản phẩm có thể khác nhau tùy đặc điểm và tình trạng da.</p>
     </div>
   </footer>
@@ -111,6 +112,9 @@
     </dialog>
   </th:block>
   <th:block th:replace="~{fragments/contact :: widget(${admin})}"></th:block>
+  <th:block th:unless="${admin}">
+    <th:block th:replace="~{fragments/analytics :: analyticsWidgets}"></th:block>
+  </th:block>
   <div th:replace="~{fragments/ui :: confirmDialog}"></div>
 </th:block>
 

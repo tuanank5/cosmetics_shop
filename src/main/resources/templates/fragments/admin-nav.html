@@ -6,6 +6,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
     <span>Tổng quan</span>
   </a>
+  <a th:href="@{/admin/analytics}" th:attr="aria-current=${path == '/admin/analytics' ? 'page' : null}">Phân tích truy cập</a>
   <a th:href="@{/admin/catalog/products}" th:attr="aria-current=${(path == '/admin/catalog/products' or #strings.startsWith(path, '/admin/catalog/products/')) ? 'page' : null}">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg>
     <span>Sản phẩm và biến thể</span>
