@@ -17,6 +17,7 @@ import static org.mockito.Mockito.*;
 class VectorMariaDbTest {
     @Autowired ChiMucVector_Repository store;
     @Autowired TuVan_Service chat;
+    @Autowired org.springframework.jdbc.core.simple.JdbcClient jdbc;
     @Test void fixture() {
         assertThat(chat.hoi("Đổi trả trong bao lâu?").aiKhongKhaDung()).isTrue();
         for (String q : List.of("bán chạy nhất","yêu thích nhất","đánh giá cao nhất")) {
@@ -25,19 +26,26 @@ class VectorMariaDbTest {
             assertThat(answer.rankingDate()).isNotNull();
             assertThat(answer.products()).hasSizeLessThanOrEqualTo(5);
         }
-        boolean supported = Boolean.parseBoolean(System.getenv("QA_VECTOR_NATIVE"));
-        assertThat(store.hoatDong()).isEqualTo(supported);
-        if (!supported) return;
+        assertThat(store.hoatDong()).isTrue();
         var embedding = mock(EmbeddingModel.class);
         float[] v = new float[1536];
         v[1]=1;
-        when(embedding.embed("Serum")).thenReturn(v);
+        when(embedding.embed(List.of("Serum"))).thenReturn(List.of(v));
         var docs = List.of(new Document("product:serum:0","Serum",Map.of("slug","serum","sku","QA")));
         store.apply(store.prepare(docs,embedding));
         assertThat(store.search(v)).containsExactly("product:serum:0");
         store.apply(store.prepare(docs,embedding));
-        verify(embedding,times(1)).embed("Serum");
-        assertThatThrownBy(() -> store.search(new float[4])).hasRootCauseInstanceOf(IllegalArgumentException.class);
+        verify(embedding,times(1)).embed(List.of("Serum"));
+        String table = Boolean.parseBoolean(System.getenv("QA_VECTOR_NATIVE"))
+            ? "chi_muc_tu_van" : "chi_muc_tu_van_json";
+        for (String metadata : List.of("mo_hinh='old-model'", "so_chieu=768")) {
+            jdbc.sql("UPDATE " + table + " SET " + metadata + " WHERE ma_doan=?").param("product:serum:0").update();
+            assertThat(store.search(v)).isEmpty();
+            store.apply(store.prepare(docs, embedding));
+            assertThat(store.search(v)).containsExactly("product:serum:0");
+        }
+        verify(embedding, times(3)).embed(List.of("Serum"));
+        assertThatThrownBy(() -> store.search(new float[4])).isInstanceOfAny(IllegalArgumentException.class, org.springframework.dao.InvalidDataAccessApiUsageException.class);
         store.apply(store.prepare(List.of(),embedding));
         assertThat(store.search(v)).isEmpty();
     }

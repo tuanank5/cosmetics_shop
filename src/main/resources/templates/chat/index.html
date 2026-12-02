@@ -27,7 +27,7 @@
                 <img class="chat-avatar" th:src="@{/img/brand/beautyshop-mark.svg}" width="48" height="48" alt="">
                 <div>
                     <h2 id="chat-panel-title">BeautyShop AI</h2>
-                    <p class="chat-panel-status" th:if="${traLoi == null}">Tư vấn sản phẩm và chính sách</p>
+                    <p class="chat-panel-status" th:if="${traLoi == null}" th:text="${aiConfigured == false ? 'AI chưa được cấu hình hoặc đang tắt. Bạn có thể tra cứu FAQ.' : 'Tư vấn sản phẩm và chính sách'}"></p>
                     <p class="chat-panel-status" th:if="${traLoi != null}" th:text="${traLoi.nhan}"></p>
                 </div>
             </header>

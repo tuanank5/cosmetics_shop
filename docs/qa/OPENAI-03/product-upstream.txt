@@ -1,0 +1,6 @@
+﻿peerHost = "api.openai.com"
+duration = 2.00 s
+httpStatus = 200
+requestId = "req_80f265b62d944d78a6a7f25fb57f510c"
+model = ""
+tokens = 536

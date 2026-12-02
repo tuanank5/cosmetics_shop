@@ -17,6 +17,14 @@ services:
       mailpit:
         condition: service_started
     environment:
+      AI_ENABLED: ${AI_ENABLED:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-${OPENAI_MODEL:-gpt-6-luna}}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_EMBEDDING_DIMENSIONS: ${OPENAI_EMBEDDING_DIMENSIONS:-1536}
+      OPENAI_MAX_OUTPUT_TOKENS: ${OPENAI_MAX_OUTPUT_TOKENS:-800}
+      AI_NATIVE_VECTOR: ${AI_NATIVE_VECTOR:-false}
       DB_URL: jdbc:mariadb://mariadb:3306/${DB_NAME:-beautyshop}
       DB_USER: ${DB_USER:-beautyshop}
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
