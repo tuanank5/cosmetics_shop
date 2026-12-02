@@ -1,0 +1,9 @@
+**
+!pom.xml
+!src/
+!src/main/
+!src/main/**
+!assets-raw/
+!assets-raw/products/
+!assets-raw/products/DEMO-*/
+!assets-raw/products/DEMO-*/*.png

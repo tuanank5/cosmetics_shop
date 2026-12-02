@@ -17,6 +17,13 @@ docker compose up -d --wait
 
 Mở `http://localhost:8080/`, `/products` hoặc `/login`. MariaDB cài trực tiếp thường dùng cổng 3306. **Nếu database đã chạy V5 trước đợt cập nhật FAQ, hãy tạo một database trống và trỏ `DB_URL` đến database mới.** Với database có checksum khớp phiên bản hiện tại, có thể sao lưu và dùng `p00.ps1 -Task migrate` để áp dụng các phiên bản còn thiếu. Lệnh `p00.ps1 -Task demo` nạp dữ liệu mẫu và mở web trên schema demo riêng. [MariaDB và nâng cấp](docs/deployment/01-local-db-and-flyway.md) · [Demo](docs/deployment/06-p10-demo.md)
 
+Để đóng gói cả Java vào Docker, dùng `Dockerfile` và ghép `compose.app.yml` với Compose hiện tại. Ứng dụng dùng MariaDB, MongoDB, Redis và Mailpit theo tên service trong mạng Compose. Đặt `DB_NAME`, `DB_USER` và `DB_PASSWORD` cho database được phép chạy Flyway. Cổng web mặc định là 8081, có thể đổi bằng `APP_PORT`. Volume `beautyshop_uploads` lưu ảnh tải lên của container.
+
+```powershell
+docker compose -f docker-compose.yml -f compose.app.yml config -q
+docker compose -f docker-compose.yml -f compose.app.yml up -d --build app
+```
+
 Dev dùng Redis và SMTP Mailpit cục bộ mặc định. Khi dùng Compose, mở hộp thư OTP tại `http://127.0.0.1:8025`. Google và GitHub là tùy chọn. Mỗi nút chỉ xuất hiện khi cấu hình đủ cặp `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` hoặc `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`. Callback local dùng `http://localhost:8080/login/oauth2/code/google` hoặc `http://localhost:8080/login/oauth2/code/github`. Admin đăng nhập bằng mật khẩu.
 
 Dùng `mvn test` và `mvn -DskipTests package` để kiểm thử và đóng gói. Với test tích hợp, dùng database trống riêng, đặt biến của fixture và bật `P01_MARIADB_TEST=true` theo test đang chạy.
