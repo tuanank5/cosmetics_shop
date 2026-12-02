@@ -1,0 +1,27 @@
+mvn -B test (V32)
+[INFO] Tests run: 558, Failures: 0, Errors: 0, Skipped: 226
+[INFO] BUILD SUCCESS
+
+mvn -B -DskipTests package (V32)
+[INFO] BUILD SUCCESS
+
+IMPORT-08 unit, MariaDB, and Edge fixtures (V32)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+COD and RAG regression on the unseeded QA schema
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS
+
+Other seeded-fixture regression cases
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.57 s -- in com.beautyshop.integration.BienTheSanPham_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.461 s -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.047 s -- in com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.875 s -- in com.beautyshop.integration.SauMua_MongoDanhGia_Test
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 3.602 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.600 s -- in com.beautyshop.integration.XacThuc_MariaDb_Test
+
+Flyway upgrade and compatibility
+V27 to V32 on seeded fixture: 26 migrations validated
+V28 Voucher05 + V29 IMAGE-07 + V30 Track04 + V32 IMPORT-08: 29 migrations validated
+Final demo catalog and image tree SHA-256 comparison: PASS

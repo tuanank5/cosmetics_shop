@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.Query;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
 
 public interface SanPham_Repository
         extends DanhMucSanPhamThuongHieu_Repository<SanPham> {
@@ -36,5 +39,19 @@ public interface SanPham_Repository
         return docTrangAdmin(q, active, category, brand, pageable)
             .map(muc -> new MucCatalogAdmin(muc.ma(), muc.maHienThi(), muc.ten(), muc.duongDan(), muc.dangHoatDong(), muc.danhMuc(),
                 muc.thuongHieu(), muc.soBienThe(), AnhBienTheHienThi.hopLe(muc.urlHinhAnh())));
+    }
+
+    Optional<SanPham> findByDuongDan(String duongDan);
+
+    @Query("""
+        select s.duongDan as slug, s.tenSanPham as ten, s.maHienThi as ma
+        from SanPham s where s.duongDan in :duongDan
+        """)
+    List<MucDaCo> timDuongDanDaCo(Collection<String> duongDan);
+
+    interface MucDaCo {
+        String getSlug();
+        String getTen();
+        String getMa();
     }
 }
