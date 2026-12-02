@@ -1,0 +1,67 @@
+VERSION()	COLLATION(CONVERT('' USING utf8mb4))
+12.2.2-MariaDB	utf8mb4_uca1400_ai_ci
+SCHEMA_NAME	DEFAULT_CHARACTER_SET_NAME	DEFAULT_COLLATION_NAME
+beautyshop_demo	utf8mb4	utf8mb4_unicode_ci
+installed_rank	version	checksum	success
+1	1	-1659280632	1
+2	2	1666293548	1
+3	3	-534203273	1
+4	4	1565813462	1
+5	5	-487335215	1
+6	6	-413680991	1
+7	7	-1742517093	1
+8	8	-1065799483	1
+9	9	-760843847	1
+10	10	1246516888	1
+11	11	-1921380098	1
+12	12	-649184741	1
+13	13	-425203011	1
+14	14	-1377653175	1
+15	15	1961304180	1
+16	16	-1617065937	1
+17	17	1490427686	0
+TABLE_NAME	TABLE_COLLATION
+chan_thu_quang_cao	utf8mb4_unicode_ci
+chien_dich_thong_bao	utf8mb4_uca1400_ai_ci
+lich_su_dong_y	utf8mb4_unicode_ci
+tuy_chon_thu	utf8mb4_unicode_ci
+TABLE_NAME	COLUMN_NAME	COLUMN_TYPE	COLLATION_NAME
+chan_thu_quang_cao	email_bam	char(64)	utf8mb4_unicode_ci
+chien_dich_thong_bao	ma_chien_dich	char(36)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	ma_admin	bigint(20)	NULL
+chien_dich_thong_bao	tieu_de	varchar(120)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	noi_dung	varchar(2000)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	duong_dan	varchar(160)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	kieu_nguoi_nhan	varchar(20)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	ngay_tao	datetime(6)	NULL
+chien_dich_thong_bao	ngay_gui	datetime(6)	NULL
+chien_dich_thong_bao	so_nguoi_nhan	bigint(20)	NULL
+chien_dich_thong_bao	correlation_gui	char(36)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	kenh	varchar(8)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	loai	varchar(40)	utf8mb4_uca1400_ai_ci
+chien_dich_thong_bao	ma_phieu	bigint(20)	NULL
+chien_dich_thong_bao	loc_xac_minh	tinyint(1)	NULL
+chien_dich_thong_bao	loc_dong_y	tinyint(1)	NULL
+lich_su_dong_y	ma	bigint(20)	NULL
+lich_su_dong_y	ma_nguoi_dung	bigint(20)	NULL
+lich_su_dong_y	dong_y	tinyint(1)	NULL
+lich_su_dong_y	email_bam	char(64)	utf8mb4_unicode_ci
+lich_su_dong_y	ngay_doi	datetime(6)	NULL
+lich_su_dong_y	nguon	varchar(20)	utf8mb4_unicode_ci
+lich_su_dong_y	chinh_sach	varchar(16)	utf8mb4_unicode_ci
+tuy_chon_thu	ma_nguoi_dung	bigint(20)	NULL
+tuy_chon_thu	dong_y	tinyint(1)	NULL
+tuy_chon_thu	email_bam	char(64)	utf8mb4_unicode_ci
+tuy_chon_thu	ngay_doi	datetime(6)	NULL
+tuy_chon_thu	nguon	varchar(20)	utf8mb4_unicode_ci
+tuy_chon_thu	chinh_sach	varchar(16)	utf8mb4_unicode_ci
+TABLE_NAME	COLUMN_NAME	REFERENCED_TABLE_NAME	REFERENCED_COLUMN_NAME
+chien_dich_thong_bao	ma_admin	nguoi_dung	ma_nguoi_dung
+chien_dich_thong_bao	ma_phieu	phieu_giam_gia	ma_phieu_giam_gia
+lich_su_dong_y	ma_nguoi_dung	nguoi_dung	ma_nguoi_dung
+tuy_chon_thu	ma_nguoi_dung	nguoi_dung	ma_nguoi_dung
+TABLE_NAME	CONSTRAINT_NAME	REFERENCED_TABLE_NAME	UPDATE_RULE	DELETE_RULE
+chien_dich_thong_bao	1	nguoi_dung	RESTRICT	RESTRICT
+chien_dich_thong_bao	2	phieu_giam_gia	RESTRICT	RESTRICT
+lich_su_dong_y	1	nguoi_dung	RESTRICT	RESTRICT
+tuy_chon_thu	1	nguoi_dung	RESTRICT	RESTRICT
