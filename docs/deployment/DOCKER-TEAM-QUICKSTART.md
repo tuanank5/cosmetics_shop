@@ -10,7 +10,16 @@ cd cosmetics_shop
 Copy-Item .env.team.example .env.team
 ```
 
-Trên macOS/Linux dùng `cp .env.team.example .env.team`. Điền `TEAM_DB_PASSWORD` trong `.env.team` bằng mật khẩu ngẫu nhiên riêng, chẳng hạn chuỗi hex 32 ký tự trở lên từ trình quản lý mật khẩu. Giữ tài khoản mặc định `beautyshop_team_app` và schema `beautyshop_demo_team` để dùng seed. Git bỏ qua `.env.team`. Docker Compose ưu tiên các biến `TEAM_*` đã export trong shell.
+Khi PR #35 còn mở, dùng `git clone --branch feat/docker-team-stack https://github.com/tuanank5/cosmetics_shop.git` ở bước clone. Trên macOS/Linux dùng `cp .env.team.example .env.team`. Điền `TEAM_DB_PASSWORD` trong `.env.team` bằng mật khẩu ngẫu nhiên riêng, chẳng hạn chuỗi hex 32 ký tự trở lên từ trình quản lý mật khẩu. Giữ tài khoản mặc định `beautyshop_team_app` và schema `beautyshop_demo_team` để dùng seed. Git bỏ qua `.env.team`. Docker Compose ưu tiên các biến `TEAM_*` đã export trong shell.
+
+Trên Windows có thể tạo file và sinh mật khẩu trong một bước, ngay sau khi `cd cosmetics_shop`.
+
+```powershell
+if (!(Test-Path .env.team)) {
+    $pw = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+    (Get-Content -Raw .env.team.example).Replace('TEAM_DB_PASSWORD=', "TEAM_DB_PASSWORD=$pw") | Set-Content -Encoding ascii .env.team
+}
+```
 
 ```powershell
 docker compose --env-file .env.team -f compose.team.yml up -d --build --wait --wait-timeout 300

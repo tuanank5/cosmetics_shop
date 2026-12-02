@@ -1,0 +1,129 @@
+{
+  "source": "78faede2c216f99fc49d0c2189ecbb3d2cbb09a1",
+  "engine": "29.9.2",
+  "compose": "5.6.1",
+  "stack": {
+    "app": {
+      "health": "healthy",
+      "image": "beautyshop-app:local",
+      "image_id": "sha256:c3bc4eab45789b2a13fd64cb0f9f3f36ec6c5151f370c68f8ed79d9d9cd908b1",
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8081"
+          }
+        ]
+      },
+      "volumes": [
+        "beautyshop_team_uploads"
+      ]
+    },
+    "redis": {
+      "health": "healthy",
+      "image": "redis:7-alpine",
+      "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "ports": {
+        "6379/tcp": null
+      },
+      "volumes": [
+        "beautyshop_team_redis_data"
+      ]
+    },
+    "mariadb": {
+      "health": "healthy",
+      "image": "mariadb:11.4",
+      "image_id": "sha256:a8992b5e5404d11e03c54a31d0c1bdea3fd116d283aa6d1a627551f29045309b",
+      "ports": {
+        "3306/tcp": null
+      },
+      "volumes": [
+        "beautyshop_team_mariadb_data"
+      ]
+    },
+    "mongodb": {
+      "health": "healthy",
+      "image": "mongo:7.0",
+      "image_id": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+      "ports": {
+        "27017/tcp": null
+      },
+      "volumes": [
+        "beautyshop_team_mongodb_data"
+      ]
+    },
+    "mailpit": {
+      "health": "healthy",
+      "image": "axllent/mailpit:v1.27",
+      "image_id": "sha256:e22dce5b36f93c77082e204a3942fb6b283b7896e057458400a4c88344c3df68",
+      "ports": {
+        "8025/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8025"
+          }
+        ]
+      },
+      "volumes": [
+        "beautyshop_team_mailpit_data"
+      ]
+    }
+  },
+  "seed_image_id": "sha256:6aec341a97c327a5805c869c88189ecf7c7f68091df9c315d36a47f8c5c46cfe",
+  "runtime_user": "beautyshop",
+  "jdk": "openjdk 21.0.13.1 2026-11-17 LTS",
+  "database": [
+    "beautyshop_demo_team",
+    "11.4.13-MariaDB-ubu2404",
+    "beautyshop_team_app@%",
+    "utf8mb4_uca1400_ai_ci"
+  ],
+  "app_pool_connections": "10",
+  "flyway_versions": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23\t0",
+  "v17_fk": "thu_quang_cao_ibfk_1",
+  "table_fk_index_counts": "66\t81\t166",
+  "backup_restore": {
+    "restore_project": "beautyshop_team_restore_20261202163410",
+    "matching_products_skus_orders_stock_wishlist_migrations": [
+      "31",
+      "32",
+      "120",
+      "123",
+      "30",
+      "22"
+    ],
+    "archives": [
+      {
+        "file": "mailpit_data.tgz",
+        "size": 1641,
+        "sha256": "d49016eb58c9453725dd245640dbf88b3e1cf37b11deb53f5f67b42ee2537945"
+      },
+      {
+        "file": "mariadb_data.tgz",
+        "size": 2589034,
+        "sha256": "47b3762eee1c103a109bc02d84f7f0bc91c38df01b99ed43f579bbfe0773e550"
+      },
+      {
+        "file": "mongodb_data.tgz",
+        "size": 514103,
+        "sha256": "9e85d96ddf8dd7250c6a9a5e55bb349fee3969795f087c92f0c7c67a822e5fc1"
+      },
+      {
+        "file": "redis_data.tgz",
+        "size": 406,
+        "sha256": "1ce2955ba1bbe72714658e91f83cf82db30fc826272e9e8a1ca0e94acc91dae4"
+      },
+      {
+        "file": "uploads.tgz",
+        "size": 95,
+        "sha256": "15bd64023c57c743a5ac64a8e17d6c7efba54bda27be98911c5407220570cc8e"
+      }
+    ]
+  },
+  "http": {
+    "team_products": 200,
+    "team_mail_ready": 200,
+    "restored_product": 200
+  },
+  "legacy_redis": "8d32fca5a31e61c791e58e203af5eb6522af9704d275b6b36290ff5968a66f6a healthy"
+}

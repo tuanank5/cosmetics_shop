@@ -1,0 +1,27 @@
+# DOCKER-TEAM-01 — BeautyShop chạy bằng Docker Compose
+
+Stack `beautyshop_team` đang phục vụ website cổng 8081 và Mailpit cổng 8025 trên máy nghiệm thu. Cả năm service đã healthy. Docker Engine 29.9.2 và Compose v5.6.1. Nhánh `feat/docker-team-stack` xuất phát trực tiếp từ `origin/main` tại `78faede2c216f99fc49d0c2189ecbb3d2cbb09a1`. [PR #35](https://github.com/tuanank5/cosmetics_shop/pull/35)
+
+## Kết quả kiểm chứng
+
+- **PASS — image và cách ly.** Build multi-stage bằng Maven/JDK 21. Image `beautyshop-app:local` có ID `sha256:c3bc4eab45789b2a13fd64cb0f9f3f36ec6c5151f370c68f8ed79d9d9cd908b1`, runtime OpenJDK 21.0.13.1, user `beautyshop`. MariaDB, MongoDB, Redis chỉ có cổng nội bộ. Uploads ghi được bằng user ứng dụng. Container Redis cũ của `cosmetics_shop` vẫn healthy. [Kiểm tra runtime](../qa/DOCKER-TEAM-01/runtime.json)
+- **PASS — MariaDB 11.4.13 trên volume mới.** Flyway thực thi 22/22 migration tới V23, không có dòng thất bại. Schema dùng utf8mb4 với `utf8mb4_uca1400_ai_ci`. Khóa ngoại V17 giữa `thu_quang_cao` và `chien_dich_thong_bao` tồn tại. Database có 66 bảng, 81 FK và 166 index theo metadata. MariaDB ghi nhận 10 kết nối khác của user ứng dụng; Hibernate khởi tạo EntityManagerFactory với `ddl-auto=validate`. Các migration lịch sử giữ nguyên. [Runtime](../qa/DOCKER-TEAM-01/runtime.json) · [Trích log khởi tạo và E2E](../qa/DOCKER-TEAM-01/ci-results.txt)
+- **PASS — demo.** Chế độ catalog nạp 31 sản phẩm, 32 SKU có ảnh và voucher `DEMO10`. Chế độ full tạo 6 Customer mô phỏng, 120 đơn và 30 lượt yêu thích. Lần chạy lại giữ số đơn, tổng tồn và tổng tạm giữ. Không có SKU tồn âm hoặc tạm giữ vượt tồn. [Bằng chứng seed](../qa/DOCKER-TEAM-01/ci-results.txt)
+- **PASS — HTTP và luồng mua hàng.** Đã tải trang chủ, catalog, trang chi tiết, PNG, CSS, JS, đăng nhập và đăng ký. Chatbox có robot và nhận được câu trả lời qua POST FAQ. Footer hiển thị liên kết Maps khi có cấu hình QA. Customer và Admin đăng ký bằng OTP qua Redis và Mailpit. Customer thêm yêu thích, lấy báo giá với voucher, đặt COD. Đơn trừ kho một lần, Admin giao và thu tiền. Customer gửi và đọc đánh giá; truy vấn trực tiếp xác nhận document trong MongoDB. Hai vai trò trao đổi và đọc lịch sử tin nhắn hỗ trợ qua HTTP. [Kiểm thử](../qa/DOCKER-TEAM-01/verify-http.py) · [Ảnh giao diện thật](../ui/screenshots/DOCKER-TEAM-01/product.png)
+- **PASS — máy mới và khởi động lại.** Project QA dùng network và volume mới. Một lần restart app và một lần stop/up toàn stack giữ catalog, 120 đơn mẫu, review MongoDB và thư Mailpit. GitHub Actions lặp lại trên Ubuntu runner sạch với mật khẩu sinh riêng. [Docker CI](https://github.com/tuanank5/cosmetics_shop/actions/runs/46852728134) · [Kịch bản](../qa/DOCKER-TEAM-01/verify-compose.sh)
+- **PASS — sao lưu/phục hồi.** Dừng stack team, sao lưu năm volume, khôi phục vào `beautyshop_team_restore_20261202163410`. Trang chi tiết ở cổng phục hồi trả 200. Đối chiếu nguồn và đích đều có 31 sản phẩm, 32 SKU, 120 đơn, 123 đơn vị tồn, 30 lượt yêu thích và 22 migration. Hash và kích thước từng archive ở bằng chứng. Đã dừng các project QA/phục hồi sau kiểm thử và giữ volume. [Kết quả đối chiếu](../qa/DOCKER-TEAM-01/runtime.json)
+- **PASS — Maven.** Với JDK 21, `mvn -o -B -ntp test` báo 517 test, 0 failure, 0 error, 214 skipped. `mvn -o -B -ntp -DskipTests package` thành công. Workflow Maven hiện hành cũng thành công. [Maven CI](https://github.com/tuanank5/cosmetics_shop/actions/runs/46852728021)
+
+## Sự cố và giới hạn
+
+Docker Desktop gặp lỗi ghi layer khi ổ C: hết dung lượng. Sau khi ổ đĩa có lại dung lượng và Docker khởi động lại, image seed Ubuntu cũ còn lỗi thực thi. Bản bàn giao build seed từ PowerShell trên Debian 12 và đã chạy thành công. Maven trên Windows lúc đầu dùng JDK 17; thiết lập JDK 21 cho tiến trình đã khắc phục lỗi phiên bản bytecode. Kiểm thử trang sản phẩm ban đầu giả định một SKU cố định; bản cuối kiểm đúng ảnh của SKU đang hiển thị. Một lượt OTP local khi nhiều stack cùng chạy bị timeout. Luồng OTP đã thành công trên project QA local và trên runner sạch.
+
+**SKIPPED theo phạm vi demo.** Google Maps được kiểm tra ở liên kết HTML, chưa kiểm dịch vụ Google bên ngoài. Chat hỗ trợ kiểm qua HTTP và dữ liệu lưu, chưa kiểm truyền STOMP trong lần nghiệm thu này. Không sử dụng mô hình AI trả phí, SMTP thật hoặc thanh toán thật. Bản backup của stack bàn giao có volume uploads trống; các số đếm đối chiếu sau phục hồi là của SQL.
+
+## File bàn giao
+
+Bản ghi [HTTP trên máy local](../qa/DOCKER-TEAM-01/http-results.txt) và [kiểm tra cách ly](../qa/DOCKER-TEAM-01/isolation.txt) ghi nhận luồng mua hàng cuối cùng, service DNS, biến DB Windows bị bỏ qua và phép thử từ chối seed sai schema.
+
+- Stack và build gồm `compose.team.yml`, `.env.team.example`, `Dockerfile`, `.dockerignore`, `.gitignore` và tên image legacy trong `compose.app.yml`. File `.env.team` thực tế được Git ignore.
+- Seed gồm `scripts/docker-team-seed.ps1`, `scripts/internal/docker-team-seed-target.ps1`, `scripts/internal/seed-demo-catalog.ps1` và `scripts/seed-demo-orders.ps1`. Seeder từ chối đích ngoài schema/user demo team và dùng service `mariadb`.
+- CI và bằng chứng nằm tại `.github/workflows/docker-team.yml`, `docs/qa/DOCKER-TEAM-01/` và `docs/ui/screenshots/DOCKER-TEAM-01/`. `.gitattributes` giữ dấu xuống dòng LF cho script QA Bash trên Windows. [Lệnh cho thành viên](../deployment/DOCKER-TEAM-QUICKSTART.md) được liên kết từ README, mục deployment và hướng dẫn ảnh sản phẩm.

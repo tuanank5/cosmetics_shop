@@ -1,0 +1,17 @@
+﻿compose	Build and verify on fresh volumes	2026-12-02T09:38:06.7239700Z app-1  | 2026-12-02T09:37:54.902Z  INFO 1 --- [BeautyShop] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 22 migrations to schema `beautyshop_demo_team`, now at version v23 (execution time 00:00.409s)
+compose	Build and verify on fresh volumes	2026-12-02T09:38:06.7242554Z PASS MariaDB 11.4, schema collation, V17 foreign key, Flyway 22/22 and Hibernate
+compose	Build and verify on fresh volumes	2026-12-02T09:38:35.3525632Z Demo catalog imported: 31 products, 32 SKUs.
+compose	Build and verify on fresh volumes	2026-12-02T09:38:37.8631718Z Demo catalog imported: 31 products, 32 SKUs.
+compose	Build and verify on fresh volumes	2026-12-02T09:38:38.5596650Z Demo orders created: 120 (CANCELLED=6, CONFIRMED=2, DELIVERED=95, EXPIRED=3, PACKING=4, PENDING_CONFIRMATION=4, SHIPPING=6); customers: 6.
+compose	Build and verify on fresh volumes	2026-12-02T09:38:38.5702574Z Stock check (SKUs, negative, reserved>onHand, min onHand): 32	0	0	0
+compose	Build and verify on fresh volumes	2026-12-02T09:38:41.5695210Z Demo catalog imported: 31 products, 32 SKUs.
+compose	Build and verify on fresh volumes	2026-12-02T09:38:41.6198449Z Demo orders already exist (120). Nothing to do for orders.
+compose	Build and verify on fresh volumes	2026-12-02T09:38:42.1423993Z PASS catalog, full demo and rerun preserving inventory
+compose	Build and verify on fresh volumes	2026-12-02T09:38:48.3908094Z PASS public pages, static assets, product image, footer and assistant FAQ
+compose	Build and verify on fresh volumes	2026-12-02T09:38:48.3909003Z PASS Redis and Mailpit registration OTP, Customer login and Admin role
+compose	Build and verify on fresh volumes	2026-12-02T09:38:48.3909647Z PASS wishlist write and read
+compose	Build and verify on fresh volumes	2026-12-02T09:38:48.3910096Z PASS COD, DEMO10, stock deduction and Admin delivery
+compose	Build and verify on fresh volumes	2026-12-02T09:38:48.3910684Z PASS review write and read through the app and MongoDB
+compose	Build and verify on fresh volumes	2026-12-02T09:38:48.3911358Z PASS Customer/Admin support messages and shared history via HTTP
+compose	Build and verify on fresh volumes	2026-12-02T09:39:29.8075457Z PASS public pages, static assets, product image, footer and assistant FAQ
+compose	Build and verify on fresh volumes	2026-12-02T09:39:29.8362389Z PASS app and stack restart with persistent SQL, reviews and mail

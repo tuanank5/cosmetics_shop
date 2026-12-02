@@ -1,0 +1,4 @@
+﻿PASS conflicting local DB_USER, DB_NAME and DB_URL ignored
+PASS service DNS for MariaDB, MongoDB, Redis and Mailpit
+PASS seed rejected non-team schema before opening SQL connection
+PASS .env.team ignored by Git
