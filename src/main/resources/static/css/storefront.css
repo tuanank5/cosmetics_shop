@@ -1131,3 +1131,10 @@
         transform: scale(1.04);
     }
 }
+
+.analytics-notice { width: min(680px, calc(100% - 24px)); margin: 0 auto var(--space-2);
+    padding: var(--space-3); border: 1px solid var(--color-control-border); border-radius: var(--radius-sm);
+    background: var(--color-surface); color: var(--color-ink); box-shadow: 0 8px 24px #0005; }
+.analytics-notice p { margin: 0 0 var(--space-2); }
+.analytics-notice a { text-decoration: underline; }
+.analytics-choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }

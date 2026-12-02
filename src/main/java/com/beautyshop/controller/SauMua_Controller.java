@@ -1,5 +1,6 @@
 package com.beautyshop.controller;
 
+import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.dto.PhanTrang;
 import com.beautyshop.cart.ThongBaoGopGio;
 import com.beautyshop.dto.DanhGia_Form;
@@ -162,6 +163,7 @@ class SauMua_Controller {
                        RedirectAttributes flash) {
         var hienTai = sauMua.datYeuThich(phien.getMaNguoiDung(), id, action == null);
         if (action == null && (!hienTai.dangBan() || !hienTai.daLuu())) flash.addFlashAttribute("wishlistError", LOI_YEU_THICH);
+        else if (hienTai.slug() != null) Analytics_Adapter.yeuThich(id, action == null);
         return "redirect:" + NguonDieuHuong.veYeuThich(nguon, id, hienTai.dangBan() ? hienTai.slug() : null);
     }
 
@@ -171,6 +173,7 @@ class SauMua_Controller {
                                                      @AuthenticationPrincipal PhienNguoiDung phien) {
         var hienTai = sauMua.datYeuThich(phien.getMaNguoiDung(), id, action == null);
         boolean biTuChoi = action == null && (!hienTai.dangBan() || !hienTai.daLuu());
+        if (!biTuChoi && hienTai.slug() != null) Analytics_Adapter.yeuThich(id, action == null);
         return ResponseEntity.status(biTuChoi ? HttpStatus.CONFLICT : HttpStatus.OK).cacheControl(CacheControl.noStore())
             .body(new KetQuaYeuThich(hienTai.daLuu(), biTuChoi ? LOI_YEU_THICH : null));
     }

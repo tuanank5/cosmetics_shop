@@ -1,5 +1,6 @@
 package com.beautyshop.controller;
 
+import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.cart.GioKhach;
 import com.beautyshop.security.PhienNguoiDung;
 import com.beautyshop.service.GioHang_Service;
@@ -57,6 +58,7 @@ class GioHang_Controller {
                 gioHangService.themGioCustomer(nguoiDung.getMaNguoiDung(), variant);
             }
             flash.addFlashAttribute("message", "Đã thêm biến thể sản phẩm vào giỏ hàng.");
+            Analytics_Adapter.gioHang(variant, true);
         } catch (IllegalArgumentException exception) {
             flash.addFlashAttribute("error", exception.getMessage());
         }
@@ -85,6 +87,7 @@ class GioHang_Controller {
                 }
             }
             flash.addFlashAttribute("message", quantity == 0 ? "Đã xóa biến thể sản phẩm khỏi giỏ hàng." : "Đã cập nhật số lượng.");
+            if (quantity == 0) Analytics_Adapter.gioHang(variant, false);
         } catch (IllegalArgumentException exception) {
             flash.addFlashAttribute("error", exception.getMessage());
         }
