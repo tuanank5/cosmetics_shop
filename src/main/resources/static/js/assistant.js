@@ -23,15 +23,54 @@
   const retry = panel.querySelector('[data-assistant-retry]');
   const prompts = panel.querySelector('.assistant-prompts');
   const submit = form.querySelector('[type=submit]');
+  const errorMessage = panel.querySelector('[data-assistant-error]');
   let pending = false;
+  let idleTimer;
+  let lastFailed = false;
+  function pose(value, duration) {
+    clearTimeout(idleTimer);
+    launch.dataset.state = panel.dataset.state = value;
+    if (duration) idleTimer = setTimeout(() => pose('idle'), duration);
+  }
+  function visibility() {
+    launch.classList.toggle('robot-paused', document.hidden);
+    panel.classList.toggle('robot-paused', document.hidden);
+  }
+  document.addEventListener('visibilitychange', visibility);
+  visibility();
+  launch.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = launch.getBoundingClientRect();
+    for (const [axis, ratio] of [['x', (event.clientX - bounds.left) / bounds.width],
+                                ['y', (event.clientY - bounds.top) / bounds.height]]) {
+      launch.style.setProperty('--gaze-' + axis, (ratio - 0.5) * 4 + 'px');
+    }
+  });
+  launch.addEventListener('pointerleave', () => {
+    launch.style.removeProperty('--gaze-x');
+    launch.style.removeProperty('--gaze-y');
+  });
+  launch.setAttribute('role', 'button');
+  launch.addEventListener('keydown', event => {
+    if (event.key === ' ') {
+      event.preventDefault();
+      if (!event.repeat) launch.click();
+    }
+  });
   launch.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     panel.showModal();
+    launch.setAttribute('aria-expanded', 'true');
+    pose(pending ? 'thinking' : lastFailed ? 'error' : 'greeting', pending || lastFailed ? 0 : 900);
     field.focus();
   });
   panel.querySelector('[data-assistant-close]').addEventListener('click', () => panel.close());
-  panel.addEventListener('close', () => launch.focus());
+  panel.addEventListener('close', () => {
+    launch.setAttribute('aria-expanded', 'false');
+    pose('idle');
+    launch.focus();
+  });
   prompts.addEventListener('click', e => {
     if (!pending && e.target.tagName === 'BUTTON') {
       field.value = e.target.textContent;
@@ -49,6 +88,9 @@
     event.preventDefault();
     if (pending || !field.value.trim()) return;
     pending = true;
+    lastFailed = false;
+    if (panel.open) pose('thinking');
+    errorMessage.textContent = '';
     submit.disabled = true;
     field.readOnly = true;
     retry.hidden = true;
@@ -58,8 +100,10 @@
     state.textContent = 'Đang tìm thông tin…';
     feed.setAttribute('aria-busy', 'true');
     const read = async response => {
-      if (!response.ok) throw new Error(response.status === 429 ? 'Bạn đã gửi nhiều câu hỏi. Hãy thử lại sau một phút.' : 'Chưa thể tải câu trả lời.');
-      return new DOMParser().parseFromString(await response.text(), 'text/html');
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      if (!response.ok) throw new Error(page.querySelector('[data-chat-form] [role=alert]')?.textContent.trim()
+        || 'Chưa thể tải câu trả lời (HTTP ' + response.status + ').');
+      return page;
     };
     try {
       const options = {credentials: 'same-origin', signal: controller.signal};
@@ -69,7 +113,7 @@
       const answer = await read(await fetch(form.action, {...options, method:'POST',
         body:new URLSearchParams({cauHoi:question, _csrf:csrf.value})}));
       const reply = answer.querySelector('[data-chat-answer]');
-      if (!reply) throw new Error('Vui lòng kiểm tra câu hỏi rồi gửi lại.');
+      if (!reply) throw new Error(answer.querySelector('#cauHoi-error, [data-chat-form] [role=alert]')?.textContent.trim() || 'Vui lòng kiểm tra câu hỏi rồi gửi lại.');
       const own = answer.querySelector('.chat-message--user p');
       if (own) {
         const bubble = document.createElement('p');
@@ -85,12 +129,21 @@
       time.textContent = now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
       item.append(time);
       feed.append(item);
-      field.value = '';
+      lastFailed = !!reply.querySelector('.chat-service-notice');
+      if (lastFailed) {
+        retry.hidden = false;
+      } else {
+        field.value = '';
+      }
+      if (panel.open) pose(lastFailed ? 'error' : 'speaking', lastFailed ? 0 : 1600);
       prompts.hidden = true;
-      state.textContent = '';
+      state.textContent = lastFailed ? 'AI chưa sẵn sàng' : 'Sẵn sàng';
       feed.scrollTop = feed.scrollHeight;
     } catch (error) {
-      state.textContent = error.name === 'AbortError' ? 'Yêu cầu đã quá hạn.' : 'Chưa nhận được phản hồi. ' + (error instanceof TypeError ? 'Kiểm tra kết nối.' : error.message);
+      lastFailed = true;
+      if (panel.open) pose('error');
+      state.textContent = 'Tạm gián đoạn';
+      errorMessage.textContent = error.name === 'AbortError' ? 'Yêu cầu đã quá hạn.' : 'Chưa nhận được phản hồi. ' + (error instanceof TypeError ? 'Kiểm tra kết nối.' : error.message);
       retry.hidden = false;
     } finally {
       clearTimeout(timer);

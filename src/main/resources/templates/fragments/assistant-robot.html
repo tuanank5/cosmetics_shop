@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:th="http://www.thymeleaf.org"
+     th:fragment="robot(definitions)" viewBox="0 0 100 102" class="assistant-robot" aria-hidden="true" focusable="false">
+  <defs th:if="${definitions}">
+    <linearGradient id="robot-pearl" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#fff7e9"/><stop offset=".78" stop-color="#d8c3b0"/><stop offset="1" stop-color="#a38278"/>
+    </linearGradient>
+    <linearGradient id="robot-gold" x2=".8" y2="1">
+      <stop stop-color="#916e43"/><stop offset=".32" stop-color="#fff1be"/><stop offset=".65" stop-color="#d7b183"/><stop offset="1" stop-color="#87643d"/>
+    </linearGradient>
+    <linearGradient id="robot-glass" x2=".5" y2="1">
+      <stop stop-color="#695063"/><stop offset=".45" stop-color="#312833"/><stop offset="1" stop-color="#191a20"/>
+    </linearGradient>
+  </defs>
+  <ellipse class="robot-shadow" cx="50" cy="96" rx="21" ry="3" fill="#3f2636" opacity=".25"/>
+  <g class="robot-float" stroke-linejoin="round">
+    <g fill="url(#robot-pearl)" stroke="#a38975">
+      <ellipse cx="42" cy="85" rx="6" ry="5"/><ellipse cx="58" cy="85" rx="6" ry="5"/>
+      <path class="robot-arm-left" d="M34 62Q24 62 21 74Q20 82 27 79L37 68Z"/>
+      <path class="robot-arm-right" d="M65 62Q74 62 79 73Q82 81 75 80L63 69Z"/>
+      <path d="M35 56Q50 50 65 56Q70 69 62 81Q51 89 38 82Q31 73 35 56Z"/>
+    </g>
+    <path d="M35 64Q50 71 65 64L64 68Q50 75 36 68Z" fill="url(#robot-gold)"/>
+    <path d="m50 70 3 4-3 4-3-4Z" fill="#804665"/>
+    <g class="robot-head" th:id="${definitions ? 'assistant-portrait' : null}">
+      <g class="robot-antenna">
+        <path d="M51 23Q52 15 58 11" stroke="#ad865c" stroke-width="3" fill="none"/>
+        <circle cx="59" cy="10" r="4" fill="#76425f" stroke="#daba8a"/>
+        <circle class="robot-beacon" cx="58" cy="9" r="2" fill="#ffeab8"/>
+      </g>
+      <rect x="14" y="34" width="72" height="16" rx="7" fill="url(#robot-gold)" stroke="#a38769"/>
+      <path d="M17 40Q16 20 37 17Q58 13 73 22Q85 29 81 48Q79 62 60 64Q34 67 22 57Q17 52 17 40Z" fill="url(#robot-pearl)" stroke="#aa9182"/>
+      <path d="M24 40Q24 29 39 28Q58 25 70 31Q79 36 74 49Q70 58 51 58Q28 59 25 49Z" fill="url(#robot-glass)" stroke="url(#robot-gold)" stroke-width="2.3"/>
+      <path d="M29 33Q36 28 49 29" stroke="#fff" opacity=".55" fill="none" stroke-linecap="round"/>
+      <g class="robot-gaze"><g class="robot-eyes" fill="#ffe8a9">
+        <rect x="34" y="37" width="7" height="9" rx="3.5"/><rect x="59" y="37" width="7" height="9" rx="3.5"/>
+      </g></g>
+      <path class="robot-mouth" d="M46 49Q50 54 55 48" stroke="#f7c4bc" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+</svg>
