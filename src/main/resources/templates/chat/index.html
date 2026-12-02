@@ -41,7 +41,8 @@
                 <p class="hint">Chỉ câu hỏi gửi trong cuộc đã tạo mới được lưu. Mỗi tin có thời hạn 90 ngày.</p>
             </div>
 
-            <div class="chat-transcript" role="region" aria-label="Hội thoại" tabindex="0">
+            <div class="chat-transcript" role="region" aria-label="Hội thoại" tabindex="0"
+                 th:classappend="${traLoi != null and !#lists.isEmpty(traLoi.products)} ? 'chat-transcript--products'">
                 <div class="chat-message-row" th:if="${traLoi == null}">
                     <img class="chat-avatar" th:src="@{/img/brand/beautyshop-mark.svg}" width="42" height="42" alt="">
                     <div class="chat-message">
@@ -57,9 +58,10 @@
                 </div>
                 <div class="chat-message-row" th:if="${traLoi != null}">
                     <img class="chat-avatar" th:src="@{/img/brand/beautyshop-mark.svg}" width="42" height="42" alt="">
-                    <article class="chat-message" tabindex="-1" data-chat-answer>
+                    <article class="chat-message" tabindex="-1" data-chat-answer
+                             th:classappend="${!#lists.isEmpty(traLoi.products)} ? 'chat-message--products'">
                         <h3 class="visually-hidden">BeautyShop</h3>
-                        <p class="chat-service-notice" th:if="${traLoi.aiKhongKhaDung}">AI hiện chưa sẵn sàng. Bạn vẫn có thể tra cứu câu hỏi thường gặp.</p>
+                        <p class="chat-service-notice" th:if="${traLoi.aiKhongKhaDung}">AI hiện chưa sẵn sàng. Kết quả hiện tại dựa trên danh mục hoặc câu hỏi thường gặp.</p>
                         <p th:text="${traLoi.noiDung}"></p>
                         <div class="assistant-products" th:if="${!#lists.isEmpty(traLoi.products)}">
                             <div class="assistant-product" th:each="sp : ${traLoi.products}" th:attr="data-product-id=${sp.id}">
@@ -69,7 +71,9 @@
                                     <strong th:text="${sp.name}"></strong>
                                     <span th:text="|${sp.variant} · ${sp.sku}|"></span>
                                     <b th:replace="~{fragments/ui :: money(${sp.priceVnd})}"></b>
-                                    <span th:text="${sp.availability > 0 ? 'Còn hàng' : 'Hết hàng'}"></span>
+                                    <span class="chat-product-stock" th:if="${sp.availability > 0}">Số lượng còn mua được: <strong th:text="${sp.availability}"></strong></span>
+                                    <span th:unless="${sp.availability > 0}">Hết hàng</span>
+                                    <span th:if="${traLoi.productReasons.containsKey(sp.id)}" th:text="${traLoi.productReasons.get(sp.id)}"></span>
                                     <a class="text-link" th:href="${sp.productUrl}">Xem sản phẩm</a>
                                     <form th:if="${sp.availability > 0}" sec:authorize="!hasRole('ADMIN')" method="post" th:action="@{/cart/items}">
                                         <input type="hidden" name="variant" th:value="${sp.variantId}">

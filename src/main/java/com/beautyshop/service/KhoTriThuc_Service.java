@@ -31,16 +31,26 @@ class KhoTriThuc_Service {
     }
 
     public List<Nguon> tatCa() {
+        return Stream.concat(faq().stream(), sanPham(repository.theCongKhai()).stream().map(SanPham::nguon)).toList();
+    }
+
+    List<SanPham> sanPham(List<TriThuc_Repository.TheSanPham> cards) {
         var danhMuc = repository.sanPhamCongKhai().stream().collect(java.util.stream.Collectors.toMap(
             TriThuc_Repository.SanPham::slug, TriThuc_Repository.SanPham::danhMuc));
-        var sanPham = repository.theCongKhai().stream()
+        return cards.stream()
             .filter(sp -> sp.slug().matches("[a-z0-9]+(?:-[a-z0-9]+)*"))
-            .map(sp -> new Nguon("product:" + sp.slug(), sp.name(),
-                "Sản phẩm " + sp.name() + " thuộc thương hiệu " + sp.brand() + ". " + danhMuc.getOrDefault(sp.slug(), "")
-                    + ". " + sp.variant() + ". " + java.util.Objects.toString(sp.skin(),""),
-                "/products/" + sp.slug(), null, sp.slug()));
-        return Stream.concat(faq().stream(), sanPham.filter(sp -> NoiDungTuVan.choPhep(sp.noiDung(), 8192)
-            && NoiDungTuVan.choPhep(sp.slug(), 255))).toList();
+            .map(sp -> {
+                String nhom = danhMuc.getOrDefault(sp.slug(), "");
+                String noiDung = "Sản phẩm " + sp.name() + " thuộc thương hiệu " + sp.brand()
+                    + (nhom.isBlank() ? "" : ". Danh mục: " + nhom)
+                    + (sp.skin() == null || sp.skin().isBlank() ? "" : ". Loại da phù hợp: " + sp.skin());
+                return new SanPham(sp, nhom, new Nguon("product:" + sp.slug(), sp.name(), noiDung,
+                    "/products/" + sp.slug(), null, sp.slug()));
+            })
+            .filter(sp -> NoiDungTuVan.choPhep(sp.nguon().noiDung(), 8192)
+                && NoiDungTuVan.choPhep(sp.the().slug(), 255)
+                && NoiDungTuVan.choPhep(sp.the().variant(), 255))
+            .toList();
     }
 
     private boolean hopLe(String url) {
@@ -59,4 +69,5 @@ class KhoTriThuc_Service {
     }
 
     record Nguon(String ma, String tieuDe, String noiDung, String url, LocalDateTime capNhat, String slug) {}
+    record SanPham(TriThuc_Repository.TheSanPham the, String danhMuc, Nguon nguon) {}
 }

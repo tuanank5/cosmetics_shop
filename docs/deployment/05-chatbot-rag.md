@@ -8,6 +8,8 @@ Các giá trị mặc định là `OPENAI_CHAT_MODEL=gpt-6-luna`, `OPENAI_EMBEDD
 
 Admin mở `/admin/ai` và nạp lại sau khi duyệt nguồn. V24 lưu vector JSON cho MariaDB 11.4, tìm theo cosine trong ứng dụng. Đặt `AI_NATIVE_VECTOR=true` để dùng VECTOR(1536) trên MariaDB từ 11.7.1. Flyway của native vector áp V22 rồi V25 bằng journal `lich_su_vector`. V25 bỏ ba cột metadata suy ra từ mã đoạn trong chỉ mục native. Khi nâng cấp native vector, dừng các phiên bản ứng dụng cũ đang ghi cùng chỉ mục trước khi khởi động bản mới. Khôi phục bản sao chỉ mục trước V25 nếu cần quay lại writer cũ. Khi đổi chế độ lưu trữ hoặc model, nạp lại trong Admin. Mỗi lần nạp chỉ gửi các đoạn mới, đổi nội dung hoặc sai model/kích thước. Giá và tồn lấy từ MariaDB mỗi lượt tư vấn. Các lượt hỏi không gửi lịch sử cá nhân tới provider.
 
+Sau OPENAI-04, nạp lại một lần để tạo vector cho văn bản sản phẩm mới, gồm thương hiệu, danh mục và loại da đã công bố. Trong thời gian chờ, chatbot vẫn đối chiếu catalog hiện hành. Điểm cosine xếp thứ tự ứng viên có bằng chứng. Loại da, công dụng ở cấp danh mục và ngân sách kiểm tra tại máy chủ trước khi chọn tối đa ba sản phẩm. Các câu hỏi về điều trị và công dụng chưa có dữ liệu sẽ được từ chối hoặc báo thiếu nguồn. [Kiểm chứng OPENAI-04](../qa/OPENAI-04/REPORT.md)
+
 ## Bật RAG trên máy có Ollama
 
 ```powershell

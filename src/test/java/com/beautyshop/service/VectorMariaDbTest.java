@@ -11,7 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest(properties={"app.ai.enabled=true","app.ai.provider=openai","app.ai.openai.api-key=","app.ai.vector.native=true"})
+@SpringBootTest(properties={"app.ai.enabled=true","app.ai.provider=openai","app.ai.openai.api-key=","app.ai.vector.native=${QA_VECTOR_NATIVE:false}"})
 @EnabledIfEnvironmentVariable(named="QA_VECTOR_NATIVE",matches="true|false")
 class VectorMariaDbTest {
     @Autowired ChiMucVector_Repository store;
@@ -32,7 +32,17 @@ class VectorMariaDbTest {
         when(embedding.embed(List.of("Serum"))).thenReturn(List.of(v));
         var docs = List.of(new Document("product:serum:0","Serum",Map.of("slug","serum","sku","QA")));
         store.apply(store.prepare(docs,embedding));
-        assertThat(store.search(v)).containsExactly("product:serum:0");
+        assertThat(store.search(v)).singleElement().satisfies(hit -> {
+            assertThat(hit.id()).isEqualTo("product:serum:0");
+            assertThat(hit.diem()).isCloseTo(1.0, within(0.0001));
+        });
+        float[] q = new float[1536];
+        q[0] = (float) Math.sqrt(0.84);
+        q[1] = 0.4f;
+        assertThat(store.search(q)).singleElement().satisfies(hit -> {
+            assertThat(hit.hash()).isEqualTo(ChiMucVector_Repository.hash("Serum"));
+            assertThat(hit.diem()).isCloseTo(0.4, within(0.0001));
+        });
         store.apply(store.prepare(docs,embedding));
         verify(embedding,times(1)).embed(List.of("Serum"));
         boolean nativeVector = Boolean.parseBoolean(System.getenv("QA_VECTOR_NATIVE"));
@@ -47,7 +57,7 @@ class VectorMariaDbTest {
             jdbc.sql("UPDATE " + table + " SET " + metadata + " WHERE ma_doan=?").param("product:serum:0").update();
             assertThat(store.search(v)).isEmpty();
             store.apply(store.prepare(docs, embedding));
-            assertThat(store.search(v)).containsExactly("product:serum:0");
+            assertThat(store.search(v)).extracting(ChiMucVector_Repository.KetQua::id).containsExactly("product:serum:0");
         }
         verify(embedding, times(3)).embed(List.of("Serum"));
         assertThatThrownBy(() -> store.search(new float[4])).isInstanceOfAny(IllegalArgumentException.class, org.springframework.dao.InvalidDataAccessApiUsageException.class);

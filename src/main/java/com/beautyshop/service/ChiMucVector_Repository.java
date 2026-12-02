@@ -107,20 +107,27 @@ class ChiMucVector_Repository {
         for (String id : changes.stale()) jdbc.sql("DELETE FROM " + table + " WHERE ma_doan=?").param(id).update();
     }
 
-    List<String> search(float[] embedding) {
-        vector(embedding);
+    record KetQua(String id, String hash, double diem) {}
+
+    String cheDo() { return nativeVector ? "native" : "json"; }
+
+    List<KetQua> search(float[] embedding) {
+        String thamSo = vector(embedding);
         if (!nativeVector) {
-            record Match(String id, double score) {}
-            return jdbc.sql("SELECT ma_doan,vector_nguon FROM chi_muc_tu_van_json WHERE cong_khai AND mo_hinh=? AND so_chieu=1536 ORDER BY ma_doan")
-                .param(model).query((rs, row) -> new Match(rs.getString(1), cosine(embedding, rs.getString(2))))
-                .list().stream().filter(match -> match.score() >= 0.55)
-                .sorted(java.util.Comparator.comparingDouble(Match::score).reversed()).limit(6).map(Match::id).toList();
+            return jdbc.sql("SELECT ma_doan,bam_noi_dung,vector_nguon FROM chi_muc_tu_van_json WHERE cong_khai AND mo_hinh=? AND so_chieu=1536 ORDER BY ma_doan")
+                .param(model).query((rs, row) -> new KetQua(rs.getString(1), rs.getString(2), cosine(embedding, rs.getString(3))))
+                .list().stream().filter(match -> Double.isFinite(match.diem()))
+                .sorted(java.util.Comparator.comparingDouble(KetQua::diem).reversed()).limit(16).toList();
         }
         return jdbc.sql("""
-            SELECT ma_doan FROM chi_muc_tu_van WHERE cong_khai AND mo_hinh=? AND so_chieu=1536
-              AND VEC_DISTANCE_COSINE(vector_nguon,VEC_FromText(?)) <= 0.45
-            ORDER BY VEC_DISTANCE_COSINE(vector_nguon,VEC_FromText(?)) LIMIT 6
-            """).params(model,vector(embedding),vector(embedding)).query(String.class).list();
+            SELECT ma_doan,bam_noi_dung,VEC_DISTANCE_COSINE(vector_nguon,VEC_FromText(?)) AS khoang_cach
+            FROM chi_muc_tu_van WHERE cong_khai AND mo_hinh=? AND so_chieu=1536
+            ORDER BY khoang_cach,ma_doan LIMIT 16
+            """).params(thamSo, model).query((rs, row) -> {
+                double distance = rs.getDouble(3);
+                double diem = rs.wasNull() ? Double.NaN : 1 - distance;
+                return new KetQua(rs.getString(1), rs.getString(2), diem);
+            }).list().stream().filter(match -> Double.isFinite(match.diem())).toList();
     }
 
     private static double cosine(float[] query, String json) {

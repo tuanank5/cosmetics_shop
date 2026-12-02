@@ -1,0 +1,24 @@
+OPENAI-04 — JDK 21.0.13.1, MariaDB QA 12.2.2, Edge headless
+Baseline source: 1682a36, separate loopback datadir and schema
+
+[Maven test] Tests run: 537, Failures: 0, Errors: 0, Skipped: 218
+[TuVanSemanticTest] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[Maven package -DskipTests] BUILD SUCCESS
+
+[JSON website fixture] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+AI retrieval=json intent=skin vector_candidates=7 rejected_stale_or_unpublished=0 scores=[0.48, 0.42, 0.0, 0.0, 0.0, 0.0, 0.0] below_055=7
+AI catalog intent=skin sku_candidates=3 eligible_products=2 rejected={stock=1}
+AI selection=product status=valid selected=2
+AI selected_products=2 rejected_revalidation=0
+[MariaDB native] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[MariaDB JSON] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[OpenAI HTTP adapter fixture] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[Ollama HTTP provider fixture] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1
+
+PASS phase=before width=1440 cards=0
+PASS phase=after width=1440 cards=2
+PASS phase=after width=390 cards=2
+PASS cart accepts the selected live variant
+
+OpenAI live requests: 0
+OpenAI live tokens: 0

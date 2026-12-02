@@ -33,6 +33,14 @@ public class TriThuc_Repository {
     }
 
     public List<TheSanPham> theCongKhai() {
+        return docTheCongKhai(false);
+    }
+
+    public List<TheSanPham> bienTheCongKhai() {
+        return docTheCongKhai(true);
+    }
+
+    private List<TheSanPham> docTheCongKhai(boolean tatCaBienThe) {
         return jdbc.sql("""
             WITH hien_hanh AS (
                 SELECT s.ma_san_pham, b.sku, s.ten_san_pham, t.ten_thuong_hieu,
@@ -44,8 +52,8 @@ public class TriThuc_Repository {
                 FROM san_pham s JOIN bien_the_san_pham b USING(ma_san_pham)
                 JOIN thuong_hieu t USING(ma_thuong_hieu) JOIN danh_muc d USING(ma_danh_muc)
                 WHERE s.dang_hoat_dong AND b.dang_hoat_dong AND t.dang_hoat_dong AND d.dang_hoat_dong)
-            SELECT * FROM hien_hanh WHERE vi_tri=1 ORDER BY ma_san_pham
-            """).query((rs,row) -> new TheSanPham(rs.getLong(1),rs.getString(2),rs.getString(3),rs.getString(4),
+            SELECT * FROM hien_hanh WHERE :tatCa OR vi_tri=1 ORDER BY ma_san_pham,vi_tri
+            """).param("tatCa", tatCaBienThe).query((rs,row) -> new TheSanPham(rs.getLong(1),rs.getString(2),rs.getString(3),rs.getString(4),
                 AnhBienTheHienThi.hopLe(rs.getString(5)),rs.getBigDecimal(6),rs.getInt(7),rs.getString(8),rs.getLong(9),
                 rs.getString(10),rs.getString(11))).list().stream()
                 .filter(sp -> sp.slug().matches("[a-z0-9]+(?:-[a-z0-9]+)*")).toList();
