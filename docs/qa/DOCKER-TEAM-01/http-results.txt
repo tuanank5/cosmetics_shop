@@ -1,0 +1,6 @@
+﻿PASS public pages, static assets, product image, footer and assistant FAQ
+PASS Redis and Mailpit registration OTP, Customer login and Admin role
+PASS wishlist write and read
+PASS COD, DEMO10, stock deduction and Admin delivery
+PASS review write and read through the app and MongoDB
+PASS Customer/Admin support messages and shared history via HTTP

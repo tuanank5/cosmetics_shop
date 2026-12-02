@@ -7,11 +7,17 @@
     [ValidateRange(1, 65535)]
     [int] $Port = 3306,
     [string] $Client = 'mariadb.exe',
+    [switch] $DockerTeam,
     [switch] $ImagesOnly
 )
 
 $ErrorActionPreference = 'Stop'
 if (-not $env:DB_PASSWORD) { throw 'Set DB_PASSWORD for the local demo database.' }
+$server = '127.0.0.1'
+if ($DockerTeam) {
+    . (Join-Path $PSScriptRoot 'docker-team-seed-target.ps1')
+    $server = Get-BeautyShopTeamSeedServer $Database $User $Port
+}
 $csv = Join-Path $PSScriptRoot '../../docs/data/product-research.csv'
 $rows = @(Import-Csv -LiteralPath $csv -Encoding UTF8 | Where-Object verified -eq 'yes')
 $imageRoot = Join-Path $PSScriptRoot '../../assets-raw/products'
@@ -123,7 +129,7 @@ $statements.Add('COMMIT;')
 $oldPassword = $env:MYSQL_PWD
 try {
     $env:MYSQL_PWD = $env:DB_PASSWORD
-    $statements -join "`n" | & $Client --no-defaults --protocol=tcp --skip-ssl -h 127.0.0.1 -P $Port -u $User --default-character-set=utf8mb4 $Database
+    $statements -join "`n" | & $Client --no-defaults --protocol=tcp --skip-ssl -h $server -P $Port -u $User --default-character-set=utf8mb4 $Database
     if ($LASTEXITCODE -ne 0) { throw "MariaDB seed failed (exit $LASTEXITCODE)." }
     if ($ImagesOnly) { Write-Output "Image URL update executed for $($rows.Count) requested SKUs." }
     else { Write-Output "Demo catalog imported: $($products.Count) products, $($rows.Count) SKUs." }

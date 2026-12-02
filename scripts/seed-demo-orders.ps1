@@ -32,6 +32,7 @@ param(
     [ValidateRange(1, 65535)]
     [int] $Port = 3306,
     [string] $Client = 'mariadb.exe',
+    [switch] $DockerTeam,
     [ValidateRange(80, 150)]
     [int] $OrderCount = 120,
     [ValidateRange(5, 8)]
@@ -42,12 +43,17 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($Database -cnotmatch '^beautyshop_demo(?:_[a-z0-9]+)?$') { throw 'Only beautyshop_demo databases are allowed.' }
 if (-not $env:DB_PASSWORD) { throw 'Set DB_PASSWORD for the local demo database.' }
+$server = '127.0.0.1'
+if ($DockerTeam) {
+    . (Join-Path $PSScriptRoot 'internal/docker-team-seed-target.ps1')
+    $server = Get-BeautyShopTeamSeedServer $Database $User $Port
+}
 
 function Invoke-DemoSql([string] $Sql, [switch] $Query) {
     $oldPassword = $env:MYSQL_PWD
     try {
         $env:MYSQL_PWD = $env:DB_PASSWORD
-        $cliArgs = @('--no-defaults', '--protocol=tcp', '--skip-ssl', '-h', '127.0.0.1', '-P', $Port, '-u', $User,
+        $cliArgs = @('--no-defaults', '--protocol=tcp', '--skip-ssl', '-h', $server, '-P', $Port, '-u', $User,
             '--default-character-set=utf8mb4')
         if ($Query) { $cliArgs += @('-N', '-B') }
         $output = $Sql | & $Client @cliArgs $Database

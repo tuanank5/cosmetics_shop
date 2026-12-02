@@ -1,0 +1,125 @@
+name: beautyshop_team
+
+services:
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${TEAM_DB_NAME:-beautyshop_demo_team}
+      MARIADB_USER: ${TEAM_DB_USER:-beautyshop_team_app}
+      MARIADB_PASSWORD: ${TEAM_DB_PASSWORD:?Set TEAM_DB_PASSWORD in .env.team}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_ROOT_HOST: localhost
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./scripts/01-beautyshop-collation.sql:/docker-entrypoint-initdb.d/01-beautyshop-collation.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+      - mongodb_data:/data/db
+    tmpfs:
+      - /data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    ports:
+      - "127.0.0.1:${TEAM_MAILPIT_PORT:-8025}:8025"
+    volumes:
+      - mailpit_data:/data
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    image: beautyshop-app:local
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_URL: jdbc:mariadb://mariadb:3306/${TEAM_DB_NAME:-beautyshop_demo_team}
+      DB_USER: ${TEAM_DB_USER:-beautyshop_team_app}
+      DB_PASSWORD: ${TEAM_DB_PASSWORD:?Set TEAM_DB_PASSWORD in .env.team}
+      MONGODB_URI: mongodb://mongodb:27017/${TEAM_DB_NAME:-beautyshop_demo_team}
+      REDIS_HOST: redis
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      AUTH_PUBLIC_URL: http://localhost:${TEAM_APP_PORT:-8081}
+      SUPPORT_ALLOWED_ORIGINS: http://localhost:${TEAM_APP_PORT:-8081}
+      BEAUTYSHOP_PRODUCT_IMAGES_DIR: /app/assets-raw/products
+      APP_RETURNS_EVIDENCEDIRECTORY: /app/uploads/private/return-evidence
+      SHOP_PREVIEW_ENABLED: "true"
+      BEAUTYSHOP_CONTACT_ADDRESS: ${TEAM_CONTACT_ADDRESS:-}
+      BEAUTYSHOP_GOOGLE_MAPS_URL: ${TEAM_GOOGLE_MAPS_URL:-}
+    ports:
+      - "127.0.0.1:${TEAM_APP_PORT:-8081}:8080"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://127.0.0.1:8080/login"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 40s
+
+  demo:
+    profiles: [demo]
+    image: beautyshop-demo-seed:local
+    build:
+      context: .
+      target: demo
+    environment:
+      TEAM_DB_NAME: ${TEAM_DB_NAME:-beautyshop_demo_team}
+      TEAM_DB_USER: ${TEAM_DB_USER:-beautyshop_team_app}
+      TEAM_DB_PASSWORD: ${TEAM_DB_PASSWORD:?Set TEAM_DB_PASSWORD in .env.team}
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  mariadb_data:
+  mongodb_data:
+  redis_data:
+  mailpit_data:
+  uploads:

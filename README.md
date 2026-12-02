@@ -4,7 +4,11 @@ Website bán mỹ phẩm đa thương hiệu cho một cửa hàng. Nhóm 4 ngư
 
 Stack gồm Java 21, Maven, Spring Boot 3.5.16, Spring MVC, Thymeleaf, Spring Data JPA và MariaDB. Mã Java tổ chức theo tầng MVC dưới `com.beautyshop`. Xem [kiến trúc](docs/design/01-architecture.md).
 
-## Chạy local
+## Chạy toàn bộ bằng Docker
+
+Cần Git và Docker Desktop. Stack cho nhóm chạy web, MariaDB, MongoDB, Redis và Mailpit trong một Compose project riêng. Website mở tại `http://localhost:8081`, hộp thư thử nghiệm tại `http://localhost:8025`. [Khởi động, nạp demo và sao lưu](docs/deployment/DOCKER-TEAM-QUICKSTART.md)
+
+## Chạy Java trực tiếp trên máy
 
 Cần JDK 21, Maven 3.9+ và MariaDB. Trên máy mới dùng Docker Compose, sao chép [.env.example](.env.example) thành `.env` rồi điền `DB_PASSWORD`. Mẫu đã chọn cổng host 3307 và dùng database/user mặc định `beautyshop`.
 
@@ -16,13 +20,6 @@ docker compose up -d --wait
 ```
 
 Mở `http://localhost:8080/`, `/products` hoặc `/login`. MariaDB cài trực tiếp thường dùng cổng 3306. **Nếu database đã chạy V5 trước đợt cập nhật FAQ, hãy tạo một database trống và trỏ `DB_URL` đến database mới.** Với database có checksum khớp phiên bản hiện tại, có thể sao lưu và dùng `p00.ps1 -Task migrate` để áp dụng các phiên bản còn thiếu. Lệnh `p00.ps1 -Task demo` nạp dữ liệu mẫu và mở web trên schema demo riêng. [MariaDB và nâng cấp](docs/deployment/01-local-db-and-flyway.md) · [Demo](docs/deployment/06-p10-demo.md)
-
-Để đóng gói cả Java vào Docker, dùng `Dockerfile` và ghép `compose.app.yml` với Compose hiện tại. Ứng dụng dùng MariaDB, MongoDB, Redis và Mailpit theo tên service trong mạng Compose. Đặt `DB_NAME`, `DB_USER` và `DB_PASSWORD` cho database được phép chạy Flyway. Cổng web mặc định là 8081, có thể đổi bằng `APP_PORT`. Volume `beautyshop_uploads` lưu ảnh tải lên của container.
-
-```powershell
-docker compose -f docker-compose.yml -f compose.app.yml config -q
-docker compose -f docker-compose.yml -f compose.app.yml up -d --build app
-```
 
 Dev dùng Redis và SMTP Mailpit cục bộ mặc định. Khi dùng Compose, mở hộp thư OTP tại `http://127.0.0.1:8025`. Google và GitHub là tùy chọn. Mỗi nút chỉ xuất hiện khi cấu hình đủ cặp `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` hoặc `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`. Callback local dùng `http://localhost:8080/login/oauth2/code/google` hoặc `http://localhost:8080/login/oauth2/code/github`. Admin đăng nhập bằng mật khẩu.
 

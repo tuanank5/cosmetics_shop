@@ -12,7 +12,7 @@ Mặc định ứng dụng đọc `./assets-raw/products` tương đối với w
 BEAUTYSHOP_PRODUCT_IMAGES_DIR=/opt/beautyshop/assets-raw/products
 ```
 
-Mount `assets-raw/products` read-only tại đường dẫn đó. Repo hiện không có Dockerfile hoặc dịch vụ web trong Compose; khi đóng gói ứng dụng cần đưa thư mục SKU đã được Git theo dõi vào image hoặc mount volume. Không mount toàn bộ `assets-raw` ở một public static server.
+Dockerfile của stack team đưa các ảnh SKU và manifest vào image tại `/app/assets-raw/products`. Đường dẫn trên chỉ là ví dụ cho container triển khai riêng. [Docker Team Quickstart](DOCKER-TEAM-QUICKSTART.md)
 
 ## Gán URL cho demo catalog
 

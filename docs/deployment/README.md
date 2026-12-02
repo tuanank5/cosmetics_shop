@@ -2,6 +2,8 @@
 
 ## Local
 
+Dùng [Docker Team Quickstart](DOCKER-TEAM-QUICKSTART.md) để chạy toàn bộ ứng dụng bằng Docker từ mã nguồn.
+
 Dùng [hướng dẫn MariaDB và Flyway](01-local-db-and-flyway.md) để tạo database, chọn cổng và chạy profile `dev`.
 
 Tài khoản Admin được tạo theo [quy trình cấp quyền](03-cap-quyen-admin.md).
