@@ -1,0 +1,25 @@
+{
+  "chrome": "158.0.8127.89",
+  "widths": [
+    1440,
+    390
+  ],
+  "isolatedSessions": 5,
+  "cases": [
+    "contact to customer room",
+    "two admins replying together",
+    "private admin audit",
+    "per-admin unread",
+    "reconnect and catch-up",
+    "resolve and reopen",
+    "inbox filter",
+    "XSS rendered as text",
+    "guest API rejection",
+    "cross-room and admin WebSocket ACL",
+    "missing and mismatched CSRF",
+    "foreign origin",
+    "direct SEND denied",
+    "customer and admin legacy exchange chat",
+    "mobile cart and assistant"
+  ]
+}

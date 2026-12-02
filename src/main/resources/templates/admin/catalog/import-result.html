@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Kết quả nhập Excel · Quản trị BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content admin-workspace catalog-import">
+    <nav th:replace="~{fragments/ui :: breadcrumbTrail('Kết quả nhập Excel', ~{:: .crumb-parent}, false)}">
+        <li class="crumb-parent"><a th:href="@{/admin/catalog/products/import}">Nhập Excel</a></li>
+    </nav>
+    <header class="admin-page-head">
+        <div>
+            <h1>Kết quả nhập Excel</h1>
+            <p class="admin-subtitle" th:text="|Đã tạo ${ketQua.soSanPham} sản phẩm và ${ketQua.soBienThe} biến thể.|"></p>
+        </div>
+        <a class="btn btn--secondary" th:href="@{/admin/catalog/products/import/results/{id}/report(id=${ketQua.id})}">Tải báo cáo CSV</a>
+    </header>
+    <div th:replace="~{admin/catalog/import-rows :: rows(${baoCao}, ${null})}"></div>
+    <a class="btn btn--primary" th:href="@{/admin/catalog/products/import}">Nhập tệp khác</a>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

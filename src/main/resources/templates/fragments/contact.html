@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><body>
+<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><body>
 <ul th:fragment="channels(detail)" class="contact-channels" th:with="lienHe=${lienHeCuaHang}">
   <li th:if="${lienHe?.goiDien()}"><a th:href="${lienHe.goiDien()}"><svg class="channel-icon" aria-hidden="true"><use th:href="@{/img/contact-icons.svg#phone}"></use></svg>
     <span><strong th:text="|Gọi ${lienHe.dienThoai}|">Gọi điện</strong><small th:if="${detail}">Hotline BeautyShop</small></span></a></li>
@@ -20,6 +20,8 @@
   <button type="button" class="contact-launch" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-panel" hidden><svg class="channel-icon" aria-hidden="true"><use th:href="@{/img/contact-icons.svg#headset}"></use></svg> Liên hệ</button>
   <dialog id="contact-panel" aria-labelledby="contact-title">
     <header><h2 id="contact-title">Liên hệ BeautyShop</h2><button type="button" data-contact-close autofocus aria-label="Đóng liên hệ">×</button></header>
+    <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/account/live-support}">Chat với Admin</a>
+    <a sec:authorize="isAnonymous()" th:href="@{/account/live-support}">Đăng nhập để chat hỗ trợ</a>
     <ul th:replace="~{fragments/contact :: channels(true)}"></ul>
   </dialog>
   <script defer th:src="@{/js/contact.js}"></script>

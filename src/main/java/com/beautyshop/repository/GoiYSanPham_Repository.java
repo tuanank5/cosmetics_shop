@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 /**
  * Số liệu đầu vào cho gợi ý phổ biến, chỉ đọc. Ứng viên = sản phẩm đang bán (sản phẩm, thương hiệu, danh mục active)
  * có ít nhất một SKU active còn khả dụng — cùng điều kiện với dải nổi bật trang chủ.
- * Mốc {@code tuLuc} so với cột giờ Việt Nam {@code don_hang.ngay_tao}. Số đánh giá/tổng sao trả 0 ở đây: từ P23 chúng đến từ
+ * Mốc {@code tuUtc} so với cột UTC {@code don_hang.ngay_tao}. Số đánh giá/tổng sao trả 0 ở đây: từ P23 chúng đến từ
  * {@code DanhGia_Store} (MongoDB) và được {@code GoiYPhoBien_Service} ghép vào.
  */
 @Repository
@@ -23,7 +23,7 @@ public class GoiYSanPham_Repository {
         this.jdbc = jdbc;
     }
 
-    public List<UngVien> ungVien(LocalDateTime tuLuc) {
+    public List<UngVien> ungVien(LocalDateTime tuUtc) {
         return jdbc.sql("""
             SELECT sp.ma_san_pham, sp.ngay_tao, COALESCE(ban.so_luong, 0), 0, 0, COALESCE(yt.so_luot, 0)
             FROM san_pham sp
@@ -45,7 +45,7 @@ public class GoiYSanPham_Repository {
             WHERE sp.dang_hoat_dong = TRUE AND th.dang_hoat_dong = TRUE AND dm.dang_hoat_dong = TRUE
               AND EXISTS (SELECT 1 FROM bien_the_san_pham b WHERE b.ma_san_pham = sp.ma_san_pham
                           AND b.dang_hoat_dong = TRUE AND b.so_luong_trong_kho - b.so_luong_tam_giu > 0)
-            """).param("tu", tuLuc)
+            """).param("tu", tuUtc)
             .query((rs, row) -> new UngVien(rs.getLong(1), rs.getObject(2, LocalDateTime.class), rs.getLong(3),
                 rs.getLong(4), rs.getLong(5), rs.getLong(6))).list();
     }

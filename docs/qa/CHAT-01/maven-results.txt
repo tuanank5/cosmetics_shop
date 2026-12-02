@@ -1,0 +1,32 @@
+Java 21
+
+mvn -B test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.795 s -- in com.beautyshop.ai.OpenAiRagTest
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.380 s -- in com.beautyshop.controller.CheckoutPagesTest
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.76 s -- in com.beautyshop.controller.GiaoDienPagesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.400 s -- in com.beautyshop.controller.GioHangPagesTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.430 s -- in com.beautyshop.controller.TrangChuPagesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.beautyshop.service.HoTroChungServiceTest
+[INFO] Tests run: 554, Failures: 0, Errors: 0, Skipped: 225
+[INFO] BUILD SUCCESS
+
+mvn -B -DskipTests package
+[INFO] BUILD SUCCESS
+
+Focused MariaDB and MongoDB tests (P01_MARIADB_TEST=true, P23_MONGO_TEST=true)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 48.22 s -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.20 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.051 s -- in com.beautyshop.integration.HoTroChung_MariaDb_Test
+[WARNING] Tests run: 13, Failures: 0, Errors: 0, Skipped: 13, Time elapsed: 0.002 s -- in com.beautyshop.integration.LichSuTuVan_Mongo_Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.780 s -- in com.beautyshop.integration.SauMua_MongoDanhGia_Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.781 s -- in com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.beautyshop.service.HoTroChungServiceTest
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 13
+[INFO] BUILD SUCCESS
+
+Fresh fixture startup
+Successfully applied 26 migrations to schema `beautyshop_chat01_ui_21b2b88a72`, now at version v29 (execution time 00:05.229s)
+
+AI history ownership, CSRF and output boundaries (AI_HISTORY_IT=true)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

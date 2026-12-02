@@ -16,7 +16,7 @@ class LanThanhToanTest {
         assertThat(cu.nhanTrangThai()).isEqualTo("Chưa ghi nhận");
         assertThat(cu.phuongThuc()).isEqualTo("Chưa ghi nhận");
         assertThat(LanThanhToan_Dto.gioVietNam(null)).isEqualTo("Chưa ghi nhận");
-        assertThat(LanThanhToan_Dto.gioVietNam(LocalDateTime.parse("2026-11-28T03:01:02")))
+        assertThat(LanThanhToan_Dto.gioVietNam(LocalDateTime.parse("2026-11-27T20:01:02")))
             .isEqualTo("28/11/2026 03:01:02");
     }
 }

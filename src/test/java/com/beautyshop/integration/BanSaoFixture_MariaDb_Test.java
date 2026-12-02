@@ -161,14 +161,14 @@ class BanSaoFixture_MariaDb_Test {
         long phieu = jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung, so_luot_da_dung,
                 bat_dau_luc, ket_thuc_luc)
-            VALUES ('BACKUP-QA', 'FIXED', 5000, 10, 1, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)), TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) + INTERVAL 1 DAY)
+            VALUES ('BACKUP-QA', 'FIXED', 5000, 10, 1, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6) + INTERVAL 1 DAY)
             RETURNING ma_phieu_giam_gia
             """).query(Long.class).single();
         long don = jdbc.sql("""
             INSERT INTO don_hang (ma_don_hang_hien_thi, ma_nguoi_dung, ten_nguoi_nhan, sdt_nguoi_nhan,
                 dia_chi_khi_dat, tam_tinh, so_tien_giam, phi_van_chuyen, tong_thanh_toan, trang_thai,
                 phuong_thuc_thanh_toan, ngay_giao_thanh_cong)
-            VALUES ('BACKUP-QA', ?, 'Fixture', '000', 'Fixture', 25000, 5000, 25000, 45000, 'DELIVERED', 'COD', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
+            VALUES ('BACKUP-QA', ?, 'Fixture', '000', 'Fixture', 25000, 5000, 25000, 45000, 'DELIVERED', 'COD', UTC_TIMESTAMP(6))
             RETURNING ma_don_hang
             """).param(owner).query(Long.class).single();
         long muc = jdbc.sql("""
@@ -182,13 +182,13 @@ class BanSaoFixture_MariaDb_Test {
             """).params(phieu, don).update();
         long lan = jdbc.sql("""
             INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai, ngay_thanh_toan)
-            VALUES (?, 'BACKUP-QA', 'COD', 45000, 'PAID', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))) RETURNING ma_lan_thanh_toan
+            VALUES (?, 'BACKUP-QA', 'COD', 45000, 'PAID', UTC_TIMESTAMP(6)) RETURNING ma_lan_thanh_toan
             """).param(don).query(Long.class).single();
         jdbc.sql("""
             INSERT INTO so_hoan_tien (ma_yeu_cau_hoan, ma_lan_thanh_toan, cong_thanh_toan, so_tien_thuc_thu,
                 so_tien_yeu_cau, trang_thai, nguon_thuc_thu, correlation_id, khoa_idempotency,
                 ma_nguoi_tao, ma_nguoi_cap_nhat, ngay_tao, ngay_cap_nhat)
-            VALUES (UUID(), ?, 'COD', 45000, 45000, 'PENDING', 'COD_RECORDED', UUID(), UUID(), ?, ?, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)), TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
+            VALUES (UUID(), ?, 'COD', 45000, 45000, 'PENDING', 'COD_RECORDED', UUID(), UUID(), ?, ?, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))
             """).params(lan, admin, admin).update();
         return new DuLieuFixture(owner, muc);
     }

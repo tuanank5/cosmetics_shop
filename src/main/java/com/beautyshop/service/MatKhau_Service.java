@@ -1,7 +1,5 @@
 package com.beautyshop.service;
 
-import com.beautyshop.config.GioVietNam;
-
 import com.beautyshop.model.NguoiDung;
 import com.beautyshop.model.YeuCauDatLaiMatKhau;
 import com.beautyshop.repository.NguoiDung_Repository;
@@ -13,6 +11,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.List;
@@ -123,7 +122,7 @@ public class MatKhau_Service {
     }
 
     private ThuDatLai taoYeuCau(NguoiDung user, Long admin, LyDoHoTro reason) {
-        var now = bayGio();
+        var now = utc();
         long id = user.getMaNguoiDung();
         if (!duDieuKien(user) || !linkHopLe()
             || requests.existsByNguoiDung_MaNguoiDungAndNgayTaoAfter(id, now.minusMinutes(1))) {
@@ -157,7 +156,7 @@ public class MatKhau_Service {
         transactions.executeWithoutResult(status -> {
             if (!delivered) {
                 users.khoa(thu.userId());
-                requests.hetHanLink(thu.requestId(), bayGio());
+                requests.hetHanLink(thu.requestId(), utc());
             }
             audit.ghi(null, "SYSTEM", delivered ? "PASSWORD_RESET_EMAIL_SENT" : "PASSWORD_RESET_EMAIL_FAILED",
                 "RESET_REQUEST", thu.requestId(), delivered ? "SUCCESS" : "FAILED", null, thu.correlation());
@@ -177,7 +176,7 @@ public class MatKhau_Service {
             }
             var user = users.khoa(owner).orElseThrow();
             var request = requests.findByTokenBam(hash).orElseThrow();
-            var now = bayGio();
+            var now = utc();
             if (!duDieuKien(user) || !request.hopLe(now, user.getPhienBanXacThuc())) {
                 return null;
             }
@@ -199,7 +198,7 @@ public class MatKhau_Service {
     }
 
     public boolean linkConHieuLuc(String token) {
-        return dinhDangToken(token) && requests.demLinkHopLe(bam(token), bayGio(), NguoiDung.VaiTro.CUSTOMER) == 1;
+        return dinhDangToken(token) && requests.demLinkHopLe(bam(token), utc(), NguoiDung.VaiTro.CUSTOMER) == 1;
     }
 
     @Transactional
@@ -285,5 +284,5 @@ public class MatKhau_Service {
         }
     }
 
-    private static LocalDateTime bayGio() { return GioVietNam.bayGio(); }
+    private static LocalDateTime utc() { return LocalDateTime.now(ZoneOffset.UTC); }
 }

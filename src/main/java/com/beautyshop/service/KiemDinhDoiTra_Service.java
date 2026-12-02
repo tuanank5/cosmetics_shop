@@ -368,7 +368,7 @@ public class KiemDinhDoiTra_Service {
             "Hồ sơ cũ thiếu chứng cứ hoặc dữ liệu đã thay đổi. Hãy tải lại.");
         jdbc.sql("""
             INSERT INTO thao_tac_doi_tra(ma_thao_tac,ma_yeu_cau,ma_admin,hanh_dong,dau_vao,luc_ghi)
-            VALUES (?,?,?,?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
+            VALUES (?,?,?,?,?,UTC_TIMESTAMP(6))
             """).params(id,lenh.hoSo(),admin,action.name(),hash).update();
         var thayDoi = viec.apply(hoSo.trangThai());
         jdbc.sql("UPDATE yeu_cau_doi_tra SET phien_ban_kiem=COALESCE(phien_ban_kiem,0)+1 WHERE ma_yeu_cau_doi_tra=?")

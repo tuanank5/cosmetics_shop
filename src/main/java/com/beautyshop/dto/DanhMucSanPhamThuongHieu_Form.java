@@ -6,6 +6,8 @@ import com.beautyshop.model.SanPham;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.web.multipart.MultipartFile;
 
 public class DanhMucSanPhamThuongHieu_Form {
@@ -29,6 +31,10 @@ public class DanhMucSanPhamThuongHieu_Form {
     private MultipartFile hinhAnh;
     private boolean xoaHinhAnh;
     private String anhHienTai;
+    private List<AnhSanPham_Dto> anhSanPham = List.of();
+    private String galleryRevision;
+    private Integer galleryPrimary;
+    private List<OAnh> gallerySlots = new ArrayList<>(List.of(new OAnh(), new OAnh(), new OAnh()));
 
     public static DanhMucSanPhamThuongHieu_Form from(MucDanhMucSanPhamThuongHieu muc) {
         DanhMucSanPhamThuongHieu_Form form = new DanhMucSanPhamThuongHieu_Form();
@@ -43,6 +49,7 @@ public class DanhMucSanPhamThuongHieu_Form {
             form.huongDanSuDung = sanPham.getHuongDanSuDung();
             form.loaiDaPhuHop = sanPham.getLoaiDaPhuHop();
             form.anhHienTai = sanPham.getUrlAnhDaiDien();
+            form.anhSanPham = sanPham.getAnhSanPham().stream().map(AnhSanPham_Dto::tu).toList();
         }
         return form;
     }
@@ -88,4 +95,28 @@ public class DanhMucSanPhamThuongHieu_Form {
     public boolean isXoaHinhAnh() { return xoaHinhAnh; }
     public void setXoaHinhAnh(boolean xoaHinhAnh) { this.xoaHinhAnh = xoaHinhAnh; }
     public String getAnhHienTai() { return anhHienTai; }
+    public List<AnhSanPham_Dto> getAnhSanPham() { return anhSanPham; }
+
+    @Size(max = 64)
+    public String getGalleryRevision() { return galleryRevision; }
+    public void setGalleryRevision(String galleryRevision) { this.galleryRevision = galleryRevision; }
+    public Integer getGalleryPrimary() { return galleryPrimary; }
+    public void setGalleryPrimary(Integer galleryPrimary) { this.galleryPrimary = galleryPrimary; }
+
+    @Size(max = 3, message = "Chỉ chọn tối đa 3 ảnh sản phẩm.")
+    public List<OAnh> getGallerySlots() { return gallerySlots; }
+    public void setGallerySlots(List<OAnh> gallerySlots) { this.gallerySlots = gallerySlots; }
+
+    public static class OAnh {
+        private MultipartFile file;
+        private Integer position;
+        private boolean remove;
+
+        public MultipartFile getFile() { return file; }
+        public void setFile(MultipartFile file) { this.file = file; }
+        public Integer getPosition() { return position; }
+        public void setPosition(Integer position) { this.position = position; }
+        public boolean isRemove() { return remove; }
+        public void setRemove(boolean remove) { this.remove = remove; }
+    }
 }

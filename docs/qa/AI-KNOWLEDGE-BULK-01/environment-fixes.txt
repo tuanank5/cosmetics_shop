@@ -1,0 +1,17 @@
+﻿Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-7456738013701414595
+Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-18277145878489858369
+Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-6219750721530196042
+Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-14370737374601925927
+	Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-9891858218523134071
+Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-9891858218523134071
+	Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-16772809862382699549
+Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-16772809862382699549
+	Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-887398174726030992
+Caused by: java.nio.file.AccessDeniedException: C:\Users\phamm\AppData\Local\Temp\junit-887398174726030992
+[ERROR]   BanSaoFixture_ManifestTest.lapVaKiemTraThanhPhanByteShaVaIndex � JUnit Failed to close extension context
+[ERROR]   BanSaoFixture_ManifestTest.tuChoiThayDoiCungDoDaiSauKhiLapManifest � JUnit Failed to close extension context
+[ERROR]   BanSaoFixture_ManifestTest.tuChoiThieuBsonHoacThuaThanhPhan � JUnit Failed to close extension context
+[ERROR]   BanSaoFixture_ManifestTest.tuChoiThieuIndexVaAnhKhongHopLe � JUnit Failed to close extension context
+[ERROR]   AnhSanPham_ControllerTest.rejectsUnknownSkuAndMissingImage:39 � IllegalState Product image directory is unavailable
+[ERROR]   AnhSanPham_ControllerTest.servesOnlyExistingSkuMainAsPng:22 � IllegalState Product image directory is unavailable
+[ERROR]   AnhSanPham_ControllerTest.servesOnlyNamedAngleFilesAndRejectsOtherPaths:32 � IllegalState Product image directory is unavailable

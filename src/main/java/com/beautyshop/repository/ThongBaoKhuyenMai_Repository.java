@@ -37,7 +37,7 @@ public class ThongBaoKhuyenMai_Repository {
         jdbc.sql("""
             INSERT INTO chien_dich_thong_bao
                 (ma_chien_dich, ma_admin, tieu_de, noi_dung, duong_dan, kieu_nguoi_nhan, ngay_tao,kenh,loai,ma_phieu,loc_xac_minh,loc_dong_y,hieu_luc_tu,hieu_luc_den)
-            VALUES (?,?,?,?,?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),?,?,?,?,?,?,?)
+            VALUES (?,?,?,?,?,?,UTC_TIMESTAMP(6),?,?,?,?,?,?,?)
             """).params(ma, actor, form.tieuDe().strip(), form.noiDung().strip(), duongDan, form.kieuNguoiNhan().name(),
                 form.kenh()==null ? "WEB" : form.kenh().name(),form.loai()==null ? "Khuyến mãi" : form.loai(),
                 form.maPhieu(),form.locXacMinh(),form.locDongY(),form.hieuLucTu(),form.hieuLucDen()).update();
@@ -94,7 +94,7 @@ public class ThongBaoKhuyenMai_Repository {
 
     public void gui(String ma, List<Long> maNguoiNhan, String correlation, int tong) {
         ghiBatch("INSERT INTO thong_bao_nguoi_dung (ma_chien_dich, ma_nguoi_dung) VALUES (?,?)", ma, maNguoiNhan);
-        jdbc.sql("UPDATE chien_dich_thong_bao SET ngay_gui=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)), so_nguoi_nhan=?, correlation_gui=? WHERE ma_chien_dich=?")
+        jdbc.sql("UPDATE chien_dich_thong_bao SET ngay_gui=UTC_TIMESTAMP(6), so_nguoi_nhan=?, correlation_gui=? WHERE ma_chien_dich=?")
             .params(tong, correlation, ma).update();
     }
 
@@ -125,7 +125,7 @@ public class ThongBaoKhuyenMai_Repository {
 
     public void daDoc(long chu, String ma) {
         jdbc.sql("""
-            UPDATE thong_bao_nguoi_dung SET ngay_doc=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
+            UPDATE thong_bao_nguoi_dung SET ngay_doc=UTC_TIMESTAMP(6)
             WHERE ma_nguoi_dung=? AND ma_chien_dich=? AND ngay_doc IS NULL
             """).params(chu, ma).update();
     }

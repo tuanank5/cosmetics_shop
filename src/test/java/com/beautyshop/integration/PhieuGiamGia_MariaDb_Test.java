@@ -6,6 +6,7 @@ import com.beautyshop.service.PhieuGiamGia_Service;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
@@ -41,6 +42,76 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @QuanTriFixture
 class PhieuGiamGia_MariaDb_Test {
     private static final String BASE = "/admin/vouchers";
+
+    @Test
+    @org.springframework.transaction.annotation.Transactional
+    void goiYHaiSlotToiUuSauPhiShipVaGiuRiengTu() {
+        String prefix = UUID.randomUUID().toString();
+        long khach = jdbc.sql("""
+            INSERT INTO nguoi_dung(email, ho_ten, vai_tro) VALUES (?, 'Fixture', 'CUSTOMER') RETURNING ma_nguoi_dung
+            """).param(prefix + "@example.invalid").query(Long.class).single();
+        long khac = jdbc.sql("""
+            INSERT INTO nguoi_dung(email, ho_ten, vai_tro) VALUES (?, 'Fixture', 'CUSTOMER') RETURNING ma_nguoi_dung
+            """).param("other-" + prefix + "@example.invalid").query(Long.class).single();
+        String hang = prefix + "-H30";
+        String lonHon = prefix + "-H35";
+        String ship = prefix + "-S20";
+        String rieng = prefix + "-PRIVATE";
+        String dichKhac = prefix + "-TARGET";
+        String hetLuot = prefix + "-SOLD";
+        String hetHan = prefix + "-EXPIRED";
+        String saiSanPham = prefix + "-PRODUCT";
+        themGoiY(hang, "HANG", "FIXED", 30000, null, 0, true);
+        themGoiY(lonHon, "HANG", "PERCENT", 10, 35000, 0, true);
+        themGoiY(ship, "VAN_CHUYEN", "FIXED", 20000, null, 478000, true);
+        themGoiY(rieng, "HANG", "FIXED", 100000, null, 0, false);
+        long dich = themGoiY(dichKhac, "HANG", "FIXED", 120000, null, 0, true);
+        jdbc.sql("INSERT INTO pham_vi_phieu_nguoi_dung VALUES (?,?)").params(dich, khac).update();
+        long quota = themGoiY(hetLuot, "HANG", "FIXED", 140000, null, 0, true);
+        jdbc.sql("UPDATE phieu_giam_gia SET so_luot_tam_giu = gioi_han_su_dung WHERE ma_phieu_giam_gia = ?")
+            .param(quota).update();
+        long quaHan = themGoiY(hetHan, "HANG", "FIXED", 170000, null, 0, true);
+        jdbc.sql("UPDATE phieu_giam_gia SET ket_thuc_luc = UTC_TIMESTAMP(6) WHERE ma_phieu_giam_gia = ?")
+            .param(quaHan).update();
+        long phamVi = themGoiY(saiSanPham, "HANG", "FIXED", 190000, null, 0, true);
+        long sanPham = themSanPham(themNhom("danh_muc"), themNhom("thuong_hieu"));
+        jdbc.sql("INSERT INTO pham_vi_phieu_san_pham VALUES (?,?)").params(phamVi, sanPham).update();
+        long quotaKhach = themGoiY(prefix + "-CUSTOMER-QUOTA", "HANG", "FIXED", 200000, null, 0, true);
+        jdbc.sql("UPDATE phieu_giam_gia SET gioi_han_khach = 0 WHERE ma_phieu_giam_gia = ?").param(quotaKhach).update();
+        var muc = List.of(new com.beautyshop.repository.GioHang_Repository.MucGio(
+            1, "Fixture", "Fixture", new BigDecimal("510000"), 1, 1, "SKU", null, null, null));
+        var goiY = phieuGiamGiaService.goiYCheckout(khach, muc);
+        assertThat(goiY.hang()).isEqualTo(hang.toUpperCase(java.util.Locale.ROOT));
+        assertThat(goiY.ship()).isEqualTo(ship.toUpperCase(java.util.Locale.ROOT));
+        assertThat(goiY.baoGia().tong()).isEqualByComparingTo("485000");
+        assertThat(goiY.luaChon()).extracting(PhieuGiamGia_Service.LuaChon::ma)
+            .contains(hang.toUpperCase(java.util.Locale.ROOT), ship.toUpperCase(java.util.Locale.ROOT))
+            .doesNotContain(rieng.toUpperCase(java.util.Locale.ROOT), dichKhac.toUpperCase(java.util.Locale.ROOT),
+                hetLuot.toUpperCase(java.util.Locale.ROOT), hetHan.toUpperCase(java.util.Locale.ROOT),
+                saiSanPham.toUpperCase(java.util.Locale.ROOT));
+        assertThat(phieuGiamGiaService.xemGio(goiY.hang(), goiY.ship(), khach, muc)).isEqualTo(goiY.baoGia());
+        for (String luaChonHang : List.of("", hang, lonHon)) {
+            for (String luaChonShip : List.of("", ship)) {
+                if (luaChonHang.equals(lonHon) && luaChonShip.equals(ship)) continue;
+                assertThat(goiY.baoGia().tong())
+                    .isLessThanOrEqualTo(phieuGiamGiaService.xemGio(luaChonHang, luaChonShip, khach, muc).tong());
+            }
+        }
+        assertThatThrownBy(() -> phieuGiamGiaService.xemGio(lonHon, ship, khach, muc))
+            .isInstanceOf(PhieuGiamGia_Service.MaVanChuyenKhongHopLe.class);
+        assertThat(phieuGiamGiaService.xemGio(rieng, null, khach, muc).hang().soTien())
+            .isEqualByComparingTo("100000");
+    }
+
+    private long themGoiY(String code, String slot, String loai, int gia, Integer tran, int toiThieu, boolean goiY) {
+        return jdbc.sql("""
+            INSERT INTO phieu_giam_gia (ma_ap_dung, slot, loai_giam_gia, gia_tri_giam, muc_giam_toi_da,
+                don_toi_thieu, gioi_han_su_dung, bat_dau_luc, ket_thuc_luc, dang_hoat_dong, cho_phep_goi_y)
+            VALUES (?, ?, ?, ?, ?, ?, 1, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 1 DAY, TRUE, ?)
+            RETURNING ma_phieu_giam_gia
+            """).params(code.toUpperCase(java.util.Locale.ROOT), slot, loai, gia, tran, toiThieu, goiY)
+            .query(Long.class).single();
+    }
 
     private PhieuGiamGia_Service.GiamGia xemTruoc(String code, BigDecimal amount) {
         var line = new com.beautyshop.repository.GioHang_Repository.MucGio(1,"","",amount,1,1,"",null,null,null);
@@ -264,7 +335,7 @@ class PhieuGiamGia_MariaDb_Test {
         assertThat(xemTruoc(code, new BigDecimal("510000")).soTien())
             .isEqualByComparingTo("20000");
         assertThat(repository.timTheoMa(ma, false).orElseThrow().soLuotConLai()).isEqualTo(2);
-        var batDau = com.beautyshop.config.GioVietNam.bayGio().minusDays(1).withNano(123456000);
+        var batDau = LocalDateTime.now(ZoneOffset.UTC).minusDays(1).withNano(123456000);
         var ketThuc = batDau.plusDays(2);
         jdbc.sql("UPDATE phieu_giam_gia SET bat_dau_luc = ?, ket_thuc_luc = ? WHERE ma_phieu_giam_gia = ?")
             .params(batDau, ketThuc, ma).update();
@@ -279,7 +350,7 @@ class PhieuGiamGia_MariaDb_Test {
         assertThat(repository.timTheoMa(ma, false).orElseThrow().cauHinh().ketThucLuc()).isEqualTo(ketThuc);
         jdbc.sql("""
             UPDATE phieu_giam_gia
-            SET bat_dau_luc = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 2 DAY, ket_thuc_luc = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 DAY
+            SET bat_dau_luc = UTC_TIMESTAMP() - INTERVAL 2 DAY, ket_thuc_luc = UTC_TIMESTAMP() - INTERVAL 1 DAY
             WHERE ma_phieu_giam_gia = ?
             """).param(ma).update();
         assertThatThrownBy(() -> xemTruoc(code, new BigDecimal("510000")))
@@ -353,7 +424,7 @@ class PhieuGiamGia_MariaDb_Test {
     void maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa() {
         jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung, bat_dau_luc, ket_thuc_luc)
-            VALUES ('GG03122031-00001', 'FIXED', 10000, 2, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 DAY, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) + INTERVAL 1 DAY)
+            VALUES ('GG03122031-00001', 'FIXED', 10000, 2, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 1 DAY)
             """).update();
         var requestId = UUID.randomUUID().toString();
         guiLuc(Instant.parse("2031-12-03T01:00:00Z"), requestId, false);
@@ -381,7 +452,7 @@ class PhieuGiamGia_MariaDb_Test {
     }
 
     private MockHttpServletRequestBuilder formChuaXacNhan(String path, String requestId, String loai, String giaTri) {
-        var now = com.beautyshop.config.GioVietNam.bayGio().withNano(0);
+        var now = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
         return post(path).with(csrf())
             .param("maYeuCau", requestId).param("loaiGiamGia", loai).param("giaTriGiam", giaTri)
             .param("donToiThieu", "0").param("gioiHanSuDung", "2").param("dangHoatDong", "true")

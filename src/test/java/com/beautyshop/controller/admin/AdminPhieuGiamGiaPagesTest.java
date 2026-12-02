@@ -8,8 +8,8 @@ import com.beautyshop.security.LoginSuccess_Handler;
 import com.beautyshop.security.Security_Config;
 import com.beautyshop.service.PhieuGiamGia_Service;
 import java.math.BigDecimal;
-import com.beautyshop.config.GioVietNam;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,14 +49,14 @@ class AdminPhieuGiamGiaPagesTest {
     void bangHienThiMaGiaTriHieuLucVaGiuBoLoc() throws Exception {
         var loc = new BoLocDanhSachAdmin("GG", true, null, null);
         var trang = PageRequest.of(1, 15);
-        var gioVietNam = GioVietNam.bayGio();
+        var utc = LocalDateTime.now(ZoneOffset.UTC);
         List<ThongTin> phieu = List.of(
             new ThongTin(41, cauHinh("GG01122026-00001", "PERCENT", 15, new BigDecimal("50000"),
-                gioVietNam.minusDays(2), gioVietNam.plusDays(2), true), 0, 0, "HANG", 2),
+                utc.minusDays(2), utc.plusDays(2), true), 0, 0, "HANG", 2),
             new ThongTin(42, cauHinh("GG01122026-00002", "FIXED", 25000, null,
-                gioVietNam.plusDays(1), gioVietNam.plusDays(3), true), 3, 1, "VAN_CHUYEN", null),
+                utc.plusDays(1), utc.plusDays(3), true), 3, 1, "VAN_CHUYEN", null),
             new ThongTin(43, cauHinh("GG01122026-00003", "FIXED", 25000, null,
-                gioVietNam.minusDays(3), gioVietNam.minusDays(1), true), 0, 0, "HANG", null));
+                utc.minusDays(3), utc.minusDays(1), true), 0, 0, "HANG", null));
         when(phieuGiamGiaService.danhSachAdmin(loc, trang)).thenReturn(new PageImpl<>(phieu, trang, 18));
 
         mvc.perform(get(DANH_SACH).param("q", "GG").param("active", "true").param("page", "1"))
@@ -69,8 +69,8 @@ class AdminPhieuGiamGiaPagesTest {
             .andExpect(content().string(containsString(">25.000 ₫</strong>")))
             .andExpect(content().string(containsString("Tối đa 50.000 ₫")))
             .andExpect(content().string(containsString(">100.000 ₫</td>")))
-            .andExpect(content().string(containsString("Hiệu lực")))
-            .andExpect(content().string(containsString("datetime=\"" + gioVietNam.minusDays(2) + "+07:00\"")))
+            .andExpect(content().string(containsString("Hiệu lực (giờ Việt Nam)")))
+            .andExpect(content().string(containsString("datetime=\"" + utc.minusDays(2) + "Z\"")))
             .andExpect(content().string(containsString(">3 / 10</strong>")))
             .andExpect(content().string(containsString("Đang giữ 1 · Còn 6")))
             .andExpect(content().string(containsString("Tối đa 2 lượt/khách")))
@@ -91,9 +91,9 @@ class AdminPhieuGiamGiaPagesTest {
     @Test
     @WithMockUser(roles = "ADMIN")
     void phieuTatVaDanhSachTrong() throws Exception {
-        var gioVietNam = GioVietNam.bayGio();
+        var utc = LocalDateTime.now(ZoneOffset.UTC);
         var phieu = new ThongTin(41, cauHinh("MA-CU", "FIXED", 10000, null,
-            gioVietNam.minusDays(2), gioVietNam.plusDays(2), false), 0, 0, "HANG", null);
+            utc.minusDays(2), utc.plusDays(2), false), 0, 0, "HANG", null);
         when(phieuGiamGiaService.danhSachAdmin(any(), any()))
             .thenReturn(new PageImpl<>(List.of(phieu)), Page.empty());
 

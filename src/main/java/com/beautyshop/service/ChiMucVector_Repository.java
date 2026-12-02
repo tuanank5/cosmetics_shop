@@ -119,7 +119,7 @@ class ChiMucVector_Repository {
         String giaTriVector = nativeVector ? "VEC_FromText(:vector)" : ":vector";
         String upsert = """
             INSERT INTO %s(ma_doan,sku,slug,bam_noi_dung,cap_nhat,mo_hinh,so_chieu,cong_khai,vector_nguon%s)
-            VALUES(:maDoan,:sku,:slug,:hash,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),:model,1536,TRUE,%s%s)
+            VALUES(:maDoan,:sku,:slug,:hash,UTC_TIMESTAMP(6),:model,1536,TRUE,%s%s)
             ON DUPLICATE KEY UPDATE bam_noi_dung=VALUES(bam_noi_dung), cap_nhat=VALUES(cap_nhat),
               so_chieu=VALUES(so_chieu), sku=VALUES(sku), mo_hinh=VALUES(mo_hinh), vector_nguon=VALUES(vector_nguon)
             """.formatted(table, cotNguon, giaTriVector, giaTriNguon);

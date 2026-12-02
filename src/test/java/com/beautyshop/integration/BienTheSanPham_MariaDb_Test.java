@@ -108,7 +108,7 @@ class BienTheSanPham_MariaDb_Test {
         tonKho.reserveAtomically(donTra, maBienThe, 1);
         assertThat(ton(maBienThe).getSoLuongTamGiu()).isEqualTo(3);
         assertThatThrownBy(() -> tonKho.deductCOD(donCod, maBienThe, 1)).isInstanceOf(IllegalStateException.class);
-        jdbc.sql("UPDATE tam_giu_ton_kho SET het_han_luc = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 MINUTE WHERE ma_don_hang = ?")
+        jdbc.sql("UPDATE tam_giu_ton_kho SET het_han_luc = UTC_TIMESTAMP() - INTERVAL 1 MINUTE WHERE ma_don_hang = ?")
             .param(donChot).update();
         assertThat(ton(maBienThe).getSoLuongKhaDung()).isZero();
 

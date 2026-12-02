@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Nhập catalog từ Excel · Quản trị BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content admin-workspace catalog-import">
+    <nav th:replace="~{fragments/ui :: breadcrumbTrail('Nhập Excel', ~{:: .crumb-parent}, false)}">
+        <li class="crumb-parent"><a th:href="@{/admin/catalog/products}">Sản phẩm và biến thể</a></li>
+    </nav>
+    <header class="admin-page-head">
+        <div>
+            <h1>Nhập sản phẩm từ Excel</h1>
+            <p class="admin-subtitle">Kiểm tra từng dòng trước khi xác nhận tạo sản phẩm và biến thể.</p>
+        </div>
+        <a class="btn btn--secondary" th:href="@{/admin/catalog/products/import/template}">Tải mẫu XLSX</a>
+    </header>
+    <p class="alert alert--error" role="alert" th:if="${loiTapTin}" th:text="${loiTapTin}"></p>
+    <section class="admin-panel" aria-labelledby="upload-title">
+        <h2 id="upload-title">Tải tệp lên</h2>
+        <form class="catalog-form" method="post" enctype="multipart/form-data"
+              th:action="@{/admin/catalog/products/import/preview}">
+            <label for="catalog-xlsx">Tệp Excel (.xlsx)</label>
+            <input id="catalog-xlsx" type="file" name="file" required aria-describedby="catalog-xlsx-hint"
+                   accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            <p id="catalog-xlsx-hint" class="admin-muted">Tối đa 2 MiB, 100 sản phẩm và 300 biến thể. Điền hai sheet PRODUCTS và VARIANTS bằng các giá trị tĩnh.</p>
+            <div><button type="submit" class="btn btn--primary">Xem trước</button></div>
+        </form>
+        <details class="catalog-import-lookup">
+            <summary>Tra ID danh mục và thương hiệu hoạt động</summary>
+            <div class="catalog-import-lookups">
+                <div>
+                    <h3>Danh mục</h3>
+                    <ul><li th:each="muc : ${luaChon.danhMuc}" th:text="|${muc.id} · ${muc.ten}|"></li></ul>
+                    <p th:if="${#lists.isEmpty(luaChon.danhMuc)}">Chưa có danh mục hoạt động.</p>
+                </div>
+                <div>
+                    <h3>Thương hiệu</h3>
+                    <ul><li th:each="muc : ${luaChon.thuongHieu}" th:text="|${muc.id} · ${muc.ten}|"></li></ul>
+                    <p th:if="${#lists.isEmpty(luaChon.thuongHieu)}">Chưa có thương hiệu hoạt động.</p>
+                </div>
+            </div>
+        </details>
+    </section>
+    <section class="admin-panel" id="catalog-import-preview" aria-labelledby="preview-title" th:if="${ban != null}" data-import-preview>
+        <h2 id="preview-title">Bản xem trước</h2>
+        <p class="admin-muted" th:text="|Đọc được ${#lists.size(ban.sanPham)} sản phẩm và ${#lists.size(ban.bienThe)} biến thể.|"></p>
+        <p class="notice" th:if="${ban.daNhap}">Tệp này đã được nhập. Hệ thống sẽ giữ nguyên các bản ghi đã tạo.</p>
+        <p class="alert alert--error" role="alert" th:if="${daRollback}">Lô nhập đã rollback. Hãy xem dòng lỗi và tải lại tệp sau khi sửa.</p>
+        <p class="notice" th:if="${!ban.hopLe() and !ban.daNhap}">Sửa các dòng lỗi rồi tải lại tệp. Catalog chưa thay đổi.</p>
+        <div class="admin-inline catalog-import-actions">
+            <form method="post" th:action="@{/admin/catalog/products/import/confirm}" th:if="${ban.hopLe() and !daRollback}">
+                <input type="hidden" name="id" th:value="${ban.id}">
+                <button type="submit" class="btn btn--primary">Xác nhận nhập toàn bộ</button>
+            </form>
+            <a class="btn btn--secondary" th:if="${ban.bienNhan != null}"
+               th:href="@{/admin/catalog/products/import/results/{id}(id=${ban.bienNhan})}">Xem biên nhận</a>
+            <a class="btn btn--secondary" th:unless="${#lists.isEmpty(baoCao)}"
+               th:href="@{/admin/catalog/products/import/reports/{id}(id=${ban.id})}">Tải báo cáo CSV</a>
+        </div>
+        <p th:if="${ban.hopLe() and !daRollback}" class="admin-muted">Bản xem trước có hiệu lực 15 phút. Khi xác nhận, toàn bộ lô được lưu hoặc được hủy cùng nhau.</p>
+        <div th:unless="${#lists.isEmpty(baoCao)}">
+            <div th:replace="~{admin/catalog/import-rows :: rows(${baoCao}, ${ban.daNhap ? null : dongSanPham})}"></div>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

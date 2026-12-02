@@ -1,5 +1,6 @@
 package com.beautyshop.controller;
 
+import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.cart.GioKhach;
 import com.beautyshop.security.PhienNguoiDung;
 import com.beautyshop.service.GioHang_Service;
@@ -19,27 +20,16 @@ import org.springframework.web.util.WebUtils;
 class GioHang_Controller {
     private final GioHang_Service gioHangService;
 
-    private final com.beautyshop.service.PhieuGiamGia_Service voucher;
-
-    GioHang_Controller(GioHang_Service gioHangService, com.beautyshop.service.PhieuGiamGia_Service voucher) {
+    GioHang_Controller(GioHang_Service gioHangService) {
         this.gioHangService = gioHangService;
-        this.voucher = voucher;
     }
 
     @GetMapping
-    String gioHang(@RequestParam(required=false) String hang, @RequestParam(required=false) String ship,
-                   @AuthenticationPrincipal PhienNguoiDung nguoiDung, HttpSession session, Model model) {
+    String gioHang(@AuthenticationPrincipal PhienNguoiDung nguoiDung, HttpSession session, Model model) {
         synchronized (WebUtils.getSessionMutex(session)) {
             var muc = nguoiDung == null ? gioHangService.docGioKhach(GioKhach.doc(session))
                 : gioHangService.docGioCustomer(nguoiDung.getMaNguoiDung());
             model.addAttribute("mucGio", muc);
-            if ((hang != null || ship != null) && !muc.isEmpty()) {
-                try {
-                    model.addAttribute("duTinh",voucher.xemGio(hang,ship,nguoiDung == null ? null : nguoiDung.getMaNguoiDung(),muc));
-                } catch (IllegalArgumentException e) {
-                    model.addAttribute("loiDuTinh",e.getMessage());
-                }
-            }
             if (GiaoDien_Advice.laCustomer(nguoiDung)) GiaoDien_Advice.hienSoLuongGio(model, muc);
         }
         return "cart/index";
@@ -57,6 +47,7 @@ class GioHang_Controller {
                 gioHangService.themGioCustomer(nguoiDung.getMaNguoiDung(), variant);
             }
             flash.addFlashAttribute("message", "Đã thêm biến thể sản phẩm vào giỏ hàng.");
+            Analytics_Adapter.gioHang(variant, true);
         } catch (IllegalArgumentException exception) {
             flash.addFlashAttribute("error", exception.getMessage());
         }
@@ -85,6 +76,7 @@ class GioHang_Controller {
                 }
             }
             flash.addFlashAttribute("message", quantity == 0 ? "Đã xóa biến thể sản phẩm khỏi giỏ hàng." : "Đã cập nhật số lượng.");
+            if (quantity == 0) Analytics_Adapter.gioHang(variant, false);
         } catch (IllegalArgumentException exception) {
             flash.addFlashAttribute("error", exception.getMessage());
         }

@@ -2,6 +2,7 @@ package com.beautyshop.service;
 
 import com.beautyshop.security.PhienNguoiDung;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
@@ -17,7 +18,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class HoTro_Service {
-    private static final DateTimeFormatter VIET_NAM = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    private static final DateTimeFormatter VIET_NAM = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+        .withZone(java.time.ZoneId.of("Asia/Ho_Chi_Minh"));
     private final JdbcClient jdbc;
     private final SimpMessagingTemplate broker;
     private final SuKienQuanTri_Service audit;
@@ -81,7 +83,7 @@ public class HoTro_Service {
             ORDER BY ma_tin
             """ + (after == 0 ? " DESC" : "") + " LIMIT 40")
             .params(id,after,before).query((rs,n) -> new Tin(rs.getLong(1),rs.getBoolean(2),rs.getString(3),
-                VIET_NAM.format(rs.getObject(4,LocalDateTime.class)))).list();
+                VIET_NAM.format(rs.getObject(4,LocalDateTime.class).toInstant(ZoneOffset.UTC)))).list();
         return after == 0 ? rows.reversed() : rows;
     }
 
@@ -95,7 +97,7 @@ public class HoTro_Service {
         var daGui = jdbc.sql("SELECT ma_tin FROM tin_ho_tro WHERE ma_yeu_cau=? AND ma_nguoi_gui=? AND ma_gui=?")
             .params(id,phien.getMaNguoiDung(),request.toString()).query(Long.class).optional();
         if (daGui.isPresent()) return daGui.get();
-        if (jdbc.sql("SELECT COUNT(*) FROM tin_ho_tro WHERE ma_nguoi_gui=? AND ngay_gui>=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 MINUTE")
+        if (jdbc.sql("SELECT COUNT(*) FROM tin_ho_tro WHERE ma_nguoi_gui=? AND ngay_gui>=UTC_TIMESTAMP(6)-INTERVAL 1 MINUTE")
             .param(phien.getMaNguoiDung()).query(Long.class).single() >= 15) throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS);
         boolean admin = nhanVien(phien);
         var event = admin ? audit.batDau(SuKienQuanTri_Service.HanhDong.SUPPORT_REPLY, "SUPPORT", id) : null;
@@ -103,7 +105,7 @@ public class HoTro_Service {
             INSERT INTO tin_ho_tro(ma_yeu_cau,ma_nguoi_gui,tu_nhan_vien,ma_gui,noi_dung)
             VALUES(?,?,?,?,?) RETURNING ma_tin
             """).params(id,phien.getMaNguoiDung(),admin,request.toString(),text.strip()).query(Long.class).single();
-        jdbc.sql("UPDATE cuoc_ho_tro SET da_xu_ly=FALSE,cap_nhat=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_yeu_cau=?").param(id).update();
+        jdbc.sql("UPDATE cuoc_ho_tro SET da_xu_ly=FALSE,cap_nhat=UTC_TIMESTAMP(6) WHERE ma_yeu_cau=?").param(id).update();
         if (event != null) audit.thanhCong(event,id,null,maTin);
         thongBaoSauCommit(id);
         return maTin;

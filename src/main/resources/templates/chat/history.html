@@ -13,7 +13,7 @@
         <p>Mỗi tin được lưu tối đa 90 ngày. Bạn có thể xóa cả cuộc bất cứ lúc nào.</p>
         <form method="post" th:action="@{/account/chat-history}"><button class="btn btn--primary">Tạo cuộc mới</button></form>
         <p th:if="${conversations.empty}">Chưa có cuộc tư vấn còn nội dung trong thời hạn lưu.</p>
-        <ul><li th:each="c : ${conversations}"><a th:href="@{/account/chat-history/{id}(id=${c.id})}">Cuộc tư vấn · <time th:datetime="${c.createdAt}" th:text="${c.ngayTaoHienThi()}"></time></a></li></ul>
+        <ul><li th:each="c : ${conversations}"><a th:href="@{/account/chat-history/{id}(id=${c.id})}">Cuộc tư vấn · <time th:datetime="${c.createdAt}" th:text="${gioVietNam.hienThi(c.createdAt)}"></time></a></li></ul>
         <a th:if="${next}" th:href="@{/account/chat-history(cursor=${next})}">Tải thêm cuộc tư vấn</a>
     </section>
     <section th:if="${turns != null}">

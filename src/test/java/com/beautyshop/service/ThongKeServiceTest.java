@@ -51,7 +51,7 @@ class ThongKeServiceTest {
             CREATE TABLE IF NOT EXISTS lan_thanh_toan (ma_lan_thanh_toan BIGINT AUTO_INCREMENT PRIMARY KEY, ma_don_hang BIGINT NOT NULL,
                 so_tien DECIMAL(15,0) NOT NULL, trang_thai VARCHAR(30) NOT NULL, ngay_thanh_toan TIMESTAMP(6),
                 cong_thanh_toan VARCHAR(20) DEFAULT 'MOMO_MOCK' NOT NULL,
-                ngay_tao TIMESTAMP(6) DEFAULT TIMESTAMP '2026-11-01 07:00:00' NOT NULL)""").update();
+                ngay_tao TIMESTAMP(6) DEFAULT TIMESTAMP '2026-11-01 00:00:00' NOT NULL)""").update();
         jdbc.sql("""
             CREATE TABLE IF NOT EXISTS tam_giu_ton_kho (ma_don_hang BIGINT NOT NULL,
                 trang_thai VARCHAR(30) NOT NULL, het_han_luc TIMESTAMP(6) NOT NULL)""").update();
@@ -71,32 +71,32 @@ class ThongKeServiceTest {
     @Test
     void doanhThuLoaiDonHuyVaSoSanhKyTruocTheoGioVietNam() {
         catalog();
-        nguoiDung(1, "CUSTOMER", "2026-11-20 16:00:00");
-        nguoiDung(2, "CUSTOMER", "2026-11-12 16:00:00");
-        nguoiDung(3, "ADMIN", "2026-11-20 16:00:00");
+        nguoiDung(1, "CUSTOMER", "2026-11-20 09:00:00");
+        nguoiDung(2, "CUSTOMER", "2026-11-12 09:00:00");
+        nguoiDung(3, "ADMIN", "2026-11-20 09:00:00");
         // Kỳ hiện tại 17–23/11 (giờ VN). Đơn 1: COD đã giao, thu 20/11.
-        don(1, "DELIVERED", "COD", 300000, "2026-11-18 09:00:00");
-        thanhToan(1, 300000, "PAID", "2026-11-20 10:00:00");
+        don(1, "DELIVERED", "COD", 300000, "2026-11-18 02:00:00");
+        thanhToan(1, 300000, "PAID", "2026-11-20 03:00:00");
         dong(1, 1, 100000, 2);
         // Đơn 2: đã hủy dù có lần thanh toán PAID cũ -> không vào doanh thu, có vào tỉ lệ hủy.
-        don(2, "CANCELLED", "MOMO", 500000, "2026-11-19 09:00:00");
-        thanhToan(2, 500000, "PAID", "2026-11-19 09:05:00");
+        don(2, "CANCELLED", "MOMO", 500000, "2026-11-19 02:00:00");
+        thanhToan(2, 500000, "PAID", "2026-11-19 02:05:00");
         dong(2, 1, 250000, 2);
         // Đơn 3: 16/11 17:30 UTC = 17/11 00:30 giờ VN -> thuộc kỳ hiện tại, ngày 17/11.
-        don(3, "CONFIRMED", "MOMO", 200000, "2026-11-17 00:30:00");
-        thanhToan(3, 200000, "PAID", "2026-11-17 00:31:00");
+        don(3, "CONFIRMED", "MOMO", 200000, "2026-11-16 17:30:00");
+        thanhToan(3, 200000, "PAID", "2026-11-16 17:31:00");
         dong(3, 2, 200000, 1);
         // Đơn 4: kỳ trước 10–16/11.
-        don(4, "DELIVERED", "COD", 250000, "2026-11-11 09:00:00");
-        thanhToan(4, 250000, "PAID", "2026-11-12 09:00:00");
+        don(4, "DELIVERED", "COD", 250000, "2026-11-11 02:00:00");
+        thanhToan(4, 250000, "PAID", "2026-11-12 02:00:00");
         // Đơn 5: chờ thanh toán online -> không tính "Số đơn"; lần thanh toán FAILED không tính doanh thu.
-        don(5, "PENDING_PAYMENT", "MOMO", 900000, "2026-11-22 09:00:00");
+        don(5, "PENDING_PAYMENT", "MOMO", 900000, "2026-11-22 02:00:00");
         thanhToan(5, 900000, "FAILED", null);
         // Đơn 6: thanh toán đang hoàn tiền -> không phải PAID.
-        don(6, "DELIVERED", "MOMO", 120000, "2026-11-21 09:00:00");
-        thanhToan(6, 120000, "REFUNDED", "2026-11-21 09:01:00");
+        don(6, "DELIVERED", "MOMO", 120000, "2026-11-21 02:00:00");
+        thanhToan(6, 120000, "REFUNDED", "2026-11-21 02:01:00");
         jdbc.sql("INSERT INTO yeu_cau_doi_tra (trang_thai) VALUES ('PENDING'), ('COMPLETED')").update();
-        jdbc.sql("INSERT INTO phieu_giam_gia (dang_hoat_dong, ket_thuc_luc) VALUES (TRUE, TIMESTAMP '2026-11-25 07:00:00'), (TRUE, TIMESTAMP '2026-12-31 07:00:00'), (FALSE, TIMESTAMP '2026-11-25 07:00:00')").update();
+        jdbc.sql("INSERT INTO phieu_giam_gia (dang_hoat_dong, ket_thuc_luc) VALUES (TRUE, TIMESTAMP '2026-11-25 00:00:00'), (TRUE, TIMESTAMP '2026-12-31 00:00:00'), (FALSE, TIMESTAMP '2026-11-25 00:00:00')").update();
 
         var form = new BoLocThongKe_Form();
         form.setRange("7d");
@@ -161,48 +161,48 @@ class ThongKeServiceTest {
     @Test
     void chiSoVaCanhBaoMoiDungGioGiaoNguongTonVaTrangThaiLanThanhToan() {
         catalog();
-        nguoiDung(1, "CUSTOMER", "2026-11-12 16:00:00");
+        nguoiDung(1, "CUSTOMER", "2026-11-12 09:00:00");
         // Hai đơn được đặt trước kỳ hiện tại. Một đơn giao sau nửa đêm VN, một đơn giao trước đó.
-        don(1, "DELIVERED", "COD", 120000, "2026-11-15 09:00:00");
-        don(2, "DELIVERED", "COD", 50000, "2026-11-15 09:00:00");
+        don(1, "DELIVERED", "COD", 120000, "2026-11-15 02:00:00");
+        don(2, "DELIVERED", "COD", 50000, "2026-11-15 02:00:00");
         jdbc.sql("""
-            UPDATE don_hang SET ngay_giao_thanh_cong = TIMESTAMP '2026-11-17 00:00:00',
+            UPDATE don_hang SET ngay_giao_thanh_cong = TIMESTAMP '2026-11-16 17:00:00',
                 tam_tinh = 110000, so_tien_giam = 15000, phi_van_chuyen = 25000 WHERE ma_don_hang = 1
             """).update();
-        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong = TIMESTAMP '2026-11-16 23:59:59' WHERE ma_don_hang = 2").update();
-        thanhToan(1, 120000, "PAID", "2026-11-17 00:00:00");
+        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong = TIMESTAMP '2026-11-16 16:59:59' WHERE ma_don_hang = 2").update();
+        thanhToan(1, 120000, "PAID", "2026-11-16 17:00:00");
         dong(1, 1, 110000, 1);
 
-        don(3, "CANCELLED", "COD", 100000, "2026-11-18 09:00:00");
-        thanhToan(3, 100000, "PAID", "2026-11-18 10:00:00");
+        don(3, "CANCELLED", "COD", 100000, "2026-11-18 02:00:00");
+        thanhToan(3, 100000, "PAID", "2026-11-18 03:00:00");
         dong(3, 2, 100000, 1);
-        don(4, "PACKING", "COD", 100000, "2026-11-18 09:01:00");
-        don(5, "PENDING_CONFIRMATION", "MOMO", 100000, "2026-11-18 09:02:00");
-        lanMomo(5, "FAILED", "2026-11-18 09:02:00", "MOMO_MOCK");
-        thanhToan(5, 100000, "PAID", "2026-11-18 09:05:00");
+        don(4, "PACKING", "COD", 100000, "2026-11-18 02:01:00");
+        don(5, "PENDING_CONFIRMATION", "MOMO", 100000, "2026-11-18 02:02:00");
+        lanMomo(5, "FAILED", "2026-11-18 02:02:00", "MOMO_MOCK");
+        thanhToan(5, 100000, "PAID", "2026-11-18 02:05:00");
         dong(5, 1, 100000, 1);
 
-        don(6, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-22 09:00:00");
-        lanMomo(6, "PENDING", "2026-11-22 09:00:00", "MOMO_MOCK");
-        lanMomo(6, "FAILED", "2026-11-22 09:01:00", "MOMO_MOCK");
-        don(7, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-23 11:55:00");
-        lanMomo(7, "FAILED", "2026-11-23 11:55:00", "MOMO_MOCK");
-        lanMomo(7, "PENDING", "2026-11-23 11:56:00", "MOMO_MOCK");
-        don(8, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-12 09:00:00");
-        lanMomo(8, "FAILED", "2026-11-12 09:00:00", "MOMO_MOCK");
-        lanMomo(8, "FAILED", "2026-11-12 09:01:00", "MOMO");
-        don(9, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-10 09:00:00");
-        lanMomo(9, "PENDING", "2026-11-10 09:00:00", "MOMO");
-        don(10, "EXPIRED", "MOMO", 100000, "2026-11-22 15:00:00");
-        lanMomo(10, "FAILED", "2026-11-22 15:00:00", "COD");
+        don(6, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-22 02:00:00");
+        lanMomo(6, "PENDING", "2026-11-22 02:00:00", "MOMO_MOCK");
+        lanMomo(6, "FAILED", "2026-11-22 02:01:00", "MOMO_MOCK");
+        don(7, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-23 04:55:00");
+        lanMomo(7, "FAILED", "2026-11-23 04:55:00", "MOMO_MOCK");
+        lanMomo(7, "PENDING", "2026-11-23 04:56:00", "MOMO_MOCK");
+        don(8, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-12 02:00:00");
+        lanMomo(8, "FAILED", "2026-11-12 02:00:00", "MOMO_MOCK");
+        lanMomo(8, "FAILED", "2026-11-12 02:01:00", "MOMO");
+        don(9, "PENDING_PAYMENT", "MOMO", 100000, "2026-11-10 02:00:00");
+        lanMomo(9, "PENDING", "2026-11-10 02:00:00", "MOMO");
+        don(10, "EXPIRED", "MOMO", 100000, "2026-11-22 08:00:00");
+        lanMomo(10, "FAILED", "2026-11-22 08:00:00", "COD");
         jdbc.sql("""
             INSERT INTO tam_giu_ton_kho VALUES
-                (6, 'HELD', TIMESTAMP '2026-11-23 12:00:00'),
-                (6, 'HELD', TIMESTAMP '2026-11-23 12:30:00'),
-                (7, 'HELD', TIMESTAMP '2026-11-23 12:10:00'),
-                (8, 'HELD', TIMESTAMP '2026-11-12 09:15:00'),
-                (9, 'HELD', TIMESTAMP '2026-11-10 09:15:00'),
-                (10, 'RELEASED', TIMESTAMP '2026-11-22 15:15:00')
+                (6, 'HELD', TIMESTAMP '2026-11-23 05:00:00'),
+                (6, 'HELD', TIMESTAMP '2026-11-23 05:30:00'),
+                (7, 'HELD', TIMESTAMP '2026-11-23 05:10:00'),
+                (8, 'HELD', TIMESTAMP '2026-11-12 02:15:00'),
+                (9, 'HELD', TIMESTAMP '2026-11-10 02:15:00'),
+                (10, 'RELEASED', TIMESTAMP '2026-11-22 08:15:00')
             """).update();
         var ky = new ThongKe_Service.Ky(LocalDate.of(2026, 11, 17), LocalDate.of(2026, 11, 23), "7d");
         var repository = new ThongKe_Repository(jdbc);

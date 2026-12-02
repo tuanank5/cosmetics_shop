@@ -1,7 +1,5 @@
 package com.beautyshop.service;
 
-import com.beautyshop.config.GioVietNam;
-
 import com.beautyshop.dto.BoLocThongKe_Form;
 import com.beautyshop.order.OrderStatus;
 import com.beautyshop.payment.MomoGateway;
@@ -24,6 +22,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,7 +42,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.Errors;
 
 /**
- * Số liệu Dashboard Admin, chỉ đọc. Mọi kỳ tính theo ngày lịch Asia/Ho_Chi_Minh; cùng múi giờ với các cột thời gian MariaDB.
+ * Số liệu Dashboard Admin, chỉ đọc. Mọi kỳ tính theo ngày lịch Asia/Ho_Chi_Minh; mốc UTC được suy ra trước khi truy vấn.
  * Định nghĩa từng số liệu: xem docs/reviews/P20-admin-dashboard.md.
  */
 @Service
@@ -51,7 +50,7 @@ import org.springframework.validation.Errors;
 @Transactional(readOnly = true)
 public class ThongKe_Service {
     private static final Logger log = LoggerFactory.getLogger(ThongKe_Service.class);
-    public static final ZoneId MUI_GIO = GioVietNam.MUI_GIO;
+    public static final ZoneId MUI_GIO = ZoneId.of("Asia/Ho_Chi_Minh");
     public static final int NGUONG_TON_MAC_DINH = 5;
     static final int SO_NGAY_TOI_DA = 366;
     private static final Map<String, Integer> KY_NHANH = Map.of("7d", 7, "30d", 30, "90d", 90);
@@ -83,7 +82,7 @@ public class ThongKe_Service {
 
     private Optional<DanhGia_Store.ThongKeDanhGia> thongKeDanhGia(LocalDateTime a, LocalDateTime b) {
         try {
-            return Optional.ofNullable(danhGia.thongKe(a.atZone(MUI_GIO).toInstant(), b.atZone(MUI_GIO).toInstant()));
+            return Optional.ofNullable(danhGia.thongKe(a.toInstant(ZoneOffset.UTC), b.toInstant(ZoneOffset.UTC)));
         } catch (DataAccessException exception) {
             log.warn("Dashboard: khong doc duoc thong ke danh gia: {}", exception.getMessage());
             return Optional.empty();
@@ -97,7 +96,7 @@ public class ThongKe_Service {
     public record BaoCaoTien(SoTien tong, Map<java.time.YearMonth,SoTien> thang,
                              List<ThongKe_Repository.DongTien> ngay) {}
     public BaoCaoTien baoCaoTien(Ky ky) {
-        var ngay=repository.dongTien(dauNgay(ky.tu()),dauNgay(ky.den().plusDays(1)));
+        var ngay=repository.dongTien(utc(ky.tu()),utc(ky.den().plusDays(1)));
         var thang=new java.util.TreeMap<java.time.YearMonth,SoTien>();
         var tong=new SoTien(BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO);
         for (var d:ngay) {
@@ -150,11 +149,11 @@ public class ThongKe_Service {
 
     public TongQuan tongQuan(Ky ky, int nguongTon) {
         Ky truoc = ky.kyTruoc();
-        LocalDateTime pa = dauNgay(truoc.tu()), a = dauNgay(ky.tu()), b = dauNgay(ky.den().plusDays(1));
+        LocalDateTime pa = utc(truoc.tu()), a = utc(ky.tu()), b = utc(ky.den().plusDays(1));
         var doanhThu = repository.doanhThu(pa, a, b);
         var demDon = repository.demDon(pa, a, b);
         long[] khachMoi = repository.khachMoi(truoc.tu().atStartOfDay(), ky.tu().atStartOfDay(), ky.den().plusDays(1).atStartOfDay());
-        LocalDateTime now = LocalDateTime.now(clock.withZone(MUI_GIO));
+        LocalDateTime now = LocalDateTime.now(clock.withZone(ZoneOffset.UTC));
         var hienTai = repository.hienTai(now);
         var daGiao = repository.demDonDaGiao(pa, a, b);
 
@@ -209,13 +208,13 @@ public class ThongKe_Service {
             repository.doiTraCho(), repository.canhBaoThanhToan(a, b, now, momoGateway), repository.voucherSapHetHan(now));
     }
 
-    static LocalDateTime dauNgay(LocalDate ngay) {
-        return ngay.atStartOfDay();
+    static LocalDateTime utc(LocalDate ngay) {
+        return ngay.atStartOfDay(MUI_GIO).withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
     }
 
     private DonGanDay donGanDay(DonMoi don) {
         OrderStatus trangThai = OrderStatus.valueOf(don.trangThai());
-        return new DonGanDay(don.maDonHang(), don.maHienThi(), don.khachHang(), don.tong(), trangThai, don.ngayTao());
+        return new DonGanDay(don.maDonHang(), don.maHienThi(), don.khachHang(), don.tong(), trangThai, gioVietNam(don.ngayTaoUtc()));
     }
 
     private static List<NgayThongKe> theoNgay(Ky ky, List<Ngay> doanhThu, List<Ngay> don) {
@@ -306,6 +305,7 @@ public class ThongKe_Service {
         public boolean coTrangThaiThanhToan() {
             return trangThaiThanhToan.stream().anyMatch(n -> n.daThu() + n.dangCho() + n.ketThuc() > 0);
         }
+        public LocalDateTime gioVietNam(LocalDateTime utc) { return ThongKe_Service.gioVietNam(utc); }
         public boolean coDoanhThu() { return theoNgay.stream().anyMatch(n -> n.doanhThu().signum() > 0); }
         public boolean coDon() { return theoNgay.stream().anyMatch(n -> n.soDon() > 0); }
         public boolean coTrangThai() { return theoTrangThai.stream().anyMatch(n -> n.soLuong() > 0); }
@@ -314,4 +314,7 @@ public class ThongKe_Service {
         public boolean taiDuocDanhGia() { return danhGiaChoDuyet != null; }
     }
 
+    private static LocalDateTime gioVietNam(LocalDateTime utc) {
+        return utc.atOffset(ZoneOffset.UTC).atZoneSameInstant(MUI_GIO).toLocalDateTime();
+    }
 }

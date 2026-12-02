@@ -1,0 +1,20 @@
+{
+  "task": "AI-KNOWLEDGE-UX-01",
+  "baseline": "452aa46342c322238e789a88f7f903f37316e27d",
+  "delivery": {"commit": null, "push": "NOT RUN", "blocker": "git add could not create .git/index.lock: Permission denied", "pr": 44, "prState": "OPEN/DRAFT", "actionsOnBaseline": "Maven CI and Docker team stack SUCCESS; UX changes not on GitHub"},
+  "branch": "feat/ai-knowledge-bulk-01",
+  "java": "21.0.13",
+  "maven": "3.9.11",
+  "mavenTest": {"status": "PASS", "total": 591, "passed": 370, "failed": 0, "errors": 0, "skipped": 221},
+  "mavenPackage": "PASS",
+  "javascriptSyntax": "PASS",
+  "javascriptDomSimulation": {"status": "PASS", "total": 12, "passed": 12, "failed": 0, "browser": false},
+  "gitDiffCheck": "PASS",
+  "visualQa": "NOT RUN",
+  "qaSchemas": ["qa_ai_knowledge_bulk_01_20261203", "qa_ai_knowledge_bulk_02_20261203"],
+  "demoWrites": false,
+  "productionBackendChanges": false,
+  "finalConfirmationPagePreserved": true,
+  "initialFailure": "Inherited JAVA_HOME did not support release 21; corrected to the JDK supplying java.exe on PATH and reran successfully",
+  "limitations": ["221 tests outside enabled task gates skipped", "No connected browser; desktop/tablet/mobile visual and native keyboard QA NOT RUN"]
+}

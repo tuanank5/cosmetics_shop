@@ -1,5 +1,12 @@
 # Quyết định dự án — source of truth v4 (12/11/2026)
 
+## CHAT-01 · Chat hỗ trợ chung
+
+- Customer đã đăng nhập có một cuộc chat hỗ trợ chung. Mọi Admin đang hiệu lực có thể đọc và trả lời. Guest đăng nhập trước khi bắt đầu chat.
+- Tin khách đưa cuộc chat về **Mới** và tin Admin chuyển sang **Đã trả lời**. Admin có thể đánh dấu **Đã xử lý**. Sau khi đóng, khách sở hữu phòng hoặc Admin có thể mở lại về **Mới**.
+- Giao diện khách dùng tên **Admin**. Hộp thư Admin dùng mã cuộc chat và số tin chưa đọc theo từng Admin. Nhật ký trong phòng Admin có mã người gửi và người thực hiện chuyển trạng thái.
+- V29 tạo bảng riêng cho phòng, tin, mốc đọc và lịch sử trạng thái. Các sự kiện STOMP báo đổi dữ liệu. Ứng dụng đọc nội dung từ MariaDB qua các endpoint kiểm tra phiên và quyền phòng.
+
 | ID | Đã thống nhất | Ghi chú |
 |---|---|---|
 | D01 | Dự án MỚI, single-store B2C, đa thương hiệu; tên `BeautyShop` **tạm thời** | Không phải dự án Roséa Beauty |
@@ -33,7 +40,7 @@
 | D28 | P07 dùng MoMo One-Time Wallet `captureWallet` với `autoCapture=true`, API v2 create/query và IPN HMAC-SHA256. | Giữ tồn và voucher trước khi gọi gateway. Kết quả không rõ giữ nguyên tài nguyên đến đối soát. MoMo Sandbox thật đang `BLOCKED_EXTERNAL` vì thiếu merchant và HTTPS public. |
 | D29 | P08 dùng các bảng V1 cho đánh giá, yêu thích và đổi trả. Đánh giá mới hoặc vừa sửa chỉ công khai sau duyệt. | Khóa hàng đơn khi gửi yêu cầu đổi trả. Yêu cầu chờ duyệt, đã duyệt, đã nhận và hoàn tất đều tính vào số lượng đã yêu cầu. Từ chối trả lại hạn mức. |
 | D30 | P09 dùng Spring AI 1.1.8, Ollama và vector store trong RAM. Model chọn đoạn nguồn hoặc từ chối. MariaDB cung cấp giá/tồn SKU tại thời điểm trả lời. | Mặc định tìm FAQ, Admin nạp lại chỉ mục khi bật AI. V5 nạp FAQ chính sách. Ollama thật là `BLOCKED_AI` trong môi trường kiểm thử. |
-| D31 | P11 dùng bảng voucher V1 và khóa dòng voucher khi Admin lưu hoặc xóa. Giờ quản trị dùng giờ Việt Nam kể từ V34. Các bộ đếm lượt do checkout và đối soát cập nhật. | Chỉ xóa voucher chưa có lượt sử dụng hoặc tham chiếu. Voucher có lịch sử có thể ngừng hoạt động. Các lượt MoMo đã giữ vẫn được chốt hoặc trả theo kết quả đối soát. |
+| D31 | P11 dùng bảng voucher V1 và khóa dòng voucher khi Admin lưu hoặc xóa. Giờ quản trị dùng UTC. Các bộ đếm lượt do checkout và đối soát cập nhật. | Chỉ xóa voucher chưa có lượt sử dụng hoặc tham chiếu. Voucher có lịch sử có thể ngừng hoạt động. Các lượt MoMo đã giữ vẫn được chốt hoặc trả theo kết quả đối soát. |
 | D32 | P23 lưu nội dung đánh giá trong collection `danh_gia` của MongoDB. MariaDB kiểm BR16 (chủ đơn, DELIVERED, một đánh giá mỗi dòng). DATA-01 chốt MongoDB là store duy nhất. | Giữ bảng MariaDB lịch sử nguyên vẹn và sao lưu cùng schema. Gỡ store SQL, đường chuyển dữ liệu và seed nội dung. MongoDB kiểm index duy nhất `maChiTietDonHang` trước ghi, thử lại sau 15 giây khi lỗi. Giữ revision, điều kiện duyệt và giới hạn 1.000 ký tự của P23. Khi kho lỗi, trang báo tạm không khả dụng và các chức năng SQL vẫn phục vụ. Owner duyệt qua prompt DATA-01. |
 | D33 | Ổn định baseline xác thực: Google/GitHub là tùy chọn theo từng cặp biến môi trường. OAuth chỉ tạo phiên CUSTOMER đang hoạt động. ADMIN dùng Form Login. | Form Login và OAuth dùng chung xử lý sau đăng nhập. Xác minh OTP hoàn tất đăng ký rồi chuyển về trang đăng nhập. Hoàn thiện liên kết danh tính OAuth theo ID nhà cung cấp thuộc phạm vi riêng. |
 | D34 | AUTH-02. Nhận diện OAuth theo provider và subject. Một Customer có tối đa một danh tính mỗi provider. Giữ lịch sử V6, bổ sung V7. | Email trùng yêu cầu chứng minh quyền tài khoản. Reset lưu hash trong MariaDB, Admin chỉ yêu cầu gửi link, sự kiện bảo mật ghi cùng transaction với thao tác thành công. Giữ ID, thu hồi phiên khi thay đổi credential. Chủ dự án kiểm thử trước khi đồng bộ kế hoạch triển khai. |
@@ -116,7 +123,7 @@ Owner phê duyệt ba Work Package sau. Tiến độ chính thức tăng từ 5/
 
 ## VOUCHER-01 · Cấp mã khi tạo voucher
 
-Mã áp dụng mới có dạng `GGddMMyyyy-00001`, lấy ngày `Asia/Ho_Chi_Minh` và thứ tự tăng theo ngày. V18 dùng khóa hàng theo ngày trong giao dịch lưu và giữ UUID của yêu cầu đã xử lý, kể cả khi voucher đã bị xóa. Khi sửa, Admin xem mã đã lưu ở trường chỉ đọc. Từ V34, thời điểm hiệu lực dùng giờ Việt Nam. [Kết quả VOUCHER-01](reviews/VOUCHER-01-ma-tu-dong.md)
+Mã áp dụng mới có dạng `GGddMMyyyy-00001`, lấy ngày `Asia/Ho_Chi_Minh` và thứ tự tăng theo ngày. V18 dùng khóa hàng theo ngày trong giao dịch lưu và giữ UUID của yêu cầu đã xử lý, kể cả khi voucher đã bị xóa. Khi sửa, Admin xem mã đã lưu ở trường chỉ đọc. Thời điểm hiệu lực tiếp tục theo UTC. [Kết quả VOUCHER-01](reviews/VOUCHER-01-ma-tu-dong.md)
 
 ## PRODUCT-IMAGE-01 · Ảnh đại diện sản phẩm cha
 
@@ -215,3 +222,17 @@ Khoản thu theo ngày ghi nhận thanh toán; khoản hoàn thành công có ch
 ## 04-AI · Provider và chỉ mục tư vấn
 
 Theo prompt 04, OpenAI Responses API thay Ollama làm provider mặc định khi bật AI. Ollama vẫn khả dụng khi chọn rõ để chạy fixture cũ. Thiếu key dùng FAQ/catalog. D20 và D30 được mở rộng cho phép chỉ mục MariaDB native tùy chọn, lịch sử trò chuyện vẫn ngoài nguồn embedding. Admin nạp thay đổi bằng thao tác reindex có audit.
+
+## AI-KNOWLEDGE-BULK-01 · Duyệt kiến thức hàng loạt · 03/12/2026
+
+Theo task của owner, chỉ làm việc trong repository root hiện tại theo AGENTS.md. Giữ cấm worktree, clone, reset, clean và sao chép mã nguồn. Phê duyệt kiến thức cần Admin đánh dấu đối chiếu riêng từng trường và xác nhận lô trên trang kế tiếp; CSV chỉ tạo DRAFT. Mỗi lô tối đa 50 trường trên trang hiện tại. Thiếu nguồn, nội dung ghi chưa kiểm chứng, lựa chọn đã đổi hoặc nhiều bản nháp cùng sản phẩm/trường trong một lô duyệt đều bị chặn. Một bản nháp được chọn có thể thay thế bằng chứng APPROVED cũ của đúng trường đó, giữ lịch sử SUPERSEDED.
+
+Audit SUCCESS cùng giao dịch; FAILED sau rollback theo cơ chế D7 hiện có. Snapshot so cả nội dung, nguồn, trạng thái và bằng chứng APPROVED trước đó, kết hợp khóa sản phẩm theo thứ tự và cập nhật có điều kiện. Mỗi sản phẩm thay đổi chỉ tăng phiên bản hàng đợi một lần trong giao dịch. Giữ worker và V27. Kiểm thử ghi dùng schema QA riêng; không duyệt hoặc ghi dữ liệu vào `beautyshop_demo_20261202`. [Triển khai và giới hạn](reviews/AI-KNOWLEDGE-BULK-01-duyet-kien-thuc-hang-loat.md).
+
+## AI-KNOWLEDGE-UX-01 · Xác nhận đối chiếu hàng loạt · 03/12/2026
+
+Owner duyệt qua prompt AI-KNOWLEDGE-UX-01 việc bổ sung xác nhận đối chiếu nguồn cho danh sách đã chọn, thay yêu cầu chỉ đánh dấu riêng từng trường của BULK-01. Chọn tất cả chỉ chọn tối đa 50 bản nháp trên trang. Admin xem toàn bộ nội dung, nguồn và số lượng, đánh dấu cam kết đã thực sự kiểm tra rồi mới đánh dấu kiểm chứng. Nếu danh sách có trường bị chặn hoặc ô kiểm chứng bị vô hiệu hóa, cần bỏ chọn hoặc xử lý trước khi xác nhận cả danh sách. Vẫn cho phép kiểm chứng riêng từng trường; bỏ chọn xóa dấu kiểm chứng. REJECT không yêu cầu kiểm chứng. Giữ nguyên backend và trang xác nhận cuối trước khi ghi. [Kết quả và giới hạn QA](reviews/AI-KNOWLEDGE-UX-01-chon-hang-loat-bo-loc.md).
+
+## BEAUTYSHOP-TIME-02 · Giờ hiển thị trên website
+
+Owner xác nhận ngày 03/12/2026 rằng website dùng Asia/Ho_Chi_Minh cho các thời điểm tuyệt đối và các cột đã xác minh có hợp đồng UTC. Ngày lịch, giờ địa phương và dữ liệu cũ chưa rõ nguồn giữ giá trị đồng hồ gốc. Quy ước ghi MariaDB, thời hạn nghiệp vụ và lịch chạy job theo main V33. V34 thử nghiệm chỉ thuộc các fixture của PR cũ. Với database đã chạy V34, giữ riêng và dùng bản sao lưu trước V34 hoặc đối soát theo nguồn trước khi chuyển phiên bản ứng dụng.

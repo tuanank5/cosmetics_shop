@@ -195,7 +195,7 @@ abstract class DoiTraFixture {
             INSERT INTO don_hang (ma_don_hang_hien_thi, ma_nguoi_dung, ten_nguoi_nhan, sdt_nguoi_nhan,
                dia_chi_khi_dat, tam_tinh, tong_thanh_toan, trang_thai, phuong_thuc_thanh_toan, ngay_giao_thanh_cong)
             VALUES (?, ?, 'Test', '0900000000', 'Test', 100000, 100000, ?, 'COD',
-               TIMESTAMPADD(DAY, ?, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))) RETURNING ma_don_hang
+               TIMESTAMPADD(DAY, ?, UTC_TIMESTAMP(6))) RETURNING ma_don_hang
             """).params(UUID.randomUUID().toString(), user, status, -cachNgay).query(Long.class).single();
         jdbc.sql("""
             INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai)

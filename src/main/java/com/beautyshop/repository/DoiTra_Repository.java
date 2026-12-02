@@ -17,7 +17,7 @@ public class DoiTra_Repository {
     public Optional<Don> timDon(long maDon, long maNguoiDung, boolean khoa) {
         return jdbc.sql("""
             SELECT ma_don_hang_hien_thi, trang_thai = 'DELIVERED' AND ngay_giao_thanh_cong IS NOT NULL
-                AND TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) BETWEEN ngay_giao_thanh_cong AND TIMESTAMPADD(DAY, 7, ngay_giao_thanh_cong) AS con_han
+                AND UTC_TIMESTAMP(6) BETWEEN ngay_giao_thanh_cong AND TIMESTAMPADD(DAY, 7, ngay_giao_thanh_cong) AS con_han
             FROM don_hang WHERE ma_don_hang = ? AND ma_nguoi_dung = ?
             """ + (khoa ? " FOR UPDATE" : "")).params(maDon, maNguoiDung)
             .query((rs, row) -> new Don(maDon, rs.getString(1), rs.getBoolean(2))).optional();
@@ -39,7 +39,7 @@ public class DoiTra_Repository {
     public long tao(long maDon, long maNguoiDung, String lyDo, com.beautyshop.dto.DoiTra_Form.Loai loai) {
         return jdbc.sql("""
             INSERT INTO yeu_cau_doi_tra (ma_don_hang, ma_nguoi_dung, trang_thai, ly_do, ngay_yeu_cau, phien_ban_kiem, loai_yeu_cau)
-            VALUES (?, ?, 'PENDING', ?, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)), 0, ?) RETURNING ma_yeu_cau_doi_tra
+            VALUES (?, ?, 'PENDING', ?, UTC_TIMESTAMP(6), 0, ?) RETURNING ma_yeu_cau_doi_tra
             """).params(maDon, maNguoiDung, lyDo, loai.name()).query(Long.class).single();
     }
 

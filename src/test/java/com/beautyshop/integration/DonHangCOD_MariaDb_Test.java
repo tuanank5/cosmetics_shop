@@ -6,6 +6,7 @@ import com.beautyshop.service.DonHang_Service;
 import com.beautyshop.service.GioHang_Service;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
@@ -67,7 +68,7 @@ class DonHangCOD_MariaDb_Test {
         jdbc.sql("""
             INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, ma_giao_dich_cong, cong_thanh_toan,
                 so_tien, trang_thai, ngay_tao, ngay_thanh_toan)
-            VALUES (?, ?, ?, 'MOMO_MOCK', 150000, 'PAID', '2026-11-28 03:01:02', '2026-11-28 03:05:00')
+            VALUES (?, ?, ?, 'MOMO_MOCK', 150000, 'PAID', '2026-11-27 20:01:02', '2026-11-27 20:05:00')
             """).params(don, maYeuCau, maGiaoDich).update();
         String maHienThi = jdbc.sql("SELECT ma_hien_thi FROM lan_thanh_toan WHERE ma_yeu_cau=?")
             .param(maYeuCau).query(String.class).single();
@@ -386,7 +387,7 @@ class DonHangCOD_MariaDb_Test {
         String maYeuCau = UUID.randomUUID().toString();
         String ship = taoVoucher("FIXED",10000,null,1,false);
         jdbc.sql("UPDATE phieu_giam_gia SET slot='VAN_CHUYEN' WHERE ma_ap_dung=?").param(ship).update();
-        var now = com.beautyshop.config.GioVietNam.bayGio().withNano(0);
+        var now = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
         mvc.perform(post("/admin/vouchers/new").session(phienAdmin).with(csrf())
                 .param("maYeuCau", maYeuCau).param("loaiGiamGia", "PERCENT").param("giaTriGiam", "10")
                 .param("mucGiamToiDa", "20000").param("donToiThieu", "0").param("gioiHanSuDung", "1")
@@ -538,11 +539,11 @@ class DonHangCOD_MariaDb_Test {
             """;
         var ids = new java.util.ArrayList<Long>();
         for (int i=0; i<11; i++) {
-            ids.add(jdbc.sql(insert).params("QA_"+UUID.randomUUID(),chu.id(),"2026-11-28 00:00:00").query(Long.class).single());
+            ids.add(jdbc.sql(insert).params("QA_"+UUID.randomUUID(),chu.id(),"2026-11-27 17:00:00").query(Long.class).single());
         }
-        jdbc.sql(insert).params("QA_"+UUID.randomUUID(),khac.id(),"2026-11-28 00:00:00").query(Long.class).single();
-        jdbc.sql(insert).params("QA_"+UUID.randomUUID(),chu.id(),"2026-11-29 00:00:00").query(Long.class).single();
-        jdbc.sql(insert).params("QA-"+UUID.randomUUID(),chu.id(),"2026-11-28 00:00:00").query(Long.class).single();
+        jdbc.sql(insert).params("QA_"+UUID.randomUUID(),khac.id(),"2026-11-27 17:00:00").query(Long.class).single();
+        jdbc.sql(insert).params("QA_"+UUID.randomUUID(),chu.id(),"2026-11-28 17:00:00").query(Long.class).single();
+        jdbc.sql(insert).params("QA-"+UUID.randomUUID(),chu.id(),"2026-11-27 17:00:00").query(Long.class).single();
         var trang = donHangService.danhSachCustomer(chu.id(),loc,org.springframework.data.domain.PageRequest.of(1,10));
         assertThat(trang.getTotalElements()).isEqualTo(11);
         assertThat(trang.getContent()).extracting("maDonHang").containsExactly(ids.getFirst());
@@ -767,8 +768,8 @@ class DonHangCOD_MariaDb_Test {
         String ma = UUID.randomUUID().toString();
         jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, muc_giam_toi_da, gioi_han_su_dung,
-                bat_dau_luc, ket_thuc_luc) VALUES (:ma, :loai, :giaTri, :toiDa, :soLuot, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 2 DAY,
-                TIMESTAMPADD(DAY, :soNgay, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))))
+                bat_dau_luc, ket_thuc_luc) VALUES (:ma, :loai, :giaTri, :toiDa, :soLuot, UTC_TIMESTAMP() - INTERVAL 2 DAY,
+                TIMESTAMPADD(DAY, :soNgay, UTC_TIMESTAMP()))
             """).param("ma", ma).param("loai", loai).param("giaTri", giaTri).param("toiDa", toiDa, java.sql.Types.INTEGER)
             .param("soLuot", soLuot).param("soNgay", hetHan ? -1 : 1).update();
         return ma;

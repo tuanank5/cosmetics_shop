@@ -105,11 +105,11 @@ public class HoanTien_Repository {
     }
 
     public List<ChungTuCod> docChungTuCod(UUID maHoan) {
-        // Nguồn chứng từ ngoài ứng dụng cung cấp DATETIME theo UTC.
+        // Quan hệ chỉ đọc do nguồn ngoài ứng dụng cấp sau nghiệm thu.
         return jdbc.sql("""
             SET STATEMENT max_statement_time=2 FOR
             SELECT ma_chung_tu, ma_lan_thanh_toan, ma_nguoi_nhan, so_tien, tien_te,
-                   trang_thai, nguon, TIMESTAMPADD(HOUR, 7, ngay_thuc_chi) AS ngay_thuc_chi,
+                   trang_thai, nguon, ngay_thuc_chi,
                    COALESCE(ngay_thuc_chi <= UTC_TIMESTAMP(6), FALSE) AS moc_thuc_chi_hop_le
             FROM refund_evidence.chung_tu_thuc_chi_cod WHERE ma_yeu_cau_hoan = ? LIMIT 2
             """).param(maHoan.toString()).query(ChungTuCod.class).list();
@@ -118,7 +118,7 @@ public class HoanTien_Repository {
     public boolean xacNhanCod(UUID maHoan, ChungTuCod chungTu, long actor) {
         return jdbc.sql("""
             UPDATE so_hoan_tien SET trang_thai = 'SUCCEEDED', ma_chung_tu = ?, ngay_thuc_chi = ?,
-                   ma_nguoi_cap_nhat = ?, ngay_cap_nhat = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
+                   ma_nguoi_cap_nhat = ?, ngay_cap_nhat = UTC_TIMESTAMP(6)
             WHERE ma_yeu_cau_hoan = ? AND cong_thanh_toan = 'COD' AND trang_thai = 'PENDING'
             """).params(chungTu.maChungTu(), chungTu.ngayThucChi(), actor, maHoan.toString()).update() == 1;
     }
@@ -128,7 +128,7 @@ public class HoanTien_Repository {
             INSERT INTO so_hoan_tien (ma_yeu_cau_hoan, ma_lan_thanh_toan, cong_thanh_toan, so_tien_thuc_thu,
                 so_tien_yeu_cau, trang_thai, nguon_thuc_thu, correlation_id, khoa_idempotency,
                 ma_nguoi_tao, ma_nguoi_cap_nhat, ngay_tao, ngay_cap_nhat)
-            VALUES (?, ?, ?, ?, ?, 'PENDING', ?, ?, ?, ?, ?, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)), TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
+            VALUES (?, ?, ?, ?, ?, 'PENDING', ?, ?, ?, ?, ?, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))
             """).params(ma.toString(), lan.maLanThanhToan(), lan.congThanhToan(), lan.soTien(), tien,
                 nguon.name(), correlation.toString(), khoa.toString(), actor, actor).update();
     }

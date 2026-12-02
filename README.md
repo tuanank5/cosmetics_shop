@@ -40,7 +40,7 @@ Thiết lập `AUTH_PUBLIC_URL` khớp URL website để tạo link đặt lại
 - **P08:** đánh giá từ chi tiết đơn đã giao, danh sách yêu thích tại `/account/wishlist` và theo dõi đổi trả tại `/account/returns`. Admin duyệt đánh giá và xử lý đổi trả tại `/admin/reviews` và `/admin/returns`.
 - **Tư vấn tại `/chat`** dùng OpenAI Responses và Embeddings. Khai báo `OPENAI_API_KEY`, khởi động ứng dụng rồi nạp FAQ và catalog tại `/admin/ai`. Khi thiếu khóa, khách vẫn tra cứu FAQ. [Cấu hình local và Docker](docs/deployment/05-chatbot-rag.md).
 - **P10:** catalog demo 31 sản phẩm, dashboard thu tiền tại `/admin/orders` và COD E2E trên Chrome/MariaDB. [Chạy demo](docs/deployment/06-p10-demo.md) · [Báo cáo TC01–TC20](docs/testing/02-p10-results.md) · [Hồ sơ trình bày](docs/report/README.md). Host công khai còn `BLOCKED_HOST`.
-- **P11:** Admin tạo, xem, sửa, ngừng hoạt động và xóa voucher chưa có lịch sử tại `/admin/vouchers`. Hệ thống tự cấp mã theo ngày Việt Nam khi lưu voucher mới. Admin nhập giờ hiệu lực theo giờ Việt Nam và giới hạn sử dụng. Customer nhập mã tại `/checkout`. [Contract voucher và kết quả kiểm thử](docs/design/03-order-payment-inventory.md#contract-p11-cho-checkout-và-momo) · [Roadmap](docs/03-roadmap-and-team.md#kết-quả-kiểm-chứng).
+- **P11:** Admin tạo, xem, sửa, ngừng hoạt động và xóa voucher chưa có lịch sử tại `/admin/vouchers`. Hệ thống tự cấp mã theo ngày Việt Nam khi lưu voucher mới. Admin nhập giờ hiệu lực UTC và giới hạn sử dụng. Customer nhập mã tại `/checkout`. [Contract voucher và kết quả kiểm thử](docs/design/03-order-payment-inventory.md#contract-p11-cho-checkout-và-momo) · [Roadmap](docs/03-roadmap-and-team.md#kết-quả-kiểm-chứng).
 
 ## Tài liệu
 

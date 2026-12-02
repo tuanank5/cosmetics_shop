@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Phân tích truy cập · Quản trị BeautyShop')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content dashboard">
+  <header class="dashboard-head">
+    <div class="dashboard-title">
+      <h1>Phân tích truy cập</h1>
+      <p th:text="|${ky.tu} – ${ky.den} (giờ Việt Nam)|"></p>
+    </div>
+    <form class="dashboard-filter" method="get" th:action="@{/admin/analytics}" th:object="${boLoc}" aria-label="Chọn kỳ phân tích">
+      <nav class="dashboard-range" aria-label="Kỳ nhanh">
+        <a th:href="@{/admin/analytics(range='7d')}" th:attr="aria-current=${ky.range == '7d' ? 'page' : null}">7 ngày</a>
+        <a th:href="@{/admin/analytics(range='30d')}" th:attr="aria-current=${ky.range == '30d' ? 'page' : null}">30 ngày</a>
+      </nav>
+      <div class="dashboard-dates">
+        <label>Từ ngày <input type="date" name="from" th:value="${ky.tu}" th:max="${homNay}" required></label>
+        <label>Đến ngày <input type="date" name="to" th:value="${ky.den}" th:max="${homNay}" required></label>
+        <button class="btn btn--secondary" type="submit">Xem kỳ này</button>
+      </div>
+      <div th:if="${#fields.hasGlobalErrors()}" role="alert">
+        <p th:each="loi : ${#fields.globalErrors()}" th:text="${loi}"></p>
+      </div>
+    </form>
+  </header>
+
+  <p class="dashboard-basis">Báo cáo chỉ gồm hoạt động đã đồng ý đo lường trong 30 ngày gần nhất. Một phiên là một khoảng 30 phút có sự kiện. Một phiên có thể có nhiều lượt xem và nhiều đơn. Đơn ở đây là đơn COD đặt thành công hoặc MoMo đã thanh toán được xác nhận tại điểm ghi nhận, không phải đơn đã giao.</p>
+  <p th:if="${analyticsUnavailable}" role="alert">Chưa thể tải báo cáo phân tích. Vui lòng thử lại.</p>
+  <th:block th:if="${baoCao != null}">
+    <p th:if="${#lists.isEmpty(baoCao.ngay)}" role="status">Chưa có dữ liệu đo lường trong kỳ.</p>
+    <section th:unless="${#lists.isEmpty(baoCao.ngay)}" class="dashboard-section">
+      <h2>Hoạt động theo ngày</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Hoạt động theo ngày">
+        <table class="admin-table" data-analytics-daily>
+          <thead><tr><th>Ngày</th><th>Phiên</th><th>Lượt xem trang</th><th>Lượt xem sản phẩm</th><th>Lượt thêm giỏ</th><th>Lượt mở checkout</th><th>Đơn ghi nhận</th></tr></thead>
+          <tbody><tr th:each="d : ${baoCao.ngay}">
+            <th scope="row" th:text="${gioVietNam.hienThi(d.ngay)}"></th><td th:text="${d.phien}"></td><td th:text="${d.luotXem}"></td>
+            <td th:text="${d.xemSanPham}"></td><td th:text="${d.themGio}"></td><td th:text="${d.checkout}"></td><td th:text="${d.don}"></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section th:unless="${#lists.isEmpty(baoCao.ngay)}" class="dashboard-section">
+      <h2>Phễu mua sắm</h2>
+      <p>Mỗi bước đếm số phiên đi qua các bước theo thứ tự lần xuất hiện đầu tiên trong cùng khoảng 30 phút.</p>
+      <ol data-analytics-funnel>
+        <li>Lượt phiên có xem trang <strong th:text="${baoCao.pheu.xem}"></strong></li>
+        <li>Sau đó thêm vào giỏ <strong th:text="${baoCao.pheu.them}"></strong></li>
+        <li>Sau đó mở checkout <strong th:text="${baoCao.pheu.checkout}"></strong></li>
+        <li>Sau đó có đơn được ghi nhận <strong th:text="${baoCao.pheu.don}"></strong></li>
+      </ol>
+    </section>
+    <section class="dashboard-section">
+      <h2>Sản phẩm được xem nhiều</h2>
+      <p th:if="${#lists.isEmpty(baoCao.sanPham)}">Chưa có lượt xem sản phẩm trong kỳ.</p>
+      <ol th:unless="${#lists.isEmpty(baoCao.sanPham)}">
+        <li th:each="s : ${baoCao.sanPham}">
+          <span th:text="${s.ten ?: 'Sản phẩm đã xóa'}"></span> · <strong th:text="${s.luotXem}"></strong> lượt xem
+        </li>
+      </ol>
+    </section>
+    <details class="dashboard-section">
+      <summary>Trạng thái ghi dữ liệu của tiến trình hiện tại</summary>
+      <ul>
+        <li>Sự kiện đang chờ <strong th:text="${baoCao.dangCho}"></strong></li>
+        <li>Sự kiện bỏ qua khi hàng đợi đầy <strong th:text="${baoCao.boQuaKhiDay}"></strong></li>
+        <li>Nhóm ghi lỗi <strong th:text="${baoCao.loGhiLoi}"></strong></li>
+        <li>Thời gian lô gần nhất <strong th:text="${baoCao.millisLoGanNhat}"></strong> ms</li>
+      </ul>
+    </details>
+  </th:block>
+</main>
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

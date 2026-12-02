@@ -1,0 +1,20 @@
+Java 21.0.12.1, MariaDB 12.2.2, MongoDB 8.0.12
+Flyway applied 26 migrations to the empty fixture schema and reached V30.
+
+Selected integration suites with P01_MARIADB_TEST and P23_MONGO_TEST
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 99.84 s -- in com.beautyshop.analytics.Analytics_MariaDb_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.18 s -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.72 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[WARNING] Tests run: 11, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 17.29 s -- in com.beautyshop.integration.OAuth2Callback_MariaDb_Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.600 s -- in com.beautyshop.integration.SauMua_MongoDanhGia_Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.720 s -- in com.beautyshop.integration.ThongKe_MariaDb_Test
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 5.901 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 3
+[INFO] BUILD SUCCESS
+
+Three optional WebKit checks skipped because ACCOUNT_BROWSER_SCRIPT, AUTH_BROWSER_SCRIPT and AI_OPS_BROWSER were unset.
+
+Targeted rerun after expanding checkout coverage to accepted and rejected voucher quotes.
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 89.87 s -- in com.beautyshop.analytics.Analytics_MariaDb_Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

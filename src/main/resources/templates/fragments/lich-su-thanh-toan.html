@@ -6,11 +6,11 @@
     <h2 id="lich-su-thanh-toan">Lịch sử thanh toán</h2>
     <p class="payment-history__empty" th:if="${#lists.isEmpty(chiTiet.lichSu)}">Đơn chưa có lần thanh toán nào được ghi nhận.</p>
     <th:block th:unless="${#lists.isEmpty(chiTiet.lichSu)}">
-        <p id="payment-history-scroll-hint" class="payment-history__hint">
+        <p id="payment-history-timezone" class="payment-history__hint">Thời gian theo giờ Việt Nam (UTC+7).
             <span class="payment-history__scroll-hint">Cuộn ngang để xem các cột còn lại.</span>
         </p>
         <div class="admin-table-scroll payment-history__scroll" tabindex="0" role="region"
-             aria-labelledby="lich-su-thanh-toan" aria-describedby="payment-history-scroll-hint">
+             aria-labelledby="lich-su-thanh-toan" aria-describedby="payment-history-timezone">
             <table class="admin-table payment-history__table">
                 <thead>
                     <tr>
@@ -34,12 +34,12 @@
                         <td><span class="admin-badge payment-history__badge" th:attr="data-status=${lan.trangThai}"
                                   th:text="${lan.nhanTrangThai()}"></span></td>
                         <td class="payment-history__date">
-                            <time th:if="${lan.ngayTao != null}" th:datetime="|${lan.ngayTao}+07:00|"
+                            <time th:if="${lan.ngayTao != null}" th:datetime="|${lan.ngayTao}Z|"
                                   th:text="${lan.gioVietNam(lan.ngayTao)}"></time>
                             <span th:unless="${lan.ngayTao != null}">Chưa ghi nhận</span>
                         </td>
                         <td class="payment-history__date">
-                            <time th:if="${coNgayThanhToan}" th:datetime="|${lan.ngayThanhToan}+07:00|"
+                            <time th:if="${coNgayThanhToan}" th:datetime="|${lan.ngayThanhToan}Z|"
                                   th:text="${lan.gioVietNam(lan.ngayThanhToan)}"></time>
                             <span th:unless="${coNgayThanhToan}">Chưa ghi nhận</span>
                         </td>

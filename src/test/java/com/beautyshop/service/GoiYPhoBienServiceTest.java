@@ -46,7 +46,7 @@ class GoiYPhoBienServiceTest {
 
     @Test
     void giuThuTuXepHangVaCatSoLuong() {
-        LocalDateTime tu = LocalDateTime.of(2026, 8, 25, 12, 0);
+        LocalDateTime tu = LocalDateTime.of(2026, 8, 25, 5, 0);
         when(goiY.ungVien(tu)).thenReturn(List.of(uv(1, 1, 5), uv(2, 2, 50), uv(3, 3, 20)));
         when(danhGia.tomTatNhieu(List.of(1L, 2L, 3L), TU)).thenReturn(Map.of());
         when(danhGia.tomTatCuaHang(TU)).thenReturn(TomTatDanhGia.RONG);

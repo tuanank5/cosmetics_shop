@@ -1,0 +1,30 @@
+mvn -B test
+[INFO] Tests run: 555, Failures: 0, Errors: 0, Skipped: 225
+[INFO] BUILD SUCCESS
+
+mvn -B -DskipTests package
+[INFO] BUILD SUCCESS
+
+MariaDB fixture and Edge coverage
+[INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+MongoDB fixture regression
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+FAQ/RAG fixture regression
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 6.874 s -- in com.beautyshop.integration.TuVanFaq_MariaDb_Test
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 20.19 s -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+
+Flyway upgrade on seeded fixture
+Applied=25; target=27
+Applied=1; target=29
+Flyway validate: 26 migrations
+
+V29 clean schema, gallery, Edge, and PDP queries
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Voucher05 V28 and IMAGE-07 V29 together
+Applied=27; target=29
+Flyway validate: 27 migrations

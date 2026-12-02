@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="rows(baoCao, dongSanPham)" class="admin-table-scroll catalog-import-table" tabindex="0"
+     role="region" aria-label="Báo cáo nhập theo dòng">
+    <table class="admin-table">
+        <thead><tr>
+            <th scope="col">Sheet · Dòng</th>
+            <th scope="col">Mã trong tệp</th>
+            <th scope="col">Trước</th>
+            <th scope="col">Sau khi nhập</th>
+            <th scope="col">Kết quả</th>
+        </tr></thead>
+        <tbody>
+        <tr th:each="dong : ${baoCao}"
+            th:with="sp=${dongSanPham != null and dong.sheet == 'PRODUCTS' ? dongSanPham[dong.dong] : null}">
+            <th scope="row" th:text="|${dong.sheet} · ${dong.dong}|"></th>
+            <td data-label="Mã trong tệp" th:text="${#strings.isEmpty(dong.ref) ? '—' : dong.ref}"></td>
+            <td data-label="Trước" th:text="${dong.truoc}"></td>
+            <td class="catalog-import-detail" data-label="Sau khi nhập">
+                <span th:text="${dong.sau}"></span>
+                <details th:if="${sp != null and (sp.moTa != null or sp.thanhPhan != null or sp.cachDung != null or sp.loaiDa != null)}">
+                    <summary>Nội dung sản phẩm</summary>
+                    <dl class="catalog-import-copy">
+                        <th:block th:if="${sp.moTa != null}"><dt>Mô tả</dt><dd th:text="${sp.moTa}"></dd></th:block>
+                        <th:block th:if="${sp.thanhPhan != null}"><dt>Thành phần</dt><dd th:text="${sp.thanhPhan}"></dd></th:block>
+                        <th:block th:if="${sp.cachDung != null}"><dt>Cách dùng</dt><dd th:text="${sp.cachDung}"></dd></th:block>
+                        <th:block th:if="${sp.loaiDa != null}"><dt>Loại da phù hợp</dt><dd th:text="${sp.loaiDa}"></dd></th:block>
+                    </dl>
+                </details>
+            </td>
+            <td class="catalog-import-detail" data-label="Kết quả">
+                <strong th:classappend="${dong.trangThai == 'Lỗi' ? 'catalog-error' : ''}" th:text="${dong.trangThai}"></strong>
+                <span th:unless="${#strings.isEmpty(dong.thongBao)}" class="admin-muted" th:text="${dong.thongBao}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

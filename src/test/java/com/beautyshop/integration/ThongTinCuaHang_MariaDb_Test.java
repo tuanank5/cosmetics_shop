@@ -80,7 +80,7 @@ class ThongTinCuaHang_MariaDb_Test {
                 .andExpect(content().string(not(containsString("Fixture phần kiểm định"))));
 
             String cauTraLoiMoi = "Mẫu cập nhật kết quả & có ít hơn 5 sản phẩm";
-            jdbc.sql("UPDATE bai_viet_faq SET cau_tra_loi = ?, ngay_cap_nhat = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE cau_hoi = ?")
+            jdbc.sql("UPDATE bai_viet_faq SET cau_tra_loi = ?, ngay_cap_nhat = UTC_TIMESTAMP(6) WHERE cau_hoi = ?")
                 .params(cauTraLoiMoi, "Fixture phần kiểm định").update();
             mvc.perform(get("/shop/faq").param("q", "cap nhat ket qua"))
                 .andExpect(content().string(containsString("Mẫu cập nhật kết quả &amp; có ít hơn 5 sản phẩm")));

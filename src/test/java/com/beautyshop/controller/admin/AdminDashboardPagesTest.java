@@ -118,15 +118,15 @@ class AdminDashboardPagesTest {
     @Test
     @WithMockUser(roles = "ADMIN")
     void dashboardV2HienTamTheVaCacBangMoi() throws Exception {
-        var gioVietNam = LocalDateTime.of(2026, 11, 21, 1, 10);
+        var utc = LocalDateTime.of(2026, 11, 20, 18, 10);
         when(repository.topSanPhamChiTiet(any(), any(), anyInt())).thenReturn(List.of(
             new ThongKe_Repository.SanPhamBanChay("Serum", 2, BigDecimal.TEN, "Thương hiệu QA", "serum-qa", 5, true)));
         when(repository.doiTraCho()).thenReturn(List.of(
-            new ThongKe_Repository.DoiTraCho(7, "QA-RET", "A".repeat(120), gioVietNam)));
+            new ThongKe_Repository.DoiTraCho(7, "QA-RET", "A".repeat(120), utc)));
         when(repository.voucherSapHetHan(any())).thenReturn(List.of(
-            new ThongKe_Repository.VoucherSapHetHan(8, "QA-VOUCHER", gioVietNam, 3)));
+            new ThongKe_Repository.VoucherSapHetHan(8, "QA-VOUCHER", utc, 3)));
         when(repository.canhBaoThanhToan(any(), any(), any(), org.mockito.ArgumentMatchers.nullable(String.class)))
-            .thenReturn(List.of(new ThongKe_Repository.CanhBaoThanhToan(9, "QA-MOMO", BigDecimal.TEN, "FAILED", gioVietNam)));
+            .thenReturn(List.of(new ThongKe_Repository.CanhBaoThanhToan(9, "QA-MOMO", BigDecimal.TEN, "FAILED", utc)));
 
         String html = mvc.perform(get("/admin/dashboard"))
             .andExpect(status().isOk())

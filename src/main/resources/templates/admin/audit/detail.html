@@ -7,7 +7,7 @@
     <h1 th:text="|Sự kiện #${row.id}|"></h1>
     <dl class="admin-panel admin-facts">
         <div><dt>Hành động</dt><dd th:text="${row.action ?: 'Chưa ghi nhận'}"></dd></div>
-        <div><dt>Thời gian</dt><dd th:text="${row.thoiGian ?: 'Chưa ghi nhận'}"></dd></div>
+        <div><dt>Giờ Việt Nam</dt><dd th:text="${gioVietNam.utc(row.utc) ?: 'Chưa ghi nhận'}"></dd></div>
         <div><dt>ID người thực hiện</dt><dd th:text="${row.actor ?: 'Chưa ghi nhận'}"></dd></div>
         <div><dt>Vai trò</dt><dd th:text="${row.role ?: 'Chưa ghi nhận'}"></dd></div>
         <div><dt>Loại đối tượng</dt><dd th:text="${row.loai ?: 'Chưa ghi nhận'}"></dd></div>

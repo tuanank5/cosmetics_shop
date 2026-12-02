@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<th:block th:fragment="analyticsNotice">
+  <aside th:if="${analyticsChoice == 'unknown' and uiPath != '/shop/privacy' and uiPath != '/analytics/privacy'}" sec:authorize="isAnonymous() or hasRole('CUSTOMER')"
+         class="analytics-notice" aria-label="Lựa chọn đo lường">
+    <p>Cho phép BeautyShop đo lượt xem và các bước mua sắm để cải thiện cửa hàng. <a th:href="@{/analytics/privacy}">Xem dữ liệu được sử dụng</a></p>
+    <form th:replace="~{fragments/analytics :: choices}"></form>
+  </aside>
+</th:block>
+<th:block th:fragment="analyticsWidgets">
+  <span th:if="${analyticsChoice == 'on'}" sec:authorize="isAnonymous() or hasRole('CUSTOMER')" hidden
+        data-analytics-widgets th:data-analytics-ai="@{/analytics/events/ai}"
+        th:data-analytics-support="@{/analytics/events/support}"
+        th:attr="data-csrf-header=${_csrf.headerName},data-csrf-token=${_csrf.token}">
+    <script defer th:src="@{/js/analytics.js}"></script>
+  </span>
+</th:block>
+<form th:fragment="choices" class="analytics-choices" th:action="@{/analytics/consent}" method="post">
+  <button type="submit" class="btn btn--secondary" name="choice" value="off">Từ chối đo lường</button>
+  <button type="submit" class="btn btn--secondary" name="choice" value="on">Đồng ý đo lường</button>
+</form>
+<section th:fragment="privacyContent" id="analytics" aria-labelledby="analytics-title">
+  <h2 id="analytics-title">Đo lường tùy chọn</h2>
+  <p>BeautyShop dùng số liệu tổng hợp để tìm trang thường được xem và các bước mua sắm cần cải thiện. Bạn vẫn có thể dùng tài khoản, giỏ hàng, thanh toán và hỗ trợ khi từ chối.</p>
+  <p>Nếu bạn đồng ý, hệ thống ghi thời điểm, loại thao tác, nhóm trang và mã sản phẩm hoặc biến thể khi cần. Hệ thống dùng mã phiên riêng cho từng khoảng 30 phút. Số liệu này không lưu nội dung tìm kiếm hoặc hội thoại, địa chỉ IP, thông tin liên hệ, ID tài khoản hay mã đơn hàng gốc. BeautyShop chỉ đo hoạt động trên cửa hàng này và không dùng trình theo dõi quảng cáo bên thứ ba.</p>
+  <p>Cookie cùng website ghi nhớ lựa chọn tối đa 30 ngày. Sự kiện hết hạn sau 30 ngày, được loại khỏi báo cáo và dọn định kỳ. Khi bạn chọn từ chối sau khi đã đồng ý, hệ thống ngừng đo lường và xóa các sự kiện còn gắn với lựa chọn của trình duyệt này. Dữ liệu cần để xử lý đơn và bảo mật tài khoản có mục đích lưu riêng.</p>
+  <th:block sec:authorize="isAnonymous() or hasRole('CUSTOMER')">
+    <p th:if="${analyticsMessage}" th:text="${analyticsMessage}" role="status"></p>
+    <p th:if="${analyticsError}" th:text="${analyticsError}" role="alert"></p>
+    <p th:switch="${analyticsChoice}"><span th:case="'on'">Lựa chọn hiện tại là đồng ý.</span><span th:case="'off'">Lựa chọn hiện tại là từ chối.</span><span th:case="*">Bạn chưa chọn đo lường.</span></p>
+    <form th:replace="~{fragments/analytics :: choices}"></form>
+  </th:block>
+</section>
+</body>
+</html>

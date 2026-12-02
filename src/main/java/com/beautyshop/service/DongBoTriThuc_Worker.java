@@ -34,12 +34,12 @@ class DongBoTriThuc_Worker {
             var next=jdbc.sql("""
                 SELECT slug,phien_ban,lan_thu FROM dong_bo_tri_thuc
                 WHERE trang_thai='PENDING' OR
-                    (trang_thai IN ('RUNNING','RETRY','DISABLED') AND hen_luc<=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
+                    (trang_thai IN ('RUNNING','RETRY','DISABLED') AND hen_luc<=UTC_TIMESTAMP(6))
                 ORDER BY hen_luc,slug LIMIT 1 FOR UPDATE SKIP LOCKED
                 """).query((r,i)->new Job(r.getString(1),r.getLong(2),r.getInt(3),UUID.randomUUID().toString()))
                 .optional();
             next.ifPresent(j -> jdbc.sql("""
-                UPDATE dong_bo_tri_thuc SET trang_thai='RUNNING',khoa=?,hen_luc=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))+INTERVAL 2 MINUTE
+                UPDATE dong_bo_tri_thuc SET trang_thai='RUNNING',khoa=?,hen_luc=UTC_TIMESTAMP(6)+INTERVAL 2 MINUTE
                 WHERE slug=?
                 """).params(j.token(),j.slug()).update());
             return next.orElse(null);
@@ -65,7 +65,7 @@ class DongBoTriThuc_Worker {
                 if(owned.isEmpty()) return;
                 vectors.apply(changes);
                 jdbc.sql("""
-                    UPDATE dong_bo_tri_thuc SET trang_thai=?,so_doan=?,mo_hinh=?,cap_nhat=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),
+                    UPDATE dong_bo_tri_thuc SET trang_thai=?,so_doan=?,mo_hinh=?,cap_nhat=UTC_TIMESTAMP(6),
                     khoa=NULL,loi=NULL,lan_thu=0 WHERE slug=?
                     """).params(docs.isEmpty()?"INACTIVE":"READY",docs.size(),model,job.slug()).update();
             });
@@ -79,7 +79,7 @@ class DongBoTriThuc_Worker {
     private void finish(Job job,String state,String reason,long delay,int tries) {
         jdbc.sql("""
             UPDATE dong_bo_tri_thuc SET trang_thai=?,loi=?,khoa=NULL,lan_thu=?,
-            hen_luc=TIMESTAMPADD(SECOND,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))) WHERE slug=? AND phien_ban=? AND khoa=?
+            hen_luc=TIMESTAMPADD(SECOND,?,UTC_TIMESTAMP(6)) WHERE slug=? AND phien_ban=? AND khoa=?
             """).params(state,reason,tries,delay,job.slug(),job.version(),job.token()).update();
     }
 }

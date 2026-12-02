@@ -31,7 +31,7 @@
         </fieldset>
         <fieldset>
             <legend>Ảnh</legend>
-            <label for="hinhAnh">Ảnh biến thể sản phẩm</label>
+            <label for="hinhAnh">Ảnh biến thể/SKU</label>
             <input id="hinhAnh" type="file" name="hinhAnh" accept="image/jpeg,image/png" aria-describedby="upload-hint upload-error" data-sku-upload
                    th:attr="aria-invalid=${#fields.hasErrors('hinhAnh') ? 'true' : null}">
             <small id="upload-hint">PNG hoặc JPEG, tối đa 2 MB và 2048 × 2048 px. Khi sửa, để trống để giữ ảnh hiện có.</small>

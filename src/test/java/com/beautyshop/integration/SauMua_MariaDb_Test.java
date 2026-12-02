@@ -39,17 +39,28 @@ abstract class SauMua_MariaDb_Test extends DoiTraFixture {
         long muc = themMuc(don, sku.id());
         long chuaGiao = themMuc(taoDon(chu.id(), "SHIPPING", 0), sku.id());
         String url = "/orders/items/" + muc + "/review";
+        mvc.perform(get("/orders").session(chu.session())).andExpect(status().isOk())
+            .andExpect(content().string(containsString(url)))
+            .andExpect(content().string(not(containsString("/orders/items/" + chuaGiao + "/review"))));
+        mvc.perform(get("/orders").session(khac.session())).andExpect(status().isOk())
+            .andExpect(content().string(not(containsString(url))));
+        mvc.perform(get("/orders/" + don).session(chu.session())).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Đánh giá sản phẩm")))
+            .andExpect(content().string(containsString(url)));
         mvc.perform(get(url).session(khac.session())).andExpect(status().isNotFound());
         mvc.perform(post(url).session(khac.session()).with(csrf()).param("soSao", "5")).andExpect(status().isNotFound());
         mvc.perform(post("/orders/items/" + chuaGiao + "/review").session(chu.session()).with(csrf()).param("soSao", "5"))
             .andExpect(status().isConflict());
         mvc.perform(get(url).session(chu.session())).andExpect(status().isOk());
+        mvc.perform(post(url).session(chu.session()).param("soSao", "5")).andExpect(status().isForbidden());
         mvc.perform(post(url).session(chu.session()).with(csrf()).param("soSao", "6"))
             .andExpect(model().attributeHasFieldErrors("form", "soSao"));
         mvc.perform(post(url).session(chu.session()).with(csrf()).param("soSao", "5").param("noiDung", "Đánh giá ban đầu"))
             .andExpect(redirectedUrl("/orders/" + don));
         mvc.perform(post(url).session(chu.session()).with(csrf()).param("soSao", "4"))
-            .andExpect(status().isConflict());
+            .andExpect(status().isConflict()).andExpect(content().string(containsString("Dòng sản phẩm này đã có đánh giá.")));
+        mvc.perform(get("/orders").session(chu.session())).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Xem/Sửa đánh giá")));
         mvc.perform(get("/products/" + sku.slug()))
             .andExpect(content().string(not(containsString("Đánh giá ban đầu"))));
         String ma = kho.cuaChuMuc(muc, chu.id()).orElseThrow().ma();
@@ -70,7 +81,7 @@ abstract class SauMua_MariaDb_Test extends DoiTraFixture {
             .andExpect(content().string(containsString("Đánh giá ban đầu")));
         assertThat(kho.tomTat(sku.sanPham()).soLuong()).isEqualTo(1);
         mvc.perform(post(url + "/edit").session(chu.session()).with(csrf()).param("soSao", "3")
-                .param("noiDung", "Đánh giá đã sửa"))
+                .param("noiDung", "Đánh giá đã sửa <b>fixture</b>"))
             .andExpect(redirectedUrl("/orders/" + don));
         var loiDuyet = mvc.perform(post(duyet).session(admin.session()).with(csrf()).param("visible", "true")
                 .param("revision", phienBanCu).param("status", "CHO_DUYET").param("product", String.valueOf(sku.sanPham())))
@@ -88,7 +99,13 @@ abstract class SauMua_MariaDb_Test extends DoiTraFixture {
                 .param("revision", phienBan(ma, sku.sanPham())))
             .andExpect(flash().attributeExists("message"));
         assertThat(kho.tomTat(sku.sanPham()).soSao(3)).isEqualTo(1);
-        mvc.perform(post(duyet).session(admin.session()).with(csrf()).param("visible", "false"))
+        mvc.perform(get("/products/" + sku.slug()))
+            .andExpect(content().string(containsString("Đánh giá đã sửa &lt;b&gt;fixture&lt;/b&gt;")))
+            .andExpect(content().string(not(containsString("<b>fixture</b>"))));
+        mvc.perform(post(duyet).session(admin.session()).with(csrf()).param("visible", "false").param("revision", phienBanCu))
+            .andExpect(flash().attributeExists("error"));
+        mvc.perform(post(duyet).session(admin.session()).with(csrf()).param("visible", "false")
+                .param("revision", phienBan(ma, sku.sanPham())))
             .andExpect(flash().attributeExists("message"));
         assertThat(kho.congKhai(sku.sanPham(), PageRequest.of(0, 10))).isEmpty();
     }

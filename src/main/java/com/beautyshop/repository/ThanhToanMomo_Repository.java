@@ -28,7 +28,7 @@ public class ThanhToanMomo_Repository {
     public void tao(long maDon, String requestId, BigDecimal tong, String gateway) {
         jdbc.sql("""
             INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai, ngay_tao)
-            VALUES (?, ?, ?, ?, 'PENDING', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
+            VALUES (?, ?, ?, ?, 'PENDING', UTC_TIMESTAMP(6))
             """).params(maDon, requestId, gateway, tong).update();
     }
 
@@ -65,7 +65,7 @@ public class ThanhToanMomo_Repository {
 
     public boolean conHan(long maDon) {
         return jdbc.sql("""
-            SELECT COALESCE(MIN(het_han_luc) > TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)), FALSE)
+            SELECT COALESCE(MIN(het_han_luc) > UTC_TIMESTAMP(6), FALSE)
             FROM tam_giu_ton_kho WHERE ma_don_hang = ? AND trang_thai = 'HELD'
             """).param(maDon).query(Boolean.class).single();
     }
@@ -85,7 +85,7 @@ public class ThanhToanMomo_Repository {
               AND EXISTS (SELECT 1 FROM lan_thanh_toan l WHERE l.ma_don_hang = d.ma_don_hang
                   AND l.cong_thanh_toan = ?)
             ORDER BY d.ma_don_hang LIMIT 3
-            """.formatted(CO_GIU_HANG_QUA_HAN.formatted("TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))")))
+            """.formatted(CO_GIU_HANG_QUA_HAN.formatted("UTC_TIMESTAMP(6)")))
             .params(sauMaDon, gateway).query(Long.class).list();
     }
 
@@ -93,7 +93,7 @@ public class ThanhToanMomo_Repository {
         String giaoDich = transId == null ? null : Long.toString(transId);
         jdbc.sql("""
             UPDATE lan_thanh_toan SET trang_thai = :trangThai, ma_giao_dich_cong = :giaoDich,
-                ngay_thanh_toan = CASE WHEN :trangThai IN ('PAID', 'REFUND_PENDING') THEN TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
+                ngay_thanh_toan = CASE WHEN :trangThai IN ('PAID', 'REFUND_PENDING') THEN UTC_TIMESTAMP(6)
                                           ELSE ngay_thanh_toan END
             WHERE ma_yeu_cau = :requestId
             """).param("trangThai", trangThai).param("giaoDich", giaoDich, java.sql.Types.VARCHAR)

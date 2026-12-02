@@ -1,7 +1,5 @@
 package com.beautyshop.repository;
 
-import com.beautyshop.config.GioVietNam;
-
 import com.mongodb.MongoWriteException;
 import com.mongodb.WriteConcern;
 import com.mongodb.client.MongoCollection;
@@ -49,9 +47,7 @@ public class LichSuTuVan_Store {
         this.ledgerUuid = ledgerUuid;
     }
 
-    public record Cuoc(String id, Instant createdAt) {
-        public String ngayTaoHienThi() { return GioVietNam.hienThi(createdAt); }
-    }
+    public record Cuoc(String id, Instant createdAt) {}
     public record Tin(int seq, String question, String answer) {}
     public record Trang<T>(List<T> rows, String next) {}
     public enum KetQua { SAVED, REPLAY, CONFLICT, FULL, UNAVAILABLE }

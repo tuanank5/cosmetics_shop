@@ -4,5 +4,5 @@
 <form class="login-card" method="post" th:action="@{/account/notification-preferences}">
 <label><input type="checkbox" name="dongY" value="true" th:checked="${pref['dong_y'] == true}"> Nhận email khuyến mãi</label>
 <p>BeautyShop gửi ưu đãi và mã giảm giá tới email đã xác minh, tối đa một thư trong 24 giờ. Bạn có thể hủy bất cứ lúc nào.</p>
-<p th:if="${pref['ngay_doi'] != null}" th:text="|${pref['dong_y'] == true ? 'Đã đồng ý' : 'Đã hủy'} · ${pref['ngay_doi']}|"></p>
+<p th:if="${pref['ngay_doi'] != null}" th:text="|${pref['dong_y'] == true ? 'Đã đồng ý' : 'Đã hủy'} · ${gioVietNam.cotUtc(pref['ngay_doi'])}|"></p>
 <button class="btn btn--primary">Lưu tùy chọn</button></form></main><div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>

@@ -6,6 +6,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
     <span>Tổng quan</span>
   </a>
+  <a th:href="@{/admin/analytics}" th:attr="aria-current=${path == '/admin/analytics' ? 'page' : null}">Phân tích truy cập</a>
   <a th:href="@{/admin/catalog/products}" th:attr="aria-current=${(path == '/admin/catalog/products' or #strings.startsWith(path, '/admin/catalog/products/')) ? 'page' : null}">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg>
     <span>Sản phẩm và biến thể</span>
@@ -19,7 +20,8 @@
     <span>Thương hiệu</span>
   </a>
   <a th:href="@{/admin/audit}" th:attr="aria-current=${#strings.startsWith(path, '/admin/audit') ? 'page' : null}">Nhật ký quản trị</a>
-  <a th:href="@{/admin/support}" th:attr="aria-current=${#strings.startsWith(path, '/admin/support') ? 'page' : null}">Hỗ trợ khách hàng</a>
+  <a th:href="@{/admin/live-support}" th:attr="aria-current=${#strings.startsWith(path, '/admin/live-support') ? 'page' : null}">Chat hỗ trợ chung</a>
+  <a th:href="@{/admin/support}" th:attr="aria-current=${#strings.startsWith(path, '/admin/support') ? 'page' : null}">Hỗ trợ đổi hàng</a>
   <a th:href="@{/admin/notifications}" th:attr="aria-current=${#strings.startsWith(path, '/admin/notifications') ? 'page' : null}">Thông báo khuyến mãi</a>
   <a th:href="@{/admin/orders}" th:attr="aria-current=${(path == '/admin/orders' or #strings.startsWith(path, '/admin/orders/')) ? 'page' : null}">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/></svg>

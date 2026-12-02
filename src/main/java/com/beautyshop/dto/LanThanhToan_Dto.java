@@ -2,13 +2,13 @@ package com.beautyshop.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import com.beautyshop.config.GioVietNam;
 
 public record LanThanhToan_Dto(Long maLan, String cong, BigDecimal soTien, String trangThai,
                                LocalDateTime ngayTao, LocalDateTime ngayThanhToan,
                                String maYeuCau, String maGiaoDich, String maHienThi) {
     private static final String THIEU = "Chưa ghi nhận";
-    private static final DateTimeFormatter GIO_VN = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+    private static final GioVietNam GIO_VN = new GioVietNam();
 
     public String phuongThuc() {
         return switch (cong) {
@@ -26,7 +26,7 @@ public record LanThanhToan_Dto(Long maLan, String cong, BigDecimal soTien, Strin
         return "REFUNDED".equals(trangThai) ? "Đã hoàn tiền" : THIEU;
     }
 
-    public static String gioVietNam(LocalDateTime luc) {
-        return luc == null ? THIEU : GIO_VN.format(luc);
+    public static String gioVietNam(LocalDateTime utc) {
+        return utc == null ? THIEU : GIO_VN.utc(utc);
     }
 }

@@ -1,9 +1,8 @@
 package com.beautyshop.repository;
 
-import com.beautyshop.config.GioVietNam;
-
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -52,7 +51,7 @@ public class DanhGia_Repository {
                     var ngayGiao = rs.getObject(8, LocalDateTime.class);
                     ketQua.put(rs.getLong(1), new ThamChieuMucMua(rs.getLong(2), rs.getLong(3), rs.getLong(4), rs.getLong(5),
                         dauVetDon(rs.getString(6), rs.getObject(7, LocalDateTime.class)),
-                        ngayGiao == null ? null : ngayGiao.atZone(GioVietNam.MUI_GIO).toInstant()));
+                        ngayGiao == null ? null : ngayGiao.toInstant(ZoneOffset.UTC)));
                 }
                 return ketQua;
             });
@@ -60,6 +59,17 @@ public class DanhGia_Repository {
 
     private static String dauVetDon(String maHienThi, LocalDateTime ngayTao) {
         return maHienThi + "@" + ngayTao;
+    }
+
+    public List<MucDanhGia> mucDaGiaoCuaDon(long maNguoiDung, Collection<Long> maDon) {
+        if (maDon.isEmpty()) return List.of();
+        return jdbc.sql("""
+            SELECT d.ma_don_hang, ct.ma_chi_tiet_don_hang, ct.ten_san_pham_khi_dat, ct.ten_bien_the_khi_dat
+            FROM chi_tiet_don_hang ct JOIN don_hang d ON d.ma_don_hang = ct.ma_don_hang
+            WHERE d.ma_nguoi_dung = :khach AND d.trang_thai = 'DELIVERED' AND d.ma_don_hang IN (:don)
+            ORDER BY ct.ma_chi_tiet_don_hang
+            """).param("khach", maNguoiDung).param("don", maDon)
+            .query((rs, row) -> new MucDanhGia(rs.getLong(1), rs.getLong(2), rs.getString(3), rs.getString(4))).list();
     }
 
     /** Tên sản phẩm theo lô (một truy vấn) cho danh sách Admin. */
@@ -85,5 +95,7 @@ public class DanhGia_Repository {
                                   String dauVetDon, Instant ngayGiao) {}
 
     public record SanPhamLoc(long ma, String ten) {}
+
+    public record MucDanhGia(long maDon, long maMuc, String tenSanPham, String tenBienThe) {}
 
 }

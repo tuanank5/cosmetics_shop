@@ -55,7 +55,7 @@ class ThuTaiKhoanSmtpTest {
             boolean mo = mode.equals("UNLOCK");
             var event = java.util.UUID.randomUUID();
             var ex = catchRuntimeException(() -> service.guiTrangThai(event, "customer@example.invalid", mo,
-                LocalDateTime.of(2026,11,29,0,5)));
+                LocalDateTime.of(2026,11,28,17,5)));
             byte[] data = relay.get(7,TimeUnit.SECONDS);
             if (mode.equals("LOCK") || mo) {
                 assertThat(ex).isNull();

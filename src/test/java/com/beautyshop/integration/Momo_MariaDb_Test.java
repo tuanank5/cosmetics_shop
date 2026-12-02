@@ -174,7 +174,7 @@ class Momo_MariaDb_Test {
         var don = datDon();
         var request = attempts.moiNhat(don.id()).orElseThrow().request();
         var admin = login(taiKhoan(true));
-        jdbc.sql("UPDATE tam_giu_ton_kho SET het_han_luc = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 MINUTE WHERE ma_don_hang = ?")
+        jdbc.sql("UPDATE tam_giu_ton_kho SET het_han_luc = UTC_TIMESTAMP() - INTERVAL 1 MINUTE WHERE ma_don_hang = ?")
             .param(don.id()).update();
         assertThat(attempts.donQuaHan(MomoGateway.MA_MOCK, don.id() - 1)).contains(don.id());
         mvc.perform(post("/admin/orders/" + don.id() + "/momo/reconcile").session(admin).with(csrf()))
@@ -391,13 +391,13 @@ class Momo_MariaDb_Test {
             """).params(sanPham, ma, gia).query(Long.class).single();
         long voucher = jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung, bat_dau_luc, ket_thuc_luc)
-            VALUES (?, 'FIXED', ?, 1, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 DAY, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) + INTERVAL 1 DAY)
+            VALUES (?, 'FIXED', ?, 1, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 1 DAY)
             RETURNING ma_phieu_giam_gia
             """).params(ma,hang).query(Long.class).single();
         String ship = "S-" + ma;
         long maShip = jdbc.sql("""
             INSERT INTO phieu_giam_gia(ma_ap_dung,slot,loai_giam_gia,gia_tri_giam,gioi_han_su_dung,bat_dau_luc,ket_thuc_luc)
-            VALUES (?, 'VAN_CHUYEN', 'FIXED', ?, 1, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 DAY,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))+INTERVAL 1 DAY)
+            VALUES (?, 'VAN_CHUYEN', 'FIXED', ?, 1, UTC_TIMESTAMP()-INTERVAL 1 DAY,UTC_TIMESTAMP()+INTERVAL 1 DAY)
             RETURNING ma_phieu_giam_gia
             """).params(ship,phi).query(Long.class).single();
         gioHang.themGioCustomer(user.id(), sku);

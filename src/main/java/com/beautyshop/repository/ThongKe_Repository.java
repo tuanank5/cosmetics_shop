@@ -7,7 +7,11 @@ import java.util.List;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-/** Truy vấn tổng hợp cho Dashboard Admin theo ngày lịch Việt Nam. */
+/**
+ * Truy vấn tổng hợp chỉ đọc cho Dashboard Admin. Các cột thời gian đơn hàng, thanh toán, đánh giá, đổi trả
+ * và voucher lưu theo UTC; {@code nguoi_dung.ngay_tao} dùng mặc định CURRENT_TIMESTAMP của MariaDB (giờ máy chủ),
+ * nên caller truyền mốc giờ địa phương cho truy vấn khách hàng mới.
+ */
 @Repository
 public class ThongKe_Repository {
     /**
@@ -44,6 +48,9 @@ public class ThongKe_Repository {
         LIMIT :n
         """;
 
+    /** Số giờ lệch UTC của múi giờ báo cáo Asia/Ho_Chi_Minh (+7, không có giờ mùa hè). */
+    static final int LECH_GIO_VIET_NAM = 7;
+
     private final JdbcClient jdbc;
 
     public ThongKe_Repository(JdbcClient jdbc) {
@@ -51,10 +58,10 @@ public class ThongKe_Repository {
     }
 
     private static String ngayBaoCao(String cot) {
-        return "CAST(" + cot + " AS DATE)";
+        return "CAST(TIMESTAMPADD(HOUR, " + LECH_GIO_VIET_NAM + ", " + cot + ") AS DATE)";
     }
 
-    /** Doanh thu và số đơn đã thu cho kỳ [a, b) và kỳ trước [pa, a), mốc giờ Việt Nam. */
+    /** Doanh thu và số đơn đã thu cho kỳ [a, b) và kỳ trước [pa, a), mốc UTC. */
     public DoanhThu doanhThu(LocalDateTime pa, LocalDateTime a, LocalDateTime b) {
         return jdbc.sql(DON_DA_THU + """
             SELECT COALESCE(SUM(CASE WHEN ngay_thu >= :a THEN tong_thanh_toan END), 0),
@@ -66,7 +73,7 @@ public class ThongKe_Repository {
             .query((rs, row) -> new DoanhThu(rs.getBigDecimal(1), rs.getLong(2), rs.getBigDecimal(3), rs.getLong(4))).single();
     }
 
-    /** Số đơn đã đặt và số đơn hủy (theo ngày tạo) cho kỳ hiện tại và kỳ trước, mốc giờ Việt Nam. */
+    /** Số đơn đã đặt và số đơn hủy (theo ngày tạo) cho kỳ hiện tại và kỳ trước, mốc UTC. */
     public DemDon demDon(LocalDateTime pa, LocalDateTime a, LocalDateTime b) {
         return jdbc.sql("""
             SELECT COUNT(CASE WHEN ngay_tao >= :a THEN 1 END),
@@ -78,7 +85,7 @@ public class ThongKe_Repository {
             .query((rs, row) -> new DemDon(rs.getLong(1), rs.getLong(2), rs.getLong(3), rs.getLong(4))).single();
     }
 
-    /** Khách hàng mới theo giờ Việt Nam. */
+    /** Khách hàng mới theo mốc giờ địa phương của máy chủ CSDL (cột dùng CURRENT_TIMESTAMP). */
     public long[] khachMoi(LocalDateTime pa, LocalDateTime a, LocalDateTime b) {
         return jdbc.sql("""
             SELECT COUNT(CASE WHEN ngay_tao >= :a THEN 1 END), COUNT(CASE WHEN ngay_tao < :a THEN 1 END)
@@ -88,13 +95,13 @@ public class ThongKe_Repository {
     }
 
     /** Số liệu hiện tại (không theo kỳ): đơn chờ xử lý, đổi trả chờ, voucher sắp hết hạn. Đánh giá chờ duyệt: DanhGia_Store (P23). */
-    public HienTai hienTai(LocalDateTime now) {
+    public HienTai hienTai(LocalDateTime nowUtc) {
         return jdbc.sql("""
             SELECT (SELECT COUNT(*) FROM don_hang WHERE trang_thai IN ('PENDING_CONFIRMATION', 'CONFIRMED', 'PACKING')),
                    (SELECT COUNT(*) FROM yeu_cau_doi_tra WHERE trang_thai = 'PENDING'),
                    (SELECT COUNT(*) FROM phieu_giam_gia WHERE dang_hoat_dong = TRUE
                         AND ket_thuc_luc > :now AND ket_thuc_luc <= :han)
-            """).param("now", now).param("han", now.plusDays(7))
+            """).param("now", nowUtc).param("han", nowUtc.plusDays(7))
             .query((rs, row) -> new HienTai(rs.getLong(1), rs.getLong(2), rs.getLong(3))).single();
     }
 
@@ -106,7 +113,7 @@ public class ThongKe_Repository {
         // Mỗi lượt thu/hoàn tạo sự kiện theo ngày tiền thực sự di chuyển.
         // Tách UNION ALL để JOIN ledger không nhân đôi số thu.
         return jdbc.sql("""
-            SELECT DATE(luc) AS ngay,cong,SUM(thu) AS thu,SUM(hoan) AS hoan,SUM(cho) AS cho
+            SELECT DATE(TIMESTAMPADD(HOUR,7,luc)) AS ngay,cong,SUM(thu) AS thu,SUM(hoan) AS hoan,SUM(cho) AS cho
             FROM (
                 SELECT t.ngay_thanh_toan AS luc,t.cong_thanh_toan AS cong,t.so_tien AS thu,0 AS hoan,0 AS cho
                 FROM lan_thanh_toan t JOIN don_hang d USING(ma_don_hang)
@@ -334,14 +341,14 @@ public class ThongKe_Repository {
     public record Ngay(LocalDate ngay, BigDecimal doanhThu, long soDon) {}
     public record Nhom(String nhan, long soLuong, BigDecimal soTien) {}
     public record DonMoi(long maDonHang, String maHienThi, String khachHang, BigDecimal tong, String trangThai,
-                         LocalDateTime ngayTao) {}
+                         LocalDateTime ngayTaoUtc) {}
     public record SkuSapHet(long maBienThe, long maSanPham, String sku, String tenSanPham, String tenBienThe, int khaDung) {}
     public record DemGiao(long hienTai, long kyTruoc) {}
     public record TachDoanhThu(BigDecimal tienHang, BigDecimal phiVanChuyen, boolean khop) {}
     public record SanPhamBanChay(String nhan, long soLuong, BigDecimal soTien, String thuongHieu, String duongDan,
                                  long maSanPham, boolean dangHoatDong) {}
     public record NhomThanhToan(String phuongThuc, long daThu, long dangCho, long ketThuc) {}
-    public record DoiTraCho(long maYeuCau, String maDon, String lyDo, LocalDateTime ngayYeuCau) {}
-    public record CanhBaoThanhToan(long maDonHang, String maDon, BigDecimal soTien, String trangThai, LocalDateTime thoiDiem) {}
-    public record VoucherSapHetHan(long maVoucher, String maApDung, LocalDateTime ketThuc, Integer luotConLai) {}
+    public record DoiTraCho(long maYeuCau, String maDon, String lyDo, LocalDateTime ngayYeuCauUtc) {}
+    public record CanhBaoThanhToan(long maDonHang, String maDon, BigDecimal soTien, String trangThai, LocalDateTime thoiDiemUtc) {}
+    public record VoucherSapHetHan(long maVoucher, String maApDung, LocalDateTime ketThucUtc, Integer luotConLai) {}
 }

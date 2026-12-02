@@ -18,7 +18,7 @@ public class SuKienQuanTri_Service {
     enum HanhDong { ORDER_STATUS, SKU_STOCK, CATALOG_CREATE, CATALOG_UPDATE, CATALOG_ACTIVE,
                     VOUCHER_CREATE, VOUCHER_UPDATE, VOUCHER_DELETE, AUDIT_PREVIEW, AUDIT_PURGE, ACCOUNT_LOCK, ACCOUNT_UNLOCK,
                     RETURN_INFO, RETURN_CONTACT, RETURN_EXCHANGE, RETURN_STOCK, RETURN_APPROVE, RETURN_REJECT, RETURN_RECEIVE, RETURN_INSPECT, RETURN_CONFIRM, RETURN_RECONCILE, RETURN_CLOSE,
-                    AI_REINDEX, NOTIFY_SEND, SUPPORT_REPLY, SUPPORT_RESOLVE }
+                    AI_REINDEX, KNOWLEDGE_APPROVE, KNOWLEDGE_REJECT, NOTIFY_SEND, SUPPORT_REPLY, SUPPORT_RESOLVE }
 
     private final JdbcClient jdbc;
     private final TransactionTemplate sauRollback;
@@ -81,7 +81,7 @@ public class SuKienQuanTri_Service {
         jdbc.sql("""
             INSERT INTO nhat_ky_quan_tri (ma_nguoi_thuc_hien,vai_tro_nguoi_thuc_hien,hanh_dong,
                 loai_doi_tuong,ma_doi_tuong,thoi_gian,ket_qua,ly_do,correlation_id,truoc,sau)
-            VALUES (:actor,'ADMIN',:action,:loai,:ma,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),:result,:lyDo,:corr,:truoc,:sau)
+            VALUES (:actor,'ADMIN',:action,:loai,:ma,UTC_TIMESTAMP(6),:result,:lyDo,:corr,:truoc,:sau)
             """).param("actor", e.actor()).param("action", e.action().name())
             .param("loai", ma == null ? "ADMIN" : e.loai()).param("ma", ma == null ? e.actor() : ma)
             .param("result", result).param("lyDo", lyDo, Types.VARCHAR)

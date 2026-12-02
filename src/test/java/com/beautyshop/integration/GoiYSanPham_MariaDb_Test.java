@@ -54,7 +54,7 @@ class GoiYSanPham_MariaDb_Test {
         dong(don(khach, "GY7-" + s, "DELIVERED", 200), btA, 1);
         jdbc.sql("INSERT INTO san_pham_yeu_thich (ma_nguoi_dung, ma_san_pham) VALUES (?, ?)").params(khach, spA).update();
 
-        LocalDateTime tu = jdbc.sql("SELECT TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 90 DAY").query(LocalDateTime.class).single();
+        LocalDateTime tu = jdbc.sql("SELECT UTC_TIMESTAMP(6) - INTERVAL 90 DAY").query(LocalDateTime.class).single();
         Map<Long, UngVien> ungVien = goiYRepository.ungVien(tu).stream()
             .collect(Collectors.toMap(UngVien::maSanPham, Function.identity()));
 
@@ -88,7 +88,7 @@ class GoiYSanPham_MariaDb_Test {
         return id("""
             INSERT INTO don_hang (ma_don_hang_hien_thi, ma_nguoi_dung, ten_nguoi_nhan, sdt_nguoi_nhan, dia_chi_khi_dat,
                 tam_tinh, tong_thanh_toan, trang_thai, phuong_thuc_thanh_toan, ngay_tao)
-            VALUES (?, ?, 'N', '0900000000', 'Đ', 100000, 125000, ?, 'COD', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL ? DAY) RETURNING ma_don_hang""",
+            VALUES (?, ?, 'N', '0900000000', 'Đ', 100000, 125000, ?, 'COD', UTC_TIMESTAMP(6) - INTERVAL ? DAY) RETURNING ma_don_hang""",
             ma, khach, trangThai, soNgayTruoc);
     }
 
