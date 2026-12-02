@@ -1,0 +1,32 @@
+name: Docker team stack
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify on fresh volumes
+        shell: bash
+        run: |
+          umask 077
+          cp .env.team.example .env.team
+          sed -i "s/^TEAM_DB_PASSWORD=$/TEAM_DB_PASSWORD=$(openssl rand -hex 32)/" .env.team
+          export TEAM_CONTACT_ADDRESS='BeautyShop Docker QA, Vietnam'
+          export TEAM_GOOGLE_MAPS_URL='https://www.google.com/maps/search/?api=1&query=Vietnam'
+          export TEAM_PROJECT=beautyshop_team_ci_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}
+          bash docs/qa/DOCKER-TEAM-01/verify-compose.sh
+      - name: Container health on failure
+        if: failure()
+        shell: bash
+        run: |
+          if test -f .env.team; then
+            compose=(docker compose --env-file .env.team -p "beautyshop_team_ci_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" -f compose.team.yml)
+            "${compose[@]}" ps -a
+            "${compose[@]}" logs --no-color app | grep -E 'ERROR|Flyway|Migration|BEAUTYSHOP_DB_|Started BeautyShop' || true
+          fi
