@@ -1,0 +1,5 @@
+﻿04:41:58.359 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.035s)
+04:41:58.411 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.025s)
+04:41:58.500 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 30 migrations (execution time 00:00.036s)
+PASS validate V33 and zero migrations
+PASS 30 main migration checksums; all tables and history SHA256 before=e1d6536d46aaf64608f2a870fab35da4860a9bd6d160e372cbf4b63c03b30902  - after=e1d6536d46aaf64608f2a870fab35da4860a9bd6d160e372cbf4b63c03b30902  -

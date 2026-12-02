@@ -1,0 +1,34 @@
+﻿[
+    {
+        "conclusion":  "success",
+        "event":  "pull_request",
+        "headSha":  "3a87bad1f45324ac0e98541fdb05928579f4fc7c",
+        "name":  "Maven CI",
+        "status":  "completed",
+        "url":  "https://github.com/tuanank5/cosmetics_shop/actions/runs/46977460307"
+    },
+    {
+        "conclusion":  "success",
+        "event":  "pull_request",
+        "headSha":  "3a87bad1f45324ac0e98541fdb05928579f4fc7c",
+        "name":  "Docker team stack",
+        "status":  "completed",
+        "url":  "https://github.com/tuanank5/cosmetics_shop/actions/runs/46977460215"
+    },
+    {
+        "conclusion":  "success",
+        "event":  "push",
+        "headSha":  "3a87bad1f45324ac0e98541fdb05928579f4fc7c",
+        "name":  "Maven CI",
+        "status":  "completed",
+        "url":  "https://github.com/tuanank5/cosmetics_shop/actions/runs/46977449118"
+    },
+    {
+        "conclusion":  "success",
+        "event":  "push",
+        "headSha":  "3a87bad1f45324ac0e98541fdb05928579f4fc7c",
+        "name":  "Docker team stack",
+        "status":  "completed",
+        "url":  "https://github.com/tuanank5/cosmetics_shop/actions/runs/46977449142"
+    }
+]
