@@ -1,0 +1,40 @@
+# BeautyShop — Master Business Audit & Upgrade
+
+Ngày bắt đầu: 03/12/2026. HEAD đầu vào `afe42dbb82068830741a66c0fbb64e4567a4bbff`.
+Nhánh thực hiện: `audit/beautyshop-master-upgrade`. `git fetch origin main` xác nhận HEAD khớp origin/main (0 ahead, 0 behind).
+
+Chỉ thao tác trong root từ `git rev-parse --show-toplevel`. Không worktree, clone, reset, clean, push hoặc merge. Toàn bộ untracked đầu vào được giữ; danh sách ở `../qa/BEAUTYSHOP-MASTER-UPGRADE/git-initial.txt`. Quy tắc workspace đã có trong AGENTS.md nên không thêm trùng. Backup/Restore hoàn toàn ngoài phạm vi thay đổi.
+
+## Phạm vi và cách đọc kết quả
+
+Đã lập bản đồ 28 nhóm nghiệp vụ, xem [ma trận đầy đủ](../qa/BEAUTYSHOP-MASTER-UPGRADE/business-matrix.json). Mỗi nhóm ghi tuyến controller/service/repository/database/UI/security, quy tắc, file và test liên quan, ưu tiên, kết quả chạy theo phase và phần chưa xác minh. Có mã nguồn không đồng nghĩa hoàn thành; thiếu test không tự tạo thành lỗi.
+
+PASS chỉ áp dụng cho test và môi trường đã chạy. SKIPPED giữ điều kiện JUnit thực tế; NOT RUN dành cho kiểm chứng chưa thực hiện; BLOCKED dành cho phụ thuộc ngoài phiên. Các kết quả fixture trước task chỉ là tài liệu tham khảo, không được tính lại thành PASS của task này.
+
+## Phase 1 — CORE-QA
+
+Baseline `mvn test`: **635 ca, 371 PASS, 0 FAIL, 0 ERROR, 264 SKIPPED**. [Từng ca và lý do skip](../qa/BEAUTYSHOP-MASTER-UPGRADE/baseline-results.json). Các nhóm bị gate gồm MariaDB, MongoDB, RAG/provider mock có bật riêng, migration, SMTP/outbox và browser. Không quy toàn bộ 264 ca thành thiếu kiểm thử.
+
+MariaDB local 12.2.2 và MongoDB local có listener. Docker daemon chưa chạy. Tạo schema QA hoàn toàn mới; không nạp seed hoặc ghi database demo. Lượt fixture đầu bị chặn do collation QA khác server default (`BEAUTYSHOP_DB_COLLATION_MISMATCH`), chưa đi vào nghiệp vụ. Script đã đổi sang truy vấn collation utf8mb4 thực tế trước CREATE DATABASE. Giữ log lỗi để phân biệt lỗi môi trường với lỗi sản phẩm.
+
+Lượt `phase1-r2`: **74 PASS, 0 FAIL, 0 ERROR, 0 SKIPPED** trên schema mới `qa_master_20261203_061512`. Bao gồm tranh SKU cuối và lượt voucher cuối bằng nhiều thread, rollback kho/voucher/giỏ, COD E2E, mua lại idempotent, chống IDOR đơn/địa chỉ, khóa tài khoản và thu hồi phiên, token và liên kết OAuth mock. [Kết quả từng ca](../qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json). Không có lỗi core được chứng minh trong tập này; giữ transaction và chính sách hiện hành.
+
+Chạy lệnh: `run-phase.ps1 -Phase phase1-r2 -Tests DonHangCOD_MariaDb_Test,PhieuGiamGia_MariaDb_Test,CatalogDonHang_MariaDb_Test,XacThuc_MariaDb_Test,XacThucDaPhuongThuc_MariaDb_Test,AdminOrderList_MariaDb_Test,SauMua_MariaDb_Test` (chuỗi test phải được quote khi chạy PowerShell). Kết quả OAuth chỉ thuộc mock. Các phase dùng chứng từ refund sẽ dùng thêm MariaDB process riêng, không tạo view fixture vào server demo.
+
+## Các thiếu hụt được xác định từ mã nguồn
+
+- Analytics: `privacyContent` luôn chèn `choices` sau khi đã chọn; POST luôn redirect về privacy. Backend hiện kiểm consent trước ghi, dùng cookie HttpOnly/SameSite=Lax, TTL 30 ngày. Cần thay UX và xác thực return path.
+- XLSX: POI và import CREATE đã có. Chưa tìm thấy export XLSX quản trị; cần cơ chế chung có audit, bộ lọc, cap và kiểu dữ liệu an toàn.
+- Kiến thức: CSV tạo DRAFT, duyệt có snapshot/khóa, worker dùng APPROVED và hash. Chưa có CLI import tái sử dụng service.
+- Vận chuyển hiện có luồng giao thủ công, chưa thấy tracking/carrier/ETA và lịch sử thất bại.
+- Import UPDATE phải có hợp đồng riêng; không đổi CREATE thành UPSERT.
+
+## Phụ thuộc bên ngoài
+
+MoMo SANDBOX/LIVE: BLOCKED_EXTERNAL khi chưa có merchant và IPN HTTPS được xác minh. OpenAI LIVE_NOT_TESTED; không dùng key hay ngân sách live. Kiến thức CSV không tự được APPROVED, nguồn và SKU phải đối chiếu. Hoàn COD thực chi giữ tắt khi chưa có nguồn chứng từ đủ điều kiện. Email thật, OAuth thật và chính sách cửa hàng chưa duyệt không được tuyên bố đã nghiệm thu.
+
+## Bằng chứng và chạy lại
+
+Mọi bằng chứng nằm trong `docs/qa/BEAUTYSHOP-MASTER-UPGRADE/`. `run-phase.ps1` chỉ tạo schema mới theo allowlist `qa_master_*` hoặc `qa_data_ai02_*`, không DROP hoặc ghi demo; không nhập cấu hình demo. Truyền `QA_DB_USER`/`QA_DB_PASSWORD` qua môi trường khi cần. `test-inventory.py <phase>` xuất từng case từ Surefire cùng gate trong source. `business-matrix.py` cập nhật liên kết kết quả vào ma trận.
+
+Báo cáo này được cập nhật và commit cùng mỗi phase; kết quả chưa chạy không được coi là PASS.
