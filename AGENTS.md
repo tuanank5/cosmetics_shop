@@ -1,3 +1,18 @@
+**RÀNG BUỘC BẮT BUỘC VỀ WORKSPACE**
+
+Chỉ được làm việc tại `E:\Nam 4 HK 1\WWW\cosmetics_shop`.
+
+NGHIÊM CẤM:
+- Sử dụng `git worktree add`.
+- Clone repository sang thư mục khác.
+- Tạo thêm thư mục dự án hoặc bản sao mã nguồn.
+- Triển khai chức năng riêng biệt bên ngoài dự án chính.
+
+Mọi thay đổi phải được tích hợp, build, kiểm thử và commit trực tiếp trong thư mục dự án chính.
+
+Nếu có xung đột Git, hãy xử lý an toàn ngay trong repository hiện tại thay vì tạo worktree mới.
+
+Bổ sung quy tắc này vào AGENTS.md để tất cả phiên Codex tiếp theo tuân thủ.
 # AGENTS.md — Quy ước làm việc của BeautyShop
 
 ## Nguồn yêu cầu
