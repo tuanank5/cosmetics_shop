@@ -1,0 +1,13 @@
+{
+  "browser": "Chrome/158.0.8127.107",
+  "checks": [
+    "Guest login flow, owner A, add 0→1→2 and reload",
+    "Header fits at 1440px with wishlist, cart and notification badges visible",
+    "Header fits at 390px with wishlist, cart and notification badges visible",
+    "Remove 2→1→0 and sync a header-only tab through BroadcastChannel and focus",
+    "Rapid duplicate submit produces one POST and out-of-order success responses converge to 2",
+    "CSRF 403 preserves confirmed count",
+    "Lost POST response reconciles confirmed heart state and count",
+    "Logout hides prior count in both tabs and account B starts with 0"
+  ]
+}
