@@ -7,6 +7,7 @@ import com.beautyshop.dto.DanhGia_Form;
 import com.beautyshop.dto.DoiTra_Form;
 import com.beautyshop.model.DanhGia_Document;
 import com.beautyshop.repository.DanhGia_Repository;
+import com.beautyshop.repository.DanhGia_Repository.MucDanhGia;
 import com.beautyshop.repository.DanhGia_Repository.MucMua;
 import com.beautyshop.repository.DanhGia_Repository.SanPhamLoc;
 import com.beautyshop.repository.DanhGia_Repository.ThamChieuMucMua;
@@ -155,7 +156,20 @@ public class SauMua_Service {
         return yeuThich.trangThai(maNguoiDung, maSanPham);
     }
 
-    /** BR16 kiểm ở MariaDB trước; kho đánh giá lỗi thì vẫn hiện form nhưng báo không lưu được. */
+    public MucDanhGiaTheoDon mucDanhGiaTheoDon(long maNguoiDung, Collection<Long> maDon) {
+        var muc = danhGia.mucDaGiaoCuaDon(maNguoiDung, maDon);
+        var theoDon = muc.stream().collect(Collectors.groupingBy(MucDanhGia::maDon));
+        if (muc.isEmpty()) return new MucDanhGiaTheoDon(theoDon, Set.of(), false);
+        try {
+            var daDanhGia = kho.cacMucDaDanhGia(maNguoiDung, muc.stream().map(MucDanhGia::maMuc).toList());
+            return new MucDanhGiaTheoDon(theoDon, daDanhGia, false);
+        } catch (DataAccessException exception) {
+            log.warn("Khong tai duoc trang thai danh gia: {}", exception.getClass().getSimpleName());
+            return new MucDanhGiaTheoDon(theoDon, Set.of(), true);
+        }
+    }
+
+    /** BR16 kiểm ở MariaDB trước; trang phân biệt kho lỗi với trạng thái chưa có đánh giá. */
     public TrangDanhGia xemDanhGia(long maNguoiDung, long maMuc) {
         var muc = mucDaGiao(maNguoiDung, maMuc);
         try {
@@ -189,17 +203,17 @@ public class SauMua_Service {
                 kho.tao(new DanhGiaMoi(maMuc, muc.maDon(), maNguoiDung, muc.maSanPham(), muc.maBienThe(), muc.tenHienThi(),
                     soSao, noiDung, muc.dauVetDon()));
             } catch (DuplicateKeyException exception) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "Mục đã được đánh giá.");
+                throw new DanhGiaDaTonTai();
             }
         }
         return muc.maDon();
     }
 
-    /** Duyệt cần đúng phiên bản Admin đã xem; ẩn thì không. */
+    /** Duyệt và ẩn cần đúng phiên bản Admin đã xem. */
     @PreAuthorize("hasRole('ADMIN')")
     public void datHienThi(String maDanhGia, boolean hienThi, String phienBan) {
-        if (hienThi && (phienBan == null || !phienBan.matches("[A-Za-z0-9]{1,64}"))) {
-            throw new IllegalStateException("Vui lòng tải lại đánh giá để duyệt.");
+        if (phienBan == null || !phienBan.matches("[0-9]{1,19}")) {
+            throw new IllegalStateException("Vui lòng tải lại đánh giá trước khi thao tác.");
         }
         boolean thanhCong;
         try {
@@ -209,10 +223,7 @@ public class SauMua_Service {
             throw new IllegalStateException("Kho đánh giá không phản hồi. Hãy tải lại để kiểm tra trạng thái trước khi thao tác lại.");
         }
         if (!thanhCong) {
-            if (hienThi) {
-                throw new IllegalStateException("Đánh giá đã thay đổi. Vui lòng kiểm tra lại.");
-            }
-            throw khongTimThay();
+            throw new IllegalStateException("Đánh giá đã thay đổi hoặc không còn tồn tại. Vui lòng tải lại.");
         }
     }
 
@@ -275,6 +286,17 @@ public class SauMua_Service {
     }
 
     public record TrangDanhGia(MucMua muc, DanhGiaCuaKhach hienTai, boolean khongTaiDuoc) {}
+    public static final class DanhGiaDaTonTai extends ResponseStatusException {
+        DanhGiaDaTonTai() { super(HttpStatus.CONFLICT, "Mục đã được đánh giá."); }
+    }
+    public record MucDanhGiaTheoDon(Map<Long, List<MucDanhGia>> theoDon, Set<Long> daDanhGia, boolean khongTaiDuoc) {
+        public List<MucDanhGia> cuaDon(long maDon) { return theoDon.getOrDefault(maDon, List.of()); }
+
+        public String nhan(long maMuc) {
+            if (khongTaiDuoc) return "Mở đánh giá";
+            return daDanhGia.contains(maMuc) ? "Xem/Sửa đánh giá" : "Đánh giá sản phẩm";
+        }
+    }
     public record TrangDanhGiaSanPham(TomTatDanhGia tomTat, Page<DanhGiaCongKhai> danhSach, boolean khongTaiDuoc) {}
     public record TomTatTheSanPham(Map<Long, TomTatDanhGia> theoSanPham, boolean khongTaiDuoc) {}
     public record TrangDanhGiaAdmin(Page<DanhGiaAdmin> danhSach, List<SanPhamLoc> sanPham, boolean khongTaiDuoc,

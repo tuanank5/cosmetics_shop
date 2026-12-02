@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Supplier;
 import org.bson.Document;
 import org.bson.types.ObjectId;
@@ -115,6 +116,13 @@ public class MongoDanhGia_Store implements DanhGia_Store {
             .map(d -> new DanhGiaCuaKhach(d.getId(), d.getSoSao(), d.getNoiDung(), Boolean.TRUE.equals(d.getHienThi()))));
     }
 
+    @Override
+    public Set<Long> cacMucDaDanhGia(long maNguoiDung, Collection<Long> maMuc) {
+        if (maMuc.isEmpty()) return Set.of();
+        var query = Query.query(where("maChiTietDonHang").in(maMuc).and("maNguoiDung").is(maNguoiDung));
+        return goi(() -> Set.copyOf(mongo.findDistinct(query, "maChiTietDonHang", DanhGia_Document.class, Long.class)));
+    }
+
     /** Upsert theo khóa duy nhất maChiTietDonHang, chỉ ghi khi chưa có ($setOnInsert): đã có -> trùng, không đè. */
     @Override
     public void tao(DanhGiaMoi moi) {
@@ -138,11 +146,14 @@ public class MongoDanhGia_Store implements DanhGia_Store {
     @Override
     public boolean sua(long maChiTietDonHang, long maNguoiDung, int soSao, String noiDung) {
         damBaoIndexTruocGhi();
-        var query = Query.query(where("maChiTietDonHang").is(maChiTietDonHang).and("maNguoiDung").is(maNguoiDung));
-        var update = new Update().set("soSao", soSao).set("noiDung", noiDung == null ? "" : noiDung)
+        var chuMuc = Query.query(where("maChiTietDonHang").is(maChiTietDonHang).and("maNguoiDung").is(maNguoiDung));
+        String binhLuan = noiDung == null ? "" : noiDung;
+        var daDoi = Query.of(chuMuc).addCriteria(new Criteria().orOperator(
+            where("soSao").ne(soSao), where("noiDung").ne(binhLuan)));
+        var update = new Update().set("soSao", soSao).set("noiDung", binhLuan)
             .set("hienThi", false).unset("ngayDuyet").set("ngayCapNhat", clock.instant()).inc("phienBan", 1);
-        return goi(() -> mongo.findAndModify(query, update, FindAndModifyOptions.options().returnNew(true),
-            DanhGia_Document.class)) != null;
+        return goi(() -> mongo.updateFirst(daDoi, update, DanhGia_Document.class).getMatchedCount() == 1
+            || mongo.exists(chuMuc, DanhGia_Document.class));
     }
 
     @Override
@@ -174,25 +185,21 @@ public class MongoDanhGia_Store implements DanhGia_Store {
         });
     }
 
-    /**
-     * findAndModify theo id + phienBan khi duyệt (đúng phiên bản Admin đã xem, kể cả không ai khác vừa duyệt/ẩn);
-     * ẩn chỉ theo id (giữ hành vi bản MariaDB). Mọi thay đổi tăng phienBan một lần, ghi tường minh.
-     */
+    /** Duyệt và ẩn chỉ ghi nếu phiên bản Admin đã xem vẫn còn hiệu lực. */
     @Override
     public boolean datHienThi(String ma, boolean hienThi, String phienBan) {
         if (ma == null || !ObjectId.isValid(ma)) {
             return false;
         }
-        Criteria criteria = where("_id").is(new ObjectId(ma));
+        long daXem;
+        try {
+            daXem = Long.parseLong(phienBan);
+        } catch (NumberFormatException exception) {
+            return false;
+        }
+        Criteria criteria = where("_id").is(new ObjectId(ma)).and("phienBan").is(daXem);
         Update update = new Update().set("hienThi", hienThi).set("ngayCapNhat", clock.instant()).inc("phienBan", 1);
         if (hienThi) {
-            long daXem;
-            try {
-                daXem = Long.parseLong(phienBan);
-            } catch (NumberFormatException | NullPointerException exception) {
-                return false;
-            }
-            criteria = criteria.and("phienBan").is(daXem);
             update.set("ngayDuyet", clock.instant());
         }
         Query query = Query.query(criteria);
