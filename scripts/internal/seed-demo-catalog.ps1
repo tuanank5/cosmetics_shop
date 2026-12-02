@@ -87,12 +87,13 @@ foreach ($product in $products) {
     $name = SqlText $row.product_name
     $description = SqlText ("{0} Giá và tồn dùng cho demo. Nguồn đối chiếu: {1} ({2})." -f $row.description, $row.source_url, $row.reviewed_at)
     $ingredients = if ($row.ingredients) { SqlText $row.ingredients } else { 'NULL' }
+    $usage = if ($row.usage) { SqlText $row.usage } else { 'NULL' }
     $skin = if ($row.skin_type) { SqlText $row.skin_type } else { 'NULL' }
     $statements.Add("INSERT INTO danh_muc (ten_danh_muc, duong_dan) VALUES ($category, $categorySlug) ON DUPLICATE KEY UPDATE ma_danh_muc=ma_danh_muc;")
     $statements.Add("INSERT INTO thuong_hieu (ten_thuong_hieu, duong_dan) VALUES ($brand, $brandSlug) ON DUPLICATE KEY UPDATE ma_thuong_hieu=ma_thuong_hieu;")
     $statements.Add(@"
-INSERT INTO san_pham (ma_danh_muc, ma_thuong_hieu, ten_san_pham, duong_dan, mo_ta, thanh_phan, loai_da_phu_hop)
-SELECT dm.ma_danh_muc, th.ma_thuong_hieu, $name, '$slug', $description, $ingredients, $skin
+INSERT INTO san_pham (ma_danh_muc, ma_thuong_hieu, ten_san_pham, duong_dan, mo_ta, thanh_phan, loai_da_phu_hop, huong_dan_su_dung)
+SELECT dm.ma_danh_muc, th.ma_thuong_hieu, $name, '$slug', $description, $ingredients, $skin, $usage
 FROM danh_muc dm CROSS JOIN thuong_hieu th
 WHERE dm.duong_dan=$categorySlug AND th.duong_dan=$brandSlug
 ON DUPLICATE KEY UPDATE ma_san_pham=ma_san_pham;

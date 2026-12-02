@@ -27,7 +27,8 @@ final class NoiDungTuVan {
         if (text == null || text.isBlank() || text.length() > limit) return false;
         String normalized = chuanHoa(Normalizer.normalize(text, Normalizer.Form.NFKC))
             .replaceAll("\\p{Cf}", "").replaceAll("(?U)\\s+", " ");
-        return !PRIVATE.matcher(normalized).find() && !OUT_OF_SCOPE.matcher(normalized).find()
+        String withoutCatalogCodes = normalized.replaceAll("\\bsp[0-9]{8}-[0-9]{5,}-bt[0-9]{3,}\\b", "sku");
+        return !PRIVATE.matcher(withoutCatalogCodes).find() && !OUT_OF_SCOPE.matcher(normalized).find()
             && !MARKUP.matcher(normalized).find() && !normalized.strip().matches("[0-9]{4,7}");
     }
 }

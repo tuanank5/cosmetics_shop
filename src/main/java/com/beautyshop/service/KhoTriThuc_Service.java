@@ -31,7 +31,18 @@ class KhoTriThuc_Service {
     }
 
     public List<Nguon> tatCa() {
-        return Stream.concat(faq().stream(), sanPham(repository.theCongKhai()).stream().map(SanPham::nguon)).toList();
+        return Stream.concat(Stream.concat(faq().stream(), sanPham(repository.theCongKhai()).stream()
+            .map(SanPham::nguon)), daDuyet().stream()).toList();
+    }
+
+    List<Nguon> daDuyet() {
+        return duLieuDaDuyet().stream()
+            .map(k -> new Nguon("product:" + k.slug() + ":" + k.truong(), k.ten(),
+                k.truong() + ": " + k.noiDung(), k.url(), null, k.slug())).toList();
+    }
+
+    List<TriThuc_Repository.KienThuc> duLieuDaDuyet() {
+        return repository.daDuyet().stream().filter(k -> NoiDungTuVan.choPhep(k.noiDung(),4000)).toList();
     }
 
     List<SanPham> sanPham(List<TriThuc_Repository.TheSanPham> cards) {
@@ -42,8 +53,7 @@ class KhoTriThuc_Service {
             .map(sp -> {
                 String nhom = danhMuc.getOrDefault(sp.slug(), "");
                 String noiDung = "Sản phẩm " + sp.name() + " thuộc thương hiệu " + sp.brand()
-                    + (nhom.isBlank() ? "" : ". Danh mục: " + nhom)
-                    + (sp.skin() == null || sp.skin().isBlank() ? "" : ". Loại da phù hợp: " + sp.skin());
+                    + (nhom.isBlank() ? "" : ". Danh mục: " + nhom);
                 return new SanPham(sp, nhom, new Nguon("product:" + sp.slug(), sp.name(), noiDung,
                     "/products/" + sp.slug(), null, sp.slug()));
             })

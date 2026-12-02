@@ -76,6 +76,15 @@ public class TuVan_Service {
     public boolean daCauHinh() { return enabled && provider.getIfAvailable() != null; }
 
     @PreAuthorize("hasRole('ADMIN')")
+    public void napFaq() {
+        var ai=provider.getIfAvailable();
+        if(ai==null || !vector.hoatDong())throw new IllegalStateException("Chỉ mục bền vững chưa sẵn sàng.");
+        var docs=documents(kho.faq(),new LinkedHashMap<>());
+        var changes=metrics.duringIndex(()->vector.prepareFaq(docs,ai.embedding()));
+        vector.ghiFaq(changes,docs,()->documents(kho.faq(),new LinkedHashMap<>()));
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
     public TrangThai trangThai() {
         var hienTai = chiMuc;
         return new TrangThai(enabled, provider.getIfAvailable() != null, vector.hoatDong() ? vector.soDoan() : hienTai == null ? 0 : hienTai.fragments().size(),
@@ -97,6 +106,7 @@ public class TuVan_Service {
             @Override public void afterCompletion(int status) { dangNap.set(false); }
         });
         try {
+            if (vector.hoatDong()) vector.khoaDoiSoat();
             var previous = chiMuc;
             var nguon = kho.tatCa();
             var moi = gioiHan(() -> metrics.duringIndex(() -> taoChiMuc(ai, nguon)), 30);
@@ -117,6 +127,10 @@ public class TuVan_Service {
                 + "Vui lòng bỏ dữ liệu cá nhân. BeautyShop không tư vấn chẩn đoán hoặc điều trị.", null, null, null, null, true);
         }
         var q = NoiDungTuVan.chuanHoa(cauHoi);
+        if (q.strip().matches("(toi (co |la )?)?(lan )?da (dau|kho|nhay cam|hon hop|thuong)[.!]?"))
+            return new TraLoi(CATALOG_LABEL,"Bạn cần tìm loại sản phẩm nào, và muốn dành khoảng bao nhiêu tiền?",null,null,null,null);
+        var chiTiet = theoBangChung(cauHoi);
+        if (chiTiet != null) return chiTiet;
         if (q.contains("ban chay") || q.contains("yeu thich nhat") || q.contains("danh gia cao")) return xepHang(q);
         var hienTai = chiMuc;
         var ai = provider.getIfAvailable();
@@ -132,6 +146,23 @@ public class TuVan_Service {
 
     private ChiMuc taoChiMuc(RagProvider ai, List<Nguon> nguon) {
         var fragments = new LinkedHashMap<String, Doan>();
+        var documents = documents(nguon, fragments);
+        var store = SimpleVectorStore.builder(ai.embedding()).build();
+        ChiMucVector_Repository.ThayDoi thayDoi = null;
+        if (vector.hoatDong()) {
+            thayDoi = vector.prepare(documents, ai.embedding());
+        } else if (!documents.isEmpty()) {
+            store.add(documents);
+        }
+        return new ChiMuc(store, Map.copyOf(fragments), Instant.now(),thayDoi);
+    }
+
+    List<Document> documents(String slug) {
+        var sources = kho.tatCa().stream().filter(n -> slug.equals(n.slug())).toList();
+        return documents(sources, new LinkedHashMap<>());
+    }
+
+    private List<Document> documents(List<Nguon> nguon, Map<String, Doan> fragments) {
         var documents = new ArrayList<Document>();
         var cards = catalog.theCongKhai().stream().collect(Collectors.toMap(p -> p.slug(), p -> p));
         for (var muc : nguon) {
@@ -146,7 +177,6 @@ public class TuVan_Service {
                     if (card == null) continue;
                     metadata.put("slug", muc.slug());
                     metadata.put("sku", card.sku());
-                    metadata.put("price", card.priceVnd().toPlainString());
                 }
                 if (muc.capNhat() != null) {
                     metadata.put("updated_at", muc.capNhat().toString());
@@ -154,14 +184,7 @@ public class TuVan_Service {
                 documents.add(new Document(id, noiDungEmbedding(fragments.get(id)), metadata));
             }
         }
-        var store = SimpleVectorStore.builder(ai.embedding()).build();
-        ChiMucVector_Repository.ThayDoi thayDoi = null;
-        if (vector.hoatDong()) {
-            thayDoi = vector.prepare(documents, ai.embedding());
-        } else if (!documents.isEmpty()) {
-            store.add(documents);
-        }
-        return new ChiMuc(store, Map.copyOf(fragments), Instant.now(),thayDoi);
+        return documents;
     }
 
     private void themDoan(Map<String, Doan> fragments, Nguon nguon) {
@@ -179,6 +202,7 @@ public class TuVan_Service {
         var hienHanh = new LinkedHashMap<String, Doan>();
         faq.forEach(nguon -> themDoan(hienHanh, nguon));
         traCuu.catalog().forEach(sp -> themDoan(hienHanh, sp.nguon()));
+        kho.daDuyet().forEach(nguon -> themDoan(hienHanh, nguon));
         var diem = new LinkedHashMap<String, Double>();
         int soVector = 0;
         if (daNap) {
@@ -241,11 +265,19 @@ public class TuVan_Service {
     private TraLoi chonSanPham(RagProvider ai, String cauHoi, TraCuu traCuu,
             Map<String, Doan> doan, Map<String, Double> diem) {
         var ungVien = ungVien(traCuu);
-        if (ungVien.isEmpty()) return thieuNguon(RAG_LABEL);
+        if (ungVien.isEmpty()) return traSanPham(RAG_LABEL, traCuu, List.of());
         var diemTheoSanPham = new LinkedHashMap<String, Double>();
-        diem.forEach((id, score) -> diemTheoSanPham.merge(doan.get(id).nguon().ma(), score, Math::max));
+        diem.forEach((id, score) -> diemTheoSanPham.merge("product:" + doan.get(id).nguon().slug(), score, Math::max));
         var xepHang = ungVien.stream().sorted(java.util.Comparator.comparingDouble((SanPham sp) ->
             diemTheoSanPham.getOrDefault(sp.nguon().ma(), -2.0)).reversed()).limit(6).toList();
+        if(ai.advisor()!=null) {
+            var allowed=xepHang.stream().map(sp->sp.the().sku()).toList();
+            var reply=ai.advisor().select(cauHoi,allowed,(name,skus)->readTool(name,skus.isEmpty()?allowed:skus,traCuu));
+            var fresh=ungVien(timSanPham(cauHoi)).stream()
+                .collect(Collectors.toMap(sp->sp.the().sku(),sp->sp));
+            var selection=reply.products().stream().map(p->fresh.get(p.sku())).filter(java.util.Objects::nonNull).toList();
+            return traSanPham(RAG_LABEL,traCuu,selection);
+        }
         var prompt = new StringBuilder("""
             Chọn tối đa 3 sản phẩm khác nhau thực sự phù hợp. Trả các số thứ tự cách nhau bằng dấu phẩy,
             hoặc 0 nếu thiếu bằng chứng. Chỉ dựa trên dữ liệu, không suy diễn công dụng hoặc tạo nội dung.
@@ -280,16 +312,117 @@ public class TuVan_Service {
         return response == null ? null : response.strip();
     }
 
+    private Object readTool(String name,List<String> skus,TraCuu query) {
+        if(name.equals("getStorePolicies")) return kho.faq().stream().limit(8).toList();
+        var budget=query.nhuCau().nganSach();
+        var brands=query.products().stream().filter(query.nhuCau()::dungThuongHieu).map(p->p.the().brand()).distinct().toList();
+        var groups=query.products().stream().map(SanPham::danhMuc).distinct().filter(c->
+            query.nhuCau().congDung().stream().anyMatch(g->g.khopDanhMuc(c))).toList();
+        var filter=new com.beautyshop.repository.TriThuc_Repository.BoLoc(
+            budget==null?null:budget.tu(),budget==null?null:budget.den(),budget!=null && budget.tren(),
+            budget!=null && budget.duoi(),!query.traCuuCuThe(),brands.size()==1?brands.getFirst():null,
+            groups.size()==1?groups.getFirst():null);
+        var cards=catalog.locThe(skus,filter);
+        var slugs=cards.stream().map(TheSanPham::slug).collect(Collectors.toSet());
+        return switch(name) {
+            case "getPriceAndStock" -> cards.stream().map(c->Map.of("sku",c.sku(),"vnd",c.priceVnd(),"stock",c.availability(),
+                "productUrl",c.getProductUrl())).toList();
+            case "searchProducts","getProductDetails" -> cards;
+            case "searchVerifiedKnowledge" -> {
+                var facts=kho.daDuyet();
+                yield cards.stream().flatMap(c->facts.stream().filter(k->c.slug().equals(k.slug()))
+                    .map(k->Map.of("sku",c.sku(),"field",k.ma(),"value",k.noiDung(),"source",k.url(),
+                        "productUrl",c.getProductUrl()))).limit(40).toList();
+            }
+            case "compareProducts" -> Map.of("catalog",cards,"knowledge",kho.daDuyet().stream()
+                .filter(k->slugs.contains(k.slug())).limit(40).toList());
+            default -> throw new IllegalArgumentException("Công cụ không hợp lệ.");
+        };
+    }
+
+    private TraLoi theoBangChung(String question) {
+        String q=NhuCauTuVan.tu(question);
+        boolean compare=q.contains("so sanh");
+        var benefit=List.of("phuc hoi hang rao","ho tro hang rao","lam diu","lam sang","giam cam giac kho")
+            .stream().filter(q::contains).toList();
+        String field=q.contains("thanh phan") || q.contains(" co chua ") || q.contains(" chua ") ? "key_ingredients_vi"
+            : q.contains("cach dung") || q.contains("huong dan su dung") ? "how_to_use_vi"
+            : q.contains("ket cau") || q.contains("nhe mat") ? "texture_vi"
+            : q.contains("vung dung") || q.contains("vung su dung") || q.contains("cho moi")
+                || q.contains("vung mat") || q.contains("cho mat") || q.contains("cho co the") ? "usage_area_vi"
+            : q.contains("cong dung") || q.contains("tac dung") || !benefit.isEmpty() ? "verified_benefits_vi"
+            : q.contains("luu y") ? "precautions_vi"
+            : q.contains("tinh trang da") || q.contains("van de da") ? "skin_concerns_vi"
+            : q.contains("loai san pham") ? "product_type_vi" : q.contains("loai da") ? "skin_types_vi" : null;
+        if(field==null && !compare) return null;
+        if(q.contains("khong chua") || q.contains("di ung"))return thieuNguon(CATALOG_LABEL);
+        var need=NhuCauTuVan.doc(question);
+        var all=kho.sanPham(catalog.bienTheCongKhai());
+        var chosen=all.stream().filter(sp->mentionsSku(question,sp.the().sku())).toList();
+        if(chosen.isEmpty())chosen=all.stream().filter(need::dungTen).filter(sp->
+            all.stream().noneMatch(need::dungThuongHieu) || need.dungThuongHieu(sp)).toList();
+        var facts=kho.duLieuDaDuyet();
+        if(chosen.isEmpty()) {
+            if("key_ingredients_vi".equals(field) || "usage_area_vi".equals(field) || !benefit.isEmpty()) {
+                boolean area=field.equals("usage_area_vi");
+                String target=area?question.toLowerCase(java.util.Locale.ROOT):q;
+                var matching=facts.stream().filter(f->f.truong().equals(field))
+                    .filter(f->!benefit.isEmpty() && field.equals("verified_benefits_vi")
+                        ? benefit.stream().allMatch(term->NhuCauTuVan.tu(f.noiDung()).contains(term))
+                        : Arrays.stream(f.noiDung().split("[,;]"))
+                        .map(i->area?i.strip().toLowerCase(java.util.Locale.ROOT):NhuCauTuVan.tu(i))
+                        .anyMatch(i->i.length()>2 && Pattern.compile("(?U)(?<!\\p{L})"+Pattern.quote(i)+"(?!\\p{L})")
+                            .matcher(target).find()))
+                    .map(com.beautyshop.repository.TriThuc_Repository.KienThuc::slug).collect(Collectors.toSet());
+                chosen=all.stream().filter(sp->matching.contains(sp.the().slug()) && sp.the().availability()>0
+                    && (need.nganSach()==null || need.nganSach().chapNhan(sp.the().priceVnd())))
+                    .filter(sp->need.congDung().stream().allMatch(use->use.khopDanhMuc(sp.danhMuc())))
+                    .filter(sp->need.loaiDa().isEmpty() || need.loaiDa().stream().allMatch(
+                        type->NhuCauTuVan.tu(java.util.Objects.toString(sp.the().skin(),"")).contains(NhuCauTuVan.tu(type.nhan))))
+                    .toList();
+            }
+            if(chosen.isEmpty())return compare || "texture_vi".equals(field) || "key_ingredients_vi".equals(field) || "usage_area_vi".equals(field)
+                ? new TraLoi(CATALOG_LABEL,"Bạn muốn đối chiếu sản phẩm hoặc thành phần nào? Hãy cho mình tên hoặc mã SKU.",null,null,null,null)
+                : null;
+        }
+        if(need.hieuQuaVoiMun())return thieuNguon(CATALOG_LABEL);
+        var skus=chosen.stream().map(sp->sp.the().sku()).distinct().limit(3).toList();
+        var budget=need.nganSach();
+        var cards=catalog.locThe(skus,new com.beautyshop.repository.TriThuc_Repository.BoLoc(
+            budget==null?null:budget.tu(),budget==null?null:budget.den(),budget!=null && budget.tren(),
+            budget!=null && budget.duoi(),false,null,null));
+        if(cards.isEmpty())return thieuNguon(CATALOG_LABEL);
+        var reasons=new LinkedHashMap<Long,String>();
+        var sources=new java.util.LinkedHashSet<String>();
+        var lines=new ArrayList<String>();
+        for(var card:cards){
+            var evidence=facts.stream().filter(f->f.slug().equals(card.slug()) &&
+                (field==null || f.truong().equals(field))).limit(field==null?3:1).toList();
+            var detail=evidence.stream().map(com.beautyshop.repository.TriThuc_Repository.KienThuc::noiDung).toList();
+            String reason=detail.isEmpty() ? "Chưa đủ bằng chứng đã duyệt cho thông tin bạn hỏi." : String.join(" · ",detail);
+            evidence.forEach(f->sources.add(f.url()));
+            reasons.put(card.id(),reason);
+            lines.add(card.name()+" ("+card.sku()+"): "+reason);
+        }
+        if(q.contains("nhat") && "texture_vi".equals(field))lines.add("Chưa có phép so sánh trực tiếp để kết luận sản phẩm nào nhẹ nhất.");
+        return new TraLoi(CATALOG_LABEL,String.join("\n",lines),null,null,null,null,false,false,cards,null,null,reasons,List.copyOf(sources));
+    }
+
     private TraCuu timSanPham(String cauHoi) {
         var products = kho.sanPham(catalog.bienTheCongKhai());
         var nhuCau = NhuCauTuVan.doc(cauHoi);
-        var trungSku = products.stream().filter(nhuCau::dungSku).toList();
+        var trungSku = products.stream().filter(sp->mentionsSku(cauHoi,sp.the().sku())).toList();
         if (!trungSku.isEmpty()) {
             return new TraCuu(NhuCauTuVan.doc(NhuCauTuVan.boTen(cauHoi, trungSku.getFirst().the().sku())),
                 trungSku, products, "sku");
         }
         var trungTen = products.stream().filter(nhuCau::dungTen).toList();
-        if (trungTen.isEmpty()) return new TraCuu(nhuCau, products, products, "criteria");
+        if (trungTen.isEmpty()) {
+            var named=products.stream().filter(sp->nhuCau.dungThuongHieu(sp) ||
+                !sp.danhMuc().isBlank() && (" "+nhuCau.text()+" ").contains(" "+NhuCauTuVan.tu(sp.danhMuc())+" ")).toList();
+            return named.isEmpty()?new TraCuu(nhuCau,products,products,"criteria"):
+                new TraCuu(nhuCau,named,products,"catalog");
+        }
         var trungHang = trungTen.stream().filter(nhuCau::dungThuongHieu).toList();
         if (!trungHang.isEmpty()) trungTen = trungHang;
         var ten = trungTen.stream().max(java.util.Comparator.comparingInt(sp -> sp.the().name().length())).orElseThrow().the().name();
@@ -314,13 +447,23 @@ public class TuVan_Service {
     }
 
     private TraLoi traSanPham(String nhan, TraCuu traCuu, List<SanPham> chon) {
-        if (chon.isEmpty()) return thieuNguon(nhan);
+        if (chon.isEmpty()) {
+            String lyDo = traCuu.nhuCau().hieuQuaVoiMun()
+                ? "Catalog chưa có bằng chứng đã kiểm tra về công dụng đối với mụn để đề xuất sản phẩm theo yêu cầu."
+                : "Chưa tìm thấy sản phẩm có đủ thông tin catalog và đáp ứng các điều kiện bạn hỏi.";
+            return thieuNguon(nhan).voiThe(THIEU_NGUON + " " + lyDo, List.of(), null, Map.of());
+        }
         var lyDo = chon.stream().collect(Collectors.toMap(sp -> sp.the().id(), traCuu.nhuCau()::lyDo));
         var the = chon.stream().map(SanPham::the).toList();
-        String text = traCuu.nhuCau().deNoiMun()
+        String text = traCuu.nhuCau().deNoiMun() || traCuu.nhuCau().hieuQuaVoiMun()
             ? "Các gợi ý dựa trên loại da ghi trong catalog. BeautyShop chưa có căn cứ ở đây để xác nhận hiệu quả đối với mụn."
             : "Sản phẩm khớp với thông tin bạn hỏi trong danh mục BeautyShop.";
-        return thieuNguon(nhan).voiThe(text, the, null, lyDo);
+        var slugs=the.stream().map(TheSanPham::slug).collect(Collectors.toSet());
+        var sources=kho.daDuyet().stream().filter(f->slugs.contains(f.slug()))
+            .filter(f->!traCuu.nhuCau().loaiDa().isEmpty() && f.ma().endsWith(":skin_types_vi")
+                || traCuu.nhuCau().deNoiMun() && f.ma().endsWith(":skin_concerns_vi"))
+            .map(Nguon::url).distinct().toList();
+        return new TraLoi(nhan,text,null,null,null,null,false,false,the,null,null,lyDo,sources);
     }
 
     private TraLoi duPhong(String question) {
@@ -337,9 +480,14 @@ public class TuVan_Service {
     }
 
     private record TraCuu(NhuCauTuVan nhuCau, List<SanPham> products, List<SanPham> catalog, String loai) {
-        boolean traCuuCuThe() { return !loai.equals("criteria"); }
-        boolean laTimSanPham() { return traCuuCuThe() || nhuCau.coTieuChi() || nhuCau.thieuChungCu(); }
+        boolean traCuuCuThe() { return loai.equals("sku") || loai.equals("name"); }
+        boolean laTimSanPham() { return !loai.equals("criteria") || nhuCau.coTieuChi() || nhuCau.thieuChungCu(); }
         String nhanTieuChi() { return traCuuCuThe() ? loai + (nhuCau.coTieuChi() ? "+" + nhuCau.loaiTieuChi() : "") : nhuCau.loaiTieuChi(); }
+    }
+
+    private static boolean mentionsSku(String text,String sku) {
+        return Pattern.compile("(?iu)(?<![\\p{L}\\d_-])"+Pattern.quote(sku)+"(?![\\p{L}\\d_-])")
+            .matcher(text).find();
     }
 
     private TraLoi xepHang(String question) {
@@ -363,7 +511,7 @@ public class TuVan_Service {
                         .thenComparingLong(Map.Entry::getKey)).map(Map.Entry::getKey).toList();
             } catch (org.springframework.dao.DataAccessException unavailable) { ids = List.of(); }
         }
-        var cards = ids.stream().map(byId::get).filter(java.util.Objects::nonNull).limit(5).toList();
+        var cards = ids.stream().map(byId::get).filter(java.util.Objects::nonNull).limit(3).toList();
         return thieuNguon(FAQ_LABEL).voiThe(cards.isEmpty() ? "Chưa đủ dữ liệu để xếp hạng. " + criteria : criteria, cards, criteria);
     }
 
@@ -470,9 +618,16 @@ public class TuVan_Service {
     public record TraLoi(String nhan, String noiDung, String tieuDeNguon, String url, BigDecimal gia, Integer khaDung,
                          boolean tuChoi, boolean aiKhongKhaDung,
                          List<com.beautyshop.repository.TriThuc_Repository.TheSanPham> products, String rankingCriteria,
-                         Instant rankingDate, Map<Long, String> productReasons) {
+                         Instant rankingDate, Map<Long, String> productReasons,List<String> verifiedSources) {
+        public TraLoi(String nhan,String noiDung,String tieuDeNguon,String url,BigDecimal gia,Integer khaDung,
+                boolean tuChoi,boolean aiKhongKhaDung,List<TheSanPham> products,String rankingCriteria,
+                Instant rankingDate,Map<Long,String> productReasons){
+            this(nhan,noiDung,tieuDeNguon,url,gia,khaDung,tuChoi,aiKhongKhaDung,products,rankingCriteria,
+                rankingDate,productReasons,List.of());
+        }
         public String getMode() { return RAG_LABEL.equals(nhan) ? "RAG" : CATALOG_LABEL.equals(nhan) ? "CATALOG" : "FAQ"; }
         public List<String> getCitations() {
+            if (!verifiedSources.isEmpty()) return verifiedSources;
             if (url != null) return List.of(url);
             return products.stream().map(p -> p.getProductUrl()).toList();
         }
@@ -499,7 +654,7 @@ public class TuVan_Service {
 
         private TraLoi voiAiKhongKhaDung() {
             return new TraLoi(nhan, noiDung, tieuDeNguon, url, gia, khaDung, tuChoi, true,
-                products, rankingCriteria, rankingDate, productReasons);
+                products, rankingCriteria, rankingDate, productReasons,verifiedSources);
         }
     }
     public record TrangThai(boolean aiEnabled, boolean coProvider, int soDoan, Instant capNhat, boolean dangNap,

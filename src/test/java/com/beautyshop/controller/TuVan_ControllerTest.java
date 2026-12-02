@@ -96,6 +96,23 @@ class TuVan_ControllerTest {
     }
 
     @Test
+    void contextBelongsToTheSessionAndAccountAndCanBeReset() throws Exception {
+        var session=new MockHttpSession();
+        var fresh=new MockHttpSession();
+        String next="Kem chống nắng dưới 400 nghìn.";
+        when(tuVanService.hoi(anyString())).thenReturn(new TuVan_Service.TraLoi("Catalog","Thông tin sản phẩm.",null,null,null,null));
+        mvc.perform(post("/chat").session(session).with(user("A")).with(csrf()).param("cauHoi","Tôi da dầu.")).andExpect(status().isOk());
+        mvc.perform(post("/chat").session(session).with(user("A")).with(csrf()).param("cauHoi",next)).andExpect(status().isOk());
+        verify(tuVanService).hoi(next+" da dầu");
+        mvc.perform(post("/chat").session(session).with(user("B")).with(csrf()).param("cauHoi",next)).andExpect(status().isOk());
+        mvc.perform(post("/chat").session(fresh).with(user("A")).with(csrf()).param("cauHoi",next)).andExpect(status().isOk());
+        mvc.perform(post("/chat").session(session).with(user("B")).with(csrf()).param("cauHoi","Tôi da khô.")).andExpect(status().isOk());
+        mvc.perform(post("/chat/reset").session(session).with(user("B")).with(csrf())).andExpect(redirectedUrl("/chat"));
+        mvc.perform(post("/chat").session(session).with(user("B")).with(csrf()).param("cauHoi",next)).andExpect(status().isOk());
+        verify(tuVanService,times(3)).hoi(next);
+    }
+
+    @Test
     void cauHoiVuotGioiHanKhongHienLaiHoacGoiService() throws Exception {
         var session = new MockHttpSession();
         String cauHoi = "Có hỗ trợ đổi trả?";

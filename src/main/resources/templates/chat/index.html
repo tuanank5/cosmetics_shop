@@ -63,6 +63,7 @@
                         <h3 class="visually-hidden">BeautyShop</h3>
                         <p class="chat-service-notice" th:if="${traLoi.aiKhongKhaDung}">AI hiện chưa sẵn sàng. Kết quả hiện tại dựa trên danh mục hoặc câu hỏi thường gặp.</p>
                         <p th:text="${traLoi.noiDung}"></p>
+                        <p th:each="url : ${traLoi.verifiedSources}"><a th:href="${url}" rel="noopener noreferrer" th:text="|Nguồn: ${url}|"></a></p>
                         <div class="assistant-products" th:if="${!#lists.isEmpty(traLoi.products)}">
                             <div class="assistant-product" th:each="sp : ${traLoi.products}" th:attr="data-product-id=${sp.id}">
                                 <img th:src="${sp.imageUrl ?: '/img/brand/beautyshop-mark.svg'}" alt="" width="72" height="86" th:attr="data-chat-image-fallback=@{/img/brand/beautyshop-mark.svg}">
@@ -102,6 +103,7 @@
                     <li><span data-chat-example>Làm sáng da</span><button type="button" class="btn btn--secondary" data-chat-prompt="BeautyShop có sản phẩm dưỡng sáng da nào?" hidden>Làm sáng da</button></li>
                 </ul>
             </div>
+            <form method="post" th:action="@{/chat/reset}"><button type="submit" class="btn btn--secondary">Bắt đầu tư vấn mới</button></form>
             <form method="post" th:action="@{/chat}" th:object="${form}" class="chat-composer" id="chat-composer" data-chat-form>
                 <input th:if="${historyId}" type="hidden" name="cuoc" th:value="${historyId}">
                 <input th:if="${historyKey}" type="hidden" name="khoa" th:value="${historyKey}">

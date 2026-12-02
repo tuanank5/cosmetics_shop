@@ -29,18 +29,23 @@ class OpenAiRag_Config {
                        @Value("${app.ai.openai.model}") String model,
                        @Value("${app.ai.openai.embedding-model}") String embeddingModel,
                        @Value("${app.ai.openai.dimensions:1536}") int dimensions,
-                       @Value("${app.ai.openai.max-output-tokens:800}") int maxOutputTokens) {
+                       @Value("${app.ai.openai.max-output-tokens:800}") int maxOutputTokens,
+                       org.springframework.beans.factory.ObjectProvider<AiMetrics> metrics) {
         org.slf4j.LoggerFactory.getLogger(OpenAiRag_Config.class).info(
             "AI enabled=true provider=openai key_present={} chat_model={} embedding_model={}",
             !key.isBlank(), model, embeddingModel);
         if (key.isBlank()) return null;
         if (dimensions != 1536 || maxOutputTokens < 1) throw new IllegalArgumentException("Invalid OpenAI configuration");
         var client = OpenAIOkHttpClient.builder().apiKey(key).timeout(Duration.ofSeconds(8)).maxRetries(0).build();
-        return provider(client, model, embeddingModel, maxOutputTokens);
+        return provider(client, model, embeddingModel, maxOutputTokens,metrics.getIfAvailable(AiMetrics::new));
     }
 
     static RagProvider provider(OpenAIClient client, String model, String embeddingModel, int maxOutputTokens) {
-        var budget = new Budget();
+        return provider(client,model,embeddingModel,maxOutputTokens,new AiMetrics());
+    }
+
+    private static RagProvider provider(OpenAIClient client,String model,String embeddingModel,int maxOutputTokens,AiMetrics metrics) {
+        var budget = new Budget(metrics,embeddingModel);
         EmbeddingModel embeddings = new EmbeddingModel() {
             @Override public float[] embed(Document doc) { return embed(doc.getText()); }
             @Override public int dimensions() { return 1536; }
@@ -49,6 +54,7 @@ class OpenAiRag_Config {
                     .dimensions(1536).inputOfArrayOfStrings(request.getInstructions()).build()));
                 if (!embeddingModel.equals(result.model())) throw new IllegalStateException("Unexpected embedding model");
                 usage(embeddingModel, result.usage().totalTokens());
+                metrics.tokens(true,result.usage().totalTokens());
                 var rows = new ArrayList<Embedding>();
                 for (var item : result.data()) {
                     var values = item.embedding();
@@ -89,13 +95,19 @@ class OpenAiRag_Config {
                 throw new IllegalStateException("Incomplete response");
             }
             result.usage().ifPresent(value -> usage(model, value.totalTokens()));
+            result.usage().ifPresent(value -> metrics.tokens(false,value.totalTokens()));
             String answer = result.output().stream().flatMap(item -> item.message().stream())
                 .filter(message -> message._role().asString().filter("assistant"::equals).isPresent())
                 .flatMap(message -> message.content().stream()).flatMap(content -> content.outputText().stream())
                 .map(text -> text.text()).collect(java.util.stream.Collectors.joining());
             if (answer.isBlank()) throw new IllegalStateException("Empty response");
             return new ChatResponse(List.of(new Generation(new AssistantMessage(answer))));
-        });
+        }, new OpenAiShoppingAdvisor(params -> request(budget, model, () -> {
+            var response=client.responses().create(params);
+            response.usage().ifPresent(u->metrics.tokens(false,u.totalTokens()));
+            return response;
+        }),
+            model, maxOutputTokens));
     }
 
     private static <T> T request(Budget budget, String model, java.util.function.Supplier<T> call) {
@@ -111,6 +123,8 @@ class OpenAiRag_Config {
                 status = Integer.toString(e.statusCode());
                 if (attempt > 0 || e.statusCode() < 500 || Thread.currentThread().isInterrupted()) throw e;
             } finally {
+                budget.metrics.openAiRequest(model.equals(budget.embeddingModel),status.equals("ok")?200:
+                    status.matches("[0-9]{3}")?Integer.parseInt(status):0,System.nanoTime()-start);
                 org.slf4j.LoggerFactory.getLogger(OpenAiRag_Config.class).info(
                     "OpenAI model={} status={} latency_ms={}", model, status,
                     Duration.ofNanos(System.nanoTime() - start).toMillis());
@@ -132,6 +146,9 @@ class OpenAiRag_Config {
     }
 
     private static final class Budget {
+        final AiMetrics metrics;
+        final String embeddingModel;
+        Budget(AiMetrics metrics,String embeddingModel){this.metrics=metrics;this.embeddingModel=embeddingModel;}
 
         long batDau = System.nanoTime();
         int soYeuCau;

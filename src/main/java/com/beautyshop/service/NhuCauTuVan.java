@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, boolean deNoiMun,
+record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, boolean deNoiMun, boolean hieuQuaVoiMun,
                    NganSach nganSach, boolean thieuChungCu) {
     private static final String SO_TIEN = "([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]+(?:[.,][0-9]+)?)";
     private static final String DON_VI = "(trieu|nghin|ngan|vnd|dong|tr|k|₫|d)?";
@@ -17,9 +17,9 @@ record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, bool
         + DON_VI.replace("?", "") + "(?!\\w|[.,]\\d)");
     private static final Pattern KHOANG_GIA = Pattern.compile("\\btu\\s+" + SO_TIEN + "\\s*" + DON_VI
         + "\\s+(?:den|toi)\\s+" + SO_TIEN + "\\s*" + DON_VI + "(?!\\w|[.,]\\d)");
-    private static final Pattern THIEU_CHUNG_CU = Pattern.compile("\\b(tri mun|giam mun|het mun|chong mun|tri tham|"
+    private static final Pattern THIEU_CHUNG_CU = Pattern.compile("\\b(tri tham|"
         + "kiem dau|giam dau|chong lao hoa|duong sang|lam sang|trang da|phuc hoi|se khit|"
-        + "khong (?:chua|co mui|mui|huong lieu|con|danh cho|phu hop|sinh mun|gay mun)|"
+        + "khong (?:chua|co mui|mui|huong lieu|con|danh cho|phu hop)|"
         + "thanh phan|quy trinh|routine|chong gau|tri nam|giam nam|di ung|usd|eur)\\b");
     private static final Pattern CHUA_THANH_PHAN = Pattern.compile("(?iu)\\bchứa\\s+\\p{L}|\\bchua (?:retinol|niacinamide|"
         + "ceramide[s]?|acid|vitamin|salicylic|benzoyl|paraben|huong lieu)\\b");
@@ -31,9 +31,10 @@ record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, bool
         boolean thieuChungCu = THIEU_CHUNG_CU.matcher(text).find()
             || CHUA_THANH_PHAN.matcher(cauHoi).find() || cauHoi.contains("$")
             || nganSach == null && coCum(text, "ngan sach", "toi da", "duoi muc", "trong tam gia", "gia re");
+        boolean hieuQuaVoiMun = coCum(text, "tri mun", "giam mun", "het mun", "chong mun", "khong gay mun", "khong sinh mun");
         return new NhuCauTuVan(text, nhanLoai(text), java.util.Arrays.stream(CongDung.values())
             .filter(nhom -> coCum(text, nhom.tuKhoa)).collect(Collectors.toUnmodifiableSet()),
-            coCum(text, "de noi mun", "hay noi mun", "de bi noi mun", "de bi mun", "da mun", "da bi mun", "mun an"),
+            coCum(text, "de noi mun", "hay noi mun", "de bi noi mun", "de bi mun", "da mun", "da bi mun", "mun an", "da dau mun"), hieuQuaVoiMun,
             nganSach, thieuChungCu);
     }
 
@@ -43,7 +44,7 @@ record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, bool
             + ". Danh mục: " + String.join(", ", congDung.stream().sorted().map(nhom -> nhom.nhan).toList());
     }
 
-    boolean coTieuChi() { return !loaiDa.isEmpty() || !congDung.isEmpty() || nganSach != null || deNoiMun; }
+    boolean coTieuChi() { return !loaiDa.isEmpty() || !congDung.isEmpty() || nganSach != null || deNoiMun || hieuQuaVoiMun; }
 
     String loaiTieuChi() {
         var loai = new java.util.ArrayList<String>();
@@ -73,7 +74,8 @@ record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, bool
         String da = tu(java.util.Objects.toString(sp.the().skin(), ""));
         var nhomDa = nhanLoai(da);
         if ((!loaiDa.isEmpty() && (!nhomDa.containsAll(loaiDa) || coCum(da, "khong", "tru", "tranh")))
-                || deNoiMun && loaiDa.isEmpty() && !coCum(da, "da de noi mun", "da hay noi mun", "da mun")) {
+                || deNoiMun && loaiDa.isEmpty() && !coCum(tu(java.util.Objects.toString(sp.the().concerns(),"")),
+                    "da de noi mun", "da hay noi mun", "da mun")) {
             return "skin_evidence";
         }
         if (!congDung.isEmpty() && (congDung.size() != 1 || congDung.stream().noneMatch(nhom -> nhom.khopDanhMuc(sp.danhMuc())))) {
@@ -85,7 +87,7 @@ record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, bool
             return "product_type_evidence";
         }
         if (nganSach != null && !nganSach.chapNhan(sp.the().priceVnd())) return "budget";
-        if (thieuChungCu) return "unsupported_claim";
+        if (thieuChungCu || hieuQuaVoiMun && loaiDa.isEmpty()) return "unsupported_claim";
         if (sp.the().availability() <= 0 && (!traCuu || coTieuChi())) return "stock";
         return null;
     }
@@ -155,9 +157,9 @@ record NhuCauTuVan(String text, Set<LoaiDa> loaiDa, Set<CongDung> congDung, bool
     }
 
     enum LoaiDa {
-        DAU("da dầu", "da dau", "da nhon", "mat do dau", "mat hay do dau", "da bong dau", "mat nhieu dau", "da nhieu dau", "oily skin"),
+        DAU("da dầu", "da dau", "da nhon", "mat do dau", "mat hay do dau", "da bong dau", "hay do dau", "nhanh bong nhon", "mat nhieu dau", "da nhieu dau", "oily skin"),
         KHO("da khô", "da kho", "da thieu am", "da kho rap", "da bong troc", "dry skin"),
-        NHAY_CAM("da nhạy cảm", "da nhay cam", "da de kich ung", "da de bi kich ung", "da man cam", "sensitive skin"),
+        NHAY_CAM("da nhạy cảm", "nhay cam", "da de kich ung", "da de bi kich ung", "da man cam", "sensitive skin"),
         HON_HOP("da hỗn hợp", "da hon hop", "combination skin"),
         THUONG("da thường", "da thuong", "normal skin");
 

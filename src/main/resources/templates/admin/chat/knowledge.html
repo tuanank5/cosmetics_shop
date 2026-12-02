@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Kiến thức sản phẩm · BeautyShop')}"></head>
+<body><div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" class="page-content ai-knowledge">
+<a th:href="@{/admin/ai}">Quản trị AI và đối soát toàn bộ</a>
+<h1>Kiến thức sản phẩm</h1>
+<p role="status" th:if="${message}" th:text="${message}"></p>
+<p role="alert" th:if="${error}" th:text="${error}"></p>
+<form method="post" enctype="multipart/form-data" th:action="@{/admin/ai/knowledge/preview}">
+<label for="csv">Tệp CSV UTF-8 · tối đa 256 KiB, 200 dòng</label>
+<input id="csv" type="file" name="file" accept=".csv" required>
+<button class="btn btn--primary">Xem trước</button> <a th:href="@{/admin/ai/knowledge/template.csv}">Tải mẫu CSV</a>
+</form>
+<section th:if="${preview}"><h2>Xem trước</h2>
+<p th:if="${!preview.validSkus.empty}" th:text="|SKU hợp lệ: ${#strings.listJoin(preview.validSkus, ', ')}|"></p>
+<p role="alert" th:each="err : ${preview.errors}" th:text="${err}"></p>
+<article th:each="f : ${preview.fields}"><h3 th:text="|${f.sku} · ${f.brand} · ${fieldNames[f.field]}|"></h3>
+<p th:text="|Hiện tại: ${f.oldValue}|"></p><p th:text="|Đề xuất: ${f.value}|"></p><p th:text="${f.url}"></p></article>
+<form th:if="${preview.errors.empty}" method="post" th:action="@{/admin/ai/knowledge/draft}"><input type="hidden" name="previewId" th:value="${previewId}"><button>Lưu nháp</button></form></section>
+<section><h2>Duyệt bằng chứng theo trường</h2>
+<article th:each="k : ${knowledge}"><h3 th:text="|${k.ten_san_pham} · ${fieldNames[k.truong]}|"></h3><p th:text="${k.noi_dung}"></p>
+<p><a th:href="${k.url_nguon}" rel="noopener noreferrer" target="_blank">Đối chiếu nguồn</a>
+<span th:text="|${k.thi_truong} · ${k.ngay_doi_chieu} · ${k.trang_thai}|"></span></p>
+<form th:if="${k.trang_thai == 'DRAFT'}" method="post" th:action="@{/admin/ai/knowledge/review/{id}(id=${k.ma})}">
+<button name="approve" value="true">Đã kiểm nguồn · duyệt</button> <button name="approve" value="false">Từ chối</button></form></article></section>
+<section><h2>Trạng thái chỉ mục</h2><article th:each="j : ${jobs}"><h3 th:text="${j.ten_san_pham ?: j.slug}"></h3>
+<p th:text="${j.skus}"></p><p th:text="|${j.trang_thai} · ${j.so_doan} đoạn|"></p>
+<p th:text="${j.mo_hinh}"></p><p th:text="${j.cap_nhat}"></p><p th:text="${j.loi}"></p>
+<form method="post" th:action="@{/admin/ai/knowledge/retry}"><input type="hidden" name="slug" th:value="${j.slug}"><button>Đồng bộ lại sản phẩm</button></form>
+</article></section></main></body></html>

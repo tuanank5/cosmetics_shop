@@ -44,6 +44,17 @@ class ChiMucVector_Repository {
             .param(model).query(Integer.class).single();
     }
 
+    void khoaDoiSoat() {
+        jdbc.sql("SELECT slug FROM dong_bo_tri_thuc ORDER BY slug FOR UPDATE").query(String.class).list();
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void ghiFaq(ThayDoi changes,List<Document> snapshot,java.util.function.Supplier<List<Document>> latest) {
+        khoaDoiSoat();
+        if(!snapshot.equals(latest.get()))throw new IllegalStateException("FAQ đã đổi trong lúc chuẩn bị. Vui lòng thử lại.");
+        apply(changes);
+    }
+
     static String hash(String text) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));
@@ -54,10 +65,32 @@ class ChiMucVector_Repository {
     record ThayDoi(List<Dong> rows, java.util.Set<String> stale) {}
 
     ThayDoi prepare(List<Document> docs, EmbeddingModel embeddings) {
+        return prepare(docs, embeddings, null, false);
+    }
+
+    ThayDoi prepareProduct(String slug, List<Document> docs, EmbeddingModel embeddings) {
+        if (slug == null || !slug.matches("[a-z0-9]+(?:-[a-z0-9]+)*")
+                || docs.stream().anyMatch(d -> !slug.equals(d.getMetadata().get("slug"))
+                || !d.getId().startsWith("product:" + slug + ":"))) {
+            throw new IllegalArgumentException("Sai phạm vi sản phẩm.");
+        }
+        return prepare(docs, embeddings, slug, false);
+    }
+
+    ThayDoi prepareFaq(List<Document> docs, EmbeddingModel embeddings) {
+        if (docs.stream().anyMatch(doc -> !doc.getId().startsWith("faq:") || doc.getMetadata().containsKey("slug")))
+            throw new IllegalArgumentException("Sai phạm vi FAQ.");
+        return prepare(docs, embeddings, null, true);
+    }
+
+    private ThayDoi prepare(List<Document> docs, EmbeddingModel embeddings, String slug, boolean faq) {
         var rows = new java.util.ArrayList<Dong>();
         var changed = new java.util.ArrayList<Document>();
         record Version(String id, String hash, String model, int dimensions) {}
-        var previous = jdbc.sql("SELECT ma_doan,bam_noi_dung,mo_hinh,so_chieu FROM " + table)
+        var query = jdbc.sql("SELECT ma_doan,bam_noi_dung,mo_hinh,so_chieu FROM " + table
+            + (faq ? " WHERE slug IS NULL AND ma_doan LIKE 'faq:%'" : slug == null ? "" : " WHERE slug=?"));
+        if (slug != null) query = query.param(slug);
+        var previous = query
             .query((rs, row) -> new Version(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4)))
             .list().stream().collect(java.util.stream.Collectors.toMap(Version::id, version -> version));
         for (var doc : docs) {

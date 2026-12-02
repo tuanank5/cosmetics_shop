@@ -34,4 +34,15 @@ class AdminTuVan_Controller {
         }
         return "redirect:/admin/ai";
     }
+
+    @PostMapping("/faq/reindex")
+    String napFaq(RedirectAttributes flash) {
+        try {
+            tuVanService.napFaq();
+            flash.addFlashAttribute("message","Đã đồng bộ chỉ mục FAQ.");
+        } catch (RuntimeException exception) {
+            flash.addFlashAttribute("error","Chưa đồng bộ được FAQ. Kiểm tra cấu hình và thử lại.");
+        }
+        return "redirect:/admin/ai";
+    }
 }

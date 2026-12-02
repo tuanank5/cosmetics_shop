@@ -1,0 +1,22 @@
+[
+  {
+    "answer": "BeautyShop\n\nBạn cần tìm loại sản phẩm nào, và muốn dành khoảng bao nhiêu tiền?",
+    "cards": 0
+  },
+  {
+    "answer": "BeautyShop\n\nAI hiện chưa sẵn sàng. Kết quả hiện tại dựa trên danh mục hoặc câu hỏi thường gặp.\n\nSản phẩm khớp với thông tin bạn hỏi trong danh mục BeautyShop.\n\nNguồn: https://example.org/fixture\n\nTest RAG\nQA SPF\n30 ml · QA-SPF\n300.000 ₫\nSố lượng còn mua được: 5\nLoại da trong catalog: da dầu. Danh mục: Kem chống nắng. Giá biến thể nằm trong ngân sách.\nXem sản phẩm\nThêm vào giỏ",
+    "cards": 1
+  },
+  {
+    "answer": "BeautyShop\n\nAI hiện chưa sẵn sàng. Kết quả hiện tại dựa trên danh mục hoặc câu hỏi thường gặp.\n\nSản phẩm khớp với thông tin bạn hỏi trong danh mục BeautyShop.\n\nNguồn: https://example.org/fixture\n\nTest RAG\nQA SPF\n30 ml · QA-SPF\n300.000 ₫\nSố lượng còn mua được: 5\nLoại da trong catalog: da dầu. Danh mục: Kem chống nắng. Giá biến thể nằm trong ngân sách.\nXem sản phẩm\nThêm vào giỏ",
+    "cards": 1
+  },
+  {
+    "answer": "BeautyShop\n\nQA SPF (QA-SPF): Niacinamide\n\nNguồn: https://example.org/fixture\n\nTest RAG\nQA SPF\n30 ml · QA-SPF\n300.000 ₫\nSố lượng còn mua được: 5\nNiacinamide\nXem sản phẩm\nThêm vào giỏ",
+    "cards": 1
+  },
+  {
+    "answer": "BeautyShop\n\nAI hiện chưa sẵn sàng. Kết quả hiện tại dựa trên danh mục hoặc câu hỏi thường gặp.\n\nSản phẩm khớp với thông tin bạn hỏi trong danh mục BeautyShop.\n\nTest RAG\nSerum Takeover\n30 ml · QA-TAKEOVER\n178.000 ₫\nSố lượng còn mua được: 6\nKhớp tên sản phẩm hoặc SKU bạn hỏi.\nXem sản phẩm\nThêm vào giỏ",
+    "cards": 1
+  }
+]
