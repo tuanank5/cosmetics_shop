@@ -1,0 +1,117 @@
+{
+    "featureMerge":  "e4e9709031f2b3b4cba1daffd66c5243dba049db",
+    "verifiedRemoteMain":  "e4e9709031f2b3b4cba1daffd66c5243dba049db",
+    "featurePR":  "https://github.com/tuanank5/cosmetics_shop/pull/32",
+    "pushCI":  "https://github.com/tuanank5/cosmetics_shop/actions/runs/46836113232",
+    "pullRequestCI":  "https://github.com/tuanank5/cosmetics_shop/actions/runs/46836183873",
+    "mainCI":  "https://github.com/tuanank5/cosmetics_shop/actions/runs/46836559945",
+    "cleanup":  [
+                    {
+                        "value":  [
+                                      {
+                                          "path":  "D:\\cosmetics_shop-adminux",
+                                          "result":  "removed worktree",
+                                          "backup":  "D:\\BeautyShopBackups\\final-integration-20261202\\adminux",
+                                          "head":  "bff52e78931b39330cdd408542626c7094e6f45e"
+                                      },
+                                      {
+                                          "path":  "D:\\cosmetics_shop-integration",
+                                          "result":  "removed worktree",
+                                          "backup":  "D:\\BeautyShopBackups\\final-integration-20261202\\integration",
+                                          "head":  "dc9fe0f8e94e090086239d62525ea94a28cc0253"
+                                      },
+                                      {
+                                          "path":  "D:\\cosmetics_shop-sync-qa-20261202",
+                                          "result":  "removed worktree",
+                                          "backup":  "D:\\BeautyShopBackups\\final-integration-20261202\\sync-qa-20261202",
+                                          "head":  "dc9fe0f8e94e090086239d62525ea94a28cc0253"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\sync-integration",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\sync-integration",
+                                          "head":  "fd31e859e62fc239368a4e55a5377127c9871992"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-ai",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\ai",
+                                          "head":  "2081bab8aef712380a1e273a3449a9c53cf11ef3"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-chatbox",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\chatbox",
+                                          "head":  "8e5ec27eb2b2c5e1e231b29de42fb56b9be2780c"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-final-base",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\final-base",
+                                          "head":  "7e0c7dbbbed4c5c6db8a0a29f97d89e985c8b2e2"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-refund",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\refund",
+                                          "head":  "ce041775b668be31b1d8741d459785c4548d848f"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-reorder",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\reorder",
+                                          "head":  "bf21476b9a217f6d83a24158743b32cfdf3e2cec"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-return",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\return",
+                                          "head":  "4c07a8bb7b1b85a49868fe8979d8110fcefc0298"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-robot",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\robot",
+                                          "head":  "e2bbc177540a4bfd500ce79b95546bd2c777bd88"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-shop",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\shop",
+                                          "head":  "4e6d92bf89f25dddc3292bc34b17455d3dcd88c2"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-staff",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\staff",
+                                          "head":  "367bb14113953dfec8a060aa8457535bfd9c766e"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-voucher-scope",
+                                          "result":  "removed worktree",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\voucher-scope",
+                                          "head":  "5382afc301fdb7f1ecdea97bd783c020b33c82be"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-main-clean",
+                                          "result":  "archived whole clone",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\main-clean",
+                                          "head":  "5123bf12430a1e2cc301ee785d486386a3d2702a"
+                                      },
+                                      {
+                                          "path":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop-main-latest",
+                                          "result":  "archived whole clone",
+                                          "backup":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop\\logs\\final-worktree-archive\\main-latest",
+                                          "head":  "e46ae7fcaee315962aa5cc08bd7d50ba0930ad17"
+                                      }
+                                  ],
+                        "Count":  16
+                    }
+                ],
+    "pruned":  "cosmetics_shop-ui02",
+    "retained":  [
+                     ".v17-checkout: existing nested clone with untracked QA",
+                     "D:/beautyshop-footer-build-qa: separate QA toolchain and ordinary backup",
+                     "Primary worktree local files and 15 stash entries"
+                 ]
+}

@@ -59,4 +59,13 @@ java -jar target/beautyshop-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev
 
 ## GitHub và biên bản sau đồng bộ
 
-Nhánh bàn giao là `integrate/final-demo-20261202`. Trạng thái ba SHA, liên kết PR/CI và kết quả dọn từng thư mục được ghi sau khi GitHub tạo merge commit trong biên bản local `docs/qa/FINAL-INTEGRATION/closeout.json`. Có thể xác minh trực tiếp bằng `git rev-parse HEAD origin/main`, `git ls-remote origin refs/heads/main` và `git worktree list`.
+PR [#32](https://github.com/tuanank5/cosmetics_shop/pull/32) đã merge nhánh `integrate/final-demo-20261202` sau khi cả hai check đạt. [CI push](https://github.com/tuanank5/cosmetics_shop/actions/runs/46836113232), [CI pull request](https://github.com/tuanank5/cosmetics_shop/actions/runs/46836183873) và [CI trên main sau merge](https://github.com/tuanank5/cosmetics_shop/actions/runs/46836559945) đều thành công.
+
+SHA bàn giao mã ứng dụng là `e4e9709031f2b3b4cba1daffd66c5243dba049db`. Sau khi fast-forward, HEAD, origin/main và GitHub main cùng SHA này. Bản cập nhật biên bản sau đó chỉ chứa tài liệu QA. Xem [chi tiết đóng đợt](closeout.json).
+
+Đã gỡ 14 worktree bằng Git, lưu nguyên hai clone main-clean và main-latest làm bản khôi phục và prune đăng ký ui02 đã mất thư mục. Git chỉ còn một worktree. Thư mục WWW chỉ còn một thư mục cosmetics_shop. Các branch và 15 stash vẫn có thể tra cứu.
+
+- Dữ liệu ignored và untracked của các worktree trên ổ E, cùng hai clone, được chuyển trên cùng volume tới `logs/final-worktree-archive/`. Đối chiếu NTFS file ID trước và sau từng lần chuyển. Các thư mục nguồn được kiểm tra HEAD, ancestry, thay đổi tracked và tiến trình trước khi gỡ.
+- Dữ liệu local của ba worktree trên ổ D nằm tại `D:\BeautyShopBackups\final-integration-20261202\`. [Danh sách đường dẫn theo từng thư mục](closeout.json).
+- Giữ clone cũ `.v17-checkout/` bên trong thư mục chính vì có bằng chứng QA untracked của người dùng. Giữ bản sao thường `D:\beautyshop-footer-build-qa` vì chứa bộ driver và dữ liệu build ngoài Git. Mã nguồn trong bản sao đã được so với bản tích hợp. Các thư mục này không có chức năng đã hoàn thành còn thiếu trên main.
+- Các tệp untracked ban đầu trong thư mục chính, ảnh upload, file env và dữ liệu demo tiếp tục nằm ngoài commit. Khi cần xem SHA hiện hành sau bản cập nhật biên bản, đối chiếu `git rev-parse HEAD origin/main` với `git ls-remote origin refs/heads/main`.
