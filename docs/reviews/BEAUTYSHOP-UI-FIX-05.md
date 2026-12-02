@@ -3,8 +3,8 @@
 ## Bàn giao
 
 - Nhánh `feat/ui-fix-05` từ `origin/main` tại `03896a4`.
-- Commit triển khai `IMPLEMENTATION_SHA`.
-- Draft PR `DRAFT_PR`.
+- Commit triển khai `5ff0fa09e57d42320361d87f255a0233c45886c8`.
+- Draft PR [#50](https://github.com/tuanank5/cosmetics_shop/pull/50) vào `main`..
 
 ## Thay đổi
 
@@ -33,11 +33,22 @@
 
 ## Kết quả kiểm thử
 
-TEST_TABLE
+| Kiểm tra | PASS | FAIL | ERROR | SKIPPED | NOT RUN |
+|---|---:|---:|---:|---:|---:|
+| Maven toàn bộ với Java 21 (`mvn -B test`) | 367 | 0 | 0 | 264 | 0 |
+| Hồi quy MariaDB 11.4 mới, gồm Thymeleaf và luồng COD/MoMo | 73 | 0 | 0 | 4 | 0 |
+| `mvn -B -DskipTests -Dmaven.jar.forceCreation=true package` | 1 | 0 | 0 | 0 | 0 |
+| DOM checkout (`node --test`) | 5 | 0 | 0 | 0 | 0 |
+| Cú pháp JavaScript của ba trang và kịch bản Edge | 4 | 0 | 0 | 0 | 0 |
+| Edge tại 1440, 768 và 390 px | 47 | 0 | 0 | 0 | 0 |
+| `git diff --check` | 1 | 0 | 0 | 0 | 0 |
+| Phạm vi bổ sung bên dưới | 0 | 0 | 0 | 0 | 4 |
+
+Edge mở trang thật với ứng dụng QA, kiểm tra tràn trang, căn hàng voucher, chuyển inbox/phòng trên mobile và lỗi JavaScript. Các ca tương tác xác nhận kết nối WebSocket, gửi một lần dù gọi gửi hai lần, tải lại vẫn có tin, Admin thấy đúng tin và chat AI xóa bản nháp khi thành công.
 
 ## Bằng chứng và phạm vi chưa chạy
 
 - [Kịch bản Edge](../qa/BEAUTYSHOP-UI-FIX-05/browser.mjs) và [kết quả](../qa/BEAUTYSHOP-UI-FIX-05/browser.json).
 - [Ảnh sau thay đổi](../ui/screenshots/BEAUTYSHOP-UI-FIX-05/) là ảnh từ tài khoản và dữ liệu tổng hợp QA. Phần trước thay đổi được mô tả trong bảng đối chiếu.
 - Log Maven cục bộ nằm trong `docs/qa/BEAUTYSHOP-UI-FIX-05/`. Ca MariaDB chạy trên container và schema QA riêng. Flyway migration và cơ sở dữ liệu demo giữ nguyên.
-- NOT RUN gồm ảnh trước thay đổi, OpenAI live và bộ kiểm thử lịch sử MongoDB độc lập cần `mongod.exe` cùng `mongosh.exe`. Hồi quy mặc định có các ca đơn vị về lưu, đọc và giới hạn lịch sử.
+- NOT RUN gồm ảnh trước thay đổi, OpenAI live, kiểm tra bàn phím thủ công toàn bộ trang và bộ kiểm thử lịch sử MongoDB độc lập cần `mongod.exe` cùng `mongosh.exe`. Hồi quy mặc định có các ca đơn vị về lưu, đọc và giới hạn lịch sử.
