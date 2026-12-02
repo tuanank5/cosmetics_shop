@@ -1,0 +1,21 @@
+﻿17:56:46.968 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- AI enabled=true provider=openai key_present=false chat_model=gpt-6-luna embedding_model=text-embedding-3-small
+17:56:46.978 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- AI enabled=true provider=openai key_present=true chat_model=gpt-6-luna embedding_model=text-embedding-3-small
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.490 s -- in com.beautyshop.ai.OpenAiRagTest
+2026-12-02T17:56:55.281+07:00  INFO 13180 --- [BeautyShop] [           main] com.beautyshop.ai.OpenAiRag_Config       : AI enabled=true provider=openai key_present=false chat_model=gpt-6-luna embedding_model=text-embedding-3-small
+2026-12-02T17:56:57.087+07:00  INFO 13180 --- [BeautyShop] [pool-6-thread-1] com.beautyshop.service.TuVan_Service     : AI retrieval=keyword reason=empty_index
+2026-12-02T17:56:58.497+07:00  WARN 13180 --- [BeautyShop] [o-auto-1-exec-6] com.beautyshop.service.TuVan_Service     : AI worker failure type=RateLimitException
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.54 s -- in com.beautyshop.ai.OpenAiWebsiteTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.183 s -- in com.beautyshop.controller.TuVan_ControllerTest
+2026-12-02T17:57:04.386+07:00  WARN 13180 --- [BeautyShop] [           main] com.beautyshop.service.TuVan_Service     : AI worker failure type=TransientAiException
+2026-12-02T17:57:16.635+07:00  WARN 13180 --- [BeautyShop] [    virtual-151] com.beautyshop.service.TuVan_Service     : AI worker failure type=TimeoutException
+2026-12-02T17:57:16.635+07:00  WARN 13180 --- [BeautyShop] [    virtual-152] com.beautyshop.service.TuVan_Service     : AI worker failure type=TimeoutException
+2026-12-02T17:57:17.518+07:00  WARN 13180 --- [BeautyShop] [           main] com.beautyshop.service.TuVan_Service     : AI worker failure type=TransientAiException
+2026-12-02T17:57:17.612+07:00  WARN 13180 --- [BeautyShop] [           main] com.beautyshop.service.TuVan_Service     : AI worker failure type=TransientAiException
+2026-12-02T17:57:17.672+07:00  WARN 13180 --- [BeautyShop] [           main] com.beautyshop.service.TuVan_Service     : AI worker failure type=NonTransientAiException
+2026-12-02T17:57:17.750+07:00  WARN 13180 --- [BeautyShop] [           main] com.beautyshop.service.TuVan_Service     : AI worker failure type=TransientAiException
+2026-12-02T17:57:17.796+07:00  WARN 13180 --- [BeautyShop] [           main] com.beautyshop.service.TuVan_Service     : AI worker failure type=NonTransientAiException
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 17.07 s -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+2026-12-02T17:57:18.978+07:00  INFO 13180 --- [BeautyShop] [           main] com.beautyshop.ai.OpenAiRag_Config       : AI enabled=true provider=openai key_present=false chat_model=gpt-6-luna embedding_model=text-embedding-3-small
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.465 s -- in com.beautyshop.service.VectorMariaDbTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS

@@ -116,6 +116,16 @@ class OpenAiWebsiteTest {
     }
 
     private void verifyWebsite(long variant) throws Exception {
+        int initialChats = chats.get();
+        int initialBatches = batches.get();
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM chi_muc_tu_van_json").query(Integer.class).single()).isZero();
+        mvc.perform(post("/chat").with(csrf()).param("cauHoi", "Đổi trả trong bao lâu?"))
+            .andExpect(status().isOk())
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Tư vấn AI từ thông tin cửa hàng đã kiểm tra")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("/account/returns")));
+        assertThat(chats.get()).isEqualTo(initialChats + 1);
+        assertThat(batches.get()).isEqualTo(initialBatches);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM chi_muc_tu_van_json").query(Integer.class).single()).isZero();
         mvc.perform(post("/admin/ai/reindex").with(csrf())).andExpect(flash().attributeExists("message"));
         int first = batches.get();
         mvc.perform(post("/admin/ai/reindex").with(csrf())).andExpect(flash().attributeExists("message"));
@@ -145,12 +155,12 @@ class OpenAiWebsiteTest {
 
             String missing = ask(browser, uri, csrf, "Hỏi về thiên văn");
             assertThat(missing).contains("Chưa đủ thông tin").doesNotContain(source, "QA-OPENAI02");
-            assertThat(chats.get()).isEqualTo(2);
+            assertThat(chats.get()).isEqualTo(initialChats + 3);
             quota.set(true);
             String fallback = ask(browser, uri, csrf, "Đổi trả trong bao lâu?");
             assertThat(fallback).contains("AI hiện chưa sẵn sàng", "7 ngày", "/account/returns");
         }
-        assertThat(chats.get()).isEqualTo(3);
+        assertThat(chats.get()).isEqualTo(initialChats + 4);
         assertThat(batches.get()).isEqualTo(first + 4);
     }
 

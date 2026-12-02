@@ -1,0 +1,4 @@
+GET provider configured: True
+Guest POST FAQ: {'status': 200, 'latency_ms': 4055, 'rag': True, 'source': True, 'seven_days': True, 'fallback': False}
+product {'http': 200, 'latency_ms': 2178, 'rag': True, 'fallback': False, 'insufficient': False, 'sku': True, 'price': True, 'stock': True, 'source': True}
+outside {'http': 200, 'latency_ms': 84, 'rag': True, 'fallback': False, 'insufficient': True, 'sku': False, 'price': False, 'stock': False, 'source': False}

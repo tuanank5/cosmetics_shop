@@ -1,0 +1,6 @@
+﻿peerHost = "api.openai.com"
+duration = 1.10 s
+httpStatus = 200
+requestId = "req_ad25cb4b760a4fd9bdf27c3a51000d63"
+model = "gpt-6-luna"
+tokens = 250

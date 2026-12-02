@@ -36,6 +36,7 @@ import com.beautyshop.repository.TriThuc_Repository.TheSanPham;
 
 @Service
 public class TuVan_Service {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(TuVan_Service.class);
     private static final String THIEU_NGUON = "Chưa đủ thông tin đã kiểm nguồn để trả lời câu hỏi này.";
     private static final String FAQ_LABEL = "Trả lời từ câu hỏi thường gặp";
     private static final String RAG_LABEL = "Tư vấn AI từ thông tin cửa hàng đã kiểm tra";
@@ -117,7 +118,7 @@ public class TuVan_Service {
         if (q.contains("ban chay") || q.contains("yeu thich nhat") || q.contains("danh gia cao")) return xepHang(q);
         var hienTai = chiMuc;
         var ai = provider.getIfAvailable();
-        if (ai == null || hienTai == null && (!vector.hoatDong() || vector.soDoan() == 0)) {
+        if (ai == null || hienTai == null && !vector.hoatDong()) {
             return duPhong(cauHoi);
         }
         try {
@@ -165,7 +166,17 @@ public class TuVan_Service {
         var hienHanh = kho.tatCa().stream().collect(Collectors.toMap(Nguon::ma, muc -> muc));
         var tuHoi = tuKhoa(cauHoi);
         List<Doan> doan;
-        if (vector.hoatDong()) {
+        if (vector.hoatDong() && index == null && vector.soDoan() == 0) {
+            LOG.info("AI retrieval=keyword reason=empty_index");
+            record UngVien(Doan doan, long diem) {}
+            doan = hienHanh.values().stream()
+                .flatMap(nguon -> chiaDoan(nguon.noiDung()).stream().map(text -> new Doan(nguon, text)))
+                .map(d -> new UngVien(d, diemTuKhoa(tuHoi, d.nguon().tieuDe() + " " + d.noiDung())))
+                .filter(uv -> uv.diem() >= nguongTuKhoa(tuHoi))
+                .sorted(java.util.Comparator.comparingLong(UngVien::diem).reversed()
+                    .thenComparing(uv -> uv.doan().nguon().ma()))
+                .limit(4).map(UngVien::doan).toList();
+        } else if (vector.hoatDong()) {
             var ids = vector.search(ai.embedding().embed(cauHoi));
             var taiLieu = new ArrayList<Doan>();
             for (String id : ids) {
@@ -340,6 +351,8 @@ public class TuVan_Service {
             Thread.currentThread().interrupt();
             throw new KhongKhaDung();
         } catch (ExecutionException | TimeoutException exception) {
+            Throwable cause = exception instanceof ExecutionException ? exception.getCause() : exception;
+            LOG.warn("AI worker failure type={}", cause.getClass().getSimpleName());
             metrics.workerFailed(exception instanceof TimeoutException ? AiMetrics.WorkerFailure.TIMEOUT : AiMetrics.WorkerFailure.ERROR);
             future.cancel(true);
             throw new KhongKhaDung();
