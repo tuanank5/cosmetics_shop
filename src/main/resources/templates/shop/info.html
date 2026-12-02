@@ -66,6 +66,7 @@
             <p>Khi tính năng lịch sử tư vấn được bật, khách có thể chọn tạo cuộc để lưu. Tin đã lưu hết hạn sau 90 ngày. Hãy tránh nhập thông tin riêng tư vào câu hỏi tư vấn sản phẩm.</p>
             <p>BeautyShop dùng thông tin người nhận và địa chỉ bạn nhập để xử lý giao hàng. Đăng nhập để xem và quản lý địa chỉ đã lưu trong tài khoản.</p>
             <a class="text-link" th:href="@{/account/addresses}">Quản lý địa chỉ giao hàng</a>
+            <section th:replace="~{fragments/analytics :: privacyContent}"></section>
         </th:block>
         <th:block th:case="'terms'">
             <p>Trước khi đặt hàng, kiểm tra biến thể, số lượng, địa chỉ giao hàng và tổng tiền. Bạn có thể theo dõi đơn sau khi đăng nhập.</p>

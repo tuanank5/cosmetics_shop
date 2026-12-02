@@ -85,11 +85,13 @@ public class Security_Config {
                     .requestMatchers("/", "/products", "/products/**", "/login", "/promo/unsubscribe","/register","/register/**","/oauth2/**",
                             "/login/oauth2/**", "/forgot-password", "/reset-password",
                             "/css/**", "/js/**", "/img/**", "/error", "/favicon.ico").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/cart", "/cart/**", "/uploads/sku/*", "/product-images/*/*").permitAll()
-                    .requestMatchers(HttpMethod.HEAD, "/product-images/*/*").permitAll()
-                    .requestMatchers(HttpMethod.HEAD, "/uploads/sku/*").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/cart", "/cart/**", "/uploads/sku/*", "/uploads/product/*", "/product-images/*/*").permitAll()
+                    .requestMatchers(HttpMethod.HEAD, "/uploads/sku/*", "/uploads/product/*", "/product-images/*/*").permitAll()
                     .requestMatchers(HttpMethod.GET, "/chat", "/shop/**").permitAll()
                     .requestMatchers(HttpMethod.POST, "/chat").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/analytics/privacy").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/analytics/consent", "/analytics/events/*")
+                        .access(new WebExpressionAuthorizationManager("isAnonymous() or hasRole('CUSTOMER')"))
                     .requestMatchers(HttpMethod.POST, "/cart", "/cart/**")
                         .access(new WebExpressionAuthorizationManager("isAnonymous() or hasRole('CUSTOMER')"))
                     .requestMatchers(HttpMethod.POST, "/payment/momo/ipn").permitAll()

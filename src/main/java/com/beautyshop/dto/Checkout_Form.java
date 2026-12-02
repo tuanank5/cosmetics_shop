@@ -5,6 +5,12 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public class Checkout_Form {
+    public enum VoucherMode { AUTO, NONE, MANUAL }
+
+    private VoucherMode voucherMode;
+    public VoucherMode getVoucherMode() { return voucherMode; }
+    public void setVoucherMode(VoucherMode voucherMode) { this.voucherMode = voucherMode; }
+
     @NotNull(message = "Vui lòng chọn địa chỉ.")
     @Positive(message = "Địa chỉ chưa hợp lệ.")
     private Long addressId;

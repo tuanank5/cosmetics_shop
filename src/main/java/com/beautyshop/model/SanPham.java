@@ -4,6 +4,8 @@ import com.beautyshop.dto.DanhMucSanPhamThuongHieu_Form;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.annotations.ColumnDefault;
 
 @Entity
@@ -54,6 +56,10 @@ public class SanPham extends MucDanhMucSanPhamThuongHieu {
     @Column(name = "url_anh_dai_dien", length = 255)
     private String urlAnhDaiDien;
 
+    @OneToMany(mappedBy = "sanPham")
+    @OrderBy("thuTu ASC")
+    private List<AnhSanPham> anhSanPham = new ArrayList<>();
+
     @Column(name = "so_thu_tu_bien_the", nullable = false)
     @ColumnDefault("0")
     private long soThuTuBienThe;
@@ -83,5 +89,6 @@ public class SanPham extends MucDanhMucSanPhamThuongHieu {
     public String getHuongDanSuDung() { return huongDanSuDung; }
     public String getLoaiDaPhuHop() { return loaiDaPhuHop; }
     public String getUrlAnhDaiDien() { return urlAnhDaiDien; }
+    public List<AnhSanPham> getAnhSanPham() { return List.copyOf(anhSanPham); }
     public void doiAnhDaiDien(String urlAnhDaiDien) { this.urlAnhDaiDien = urlAnhDaiDien; }
 }

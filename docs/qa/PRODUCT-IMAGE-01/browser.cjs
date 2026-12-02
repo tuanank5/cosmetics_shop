@@ -6,7 +6,7 @@ const path = require('node:path');
 const [baseURL, slug, category, brand] = process.argv.slice(2);
 const root = '/admin/catalog/products';
 const widths = [375, 768, 1440];
-const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jfN4AAAAASUVORK5CYII=', 'base64');
+const png = Buffer.from(process.env.PRODUCT_IMAGE_QA_PNG, 'base64');
 const fixture = { name: 'fixture.png', mimeType: 'image/png', buffer: png };
 let stage = 'launch';
 
@@ -28,15 +28,14 @@ async function verify() {
     assert.ok(page.url().endsWith(root + '/new'));
 
     stage = 'preview';
-    const upload = page.locator('#hinhAnh');
-    const preview = page.locator('[data-sku-preview]');
+    const upload = page.locator('[data-gallery-file]').first();
     await upload.setInputFiles({ ...fixture, buffer: Buffer.alloc(2 * 1024 * 1024 + 1) });
-    assert.match(await page.locator('[data-upload-feedback]').innerText(), /2 MB/);
+    assert.match(await page.locator('[data-gallery-feedback]').first().innerText(), /2 MB/);
     await upload.setInputFiles({ ...fixture, buffer: Buffer.from('invalid image fixture') });
-    await page.locator('[data-upload-feedback]').filter({hasText: 'không phải ảnh hợp lệ'}).waitFor();
+    await page.locator('[data-gallery-feedback]').filter({hasText: 'không phải ảnh hợp lệ'}).waitFor();
     await upload.setInputFiles(fixture);
     await page.waitForFunction(() => {
-      const image = document.querySelector('[data-sku-preview]');
+      const image = document.querySelector('[data-gallery-preview]');
       return !image.hidden && image.naturalWidth > 0;
     });
     stage = 'responsive';
@@ -55,33 +54,40 @@ async function verify() {
     await page.locator('#brandId').selectOption(brand);
     await page.locator('.catalog-form button[type=submit]').click();
     await page.waitForURL(url => url.pathname === root);
-    stage = 'reload';
+    stage = 'catalog search';
     await page.reload();
     await page.goto(root + '?q=' + slug);
-    await page.locator('main a[href*="/edit"]').first().click();
-    const image = page.locator('.catalog-form .admin-thumbnail img');
+    await page.getByRole('row').filter({ hasText: slug }).locator('a[href*="/edit"]').click();
+    stage = 'persisted preview';
+    const image = page.locator('[data-gallery-preview][src^="/uploads/product/"]');
     await image.waitFor();
     const url = await image.getAttribute('src');
-    assert.match(url, /^\/uploads\/sku\/[a-f0-9-]+\.png$/);
+    assert.match(url, /^\/uploads\/product\/[a-f0-9-]+\.png$/);
+    stage = 'persisted image HTTP';
     assert.equal((await context.request.get(url)).status(), 200);
     stage = 'size limit';
     const token = await page.locator('.catalog-form input[name="_csrf"]').inputValue();
-    const oversized = await context.request.post(root + '/new', {
+    const revision = await page.locator('[name=galleryRevision]').inputValue();
+    const oversized = await context.request.post(new URL(page.url()).pathname, {
       headers: { 'X-CSRF-TOKEN': token },
-      multipart: { hinhAnh: { name: 'fixture.png', mimeType: 'image/png', buffer: Buffer.alloc(2 * 1024 * 1024 + 1) } }
+      multipart: {
+        name: 'Fixture', slug: 'fixture-' + slug, categoryId: category, brandId: brand, galleryRevision: revision,
+        'gallerySlots[0].file': { name: 'fixture.png', mimeType: 'image/png', buffer: Buffer.alloc(2 * 1024 * 1024 + 1) },
+      }
     });
-    assert.equal(oversized.status(), 413);
+    assert.equal(oversized.status(), 200);
+    assert.match(await oversized.text(), /ảnh vượt quá 2 MB/);
     stage = 'check deletion';
-    await page.locator('input[name="xoaHinhAnh"]').check();
+    await page.locator('[data-gallery-remove]').check();
     stage = 'save deletion';
     await page.locator('.catalog-form button[type=submit]').click();
     await page.waitForURL(target => target.pathname === root);
     stage = 'read deleted image';
     assert.equal((await context.request.get(url)).status(), 404);
     assert.deepEqual(errors, []);
-    fs.writeFileSync(path.join(__dirname, 'browser.json'),
+    fs.writeFileSync(process.env.PRODUCT_IMAGE_QA_RESULTS || path.join(__dirname, 'browser.json'),
       JSON.stringify({ browser: 'Edge', widths, preview: true, clientValidation: true,
-        multipartUpload: true, reload: true, oversizedStatus: 413, deletion: true }, null, 2) + '\n');
+        multipartUpload: true, reload: true, oversizedRejected: true, deletion: true }, null, 2) + '\n');
   } finally {
     await browser.close();
   }

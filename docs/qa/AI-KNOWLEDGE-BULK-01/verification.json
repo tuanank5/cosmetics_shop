@@ -1,0 +1,100 @@
+{
+    "task":  "AI-KNOWLEDGE-BULK-01",
+    "verified_at":  "2026-12-03T00:21:59.8468117+07:00",
+    "java":  "21.0.13",
+    "mariadb":  "12.2.2",
+    "repository":  "E:\\Nam 4 HK 1\\WWW\\cosmetics_shop",
+    "head":  "e4c7d3d2f2e32c5d16eca1c0b75c8a13e56f0fc4",
+    "branch":  "main",
+    "qa_databases":  [
+                         "qa_ai_knowledge_bulk_01_20261203",
+                         "qa_data_ai02_bulk_20261203"
+                     ],
+    "demo_writes_performed":  false,
+    "demo_deployed_or_restarted":  false,
+    "protected_files":  [
+                            {
+                                "path":  "src/main/resources/db/migration/V27__kien_thuc_va_hang_doi.sql",
+                                "current_git_blob":  "a9df664f9276b41a52ab94548758da4aac73f1bf",
+                                "head_git_blob":  "a9df664f9276b41a52ab94548758da4aac73f1bf",
+                                "unchanged":  true
+                            },
+                            {
+                                "path":  "src/main/java/com/beautyshop/service/DongBoTriThuc_Worker.java",
+                                "current_git_blob":  "bb5bef94a9b723bfd5558938b75d7a940599396e",
+                                "head_git_blob":  "bb5bef94a9b723bfd5558938b75d7a940599396e",
+                                "unchanged":  true
+                            }
+                        ],
+    "full_suite":  {
+                       "discovered":  589,
+                       "passed":  368,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  221,
+                       "log":  "full-tests.txt"
+                   },
+    "new_tests":  {
+                      "total":  40,
+                      "rules":  21,
+                      "service_authorization":  1,
+                      "mariadb_and_mvc":  18,
+                      "included_in_full_suite":  true
+                  },
+    "legacy_regression":  {
+                              "passed":  2,
+                              "failures":  0,
+                              "errors":  0,
+                              "vector_mode":  "JSON",
+                              "provider":  "mock",
+                              "log":  "regression-tests.txt"
+                          },
+    "package":  {
+                    "success":  true,
+                    "path":  "target/qa-ai-knowledge-bulk-01/beautyshop-0.0.1-SNAPSHOT.jar",
+                    "sha256":  "C4958C5B04FACE024FFB21F1C4EFB5FDEEF5DFF916C226048A6ED5CA547F4B30",
+                    "log":  "package-tests.txt"
+                },
+    "git_delivery":  {
+                         "branch_creation_exit_code":  128,
+                         "committed":  false,
+                         "pushed":  false,
+                         "draft_pr_url":  null,
+                         "reason":  "Workspace policy exposes .git as read-only; creating branch ref lock was denied.",
+                         "evidence":  "git-delivery.txt"
+                     },
+    "browser":  {
+                    "available":  false,
+                    "discovered_browsers":  0,
+                    "screenshots":  0
+                },
+    "limitations":  [
+                        "No browser visual/device/assistive-technology QA.",
+                        "No live source attestation or real-data approvals.",
+                        "No live OpenAI calls; legacy worker provider mocked.",
+                        "Native vector regression not rerun.",
+                        "221 environment-gated cases skipped; not claimed as passed.",
+                        "Commit/push/Draft PR not completed because Git metadata is read-only."
+                    ],
+    "evidence":  [
+                     "full-tests.txt",
+                     "regression-tests.txt",
+                     "package-tests.txt",
+                     "targeted-tests.txt",
+                     "full-targeted-tests.txt",
+                     "git-delivery.txt",
+                     "environment-fixes.txt",
+                     "verify.ps1",
+                     "maven-cache-settings.xml",
+                     "draft-pr-body.md",
+                     "qa-schemas.txt",
+                     "final-checks.txt"
+                 ],
+    "report":  "docs/reviews/AI-KNOWLEDGE-BULK-01-duyet-kien-thuc-hang-loat.md",
+    "final_checks":  {
+                         "git_diff_check_exit":  0,
+                         "node_syntax_check_exit":  0,
+                         "protected_scopes_diff_exit":  0,
+                         "temporary_pom_removed":  true
+                     }
+}

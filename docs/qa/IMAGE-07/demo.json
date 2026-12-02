@@ -1,0 +1,25 @@
+{
+    "migrationBefore":  "27",
+    "migrationAfter":  "29",
+    "migratedLegacyGalleryRows":  0,
+    "demoProducts":  31,
+    "demoSkus":  32,
+    "comparedFields":  [
+                           "id",
+                           "slug",
+                           "productImageUrl",
+                           "sku",
+                           "skuImageUrl",
+                           "price",
+                           "stock",
+                           "reserved"
+                       ],
+    "catalogSha256BeforeAndAfter":  "BE00A6A514CC71AC3791093D39A55E600ECAC2BF43E16336EB307A69E646D550",
+    "imageFiles":  129,
+    "imageManifestSha256BeforeAndAfter":  "A89AEB631ACB592C5CDC2CC977AF2816B08253493F0012364CEDBE126839C16F",
+    "vanicreamSkuUrls":  [
+                             "/product-images/DEMO-026/main.png",
+                             "/product-images/DEMO-026-B/main.png"
+                         ],
+    "status":  "PASS"
+}

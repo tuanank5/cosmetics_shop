@@ -254,6 +254,13 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 }
 .admin-thumbnail svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.35; }
 .admin-thumbnail img, .admin-sku-preview { object-fit: contain; background: #faf7f5; }
+.admin-gallery-slot input[type="file"] { width: 100%; min-width: 0; }
+.admin-gallery-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.admin-gallery-controls .catalog-checkbox { min-height: 44px; }
+@media (min-width: 700px) {
+    .catalog-form .admin-gallery-slot:has(> img:not([hidden])) { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+    .admin-gallery-slot > :is(.admin-gallery-controls, [data-gallery-feedback]) { grid-column: 1 / -1; }
+}
 .admin-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .admin-table--items .admin-thumbnail, .admin-sku-form .admin-thumbnail { width: 64px; height: 64px; }
 .admin-badge {

@@ -1,0 +1,15 @@
+{
+  "catalogPanelSku" : "DEMO-026-B",
+  "catalogTilt" : true,
+  "status" : "PASS",
+  "catalogAnglePanels" : true,
+  "skuChecks" : [ {
+    "angleBytesMatch" : 4,
+    "originalMain" : "/product-images/DEMO-026/main.png",
+    "sku" : "DEMO-026"
+  }, {
+    "angleBytesMatch" : 4,
+    "originalMain" : "/product-images/DEMO-026-B/main.png",
+    "sku" : "DEMO-026-B"
+  } ]
+}

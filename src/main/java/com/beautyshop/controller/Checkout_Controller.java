@@ -1,6 +1,8 @@
 package com.beautyshop.controller;
 
+import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.dto.Checkout_Form;
+import com.beautyshop.dto.Checkout_Form.VoucherMode;
 import com.beautyshop.repository.GioHang_Repository.MucGio;
 import com.beautyshop.security.PhienNguoiDung;
 import com.beautyshop.service.DiaChiNguoiDung_Service;
@@ -58,18 +60,35 @@ class Checkout_Controller {
         }
         if (!errors.hasErrors()) {
             try {
-                var gia = voucherService.xemGio(form.getVoucher(), form.getShip(), khach, mucGio);
+                String hang = form.getVoucherMode() == VoucherMode.MANUAL || form.getVoucherMode() == null ? form.getVoucher() : "";
+                String ship = form.getVoucherMode() == VoucherMode.MANUAL || form.getVoucherMode() == null ? form.getShip() : "";
+                var goiY = form.getVoucherMode() == null ? null : voucherService.goiYCheckout(khach, mucGio);
+                if (goiY != null) {
+                    model.addAttribute("luaChonVoucher", goiY.luaChon());
+                    model.addAttribute("voucherGoiYQuaNhieu", goiY.vuotGioiHan());
+                }
+                if (form.getVoucherMode() == VoucherMode.AUTO && (goiY == null || goiY.vuotGioiHan())) {
+                    errors.reject("checkout.voucherBudget", "Quá nhiều ưu đãi để tự chọn. Vui lòng nhập mã hoặc chọn không sử dụng.");
+                    return;
+                }
+                if (form.getVoucherMode() == VoucherMode.AUTO) {
+                    hang = goiY.hang();
+                    ship = goiY.ship();
+                }
+                var gia = form.getVoucherMode() == VoucherMode.AUTO ? goiY.baoGia()
+                    : voucherService.xemGio(hang, ship, khach, mucGio);
                 model.addAttribute("dieuKienMa", java.util.stream.Stream.of(gia.hang().dieuKien(), gia.ship().dieuKien())
                     .filter(java.util.Objects::nonNull).toList());
                 model.addAttribute("phi", gia.phiChuan());
                 model.addAttribute("giam", gia.hang().soTien());
                 model.addAttribute("giamShip", gia.ship().soTien());
                 model.addAttribute("tong", gia.tong());
-                var baoGia = BaoGiaXacNhan.tao(khach, form.getAddressId(), form.getVoucher(), form.getShip(), mucGio, gia);
+                var baoGia = BaoGiaXacNhan.tao(khach, form.getAddressId(), hang, ship, mucGio, gia);
                 session.setAttribute("baoGiaCheckout", baoGia);
                 model.addAttribute("maBaoGia", baoGia.ma());
                 model.addAttribute("baoGiaHopLe", true);
-                model.addAttribute("voucherDaTinh", form.getVoucher() == null ? "" : form.getVoucher().strip());
+                model.addAttribute("voucherDaTinh", baoGia.voucher());
+                model.addAttribute("shipDaTinh", baoGia.ship());
             } catch (PhieuGiamGia_Service.MaVanChuyenKhongHopLe exception) {
                 errors.rejectValue("ship", "checkout.ship", exception.getMessage());
             } catch (IllegalArgumentException exception) {
@@ -84,6 +103,7 @@ class Checkout_Controller {
     @GetMapping
     String checkout(@AuthenticationPrincipal PhienNguoiDung phien, Model model, HttpSession session) {
         var form = new Checkout_Form();
+        form.setVoucherMode(VoucherMode.AUTO);
         model.addAttribute("form", form);
         var muc = chuanBiCheckout(phien, model);
         if (form.getAddressId() != null && !muc.isEmpty()) {
@@ -112,6 +132,7 @@ class Checkout_Controller {
                 long maDon = donHangService.datTheoBaoGia(phien.getMaNguoiDung(), form.getAddressId(),
                     form.getVoucher(), form.getShip(), payment, baoGia);
                 if ("MOMO".equals(payment)) return batDauMomo(maDon, flash);
+                Analytics_Adapter.doiChieuDon(maDon, phien.getMaNguoiDung());
                 flash.addFlashAttribute("message", "Đã đặt đơn COD.");
                 return "redirect:/orders/" + maDon;
             } catch (IllegalArgumentException | IllegalStateException exception) {

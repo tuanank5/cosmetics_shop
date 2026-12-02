@@ -11,6 +11,7 @@ import java.util.Map;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.beans.factory.ObjectProvider;
 import com.beautyshop.service.AnhTheSanPham_Service;
+import com.beautyshop.dto.AnhSanPham_Dto;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
@@ -98,6 +99,9 @@ class CuaHang_Controller {
         var chiTiet = cuaHangService.chiTiet(slug, variant);
         model.addAttribute("chiTiet", chiTiet);
         model.addAttribute("daChonBienThe", variant != null);
+        model.addAttribute("productGallery", chiTiet.anhSanPham());
+        chiTiet.anhSanPham().stream().filter(AnhSanPham_Dto::anhChinh).findFirst()
+            .ifPresent(chinh -> model.addAttribute("productGalleryPrimary", chinh));
         var danhGia = sauMua.danhGiaSanPham(chiTiet.sanPham().getMa(), reviewPage);
         var nguon = NguonDieuHuong.sanPham(thamSo, chiTiet.sanPham().getMa(), request.isUserInRole("CUSTOMER"));
         model.addAttribute("danhGia", danhGia);
