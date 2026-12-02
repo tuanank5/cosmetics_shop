@@ -29,6 +29,14 @@ Chạy lệnh: `run-phase.ps1 -Phase phase1-r2 -Tests DonHangCOD_MariaDb_Test,Ph
 - Vận chuyển hiện có luồng giao thủ công, chưa thấy tracking/carrier/ETA và lịch sử thất bại.
 - Import UPDATE phải có hợp đồng riêng; không đổi CREATE thành UPSERT.
 
+## Phase 2 — PAYMENT-REFUND
+
+**48 PASS, 0 FAIL, 0 ERROR, 2 SKIPPED** từ 50 ca. [Kết quả](../qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json). MariaDB 12.2 riêng tại loopback:33392, datadir trong thư mục QA được bỏ qua Git; process dừng sau test. Schema ứng dụng mới và schema `refund_evidence` chỉ thuộc process QA này. Không tạo/thay view chứng từ trên server demo.
+
+Đã chạy IPN sai chữ ký/số tiền, duplicate/concurrent callback, retry transport với cùng request, attempt mới sau từ chối, callback cũ/muộn, hết giữ hàng qua đối soát, hủy chạy đua callback, rollback hai slot, trả nhiều kiện/nhập đúng một lần, bảy ngày, quyền sở hữu, hoàn toàn phần gồm ship, chống chứng từ trùng, PENDING khi nguồn lỗi/không khớp, rollback cùng audit và ngày thực thu/hoàn độc lập. Các cảnh báo SQL constraint/duplicate trong log là đầu vào âm có assertion tương ứng, không phải lỗi test.
+
+Hai ca SKIPPED là WebKit SSR return/refund cần cờ browser. MOCK chỉ chứng minh hợp đồng nội bộ; SANDBOX/LIVE vẫn BLOCKED_EXTERNAL. Không bật xác minh COD thực chi hoặc đổi trạng thái chứng từ thật. Chưa chứng minh restart process giữa giao dịch provider thật; recovery/idempotency chỉ theo các ca mock đã chạy. Không có lỗi nghiệp vụ mới được tái hiện trong tập này.
+
 ## Phụ thuộc bên ngoài
 
 MoMo SANDBOX/LIVE: BLOCKED_EXTERNAL khi chưa có merchant và IPN HTTPS được xác minh. OpenAI LIVE_NOT_TESTED; không dùng key hay ngân sách live. Kiến thức CSV không tự được APPROVED, nguồn và SKU phải đối chiếu. Hoàn COD thực chi giữ tắt khi chưa có nguồn chứng từ đủ điều kiện. Email thật, OAuth thật và chính sách cửa hàng chưa duyệt không được tuyên bố đã nghiệm thu.

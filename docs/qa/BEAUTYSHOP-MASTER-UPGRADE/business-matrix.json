@@ -1034,6 +1034,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase2",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1046,6 +1053,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 9
+          },
+          {
+            "phase": "phase2",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1058,6 +1072,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase2",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1066,6 +1087,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase2",
             "tests": 3,
             "failures": 0,
             "errors": 0,
@@ -1222,6 +1250,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase2",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1260,6 +1295,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 9
+          },
+          {
+            "phase": "phase2",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1284,6 +1326,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase2",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1292,6 +1341,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase2",
             "tests": 3,
             "failures": 0,
             "errors": 0,
@@ -1686,6 +1742,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 12
+          },
+          {
+            "phase": "phase2",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -1793,6 +1856,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 16
+          },
+          {
+            "phase": "phase2",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -1801,6 +1871,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase2",
             "tests": 3,
             "failures": 0,
             "errors": 0,
@@ -1817,6 +1894,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase2",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1825,6 +1909,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase2",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -2512,6 +2603,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase2",
             "tests": 1,
             "failures": 0,
             "errors": 0,
