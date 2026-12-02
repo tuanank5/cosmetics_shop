@@ -20,6 +20,18 @@ expect_sql() {
     fi
 }
 
+# Match Flyway history to the versioned migrations packaged from this checkout.
+migration_dir=src/main/resources/db/migration
+shopt -s nullglob
+migrations=("$migration_dir"/V[0-9]*__*.sql)
+shopt -u nullglob
+if (( ${#migrations[@]} == 0 )); then
+    echo "No versioned Flyway migrations found in $migration_dir." >&2
+    exit 1
+fi
+migration_count=${#migrations[@]}
+expected_history=$(printf '%s\n' "${migrations[@]##*/}" | LC_ALL=C sort)
+
 state="(SELECT COUNT(*) FROM san_pham WHERE duong_dan LIKE 'demo-r%'), (SELECT COUNT(*) FROM bien_the_san_pham WHERE sku LIKE 'DEMO-%'), (SELECT COUNT(*) FROM phieu_giam_gia WHERE ma_ap_dung='DEMO10'), (SELECT COUNT(*) FROM don_hang WHERE ma_don_hang_hien_thi LIKE 'DEMO-ORD-%')"
 docker version --format '{{.Server.Version}}'
 docker compose version
@@ -33,16 +45,20 @@ fi
 docker image inspect beautyshop-app:local --format '{{.Id}} {{.Config.User}}'
 "${compose[@]}" exec -T app java -version
 "${compose[@]}" exec -T app sh -ec 'test "$(id -u)" -ne 0 && test -w /app/uploads && test -r /app/assets-raw/products/manifest.json'
-expect_sql $'25\t25\t27\t1' "SELECT COUNT(*), SUM(success), MAX(CAST(version AS UNSIGNED)), SUM(version='17' AND success) FROM flyway_schema_history"
+expect_sql "$expected_history" "SELECT script FROM flyway_schema_history WHERE version=SUBSTRING_INDEX(SUBSTRING(script,2),'__',1) AND success=1 ORDER BY BINARY script"
+expect_sql "$migration_count" "SELECT COUNT(*) FROM flyway_schema_history"
+expect_sql 4 "SELECT COUNT(*) FROM flyway_schema_history WHERE version IN ('17','27','28','29') AND success=1"
 expect_sql 1 "SELECT DEFAULT_CHARACTER_SET_NAME='utf8mb4' AND DEFAULT_COLLATION_NAME=COLLATION(CONVERT('' USING utf8mb4)) FROM information_schema.SCHEMATA WHERE SCHEMA_NAME=DATABASE()"
 expect_sql 1 "SELECT COUNT(DISTINCT COLLATION_NAME)=1 AND COUNT(*)=2 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('chien_dich_thong_bao','thu_quang_cao') AND COLUMN_NAME='ma_chien_dich'"
 expect_sql 1 "SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='thu_quang_cao' AND COLUMN_NAME='ma_chien_dich' AND REFERENCED_TABLE_NAME='chien_dich_thong_bao' AND REFERENCED_COLUMN_NAME='ma_chien_dich'"
 expect_sql 1 "SELECT USER() NOT LIKE 'root@%' AND VERSION() LIKE '11.4.%'"
 expect_sql 2 "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_TYPE='BASE TABLE' AND TABLE_NAME IN ('kien_thuc_san_pham','dong_bo_tri_thuc')"
+expect_sql 1 "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='phieu_giam_gia' AND COLUMN_NAME='cho_phep_goi_y' AND DATA_TYPE='tinyint' AND IS_NULLABLE='NO' AND COLUMN_DEFAULT='0'"
 startup_logs=$("${compose[@]}" logs --no-color app)
-grep -F 'Successfully applied 25 migrations' <<< "$startup_logs"
+expect_sql 1 "SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='anh_san_pham' AND COLUMN_NAME='ma_san_pham' AND REFERENCED_TABLE_NAME='san_pham' AND REFERENCED_COLUMN_NAME='ma_san_pham'"
+grep -F "Successfully applied $migration_count migrations " <<< "$startup_logs"
 grep -F 'Initialized JPA EntityManagerFactory' <<< "$startup_logs"
-echo "PASS MariaDB 11.4, schema collation, V17 foreign key, Flyway 25/25 through V27, V27 knowledge tables and Hibernate"
+echo "PASS MariaDB 11.4, schema collation, all $migration_count Flyway migrations, V17 foreign key, knowledge tables, voucher opt-in, gallery foreign key and Hibernate"
 expect_sql $'0\t0\t0\t0' "SELECT $state"
 "${compose[@]}" run --build --rm demo catalog
 expect_sql $'31\t32\t1\t0' "SELECT $state"

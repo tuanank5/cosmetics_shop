@@ -2,7 +2,9 @@ package com.beautyshop.controller;
 
 import com.beautyshop.cart.GioKhach;
 import com.beautyshop.repository.NguoiDung_Repository;
+import com.beautyshop.model.NguoiDung;
 import com.beautyshop.security.LoginSuccess_Handler;
+import com.beautyshop.security.NguoiDungDetails_Service;
 import com.beautyshop.security.Security_Config;
 import com.beautyshop.service.NguoiDung_Service;
 import com.beautyshop.service.CuaHang_Service;
@@ -22,6 +24,7 @@ import org.springframework.data.domain.PageRequest;
 import jakarta.servlet.RequestDispatcher;
 import java.time.Instant;
 import java.util.Map;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -34,6 +37,7 @@ import org.springframework.boot.autoconfigure.web.servlet.error.DefaultErrorView
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -94,6 +98,21 @@ class GiaoDienPagesTest {
     }
 
     @Test
+    void footerKhachGanNhanDiaChiDemoVaChiTaoIframeKhiTuongTac() throws Exception {
+        mvc.perform(get("/"))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("/js/footer-map.js")))
+            .andDo(result -> assertThat(footer(result.getResponse().getContentAsString()))
+                .containsSubsequence("footer-contact", "id=\"footer-map-title\"",
+                    "Vị trí tham khảo / địa chỉ demo",
+                    "12 Nguyễn Văn Bảo, Gò Vấp, TP. Hồ Chí Minh, Việt Nam",
+                    "query_place_id=ChIJMW9T77PedDERexVWybe4e4s", "Mở Google Maps",
+                    "<template>", "<iframe", "loading=\"lazy\"", "referrerpolicy=\"no-referrer\"", "</template>")
+                .containsOnlyOnce("<iframe")
+                .doesNotContain("&amp;key="));
+    }
+
+    @Test
     void footerAdminCoQuanTriVaKhongCoDichCustomer() throws Exception {
         mvc.perform(get("/").with(user("fixture").roles("ADMIN")))
             .andExpect(status().isOk())
@@ -122,6 +141,41 @@ class GiaoDienPagesTest {
 
     private String header(String html) {
         return html.substring(html.indexOf("<header"), html.indexOf("</header>") + "</header>".length());
+    }
+
+    @Test
+    void headerDemYeuThichMotLanMoiTrangVaAnKhiLoiCoSoDuLieu() throws Exception {
+        var taiKhoan = spy(new NguoiDung("wishlist@example.invalid", "fixture", "Khách kiểm thử"));
+        doReturn(42L).when(taiKhoan).getMaNguoiDung();
+        when(nguoiDungRepository.findByEmail(taiKhoan.getEmail())).thenReturn(Optional.of(taiKhoan));
+        var trangThai = mock(NguoiDung_Repository.TrangThaiPhien.class);
+        when(trangThai.isKichHoat()).thenReturn(true);
+        when(trangThai.getVaiTro()).thenReturn(NguoiDung.VaiTro.CUSTOMER);
+        when(nguoiDungRepository.findTrangThai(42L)).thenReturn(Optional.of(trangThai));
+        var phien = new NguoiDungDetails_Service(nguoiDungRepository).loadUserByUsername(taiKhoan.getEmail());
+        var the = mock(TheSanPham.class);
+        when(the.getMaSanPham()).thenReturn(1L);
+        when(the.getDuongDan()).thenReturn("fixture");
+        when(the.getTenSanPham()).thenReturn("Fixture");
+        when(the.getGiaTu()).thenReturn(BigDecimal.TEN);
+        var trang = PageRequest.of(0, 12);
+        when(cuaHangService.timSanPham(anyString(), anyString(), anyString(), anyString(), anyString(), any()))
+            .thenReturn(Page.empty(trang), new PageImpl<>(java.util.Collections.nCopies(12, the), trang, 12));
+        when(sauMuaService.demSanPhamYeuThich(42L)).thenReturn(2L, 2L)
+            .thenThrow(new DataAccessResourceFailureException("QA"));
+
+        for (int luot = 0; luot < 2; luot++) {
+            mvc.perform(get("/products").with(user(phien))).andExpect(status().isOk())
+                .andExpect(model().attribute("uiWishlistCount", 2L))
+                .andExpect(content().string(containsString("aria-label=\"2 sản phẩm yêu thích\"")));
+            verify(sauMuaService, times(luot + 1)).demSanPhamYeuThich(anyLong());
+        }
+        mvc.perform(get("/products").with(user(phien))).andExpect(status().isOk())
+            .andExpect(model().attributeDoesNotExist("uiWishlistCount"))
+            .andExpect(content().string(containsString("data-wishlist-badge")));
+        mvc.perform(get("/")).andExpect(status().isOk())
+            .andExpect(content().string(not(containsString("data-wishlist-badge"))));
+        verify(sauMuaService, times(3)).demSanPhamYeuThich(42L);
     }
 
     @ParameterizedTest

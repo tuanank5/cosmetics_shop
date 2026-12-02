@@ -1,0 +1,76 @@
+{
+  "task": "AI-KNOWLEDGE-BULK-02",
+  "verified_at": "2026-12-03T00:41:25.775399+07:00",
+  "branch": "main",
+  "head": "e4c7d3d2f2e32c5d16eca1c0b75c8a13e56f0fc4",
+  "cached_origin_main": "e4c7d3d2f2e32c5d16eca1c0b75c8a13e56f0fc4",
+  "origin_main_fetched": false,
+  "staged": [],
+  "new_commit_sha": null,
+  "committed_files": [],
+  "planned_branch": "feat/ai-knowledge-bulk-01",
+  "draft_pr_url": null,
+  "open_prs": "UNKNOWN",
+  "github_actions": "UNKNOWN",
+  "git_block": "Permission profile .git read-only; Windows ACL contains Deny Write. No ACL/config bypass attempted.",
+  "github_block": "GitHub CLI PR and Actions queries exit 1: socket access forbidden.",
+  "java": "21.0.13",
+  "mariadb": "12.2.2",
+  "full_suite": {
+    "tests": 590,
+    "passed": 369,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 221
+  },
+  "full_suite_log": "full-bounded-tests.txt",
+  "regression": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "provider": "mock",
+    "vector": "JSON",
+    "log": "regression-tests.txt"
+  },
+  "new_distinct_admin_test": {
+    "class": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+    "passed": 1,
+    "distinct_principals": 2,
+    "sessions": 2,
+    "confirmation_tokens": 2,
+    "audited_actor_checked": true,
+    "queue_version_delta": 1
+  },
+  "remaining_unexecuted_unique_cases": 219,
+  "qa_schemas": [
+    "qa_ai_knowledge_bulk_01_20261203",
+    "qa_ai_knowledge_bulk_02_20261203",
+    "qa_data_ai02_bulk_02_20261203"
+  ],
+  "demo_writes": false,
+  "demo_deployed": false,
+  "browser_status": "BLOCKED",
+  "package": {
+    "success": true,
+    "path": "target/qa-ai-knowledge-bulk-02/beautyshop-0.0.1-SNAPSHOT.jar",
+    "sha256": "ff05771621a3e2b0f56f73c848b0f1f8774496e389889eb7f650f7a0682cdb72"
+  },
+  "preservation": "preservation.json",
+  "skipped_inventory": "skipped-inventory.md",
+  "skipped_cases": "skipped-tests.json",
+  "host_git_script": "release.ps1",
+  "commit_allowlist": "commit-files.txt",
+  "report": "docs/reviews/AI-KNOWLEDGE-BULK-02-qa-git-pr.md",
+  "incomplete": [
+    "Browser visual and interactive QA at 1440px/390px",
+    "Git branch/commit/fetch/main integration/push/Draft PR",
+    "GitHub Actions query",
+    "219 remaining environment-gated test cases",
+    "Live provider/native vector QA"
+  ],
+  "intermediate_failures_preserved": [
+    "full-final-tests.txt (new test compile issue, corrected)",
+    "full-final2-tests.txt (native JVM memory failure)",
+    "memory-failure-summary.txt"
+  ]
+}

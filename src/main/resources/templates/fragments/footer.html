@@ -64,6 +64,20 @@
         <address th:if="${lienHe?.diaChi}"><svg class="channel-icon" aria-hidden="true"><use th:href="@{/img/contact-icons.svg#maps}"></use></svg> <span th:text="${lienHe.diaChi}"></span></address>
         <a th:if="${uiShopPreview}" th:href="@{/shop/contact}">Thông tin liên hệ</a>
       </section>
+      <section class="footer-map" aria-labelledby="footer-map-title" data-footer-map>
+        <h2 id="footer-map-title">Bản đồ</h2>
+        <p>Vị trí tham khảo / địa chỉ demo</p>
+        <p>12 Nguyễn Văn Bảo, Gò Vấp, TP. Hồ Chí Minh, Việt Nam</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Industrial+University+of+Ho+Chi+Minh+City&amp;query_place_id=ChIJMW9T77PedDERexVWybe4e4s"
+           target="_blank" rel="noopener noreferrer">Mở Google Maps</a>
+        <button class="footer-map-load" type="button" hidden>Xem bản đồ tại đây</button>
+        <template>
+          <iframe class="footer-map-frame"
+                  src="https://www.google.com/maps?output=embed&amp;q=Industrial+University+of+Ho+Chi+Minh+City%2C+12+Nguyen+Van+Bao"
+                  title="Google Maps: Đại học Công nghiệp TP.HCM, 12 Nguyễn Văn Bảo"
+                  loading="lazy" referrerpolicy="no-referrer" width="320" height="192"></iframe>
+        </template>
+      </section>
     </div>
     <div class="footer-bottom">
       <p>© 2026 BeautyShop</p>
@@ -71,6 +85,7 @@
       <p>Công dụng sản phẩm có thể khác nhau tùy đặc điểm và tình trạng da.</p>
     </div>
   </footer>
+  <script th:unless="${admin}" defer th:src="@{/js/footer-map.js}"></script>
   <th:block th:unless="${admin or uiPath == '/chat' or #strings.startsWith(uiPath ?: '', '/account/support/')}">
     <a class="assistant-launch" th:classappend="${uiPath == '/cart' or uiPath == '/checkout' or #strings.startsWith(uiPath ?: '', '/products/') ? 'assistant-launch--inline' : ''}"
        th:href="@{/chat}" aria-label="Mở trợ lý BeautyShop AI" aria-expanded="false" data-state="idle" aria-haspopup="dialog" aria-controls="assistant-panel">

@@ -66,10 +66,14 @@
       </form>
       <nav class="header-utilities" aria-label="Tìm kiếm, mua sắm và tài khoản">
         <a class="header-action" th:href="@{/account/wishlist}" sec:authorize="isAnonymous() or hasRole('CUSTOMER')"
-           aria-label="Sản phẩm yêu thích" th:attr="aria-current=${path == '/account/wishlist' ? 'page' : null}">
+           th:attr="aria-current=${path == '/account/wishlist' ? 'page' : null},
+                    aria-label=${uiWishlistCount != null ? uiWishlistCount + ' sản phẩm yêu thích' : 'Sản phẩm yêu thích'}">
           <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M12 21 3.5 12.5a5.3 5.3 0 0 1 7.5-7.5L12 6l1-1a5.3 5.3 0 0 1 7.5 7.5L12 21Z"/>
           </svg>
+          <span class="cart-count" data-wishlist-badge aria-hidden="true" sec:authorize="hasRole('CUSTOMER')"
+                th:data-count-url="@{/account/wishlist/count}"
+                th:hidden="${uiWishlistCount == null or uiWishlistCount == 0}" th:text="${uiWishlistCount}"></span>
         </a>
         <a class="header-action" data-cart-link th:href="@{/cart}" sec:authorize="isAnonymous() or hasRole('CUSTOMER')"
            th:attr="aria-current=${path == '/cart' ? 'page' : null}, aria-label=${uiCartCount != null ? 'Giỏ hàng · ' + uiCartCount + ' sản phẩm' : 'Giỏ hàng'}">
@@ -121,6 +125,7 @@
   <th:block th:if="${path != '/cart' and path != '/checkout'}">
     <div th:replace="~{fragments/ui :: cartMergeNotice(${gopGioNotice})}"></div>
   </th:block>
+  <script th:unless="${admin}" sec:authorize="hasRole('CUSTOMER')" defer th:src="@{/js/wishlist.js}"></script>
 </header>
 <form th:fragment="signOut" class="header-account-form" method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()">
   <button class="btn btn--secondary header-session" type="submit">Đăng xuất</button>
