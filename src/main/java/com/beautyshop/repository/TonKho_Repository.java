@@ -29,7 +29,7 @@ public class TonKho_Repository {
     public void taoTamGiu(long maDonHang, long maBienThe, int soLuong) {
         jdbc.sql("""
             INSERT INTO tam_giu_ton_kho (ma_don_hang, ma_bien_the, so_luong, trang_thai, het_han_luc)
-            VALUES (?, ?, ?, 'HELD', TIMESTAMPADD(MINUTE, 15, UTC_TIMESTAMP(6)))
+            VALUES (?, ?, ?, 'HELD', TIMESTAMPADD(MINUTE, 15, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))))
             """).params(maDonHang, maBienThe, soLuong).update();
     }
 

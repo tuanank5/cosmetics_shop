@@ -1,8 +1,9 @@
 package com.beautyshop.repository;
 
+import com.beautyshop.config.GioVietNam;
+
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -51,7 +52,7 @@ public class DanhGia_Repository {
                     var ngayGiao = rs.getObject(8, LocalDateTime.class);
                     ketQua.put(rs.getLong(1), new ThamChieuMucMua(rs.getLong(2), rs.getLong(3), rs.getLong(4), rs.getLong(5),
                         dauVetDon(rs.getString(6), rs.getObject(7, LocalDateTime.class)),
-                        ngayGiao == null ? null : ngayGiao.toInstant(ZoneOffset.UTC)));
+                        ngayGiao == null ? null : ngayGiao.atZone(GioVietNam.MUI_GIO).toInstant()));
                 }
                 return ketQua;
             });

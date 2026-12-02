@@ -3,8 +3,6 @@ package com.beautyshop.repository;
 import java.math.BigDecimal;
 import java.sql.Types;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.dao.DuplicateKeyException;
@@ -18,7 +16,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class PhieuGiamGia_Repository {
-    private static final ZoneId GIO_VIET_NAM = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final String DOC_PHIEU = """
         SELECT ma_phieu_giam_gia, ma_ap_dung, loai_giam_gia, gia_tri_giam, muc_giam_toi_da, don_toi_thieu,
             gioi_han_su_dung, bat_dau_luc, ket_thuc_luc, dang_hoat_dong, so_luot_da_dung, so_luot_tam_giu, slot, gioi_han_khach
@@ -81,8 +78,8 @@ public class PhieuGiamGia_Repository {
     }
 
     private String capMaApDung() {
-        var utc = jdbc.sql("SELECT UTC_TIMESTAMP(6)").query(LocalDateTime.class).single();
-        var ngay = utc.atOffset(ZoneOffset.UTC).atZoneSameInstant(GIO_VIET_NAM).toLocalDate();
+        var thoiDiem = jdbc.sql("SELECT TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))").query(LocalDateTime.class).single();
+        var ngay = thoiDiem.toLocalDate();
         // UPSERT giữ khóa hàng theo ngày đến hết giao dịch lưu voucher.
         while (true) {
             jdbc.sql("""
@@ -92,7 +89,7 @@ public class PhieuGiamGia_Repository {
             var ma = jdbc.sql("""
                 SELECT dinh_dang_ma_nghiep_vu('GG', ?, thu_tu)
                 FROM thu_tu_phieu_giam_gia_ngay WHERE ngay = ?
-                """).params(utc, ngay).query(String.class).single();
+                """).params(thoiDiem, ngay).query(String.class).single();
             // Dữ liệu cũ có thể đã dùng một mã cùng định dạng.
             if (!jdbc.sql("SELECT EXISTS (SELECT 1 FROM phieu_giam_gia WHERE ma_ap_dung = ?)")
                 .param(ma).query(Boolean.class).single()) {
@@ -137,7 +134,7 @@ public class PhieuGiamGia_Repository {
             SELECT ma_phieu_giam_gia, loai_giam_gia, gia_tri_giam, muc_giam_toi_da, don_toi_thieu
             FROM phieu_giam_gia
             WHERE ma_ap_dung = ? AND dang_hoat_dong = TRUE
-              AND bat_dau_luc <= UTC_TIMESTAMP(6) AND ket_thuc_luc > UTC_TIMESTAMP(6)
+              AND bat_dau_luc <= TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) AND ket_thuc_luc > TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
               AND so_luot_da_dung + so_luot_tam_giu < gioi_han_su_dung
             """).param(ma).query((rs, row) -> new Phieu(rs.getLong(1), rs.getString(2),
                 rs.getBigDecimal(3), rs.getBigDecimal(4), rs.getBigDecimal(5))).optional();
@@ -147,8 +144,8 @@ public class PhieuGiamGia_Repository {
         return jdbc.sql("""
             SELECT CASE
                 WHEN dang_hoat_dong = FALSE THEN 'Mã giảm giá hiện không áp dụng.'
-                WHEN ket_thuc_luc <= UTC_TIMESTAMP(6) THEN 'Mã giảm giá đã hết hạn.'
-                WHEN bat_dau_luc > UTC_TIMESTAMP(6) THEN 'Mã giảm giá chưa đến thời gian áp dụng.'
+                WHEN ket_thuc_luc <= TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) THEN 'Mã giảm giá đã hết hạn.'
+                WHEN bat_dau_luc > TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) THEN 'Mã giảm giá chưa đến thời gian áp dụng.'
                 WHEN so_luot_da_dung + so_luot_tam_giu >= gioi_han_su_dung THEN 'Mã giảm giá đã hết lượt sử dụng.'
                 ELSE 'Mã giảm giá chưa khả dụng. Vui lòng kiểm tra lại.'
             END

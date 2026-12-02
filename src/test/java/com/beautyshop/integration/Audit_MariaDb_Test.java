@@ -125,7 +125,7 @@ class Audit_MariaDb_Test {
             try {
                 var boundary = UUID.randomUUID();
                 for (int micro : new int[]{-1,0,1}) {
-                    String luc = jdbc.sql("SELECT CAST(UTC_TIMESTAMP(6) - INTERVAL 180 DAY + INTERVAL ? MICROSECOND AS CHAR)")
+                    String luc = jdbc.sql("SELECT CAST(TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 180 DAY + INTERVAL ? MICROSECOND AS CHAR)")
                         .param(micro).query(String.class).single();
                     duyet(boundary,seed(luc));
                 }

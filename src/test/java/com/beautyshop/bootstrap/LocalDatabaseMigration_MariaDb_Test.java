@@ -48,8 +48,8 @@ class LocalDatabaseMigration_MariaDb_Test {
             assertThat(users.next()).isFalse();
         }
         var info = Flyway.configure().dataSource(url, USER, PASSWORD).load().info();
-        assertThat(info.current().getVersion().toString()).isEqualTo("23");
-        assertThat(info.applied()).hasSize(22);
+        assertThat(info.current().getVersion().toString()).isEqualTo("34");
+        assertThat(info.applied()).hasSize(26);
         try (var c = DriverManager.getConnection(url, USER, PASSWORD); var st = c.createStatement();
              var rows = st.executeQuery("SELECT COUNT(*) FROM thu_trang_thai_tai_khoan")) {
             assertThat(rows.next()).isTrue();

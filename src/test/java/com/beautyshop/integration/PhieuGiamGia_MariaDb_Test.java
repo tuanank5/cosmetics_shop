@@ -6,7 +6,6 @@ import com.beautyshop.service.PhieuGiamGia_Service;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
@@ -265,7 +264,7 @@ class PhieuGiamGia_MariaDb_Test {
         assertThat(xemTruoc(code, new BigDecimal("510000")).soTien())
             .isEqualByComparingTo("20000");
         assertThat(repository.timTheoMa(ma, false).orElseThrow().soLuotConLai()).isEqualTo(2);
-        var batDau = LocalDateTime.now(ZoneOffset.UTC).minusDays(1).withNano(123456000);
+        var batDau = com.beautyshop.config.GioVietNam.bayGio().minusDays(1).withNano(123456000);
         var ketThuc = batDau.plusDays(2);
         jdbc.sql("UPDATE phieu_giam_gia SET bat_dau_luc = ?, ket_thuc_luc = ? WHERE ma_phieu_giam_gia = ?")
             .params(batDau, ketThuc, ma).update();
@@ -280,7 +279,7 @@ class PhieuGiamGia_MariaDb_Test {
         assertThat(repository.timTheoMa(ma, false).orElseThrow().cauHinh().ketThucLuc()).isEqualTo(ketThuc);
         jdbc.sql("""
             UPDATE phieu_giam_gia
-            SET bat_dau_luc = UTC_TIMESTAMP() - INTERVAL 2 DAY, ket_thuc_luc = UTC_TIMESTAMP() - INTERVAL 1 DAY
+            SET bat_dau_luc = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 2 DAY, ket_thuc_luc = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 DAY
             WHERE ma_phieu_giam_gia = ?
             """).param(ma).update();
         assertThatThrownBy(() -> xemTruoc(code, new BigDecimal("510000")))
@@ -354,7 +353,7 @@ class PhieuGiamGia_MariaDb_Test {
     void maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa() {
         jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung, bat_dau_luc, ket_thuc_luc)
-            VALUES ('GG03122031-00001', 'FIXED', 10000, 2, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 1 DAY)
+            VALUES ('GG03122031-00001', 'FIXED', 10000, 2, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 DAY, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) + INTERVAL 1 DAY)
             """).update();
         var requestId = UUID.randomUUID().toString();
         guiLuc(Instant.parse("2031-12-03T01:00:00Z"), requestId, false);
@@ -382,7 +381,7 @@ class PhieuGiamGia_MariaDb_Test {
     }
 
     private MockHttpServletRequestBuilder formChuaXacNhan(String path, String requestId, String loai, String giaTri) {
-        var now = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
+        var now = com.beautyshop.config.GioVietNam.bayGio().withNano(0);
         return post(path).with(csrf())
             .param("maYeuCau", requestId).param("loaiGiamGia", loai).param("giaTriGiam", giaTri)
             .param("donToiThieu", "0").param("gioiHanSuDung", "2").param("dangHoatDong", "true")

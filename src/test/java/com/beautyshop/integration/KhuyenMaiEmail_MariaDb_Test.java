@@ -79,10 +79,10 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
     }
     private String taoBanEmail(TaiKhoan admin,TaiKhoan customer) {
         String ma=UUID.randomUUID().toString();
-        jdbc.sql("INSERT INTO chien_dich_thong_bao(ma_chien_dich,ma_admin,tieu_de,noi_dung,duong_dan,kieu_nguoi_nhan,ngay_tao,kenh) VALUES(?,?,'QA','QA','/products','SELECTED',UTC_TIMESTAMP(),'EMAIL')")
+        jdbc.sql("INSERT INTO chien_dich_thong_bao(ma_chien_dich,ma_admin,tieu_de,noi_dung,duong_dan,kieu_nguoi_nhan,ngay_tao,kenh) VALUES(?,?,'QA','QA','/products','SELECTED',TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),'EMAIL')")
             .params(ma,admin.id()).update();
-        jdbc.sql("UPDATE chien_dich_thong_bao SET hieu_luc_den=TIMESTAMPADD(DAY,1,UTC_TIMESTAMP()) WHERE ma_chien_dich=?").param(ma).update();
-        jdbc.sql("INSERT INTO thu_quang_cao(ma_chien_dich,ma_nguoi_dung,email_bam,thu_lai) SELECT ?,ma_nguoi_dung,SHA2(LOWER(email),256),UTC_TIMESTAMP() FROM nguoi_dung WHERE ma_nguoi_dung=?")
+        jdbc.sql("UPDATE chien_dich_thong_bao SET hieu_luc_den=TIMESTAMPADD(DAY,1,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))) WHERE ma_chien_dich=?").param(ma).update();
+        jdbc.sql("INSERT INTO thu_quang_cao(ma_chien_dich,ma_nguoi_dung,email_bam,thu_lai) SELECT ?,ma_nguoi_dung,SHA2(LOWER(email),256),TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) FROM nguoi_dung WHERE ma_nguoi_dung=?")
             .params(ma,customer.id()).update();
         return ma;
     }
@@ -95,7 +95,7 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
         assertThat(config.target("16").load().migrate().migrationsExecuted).isEqualTo(16);
         try (var conn=java.sql.DriverManager.getConnection(dest,System.getenv("DB_USER"),System.getenv("DB_PASSWORD"));
              var stmt=conn.createStatement()) {
-            stmt.executeUpdate("INSERT INTO nguoi_dung(email,mat_khau_bam,ho_ten,vai_tro,ngay_xac_minh_email) VALUES('legacy@example.invalid','fixture','QA','CUSTOMER',UTC_TIMESTAMP())");
+            stmt.executeUpdate("INSERT INTO nguoi_dung(email,mat_khau_bam,ho_ten,vai_tro,ngay_xac_minh_email) VALUES('legacy@example.invalid','fixture','QA','CUSTOMER',TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))");
             assertThat(config.target("latest").load().migrate().migrationsExecuted).isEqualTo(4);
             assertThat(config.load().migrate().migrationsExecuted).isZero();
             try (var rows=stmt.executeQuery("SELECT (SELECT COUNT(*) FROM nguoi_dung), (SELECT COUNT(*) FROM tuy_chon_thu),(SELECT COUNT(*) FROM thu_quang_cao)")) {
@@ -113,7 +113,7 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
         mvc.perform(post("/admin/backups/"+UUID.randomUUID()+"/verify").session(a.session()).with(csrf())).andExpect(status().isForbidden());
         assertThat(jdbc.sql("SELECT COUNT(*) FROM tac_vu_sao_luu WHERE ma_admin=?").param(a.id()).query(Long.class).single()).isZero();
         String job=UUID.randomUUID().toString();
-        jdbc.sql("INSERT INTO tac_vu_sao_luu(ma,ma_admin,ngay_tao,cap_nhat,trang_thai) VALUES(?,?,UTC_TIMESTAMP(),UTC_TIMESTAMP()-INTERVAL 1 HOUR,'RUNNING')")
+        jdbc.sql("INSERT INTO tac_vu_sao_luu(ma,ma_admin,ngay_tao,cap_nhat,trang_thai) VALUES(?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 HOUR,'RUNNING')")
             .params(job,a.id()).update();
         assertThat(saoLuu.ghiNhanGianDoan()).isOne();
         assertThat(saoLuu.ghiNhanGianDoan()).isZero();
@@ -122,7 +122,7 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
 
     @Test void hanMucVaTuChoiXacThucSmtp() throws Exception {
         var a=taiKhoan("ADMIN"); var c=taiKhoan("CUSTOMER");
-        jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=UTC_TIMESTAMP() WHERE ma_nguoi_dung=?").param(c.id()).update();
+        jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_nguoi_dung=?").param(c.id()).update();
         thu.tuyChon(c.id(),true,"ACCOUNT");
         String ma=taoBanEmail(a,c);
         var local=new org.springframework.mock.env.MockEnvironment()
@@ -143,15 +143,15 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
             var server=pool.submit(()->relay("AUTH")); fixture.xuLy(); server.get(10,TimeUnit.SECONDS);
         }
         assertThat(jdbc.sql("SELECT trang_thai FROM thu_quang_cao WHERE ma_chien_dich=?").param(ma).query(String.class).single()).isEqualTo("FAILED");
-        jdbc.sql("UPDATE lan_gui_quang_cao SET bat_dau=UTC_TIMESTAMP()-INTERVAL 2 DAY").update();
+        jdbc.sql("UPDATE lan_gui_quang_cao SET bat_dau=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 2 DAY").update();
     }
     @Test void chienDichVoucherChiGuiNhomDaChon() throws Exception {
         var a=taiKhoan("ADMIN"); var c=taiKhoan("CUSTOMER"); var khac=taiKhoan("CUSTOMER");
-        jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=UTC_TIMESTAMP() WHERE ma_nguoi_dung IN (:ids)").param("ids",List.of(c.id(),khac.id())).update();
+        jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_nguoi_dung IN (:ids)").param("ids",List.of(c.id(),khac.id())).update();
         for (long id:List.of(c.id(),khac.id())) thu.tuyChon(id,true,"ACCOUNT");
         long voucher=jdbc.sql("""
             INSERT INTO phieu_giam_gia(ma_ap_dung,loai_giam_gia,gia_tri_giam,gioi_han_su_dung,bat_dau_luc,ket_thuc_luc,dang_hoat_dong)
-            VALUES(?,'FIXED',1000,10,UTC_TIMESTAMP(),UTC_TIMESTAMP()+INTERVAL 1 DAY,TRUE) RETURNING ma_phieu_giam_gia
+            VALUES(?,'FIXED',1000,10,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))+INTERVAL 1 DAY,TRUE) RETURNING ma_phieu_giam_gia
             """).param("QA"+UUID.randomUUID()).query(Long.class).single();
         jdbc.sql("INSERT INTO pham_vi_phieu_nguoi_dung VALUES(?,?)").params(voucher,c.id()).update();
         String draft=mvc.perform(post("/admin/notifications").with(csrf()).session(a.session()).param("maPhieu",""+voucher).param("kenh","EMAIL")
@@ -173,7 +173,7 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
         var a=taiKhoan("ADMIN");
         for (String code : List.of("450","550","UNKNOWN","TIMEOUT")) {
             var c=taiKhoan("CUSTOMER");
-            jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=UTC_TIMESTAMP() WHERE ma_nguoi_dung=?").param(c.id()).update();
+            jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_nguoi_dung=?").param(c.id()).update();
             thu.tuyChon(c.id(),true,"ACCOUNT");
             String ma=taoBanEmail(a,c);
             try (var pool=Executors.newSingleThreadExecutor()) {
@@ -184,17 +184,17 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
             String expected=switch(code) { case "450" -> "RETRY_PENDING"; case "550" -> "FAILED"; default -> "UNKNOWN"; };
             assertThat(jdbc.sql("SELECT trang_thai FROM thu_quang_cao WHERE ma_chien_dich=?").param(ma).query(String.class).single()).isEqualTo(expected);
             if (code.equals("450")) {
-                jdbc.sql("UPDATE thu_quang_cao SET thu_lai=UTC_TIMESTAMP() WHERE ma_chien_dich=?").param(ma).update();
+                jdbc.sql("UPDATE thu_quang_cao SET thu_lai=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_chien_dich=?").param(ma).update();
                 try (var pool=Executors.newSingleThreadExecutor()) {
                     var server=pool.submit(()->relay("250")); worker.xuLy(); server.get(10,TimeUnit.SECONDS);
                 }
                 assertThat(jdbc.sql("SELECT trang_thai FROM thu_quang_cao WHERE ma_chien_dich=?").param(ma).query(String.class).single()).isEqualTo("ACCEPTED_BY_SMTP");
             }
-            jdbc.sql("UPDATE lan_gui_quang_cao SET bat_dau=UTC_TIMESTAMP()-INTERVAL 2 DAY").update();
+            jdbc.sql("UPDATE lan_gui_quang_cao SET bat_dau=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 2 DAY").update();
         }
         var c=taiKhoan("CUSTOMER");
         String ma=taoBanEmail(a,c);
-        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='PROCESSING',bat_dau=UTC_TIMESTAMP()-INTERVAL 6 MINUTE WHERE ma_chien_dich=?").param(ma).update();
+        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='PROCESSING',bat_dau=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 6 MINUTE WHERE ma_chien_dich=?").param(ma).update();
         worker.xuLy();
         assertThat(jdbc.sql("SELECT trang_thai FROM thu_quang_cao WHERE ma_chien_dich=?").param(ma).query(String.class).single()).isEqualTo("UNKNOWN");
     }
@@ -204,7 +204,7 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
         assertThat(thu.duDieuKien(ids)).isEmpty();
         thu.tuyChon(c.id(),true,"ACCOUNT");
         assertThat(thu.duDieuKien(ids)).isEmpty();
-        jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=UTC_TIMESTAMP() WHERE ma_nguoi_dung IN (:ids)").param("ids",ids).update();
+        jdbc.sql("UPDATE nguoi_dung SET ngay_xac_minh_email=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_nguoi_dung IN (:ids)").param("ids",ids).update();
         assertThat(thu.duDieuKien(ids)).containsExactly(c.id());
         jdbc.sql("INSERT INTO chan_thu_quang_cao SELECT SHA2(LOWER(email),256) FROM nguoi_dung WHERE ma_nguoi_dung=?").param(c.id()).update();
         assertThat(thu.duDieuKien(ids)).isEmpty();

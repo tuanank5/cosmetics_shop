@@ -69,7 +69,7 @@ public class DonNhatKy_Service {
             }).optional();
         if (cu.isPresent()) return cu.get();
         var event = audit.batDau(action, "ADMIN", actor, correlation);
-        LocalDateTime moc = jdbc.sql("SELECT UTC_TIMESTAMP(6)").query(LocalDateTime.class).single().minusDays(ngay);
+        LocalDateTime moc = jdbc.sql("SELECT TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))").query(LocalDateTime.class).single().minusDays(ngay);
         if (moc.getYear() < 1000) moc = LocalDateTime.of(1000,1,1,0,0); // MariaDB DATETIME minimum
         long dem = jdbc.sql("SELECT COUNT(*) FROM nhat_ky_quan_tri WHERE " + DU_DIEU_KIEN)
             .param("batchId",correlation.toString()).param("moc", moc).query(Long.class).single();

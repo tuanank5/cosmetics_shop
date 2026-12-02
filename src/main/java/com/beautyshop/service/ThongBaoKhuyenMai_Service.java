@@ -1,5 +1,7 @@
 package com.beautyshop.service;
 
+import com.beautyshop.config.GioVietNam;
+
 import com.beautyshop.dto.PhanTrang;
 import com.beautyshop.dto.ThongBaoKhuyenMai_Form;
 import com.beautyshop.dto.ThongBaoKhuyenMai_Form.Kieu;
@@ -51,7 +53,7 @@ public class ThongBaoKhuyenMai_Service {
         email.voucher(form.maPhieu());
         if (form.kenh()!=ThongBaoKhuyenMai_Form.Kenh.WEB && form.maPhieu()==null &&
             (form.hieuLucTu()==null || form.hieuLucDen()==null || !form.hieuLucDen().isAfter(form.hieuLucTu())
-            || !form.hieuLucDen().isAfter(java.time.LocalDateTime.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"))))) {
+            || !form.hieuLucDen().isAfter(GioVietNam.bayGio()))) {
             throw new IllegalArgumentException("Chọn khoảng hiệu lực khuyến mãi hợp lệ theo giờ Việt Nam.");
         }
         if (form.kenh()!=null && form.kenh()!=ThongBaoKhuyenMai_Form.Kenh.WEB && !worker.sanSang())
@@ -85,7 +87,7 @@ public class ThongBaoKhuyenMai_Service {
         if (cd.ngayGui() != null) return cd.soNguoiNhan();
         email.voucher(cd.maPhieu());
         if (!cd.kenh().equals("WEB") && cd.maPhieu()==null && (cd.hieuLucDen()==null ||
-            !cd.hieuLucDen().isAfter(java.time.LocalDateTime.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"))))) throw xungDot("Ưu đãi đã hết hiệu lực.");
+            !cd.hieuLucDen().isAfter(GioVietNam.bayGio()))) throw xungDot("Ưu đãi đã hết hiệu lực.");
         if (!cd.kenh().equals("WEB") && !worker.sanSang()) throw xungDot("Kênh email đang tắt.");
         if (!cd.kenh().equals("EMAIL") && !choPhepGui) throw xungDot("Gửi thông báo đang tắt.");
         kiemTraDich(cd.duongDan());

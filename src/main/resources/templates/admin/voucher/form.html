@@ -58,7 +58,7 @@
         <label>Giới hạn sử dụng <input type="number" th:field="*{gioiHanSuDung}" min="0" max="2147483647" step="1" required></label>
         <small class="catalog-error" th:errors="*{gioiHanSuDung}"></small>
         <fieldset>
-            <legend>Thời gian áp dụng (giờ UTC, chậm hơn giờ Việt Nam 7 tiếng)</legend>
+            <legend>Thời gian áp dụng</legend>
             <label>Bắt đầu <input type="datetime-local" th:field="*{batDauLuc}" step="any" required></label>
             <small class="catalog-error" th:errors="*{batDauLuc}"></small>
             <label>Kết thúc <input type="datetime-local" th:field="*{ketThucLuc}" step="any" required></label>

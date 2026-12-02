@@ -81,7 +81,7 @@ public class SuKienQuanTri_Service {
         jdbc.sql("""
             INSERT INTO nhat_ky_quan_tri (ma_nguoi_thuc_hien,vai_tro_nguoi_thuc_hien,hanh_dong,
                 loai_doi_tuong,ma_doi_tuong,thoi_gian,ket_qua,ly_do,correlation_id,truoc,sau)
-            VALUES (:actor,'ADMIN',:action,:loai,:ma,UTC_TIMESTAMP(6),:result,:lyDo,:corr,:truoc,:sau)
+            VALUES (:actor,'ADMIN',:action,:loai,:ma,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),:result,:lyDo,:corr,:truoc,:sau)
             """).param("actor", e.actor()).param("action", e.action().name())
             .param("loai", ma == null ? "ADMIN" : e.loai()).param("ma", ma == null ? e.actor() : ma)
             .param("result", result).param("lyDo", lyDo, Types.VARCHAR)

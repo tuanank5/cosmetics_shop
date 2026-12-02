@@ -22,13 +22,13 @@ public class ThuQuangCao_Service {
         String bam = jdbc.sql("SELECT SHA2(LOWER(email),256) FROM nguoi_dung WHERE ma_nguoi_dung=? AND vai_tro='CUSTOMER' FOR UPDATE")
             .param(chu).query(String.class).single();
         jdbc.sql("""
-            INSERT INTO tuy_chon_thu VALUES(?,?,?,UTC_TIMESTAMP(6),?,'2026-11')
+            INSERT INTO tuy_chon_thu VALUES(?,?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),?,'2026-11')
             ON DUPLICATE KEY UPDATE dong_y=VALUES(dong_y), email_bam=VALUES(email_bam),
             ngay_doi=VALUES(ngay_doi), nguon=VALUES(nguon), chinh_sach=VALUES(chinh_sach)
             """).params(chu,dongY,bam,nguon).update();
         jdbc.sql("""
             INSERT INTO lich_su_dong_y(ma_nguoi_dung,dong_y,email_bam,ngay_doi,nguon,chinh_sach)
-            VALUES(?,?,?,UTC_TIMESTAMP(6),?,'2026-11')
+            VALUES(?,?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),?,'2026-11')
             """).params(chu,dongY,bam,nguon).update();
         if (!dongY) jdbc.sql("UPDATE thu_quang_cao SET trang_thai='CANCELLED' WHERE ma_nguoi_dung=? AND trang_thai IN ('QUEUED','RETRY_PENDING','PROCESSING')")
             .param(chu).update();
@@ -64,7 +64,7 @@ public class ThuQuangCao_Service {
             WHERE n.ma_nguoi_dung IN (:ids) AND
             """ + DIEU_KIEN + """
              AND NOT EXISTS (SELECT 1 FROM thu_quang_cao t WHERE t.email_bam=u.email_bam
-                AND t.bat_dau > UTC_TIMESTAMP(6)-INTERVAL 1 DAY)
+                AND t.bat_dau > TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 DAY)
              ORDER BY n.ma_nguoi_dung
             """).param("ids",ids).query((r,i)->emailHopLe(r.getString(2)) ? r.getLong(1) : 0L)
             .list().stream().filter(id->id>0).toList();
@@ -73,7 +73,7 @@ public class ThuQuangCao_Service {
     public void xepHang(ChienDich cd, List<Long> nhan) {
         if (!nhan.isEmpty()) jdbc.sql("""
             INSERT INTO thu_quang_cao(ma_chien_dich,ma_nguoi_dung,email_bam,thu_lai)
-            SELECT :cd,ma_nguoi_dung,SHA2(LOWER(email),256),UTC_TIMESTAMP(6) FROM nguoi_dung WHERE ma_nguoi_dung IN (:nhan)
+            SELECT :cd,ma_nguoi_dung,SHA2(LOWER(email),256),TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) FROM nguoi_dung WHERE ma_nguoi_dung IN (:nhan)
             """).param("cd",cd.maChienDich()).param("nhan",nhan).update();
     }
 
@@ -81,7 +81,7 @@ public class ThuQuangCao_Service {
         if (ma==null) return Map.of();
         return jdbc.sql("""
             SELECT ma_ap_dung,bat_dau_luc,ket_thuc_luc FROM phieu_giam_gia
-            WHERE ma_phieu_giam_gia=? AND dang_hoat_dong AND ket_thuc_luc>UTC_TIMESTAMP()
+            WHERE ma_phieu_giam_gia=? AND dang_hoat_dong AND ket_thuc_luc>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
             """).param(ma).query().listOfRows().stream().findFirst().orElseThrow(()->new IllegalArgumentException("Mã giảm giá đã hết hạn, bị tắt hoặc không tồn tại."));
     }
     public Map<String,Object> thongKe(ChienDich cd) {
@@ -94,7 +94,7 @@ public class ThuQuangCao_Service {
               COUNT(IF(n.kich_hoat AND n.ngay_xac_minh_email IS NOT NULL AND
                 NOT COALESCE(u.dong_y AND u.email_bam=SHA2(LOWER(n.email),256),FALSE),1,NULL)) thieu_dong_y,
               COUNT(IF(n.kich_hoat AND n.ngay_xac_minh_email IS NOT NULL AND u.dong_y AND
-                EXISTS(SELECT 1 FROM thu_quang_cao t WHERE t.email_bam=u.email_bam AND t.bat_dau>UTC_TIMESTAMP()-INTERVAL 1 DAY),1,NULL)) gioi_han
+                EXISTS(SELECT 1 FROM thu_quang_cao t WHERE t.email_bam=u.email_bam AND t.bat_dau>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 DAY),1,NULL)) gioi_han
             FROM nguoi_dung n LEFT JOIN tuy_chon_thu u USING(ma_nguoi_dung) WHERE n.vai_tro='CUSTOMER'
             AND (:allCustomers OR EXISTS(SELECT 1 FROM muc_tieu_thong_bao m WHERE m.ma_chien_dich=:ma AND m.ma_nguoi_dung=n.ma_nguoi_dung))
             """).param("allCustomers",cd.kieuNguoiNhan().name().equals("ALL_ACTIVE")).param("ma",cd.maChienDich()).query().singleRow();

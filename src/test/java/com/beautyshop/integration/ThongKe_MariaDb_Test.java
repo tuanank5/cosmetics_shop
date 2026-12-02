@@ -51,7 +51,7 @@ class ThongKe_MariaDb_Test {
         String suffix = UUID.randomUUID().toString().substring(0, 8);
         long khach = jdbc.sql("""
             INSERT INTO nguoi_dung (email, mat_khau_bam, ho_ten, vai_tro, ngay_tao)
-            VALUES (?, 'x', 'Khách thống kê', 'CUSTOMER', '2020-03-05 10:00:00') RETURNING ma_nguoi_dung
+            VALUES (?, 'x', 'Khách thống kê', 'CUSTOMER', '2020-03-05 17:00:00') RETURNING ma_nguoi_dung
             """).param("tk-" + suffix + "@example.test").query(Long.class).single();
         long thuongHieu = jdbc.sql("INSERT INTO thuong_hieu (ten_thuong_hieu, duong_dan) VALUES ('TH thống kê', ?) RETURNING ma_thuong_hieu")
             .param("th-tk-" + suffix).query(Long.class).single();
@@ -66,40 +66,40 @@ class ThongKe_MariaDb_Test {
             """).param(sanPham).param("TK-" + suffix).query(Long.class).single();
 
         // 2020-03-09 17:30 UTC = 2020-03-10 00:30 giờ VN -> ngày đầu kỳ 10–16/03.
-        long don1 = don(suffix + "-1", khach, "DELIVERED", "COD", 225000, "2020-03-09 17:30:00");
+        long don1 = don(suffix + "-1", khach, "DELIVERED", "COD", 225000, "2020-03-10 00:30:00");
         dong(don1, bienThe, "TK-" + suffix, 100000, 2);
-        thanhToan(don1, "COD-TK-" + suffix, 225000, "PAID", "2020-03-09 17:40:00");
-        long don2 = don(suffix + "-2", khach, "CANCELLED", "MOMO", 125000, "2020-03-12 03:00:00");
+        thanhToan(don1, "COD-TK-" + suffix, 225000, "PAID", "2020-03-10 00:40:00");
+        long don2 = don(suffix + "-2", khach, "CANCELLED", "MOMO", 125000, "2020-03-12 10:00:00");
         dong(don2, bienThe, "TK-" + suffix, 100000, 1);
-        thanhToan(don2, "MOMO-TK-" + suffix, 125000, "PAID", "2020-03-12 03:05:00");
+        thanhToan(don2, "MOMO-TK-" + suffix, 125000, "PAID", "2020-03-12 10:05:00");
         // Kỳ trước 03–09/03 (09/03 16:59 UTC vẫn là 09/03 23:59 giờ VN).
-        long don3 = don(suffix + "-3", khach, "DELIVERED", "COD", 125000, "2020-03-09 16:59:00");
+        long don3 = don(suffix + "-3", khach, "DELIVERED", "COD", 125000, "2020-03-09 23:59:00");
         dong(don3, bienThe, "TK-" + suffix, 100000, 1);
-        thanhToan(don3, "COD-TK3-" + suffix, 125000, "PAID", "2020-03-09 16:59:00");
+        thanhToan(don3, "COD-TK3-" + suffix, 125000, "PAID", "2020-03-09 23:59:00");
         // Đơn 3 đặt ở kỳ trước nhưng giao ở đúng đầu kỳ hiện tại. Đơn 1 giao sau kỳ hiện tại.
-        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong = '2020-03-09 17:00:00' WHERE ma_don_hang = ?").param(don3).update();
-        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong = '2020-03-16 17:00:00', tam_tinh = 210000, so_tien_giam = 10000 WHERE ma_don_hang = ?")
+        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong = '2020-03-10 00:00:00' WHERE ma_don_hang = ?").param(don3).update();
+        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong = '2020-03-17 00:00:00', tam_tinh = 210000, so_tien_giam = 10000 WHERE ma_don_hang = ?")
             .param(don1).update();
         jdbc.sql("UPDATE bien_the_san_pham SET so_luong_tam_giu = 5 WHERE ma_bien_the = ?").param(bienThe).update();
 
-        long don4 = don(suffix + "-4", khach, "PENDING_PAYMENT", "MOMO", 125000, "2020-03-12 03:10:00");
+        long don4 = don(suffix + "-4", khach, "PENDING_PAYMENT", "MOMO", 125000, "2020-03-12 10:10:00");
         jdbc.sql("""
             INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai, ngay_tao)
-            VALUES (?, ?, 'MOMO_MOCK', 125000, 'PENDING', '2020-03-12 03:10:00'),
-                   (?, ?, 'MOMO_MOCK', 125000, 'FAILED', '2020-03-12 03:11:00')
+            VALUES (?, ?, 'MOMO_MOCK', 125000, 'PENDING', '2020-03-12 10:10:00'),
+                   (?, ?, 'MOMO_MOCK', 125000, 'FAILED', '2020-03-12 10:11:00')
             """).params(don4, "P20C-P-" + suffix, don4, "P20C-F-" + suffix).update();
         jdbc.sql("""
             INSERT INTO tam_giu_ton_kho (ma_don_hang, ma_bien_the, so_luong, het_han_luc, trang_thai)
-            VALUES (?, ?, 1, '2020-03-12 03:25:00', 'HELD')
+            VALUES (?, ?, 1, '2020-03-12 10:25:00', 'HELD')
             """).params(don4, bienThe).update();
         jdbc.sql("""
             INSERT INTO yeu_cau_doi_tra (ma_don_hang, ma_nguoi_dung, trang_thai, ly_do, ngay_yeu_cau)
-            VALUES (?, ?, 'PENDING', 'Lý do QA', UTC_TIMESTAMP(6))
+            VALUES (?, ?, 'PENDING', 'Lý do QA', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
             """).params(don3, khach).update();
         jdbc.sql("""
             INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, gioi_han_su_dung,
                 so_luot_da_dung, so_luot_tam_giu, bat_dau_luc, ket_thuc_luc)
-            VALUES (?, 'FIXED', 10000, 5, 1, 2, '2020-03-06 00:00:00', '2020-03-17 00:00:00')
+            VALUES (?, 'FIXED', 10000, 5, 1, 2, '2020-03-06 07:00:00', '2020-03-17 07:00:00')
             """).param("P20C-" + suffix).update();
 
         var form = new BoLocThongKe_Form();

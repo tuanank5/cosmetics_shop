@@ -26,7 +26,7 @@ public record LanThanhToan_Dto(Long maLan, String cong, BigDecimal soTien, Strin
         return "REFUNDED".equals(trangThai) ? "Đã hoàn tiền" : THIEU;
     }
 
-    public static String gioVietNam(LocalDateTime utc) {
-        return utc == null ? THIEU : GIO_VN.format(utc.plusHours(7));
+    public static String gioVietNam(LocalDateTime luc) {
+        return luc == null ? THIEU : GIO_VN.format(luc);
     }
 }

@@ -27,7 +27,7 @@
             <a th:if="${base == '/admin/returns'}" th:href="@{/admin/support/{id}(id=${yc.ma})}">Mở cuộc hỗ trợ</a>
         </p>
         <details><summary>Tiến trình xử lý</summary><ol><li th:each="m : ${trang.tienTrinh}">
-            <time th:text="${m.luc}"></time> UTC · <span th:text="${m.nhan()}"></span> <span th:text="${m.ghiChu}"></span>
+            <time th:text="${m.luc}"></time> · <span th:text="${m.nhan()}"></span> <span th:text="${m.ghiChu}"></span>
         </li></ol></details>
         <section><h2>Bằng chứng</h2>
             <p th:if="${#lists.isEmpty(trang.bangChung)}">Chưa có tệp đính kèm.</p>
@@ -49,7 +49,7 @@
         <section th:if="${base == '/account/returns' and !trang.dotNhan.isEmpty()}">
             <h2>Các đợt nhận hàng</h2>
             <ul><li th:each="d : ${trang.dotNhan}">
-                <span th:text="|${d.lucNhan} UTC · ${d.bienThe} × ${d.soLuong}|"></span>
+                <span th:text="|${d.lucNhan} · ${d.bienThe} × ${d.soLuong}|"></span>
                 <p th:if="${d.duBan == null}">Chờ xác nhận kiểm định</p>
                 <p th:if="${d.duBan != null}" th:text="|Đủ bán ${d.duBan} · Đã mở ${d.daMo} · Hỏng ${d.hong} · Cách ly khác ${d.cachLyKhac}|"></p>
             </li></ul>
@@ -125,9 +125,9 @@
             <div th:each="d, it : ${dongNhan}">
                 <p th:text="|Kiện ${d.thamChieu} · ${d.ten} × ${d.nhan}|"></p>
                 <p th:if="${d.duBan != null}" th:text="|Đủ bán ${d.duBan} · Đã mở ${d.daMo} · Hỏng ${d.hong} · Khác ${d.khac} · ${d.lyDo}|"></p>
-                <p th:text="|Người nhận #${d.nguoiNhan} · ${d.lucNhan} UTC|"></p>
-                <p th:if="${d.lucKiem != null}" th:text="|Người kiểm #${d.nguoiKiem} · ${d.lucKiem} UTC|"></p>
-                <p th:if="${d.daChot}" th:text="|Đã xác nhận · Admin #${d.nguoiChot} · ${d.lucChot} UTC|"></p>
+                <p th:text="|Người nhận #${d.nguoiNhan} · ${d.lucNhan}|"></p>
+                <p th:if="${d.lucKiem != null}" th:text="|Người kiểm #${d.nguoiKiem} · ${d.lucKiem}|"></p>
+                <p th:if="${d.daChot}" th:text="|Đã xác nhận · Admin #${d.nguoiChot} · ${d.lucChot}|"></p>
                 <form th:unless="${d.daChot}" method="post" th:action="@{/admin/returns/{id}/inspect(id=${yc.ma})}">
                     <fieldset><legend>Kiểm định dòng nhận</legend>
                         <input type="hidden" name="dong" th:value="${d.maDong}">

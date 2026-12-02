@@ -1,5 +1,7 @@
 package com.beautyshop.service;
 
+import com.beautyshop.config.GioVietNam;
+
 import java.io.IOException;
 import java.net.URI;
 import java.nio.ByteBuffer;
@@ -71,7 +73,7 @@ public class KienThucSanPham_Service {
                         && !uri.getHost().toLowerCase(Locale.ROOT).endsWith("."+domain))
                         throw new IllegalArgumentException("Nguồn không khớp tên miền chính hãng tại Mỹ.");
                     var date=LocalDate.parse(row.get("source_checked_at"));
-                    if(date.isAfter(LocalDate.now()))throw new IllegalArgumentException("Ngày đối chiếu trong tương lai.");
+                    if(date.isAfter(LocalDate.now(GioVietNam.MUI_GIO)))throw new IllegalArgumentException("Ngày đối chiếu trong tương lai.");
                     int count=0;
                     for(String key:FIELDS){
                         String value=row.get(key).strip();
@@ -134,7 +136,7 @@ public class KienThucSanPham_Service {
         if(approve)jdbc.sql("""
             UPDATE kien_thuc_san_pham SET trang_thai='SUPERSEDED' WHERE ma_san_pham=? AND truong=? AND trang_thai='APPROVED'
             """).params(item.getKey(),item.getValue()).update();
-        jdbc.sql("UPDATE kien_thuc_san_pham SET trang_thai=?,nguoi_duyet=?,ngay_duyet=UTC_TIMESTAMP(6) WHERE ma=?")
+        jdbc.sql("UPDATE kien_thuc_san_pham SET trang_thai=?,nguoi_duyet=?,ngay_duyet=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma=?")
             .params(approve?"APPROVED":"REJECTED",admin,id).update();
         if(approve)queue(slug);
     }
@@ -143,7 +145,7 @@ public class KienThucSanPham_Service {
     public void queue(String slug) {
         if(jdbc.sql("""
             UPDATE dong_bo_tri_thuc SET phien_ban=phien_ban+1,trang_thai='PENDING',khoa=NULL,lan_thu=0,
-            hen_luc=UTC_TIMESTAMP(6),loi=NULL WHERE slug=?
+            hen_luc=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),loi=NULL WHERE slug=?
             """).param(slug).update()!=1)throw new IllegalArgumentException("Không tìm thấy sản phẩm.");
     }
     public List<Map<String,Object>> status() {

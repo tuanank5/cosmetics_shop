@@ -334,7 +334,7 @@
           <thead><tr><th scope="col">Mã đơn</th><th scope="col">Lý do</th><th scope="col">Ngày yêu cầu</th>
             <th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
           <tbody>
-            <tr th:each="r : ${tq.doiTraChoChiTiet}" th:with="ngay=${tq.gioVietNam(r.ngayYeuCauUtc)}">
+            <tr th:each="r : ${tq.doiTraChoChiTiet}" th:with="ngay=${r.ngayYeuCau}">
               <th scope="row" th:text="${r.maDon}"></th>
               <td th:text="${#strings.abbreviate(r.lyDo, 100)}"></td>
               <td><time th:attr="datetime=${ngay}" th:text="${#temporals.format(ngay, 'dd/MM/yyyy HH:mm')}"></time></td>
@@ -357,7 +357,7 @@
           <thead><tr><th scope="col">Mã đơn</th><th scope="col">Số tiền</th><th scope="col">Trạng thái</th>
             <th scope="col">Thời điểm</th><th scope="col">Chi tiết</th></tr></thead>
           <tbody>
-            <tr th:each="p : ${tq.canhBaoThanhToan}" th:with="gio=${tq.gioVietNam(p.thoiDiemUtc)}">
+            <tr th:each="p : ${tq.canhBaoThanhToan}" th:with="gio=${p.thoiDiem}">
               <th scope="row" th:text="${p.maDon}"></th>
               <td><span th:replace="~{fragments/ui :: money(${p.soTien})}"></span></td>
               <td th:switch="${p.trangThai}">
@@ -386,7 +386,7 @@
           <caption class="visually-hidden">Mã giảm giá sắp hết hạn và số lượt còn lại</caption>
           <thead><tr><th scope="col">Mã giảm giá</th><th scope="col">Hết hạn lúc</th><th scope="col">Lượt dùng còn lại</th></tr></thead>
           <tbody>
-            <tr th:each="v : ${tq.voucherSapHetHanChiTiet}" th:with="gio=${tq.gioVietNam(v.ketThucUtc)}">
+            <tr th:each="v : ${tq.voucherSapHetHanChiTiet}" th:with="gio=${v.ketThuc}">
               <th scope="row"><a class="text-link" th:href="@{/admin/vouchers/{id}/edit(id=${v.maVoucher},nav='dashboard',range=${ky.range},from=${ky.range == null ? ky.tu : null},to=${ky.range == null ? ky.den : null})}" th:text="${v.maApDung}"></a></th>
               <td><time th:attr="datetime=${gio}" th:text="${#temporals.format(gio, 'dd/MM/yyyy HH:mm')}"></time></td>
               <td th:text="${v.luotConLai == null ? 'Không giới hạn' : v.luotConLai}"></td>

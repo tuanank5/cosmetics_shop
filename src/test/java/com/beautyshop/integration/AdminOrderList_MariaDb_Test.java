@@ -91,8 +91,8 @@ class AdminOrderList_MariaDb_Test {
         long truoc = tao(owner, ma + "-BEFORE", "COD", "CONFIRMED", 1000);
         long trong = tao(owner, ma + "-IN", "COD", "CONFIRMED", 1000);
         long sau = tao(owner, ma + "-AFTER", "COD", "CONFIRMED", 1000);
-        for (var buoc : List.of(new Ngay(truoc, "2026-01-01 16:59:59"), new Ngay(trong, "2026-01-01 17:00:00"),
-                new Ngay(sau, "2026-01-02 17:00:00"))) {
+        for (var buoc : List.of(new Ngay(truoc, "2026-01-01 23:59:59"), new Ngay(trong, "2026-01-02 00:00:00"),
+                new Ngay(sau, "2026-01-03 00:00:00"))) {
             jdbc.sql("UPDATE don_hang SET ngay_tao = ? WHERE ma_don_hang = ?").params(buoc.luc(), buoc.id()).update();
             lan(buoc.id(), "COD-" + buoc.id(), "COD", "UNPAID", 1000);
         }

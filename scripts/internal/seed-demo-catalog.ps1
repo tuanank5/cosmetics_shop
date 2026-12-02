@@ -121,7 +121,7 @@ ON DUPLICATE KEY UPDATE url_hinh_anh = IF(url_hinh_anh IS NULL OR url_hinh_anh L
 if (!$ImagesOnly) { $statements.Add(@'
 INSERT INTO phieu_giam_gia (ma_ap_dung, loai_giam_gia, gia_tri_giam, muc_giam_toi_da, don_toi_thieu,
     gioi_han_su_dung, bat_dau_luc, ket_thuc_luc)
-VALUES ('DEMO10', 'PERCENT', 10, 50000, 200000, 20, UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() + INTERVAL 30 DAY)
+VALUES ('DEMO10', 'PERCENT', 10, 50000, 200000, 20, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 DAY, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) + INTERVAL 30 DAY)
 ON DUPLICATE KEY UPDATE ma_phieu_giam_gia=ma_phieu_giam_gia;
 '@)
 }

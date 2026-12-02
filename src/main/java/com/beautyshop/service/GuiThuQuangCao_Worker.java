@@ -67,21 +67,21 @@ public class GuiThuQuangCao_Worker {
 
     private LanGui giuLuot() {
         jdbc.sql("SELECT ma FROM dieu_phoi_thu WHERE ma=1 FOR UPDATE").query(Integer.class).single();
-        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='UNKNOWN' WHERE trang_thai='PROCESSING' AND bat_dau<UTC_TIMESTAMP()-INTERVAL 5 MINUTE").update();
-        long day=jdbc.sql("SELECT COUNT(*) FROM lan_gui_quang_cao WHERE bat_dau>UTC_TIMESTAMP()-INTERVAL 1 DAY").query(Long.class).single();
-        long minute=jdbc.sql("SELECT COUNT(*) FROM lan_gui_quang_cao WHERE bat_dau>UTC_TIMESTAMP()-INTERVAL 1 MINUTE").query(Long.class).single();
+        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='UNKNOWN' WHERE trang_thai='PROCESSING' AND bat_dau<TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 5 MINUTE").update();
+        long day=jdbc.sql("SELECT COUNT(*) FROM lan_gui_quang_cao WHERE bat_dau>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 DAY").query(Long.class).single();
+        long minute=jdbc.sql("SELECT COUNT(*) FROM lan_gui_quang_cao WHERE bat_dau>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 MINUTE").query(Long.class).single();
         if (day>=limit("daily-limit",50) || minute>=limit("rate-limit",5)) return null;
         var id=jdbc.sql("""
-            SELECT t.ma FROM thu_quang_cao t WHERE t.trang_thai IN ('QUEUED','RETRY_PENDING') AND t.thu_lai<=UTC_TIMESTAMP(6)
-            AND NOT EXISTS (SELECT 1 FROM thu_quang_cao a WHERE a.email_bam=t.email_bam AND a.ma<>t.ma AND a.bat_dau>UTC_TIMESTAMP()-INTERVAL 1 DAY)
+            SELECT t.ma FROM thu_quang_cao t WHERE t.trang_thai IN ('QUEUED','RETRY_PENDING') AND t.thu_lai<=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
+            AND NOT EXISTS (SELECT 1 FROM thu_quang_cao a WHERE a.email_bam=t.email_bam AND a.ma<>t.ma AND a.bat_dau>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 DAY)
             ORDER BY t.ma LIMIT 1 FOR UPDATE
             """).query(Long.class).optional();
         if (id.isEmpty()) return null;
         long ma=id.get();
         byte[] bytes=new byte[32]; random.nextBytes(bytes);
         String token=Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-        jdbc.sql("INSERT INTO lan_gui_quang_cao(ma_thu,bat_dau) VALUES(?,UTC_TIMESTAMP(6))").param(ma).update();
-        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='PROCESSING',bat_dau=UTC_TIMESTAMP(6),lan_thu=lan_thu+1,huy_bam=SHA2(?,256) WHERE ma=?")
+        jdbc.sql("INSERT INTO lan_gui_quang_cao(ma_thu,bat_dau) VALUES(?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))").param(ma).update();
+        jdbc.sql("UPDATE thu_quang_cao SET trang_thai='PROCESSING',bat_dau=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),lan_thu=lan_thu+1,huy_bam=SHA2(?,256) WHERE ma=?")
             .params(token,ma).update();
         return new LanGui(ma,token);
     }
@@ -94,7 +94,7 @@ public class GuiThuQuangCao_Worker {
             JOIN tuy_chon_thu u USING(ma_nguoi_dung) WHERE t.ma=? AND t.trang_thai='PROCESSING'
             AND t.email_bam=u.email_bam AND
             """ + ThuQuangCao_Service.DIEU_KIEN + """
-             AND (c.ma_phieu IS NOT NULL OR c.hieu_luc_den > TIMESTAMPADD(HOUR,7,UTC_TIMESTAMP()))
+             AND (c.ma_phieu IS NOT NULL OR c.hieu_luc_den > TIMESTAMPADD(HOUR, 7, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))))
              AND (c.duong_dan IN ('','/products') OR EXISTS (SELECT 1 FROM san_pham s
                JOIN thuong_hieu h USING(ma_thuong_hieu) JOIN danh_muc d USING(ma_danh_muc)
                WHERE CONCAT('/products/',s.duong_dan)=c.duong_dan AND h.dang_hoat_dong AND d.dang_hoat_dong
@@ -158,7 +158,7 @@ public class GuiThuQuangCao_Worker {
     private NoiDung noiDung(String tieuDe,String body,String dich,Map<String,Object> voucher,Object tu,Object den,String cancel) {
         String title=tieuDe.replaceAll("[\r\n]"," ");
         String code=voucher.isEmpty()?tu+" – "+den+" (giờ Việt Nam)":"Mã "+voucher.get("ma_ap_dung")+" · "
-            +voucher.get("bat_dau_luc")+" – "+voucher.get("ket_thuc_luc")+" (UTC)";
+            +voucher.get("bat_dau_luc")+" – "+voucher.get("ket_thuc_luc");
         String link=setting("public-url")+ThongBaoKhuyenMai_Service.duongDan(dich.isBlank()?"/products":dich);
         String footer=local()?setting("sender-info"):String.join(" · ",setting("sender-name"),setting("sender-address"),setting("sender-contact"));
         String html="<div style='max-width:600px;background:#19191d;color:#faf7ef;padding:32px;font:16px/1.6 Georgia'>"
@@ -169,7 +169,7 @@ public class GuiThuQuangCao_Worker {
     }
     private static String esc(String s) { return HtmlUtils.htmlEscape(s); }
     private void ketQua(long id,String state) {
-        jdbc.sql("UPDATE thu_quang_cao SET trang_thai=?,thu_lai=TIMESTAMPADD(MINUTE,POW(2,lan_thu),UTC_TIMESTAMP()) WHERE ma=? AND trang_thai='PROCESSING'")
+        jdbc.sql("UPDATE thu_quang_cao SET trang_thai=?,thu_lai=TIMESTAMPADD(MINUTE,POW(2,lan_thu),TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))) WHERE ma=? AND trang_thai='PROCESSING'")
             .params(state,id).update();
     }
 }

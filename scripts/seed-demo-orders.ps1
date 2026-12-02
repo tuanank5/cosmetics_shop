@@ -141,7 +141,6 @@ $statements = New-Object 'Collections.Generic.List[string]'
 $statements.Add('START TRANSACTION;')
 
 # Customers are created at different ages so "Khách hàng mới" has data in several periods.
-# nguoi_dung.ngay_tao follows the column default (DB-local CURRENT_TIMESTAMP), so it is written in DB-local time.
 $customerAges = @(150, 110, 84, 60, 41, 22, 12, 4) | Select-Object -First $CustomerCount
 for ($k = 1; $k -le $CustomerCount; $k++) {
     $email = "demo-khach-$k@example.test"
@@ -150,7 +149,7 @@ for ($k = 1; $k -le $CustomerCount; $k++) {
     $age = $customerAges[$k - 1]
     $statements.Add(@"
 INSERT INTO nguoi_dung (email, mat_khau_bam, ho_ten, so_dien_thoai, vai_tro, kich_hoat, ngay_tao)
-SELECT '$email', '$(New-RandomBcryptShape)', $name, '$phone', 'CUSTOMER', TRUE, CURRENT_TIMESTAMP(6) - INTERVAL $age DAY
+SELECT '$email', '$(New-RandomBcryptShape)', $name, '$phone', 'CUSTOMER', TRUE, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL $age DAY
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM nguoi_dung WHERE email = '$email');
 SET @kh$k = (SELECT ma_nguoi_dung FROM nguoi_dung WHERE email = '$email');
 "@)
@@ -201,7 +200,7 @@ for ($n = 1; $n -le $OrderCount; $n++) {
     foreach ($line in $lines) { $subtotal += $line.Sku.Price * $line.Qty }
     $fee = if ($subtotal -ge 500000) { [decimal]0 } else { [decimal]25000 }
     $total = $subtotal + $fee
-    $created = "UTC_TIMESTAMP(6) - INTERVAL $minutesAgo MINUTE"
+    $created = "TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL $minutesAgo MINUTE"
     $shipMinutes = [Math]::Max(30, $minutesAgo - 1440 - $rand.Next(0, 600))
     $deliverMinutes = [Math]::Max(20, $minutesAgo - 2 * 1440 - $rand.Next(0, 1440))
     $receiver = SqlText "[DEMO] Khách demo $customer"
@@ -243,16 +242,16 @@ VALUES (@d, $($s.Id), '$($s.Sku)', $(SqlText $s.Product), $(SqlText $s.Variant),
         }
     } else {
         if ($status -eq 'DELIVERED') {
-            $statements.Add("INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai, ngay_tao, ngay_thanh_toan) VALUES (@d, CONCAT('COD-', @d), 'COD', $total, 'PAID', $created, UTC_TIMESTAMP(6) - INTERVAL $deliverMinutes MINUTE);")
+            $statements.Add("INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai, ngay_tao, ngay_thanh_toan) VALUES (@d, CONCAT('COD-', @d), 'COD', $total, 'PAID', $created, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL $deliverMinutes MINUTE);")
         } else {
             $statements.Add("INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai, ngay_tao) VALUES (@d, CONCAT('COD-', @d), 'COD', $total, 'UNPAID', $created);")
         }
     }
     if ($status -eq 'SHIPPING') {
-        $statements.Add("INSERT INTO van_chuyen (ma_don_hang, trang_thai, ngay_gui_hang) VALUES (@d, 'SHIPPING', UTC_TIMESTAMP(6) - INTERVAL $shipMinutes MINUTE);")
+        $statements.Add("INSERT INTO van_chuyen (ma_don_hang, trang_thai, ngay_gui_hang) VALUES (@d, 'SHIPPING', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL $shipMinutes MINUTE);")
     } elseif ($status -eq 'DELIVERED') {
-        $statements.Add("INSERT INTO van_chuyen (ma_don_hang, trang_thai, ngay_gui_hang, ngay_giao_thanh_cong) VALUES (@d, 'DELIVERED', UTC_TIMESTAMP(6) - INTERVAL $shipMinutes MINUTE, UTC_TIMESTAMP(6) - INTERVAL $deliverMinutes MINUTE);")
-        $statements.Add("UPDATE don_hang SET ngay_giao_thanh_cong = UTC_TIMESTAMP(6) - INTERVAL $deliverMinutes MINUTE WHERE ma_don_hang = @d;")
+        $statements.Add("INSERT INTO van_chuyen (ma_don_hang, trang_thai, ngay_gui_hang, ngay_giao_thanh_cong) VALUES (@d, 'DELIVERED', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL $shipMinutes MINUTE, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL $deliverMinutes MINUTE);")
+        $statements.Add("UPDATE don_hang SET ngay_giao_thanh_cong = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL $deliverMinutes MINUTE WHERE ma_don_hang = @d;")
     }
     $statements.Add("UPDATE don_hang SET trang_thai = '$status' WHERE ma_don_hang = @d;")
     $counts[$status] = 1 + [int]$counts[$status]

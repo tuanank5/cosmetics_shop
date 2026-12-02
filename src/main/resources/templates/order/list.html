@@ -111,7 +111,7 @@
             <tbody>
                 <tr th:each="muc : ${donHang}" th:id="|customer-order-${muc.maDonHang}|" data-scroll-row tabindex="-1">
                     <th scope="row" th:text="${muc.maHienThi}"></th>
-                    <td><time th:datetime="|${muc.ngayTao}Z|" th:text="${#temporals.format(muc.ngayTao.plusHours(7), 'dd/MM/yyyy HH:mm')}"></time></td>
+                    <td><time th:datetime="|${muc.ngayTao}+07:00|" th:text="${#temporals.format(muc.ngayTao, 'dd/MM/yyyy HH:mm')}"></time></td>
                     <td><span class="customer-order-status" th:text="${muc.trangThai.label}"></span></td>
                     <td class="num"><span th:replace="~{fragments/ui :: money(${muc.tong})}"></span></td>
                     <td><a class="btn btn--secondary admin-button" data-scroll-entry

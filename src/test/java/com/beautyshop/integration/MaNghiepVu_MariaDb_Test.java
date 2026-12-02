@@ -29,9 +29,9 @@ class MaNghiepVu_MariaDb_Test {
         assertThat(jdbc.sql("SHOW TABLES").query(String.class).list()).isEmpty();
         Flyway.configure().dataSource(db).target("14").load().migrate();
         jdbc.sql("INSERT INTO nguoi_dung(email,mat_khau_bam,ho_ten,vai_tro) VALUES ('qa@example.invalid','fixture','QA','CUSTOMER')").update();
-        String truoc = "2026-11-30 16:59:59";
-        String sau = "2026-11-30 17:00:00";
-        jdbc.sql(INSERT).params("BS-legacy", truoc).query(String.class).single();
+        String truoc = "2026-11-30 23:59:59";
+        String sau = "2026-12-01 00:00:00";
+        jdbc.sql(INSERT).params("BS-legacy", "2026-11-30 16:59:59").query(String.class).single();
         var v15 = Flyway.configure().dataSource(db).target("15").load();
         v15.migrate();
         assertThat(v15.info().current().getChecksum()).isEqualTo(1961304180);

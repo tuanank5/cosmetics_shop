@@ -101,7 +101,7 @@ public class GioHang_Repository {
                 ON DUPLICATE KEY UPDATE so_luong = VALUES(so_luong)
                 """).params(maGio, maBienThe, soLuong).update();
         }
-        jdbc.sql("UPDATE gio_hang SET ngay_cap_nhat = UTC_TIMESTAMP(6) WHERE ma_gio_hang = ?").param(maGio).update();
+        jdbc.sql("UPDATE gio_hang SET ngay_cap_nhat = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_gio_hang = ?").param(maGio).update();
     }
 
     public record MucGio(long maBienThe, String tenSanPham, String tenBienThe, BigDecimal giaBan, int khaDung,
@@ -124,6 +124,6 @@ public class GioHang_Repository {
 
     public void xoaCacMuc(long maGio) {
         jdbc.sql("DELETE FROM chi_tiet_gio_hang WHERE ma_gio_hang = ?").param(maGio).update();
-        jdbc.sql("UPDATE gio_hang SET ngay_cap_nhat = UTC_TIMESTAMP(6) WHERE ma_gio_hang = ?").param(maGio).update();
+        jdbc.sql("UPDATE gio_hang SET ngay_cap_nhat = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_gio_hang = ?").param(maGio).update();
     }
 }

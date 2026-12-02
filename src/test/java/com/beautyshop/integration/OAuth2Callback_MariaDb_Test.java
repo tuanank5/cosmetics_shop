@@ -91,14 +91,14 @@ class OAuth2Callback_MariaDb_Test {
         Clients.googleEmail = UUID.randomUUID() + "@example.invalid";
         Clients.googleSubject = UUID.randomUUID().toString();
         var customer = new NguoiDung(UUID.randomUUID() + "@example.invalid", encoder.encode(PASSWORD), "Fixture");
-        customer.xacNhanEmail(LocalDateTime.now(java.time.ZoneOffset.UTC));
+        customer.xacNhanEmail(com.beautyshop.config.GioVietNam.bayGio());
         users.saveAndFlush(customer);
         byte[] bytes = new byte[32];
         new java.security.SecureRandom().nextBytes(bytes);
         String token = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         resets.saveAndFlush(new com.beautyshop.model.YeuCauDatLaiMatKhau(customer,
             java.security.MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8)),
-            LocalDateTime.now(java.time.ZoneOffset.UTC), "SELF", UUID.randomUUID().toString()));
+            com.beautyshop.config.GioVietNam.bayGio(), "SELF", UUID.randomUUID().toString()));
         when(otp.guiOTP(Clients.googleEmail, "security")).thenReturn("fixture-challenge");
         when(otp.xacThucOTP("fixture-challenge", "123456")).thenReturn(true);
         Clients.server.createContext("/authorize", exchange -> {
@@ -268,7 +268,7 @@ class OAuth2Callback_MariaDb_Test {
         Clients.googleEmail = UUID.randomUUID() + "@example.invalid";
         Clients.googleSubject = UUID.randomUUID().toString();
         var customer = new NguoiDung(Clients.googleEmail, encoder.encode(PASSWORD), "Customer");
-        customer.xacNhanEmail(LocalDateTime.now(java.time.ZoneOffset.UTC));
+        customer.xacNhanEmail(com.beautyshop.config.GioVietNam.bayGio());
         users.saveAndFlush(customer);
         String github = UUID.randomUUID().toString();
         identities.saveAllAndFlush(List.of(new DanhTinhOAuth(customer, "google", Clients.googleSubject, LocalDateTime.now()),

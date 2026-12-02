@@ -1,5 +1,7 @@
 package com.beautyshop.service;
 
+import com.beautyshop.config.GioVietNam;
+
 import org.springframework.security.access.prepost.PreAuthorize;
 import com.beautyshop.dto.DangKy_Form;
 import com.beautyshop.dto.HoSo_Form;
@@ -64,7 +66,7 @@ public class NguoiDung_Service {
             );
         }
         var nguoiDung = new NguoiDung(emailChuanHoa, matKhauBam, hoTen.strip());
-        nguoiDung.xacNhanEmail(java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
+        nguoiDung.xacNhanEmail(GioVietNam.bayGio());
         repository.saveAndFlush(nguoiDung);
     }
 

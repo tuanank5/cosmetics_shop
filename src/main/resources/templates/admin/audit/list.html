@@ -11,18 +11,18 @@
         <label>Kết quả<select name="result"><option value="">Tất cả</option>
             <option th:each="r : ${ {'SUCCESS','FAILED'} }" th:value="${r}" th:text="${r}" th:selected="${r == loc['result']}"></option>
         </select></label>
-        <label>Ngày (UTC)<input type="date" name="date" th:value="${loc['date']}"></label>
+        <label>Ngày<input type="date" name="date" th:value="${loc['date']}"></label>
         <label>Sắp xếp<select name="sort"><option value="newest">Mới nhất</option>
             <option value="oldest" th:selected="${loc['sort'] == 'oldest'}">Cũ nhất</option></select></label>
         <button class="btn btn--primary">Lọc nhật ký</button>
     </form>
     <p data-scroll-list-start="audit" tabindex="-1" th:text="${pager.moTa('sự kiện')}"></p>
     <div class="admin-table-scroll"><table class="admin-table"><thead><tr>
-        <th>ID</th><th>Thời gian UTC</th><th>Hành động</th><th>Đối tượng</th><th>Kết quả</th>
+        <th>ID</th><th>Thời gian</th><th>Hành động</th><th>Đối tượng</th><th>Kết quả</th>
     </tr></thead><tbody>
         <tr th:each="r : ${rows}" th:id="|audit-${r.id}|" data-scroll-row tabindex="-1">
             <td><a data-scroll-entry th:href="@{|/admin/audit/${r.id}${query}|}" th:text="${r.id}"></a></td>
-            <td th:text="${r.utc}"></td><td th:text="${r.action}"></td>
+            <td th:text="${r.thoiGian}"></td><td th:text="${r.action}"></td>
             <td th:text="|${r.loai} #${r.target}|"></td><td th:text="${r.result}"></td>
         </tr>
     </tbody></table></div>

@@ -24,9 +24,9 @@ public class ThuTrangThaiTaiKhoan {
         public String getNhan() { return nhan; }
     }
 
-    public record TomTat(long dich, long admin, LocalDateTime utc, LyDoTaiKhoan lyDo, TrangThai trangThai, String correlation, int soLanGui) {}
+    public record TomTat(long dich, long admin, LocalDateTime thoiGian, LyDoTaiKhoan lyDo, TrangThai trangThai, String correlation, int soLanGui) {}
     private static final String TOM_TAT = """
-        SELECT ma_nguoi_dung AS dich, ma_admin AS admin, thoi_diem AS utc, ly_do AS lyDo,
+        SELECT ma_nguoi_dung AS dich, ma_admin AS admin, thoi_diem AS thoiGian, ly_do AS lyDo,
                trang_thai AS trangThai, ma_thao_tac AS correlation, so_lan_gui AS soLanGui FROM thu_trang_thai_tai_khoan
         """;
     private final JdbcClient jdbc;
@@ -57,7 +57,7 @@ public class ThuTrangThaiTaiKhoan {
             INSERT INTO thu_trang_thai_tai_khoan
                 (ma_thao_tac,ma_admin,ma_nguoi_dung,mo_khoa,phien_ban_truoc,ly_do,nguoi_nhan,
                  thoi_diem,trang_thai,gui_tu)
-            VALUES (:id,:admin,:dich,:mo,:version,:lyDo,:email,UTC_TIMESTAMP(6),:trangThai,UTC_TIMESTAMP(6))
+            VALUES (:id,:admin,:dich,:mo,:version,:lyDo,:email,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),:trangThai,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
             """).param("id", id.toString()).param("admin", admin).param("dich", dich.getMaNguoiDung())
             .param("mo", lyDo.isMoKhoa()).param("version", version).param("lyDo", lyDo.name())
             .param("email", verified ? dich.getEmail() : null, Types.VARCHAR)

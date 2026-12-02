@@ -2,8 +2,6 @@
 package com.beautyshop.service;
 
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 import org.springframework.mail.SimpleMailMessage;
@@ -70,9 +68,8 @@ public class Email_Service {
         Trân trọng,
         BeautyShop""";
 
-    void guiTrangThai(UUID event, String email, boolean moKhoa, LocalDateTime utc) {
-        var gio = utc.atOffset(ZoneOffset.UTC).atZoneSameInstant(ZoneId.of("Asia/Ho_Chi_Minh"));
-        var luc = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(gio);
+    void guiTrangThai(UUID event, String email, boolean moKhoa, LocalDateTime thoiDiem) {
+        var luc = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(thoiDiem);
         mailSender.send(message -> {
             var helper = new MimeMessageHelper(message, false, "UTF-8");
             if (!from.isBlank()) helper.setFrom(from);

@@ -105,7 +105,7 @@ public class TriThuc_Repository {
     public List<Long> banChay() {
         return jdbc.sql(ThongKe_Repository.DON_DA_THU + """
             SELECT b.ma_san_pham FROM don_da_thu d JOIN chi_tiet_don_hang c USING(ma_don_hang)
-            JOIN bien_the_san_pham b USING(ma_bien_the) WHERE d.ngay_thu >= UTC_TIMESTAMP()-INTERVAL 30 DAY
+            JOIN bien_the_san_pham b USING(ma_bien_the) WHERE d.ngay_thu >= TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 30 DAY
             GROUP BY b.ma_san_pham ORDER BY SUM(c.so_luong) DESC,b.ma_san_pham
             """).query(Long.class).list();
     }

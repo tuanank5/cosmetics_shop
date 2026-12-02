@@ -39,7 +39,7 @@ Cần scheduler dọn những reservation quá hạn **chỉ khi được xác m
 
 | Phương thức | Đầu vào và hành vi |
 |---|---|
-| `reserveAtomically(maDonHang, maBienThe, soLuong)` | Đơn MOMO. Tạo giữ hàng `HELD` trong 15 phút theo UTC. Gọi lại với cùng số lượng khi còn `HELD` giữ nguyên số lượng và mốc hết hạn. |
+| `reserveAtomically(maDonHang, maBienThe, soLuong)` | Đơn MOMO. Tạo giữ hàng `HELD` trong 15 phút. Gọi lại với cùng số lượng khi còn `HELD` giữ nguyên số lượng và mốc hết hạn. |
 | `consumeReservation(maDonHang, maBienThe)` | Chuyển `HELD` sang `CONSUMED` và giảm cả tồn trong kho lẫn tồn tạm giữ. Gọi lại khi đã `CONSUMED` giữ nguyên số liệu. P07 gọi sau khi xác minh thanh toán hoặc đối soát. |
 | `releaseReservation(maDonHang, maBienThe)` | Chuyển `HELD` sang `RELEASED` và giảm tồn tạm giữ. Gọi lại khi đã `RELEASED` giữ nguyên số liệu. P07 gọi khi xác nhận an toàn để giải phóng. |
 | `deductCOD(maDonHang, maBienThe, soLuong)` | Đơn COD. Giảm tồn khả dụng và ghi nhận một lần theo cặp đơn–SKU. Gọi lại với cùng số lượng giữ nguyên số liệu. |
@@ -58,7 +58,7 @@ Caller phải tạo và flush đơn trong cùng transaction trước khi gọi, 
 
 1. `DonHang_Service.datCOD` khóa giỏ rồi khóa SKU theo mã tăng dần để đọc giá/tồn hiện hành. Địa chỉ dùng bản ghi thuộc Customer. Nếu chọn voucher, khóa và kiểm tra lượt sau khi khóa SKU.
 2. Lưu đơn, chi tiết và thanh toán COD `UNPAID`. Trừ tồn qua `TonKho_Service`, ghi nhận voucher và xóa các mục giỏ trong cùng transaction. Tính lại giá trên server ở lần đặt đơn. Báo giá tại `/checkout/quote` chỉ đọc giá và lượt hiện có.
-3. Admin chuyển theo policy. Lúc bắt đầu giao, tạo bản ghi vận chuyển. Admin xác nhận đã giao và thu tiền để ghi `DELIVERED` và `PAID` cùng lúc, với timestamp UTC.
+3. Admin chuyển theo policy. Lúc bắt đầu giao, tạo bản ghi vận chuyển. Admin xác nhận đã giao và thu tiền để ghi `DELIVERED` và `PAID` cùng lúc, với mốc thời gian Việt Nam.
 4. Hủy COD chỉ cho đơn chưa thu tiền, trước `PACKING`. Khóa đơn trước, trả tồn theo ghi nhận V2, hoàn lượt voucher rồi ghi `CANCELLED`. Retry một đơn đã hủy giữ nguyên số liệu.
 
 P07 sử dụng contract giữ tồn 15 phút ở trên và phải giữ lượt voucher cùng transaction tạo đơn online. Gọi gateway ngoài transaction. Các route P06 phục vụ COD, dùng form session/CSRF. Quản trị tạo và sửa voucher thuộc P11.
@@ -75,7 +75,7 @@ Checkout khóa giỏ, SKU theo ID rồi phiếu theo ID. Khóa phiếu bảo v�
 
 Với ví dụ 520.000 ₫, giảm HÀNG 30.000 ₫, phí chuẩn 25.000 ₫, giảm SHIP 10.000 ₫, đơn và attempt cùng chốt 505.000 ₫. Tiền giao thực trả là 15.000 ₫. Xem snapshot lịch sử trực tiếp từ đơn. [Ví dụ đã duyệt](../reviews/VOUCHER-quyet-dinh-1-3.md)
 
-Trang `/admin/vouchers` dành cho Admin. Khi tạo, hệ thống cấp mã `GGddMMyyyy-00001` theo ngày Việt Nam và giữ mã cố định khi sửa. Checkout tiếp tục bỏ khoảng trắng hai đầu và viết hoa mã được nhập. Voucher có hiệu lực từ thời điểm bắt đầu đến trước thời điểm kết thúc, theo UTC. Trường giới hạn phải đủ cho tổng lượt đã dùng và đang giữ. Lượt đã đặt và số tiền snapshot trên đơn được giữ khi Admin sửa hoặc ngừng voucher. Nếu còn đơn hoặc lịch sử giữ lượt tham chiếu thì dùng ngừng hoạt động. V9 mở rộng chứng từ giữ lượt của V1 sang hai slot.
+Trang `/admin/vouchers` dành cho Admin. Khi tạo, hệ thống cấp mã `GGddMMyyyy-00001` theo ngày Việt Nam và giữ mã cố định khi sửa. Checkout tiếp tục bỏ khoảng trắng hai đầu và viết hoa mã được nhập. Voucher có hiệu lực từ thời điểm bắt đầu đến trước thời điểm kết thúc, theo giờ Việt Nam. Trường giới hạn phải đủ cho tổng lượt đã dùng và đang giữ. Lượt đã đặt và số tiền snapshot trên đơn được giữ khi Admin sửa hoặc ngừng voucher. Nếu còn đơn hoặc lịch sử giữ lượt tham chiếu thì dùng ngừng hoạt động. V9 mở rộng chứng từ giữ lượt của V1 sang hai slot.
 
 ## 5. MoMo
 
@@ -89,7 +89,7 @@ Trang `/admin/vouchers` dành cho Admin. Khi tạo, hệ thống cấp mã `GGdd
 
 Customer tự hủy khi Order trước `PACKING` và chưa bàn giao vận chuyển. Nếu PAID: cần trạng thái `REFUND_PENDING`, không được coi tiền đã trả lại. Yêu cầu đổi trả trong 7 ngày sau DELIVERED, admin quyết định và chỉ nhập kho khi đã nhận hàng phù hợp điều kiện.
 
-Trong P08, Customer gửi một yêu cầu gồm một hoặc nhiều dòng của chính đơn đã giao. Hệ thống dùng giờ UTC của MariaDB để kiểm cửa sổ 7 ngày và khóa hàng đơn khi kiểm số lượng còn có thể yêu cầu. Admin xử lý `PENDING → APPROVED → RECEIVED → COMPLETED` hoặc `PENDING → REJECTED`. Mọi yêu cầu trừ `REJECTED` đều tính vào số lượng đã yêu cầu. Trang đổi trả chỉ thao tác trạng thái yêu cầu. Tiếp nhận hàng, điều chỉnh tồn và hoàn tiền cần quy trình vận hành riêng.
+Trong P08, Customer gửi một yêu cầu gồm một hoặc nhiều dòng của chính đơn đã giao. Hệ thống dùng giờ Việt Nam để kiểm cửa sổ 7 ngày và khóa hàng đơn khi kiểm số lượng còn có thể yêu cầu. Admin xử lý `PENDING → APPROVED → RECEIVED → COMPLETED` hoặc `PENDING → REJECTED`. Mọi yêu cầu trừ `REJECTED` đều tính vào số lượng đã yêu cầu. Trang đổi trả chỉ thao tác trạng thái yêu cầu. Tiếp nhận hàng, điều chỉnh tồn và hoàn tiền cần quy trình vận hành riêng.
 
 ## Transaction nhập trả theo kiện
 

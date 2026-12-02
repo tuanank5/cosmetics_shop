@@ -1,11 +1,11 @@
 package com.beautyshop.repository;
 
+import com.beautyshop.config.GioVietNam;
+
 import com.beautyshop.dto.BoLocDonHangAdmin;
 import com.beautyshop.order.OrderStatus;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.LinkedHashMap;
@@ -18,7 +18,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class DonHang_Repository {
-    private static final ZoneId GIO_VIET_NAM = ZoneId.of("Asia/Ho_Chi_Minh");
     private final JdbcClient jdbc;
 
     DonHang_Repository(JdbcClient jdbc) { this.jdbc = jdbc; }
@@ -41,7 +40,7 @@ public class DonHang_Repository {
                 ten_nguoi_nhan, sdt_nguoi_nhan, dia_chi_khi_dat, tam_tinh, so_tien_giam, phi_van_chuyen,
                 tong_thanh_toan, trang_thai, phuong_thuc_thanh_toan, ngay_tao)
             VALUES ('', :user, :voucher, :ten, :sdt, :diaChi, :tamTinh, :giam, :phi, :tong,
-                :trangThai, :phuongThuc, UTC_TIMESTAMP(6)) RETURNING ma_don_hang
+                :trangThai, :phuongThuc, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))) RETURNING ma_don_hang
             """).param("user", maNguoiDung).param("voucher", maVoucher, java.sql.Types.BIGINT)
             .param("ten", ten).param("sdt", sdt).param("diaChi", diaChi).param("tamTinh", tamTinh)
             .param("giam", giam).param("phi", phi).param("tong", tong)
@@ -152,11 +151,11 @@ public class DonHang_Repository {
         }
         if (loc.tuNgay() != null) {
             dieuKien.append(" AND d.ngay_tao >= :tuLuc");
-            thamSo.put("tuLuc", loc.tuNgay().atStartOfDay(GIO_VIET_NAM).withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime());
+            thamSo.put("tuLuc", loc.tuNgay().atStartOfDay());
         }
         if (loc.denNgay() != null) {
             dieuKien.append(" AND d.ngay_tao < :denLuc");
-            thamSo.put("denLuc", loc.denNgay().plusDays(1).atStartOfDay(GIO_VIET_NAM).withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime());
+            thamSo.put("denLuc", loc.denNgay().plusDays(1).atStartOfDay());
         }
     }
 
@@ -204,7 +203,7 @@ public class DonHang_Repository {
 
     public void doiTrangThai(long maDon, OrderStatus trangThai) {
         if (trangThai == OrderStatus.DELIVERED) {
-            jdbc.sql("UPDATE don_hang SET trang_thai = ?, ngay_giao_thanh_cong = UTC_TIMESTAMP(6) WHERE ma_don_hang = ?")
+            jdbc.sql("UPDATE don_hang SET trang_thai = ?, ngay_giao_thanh_cong = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_don_hang = ?")
                 .params(trangThai.name(), maDon).update();
         } else {
             jdbc.sql("UPDATE don_hang SET trang_thai = ? WHERE ma_don_hang = ?")
@@ -215,7 +214,7 @@ public class DonHang_Repository {
     public void guiHang(long maDon) {
         jdbc.sql("""
             INSERT INTO van_chuyen (ma_don_hang, trang_thai, ngay_gui_hang)
-            VALUES (?, 'SHIPPING', UTC_TIMESTAMP(6))
+            VALUES (?, 'SHIPPING', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
             """).param(maDon).update();
     }
 
@@ -229,7 +228,7 @@ public class DonHang_Repository {
 
     public boolean giaoXong(long maDon) {
         return jdbc.sql("""
-            UPDATE van_chuyen SET trang_thai = 'DELIVERED', ngay_giao_thanh_cong = UTC_TIMESTAMP(6)
+            UPDATE van_chuyen SET trang_thai = 'DELIVERED', ngay_giao_thanh_cong = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
             WHERE ma_don_hang = ? AND trang_thai = 'SHIPPING'
             """).param(maDon).update() == 1;
     }
@@ -237,7 +236,7 @@ public class DonHang_Repository {
     public void taoThanhToanCOD(long maDon, BigDecimal tong) {
         jdbc.sql("""
             INSERT INTO lan_thanh_toan (ma_don_hang, ma_yeu_cau, cong_thanh_toan, so_tien, trang_thai, ngay_tao)
-            VALUES (?, ?, 'COD', ?, 'UNPAID', UTC_TIMESTAMP(6))
+            VALUES (?, ?, 'COD', ?, 'UNPAID', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
             """).params(maDon, "COD-" + maDon, tong).update();
     }
 
@@ -252,7 +251,7 @@ public class DonHang_Repository {
 
     public boolean thuTienCOD(long maDon) {
         return jdbc.sql("""
-            UPDATE lan_thanh_toan SET trang_thai = 'PAID', ngay_thanh_toan = UTC_TIMESTAMP(6)
+            UPDATE lan_thanh_toan SET trang_thai = 'PAID', ngay_thanh_toan = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
             WHERE ma_yeu_cau = ? AND cong_thanh_toan = 'COD' AND trang_thai = 'UNPAID'
             """).param("COD-" + maDon).update() == 1;
     }
@@ -307,6 +306,6 @@ public class DonHang_Repository {
     }
 
     private static ZonedDateTime gioVietNam(LocalDateTime luc) {
-        return luc == null ? null : luc.atOffset(ZoneOffset.UTC).atZoneSameInstant(GIO_VIET_NAM);
+        return luc == null ? null : luc.atZone(GioVietNam.MUI_GIO);
     }
 }

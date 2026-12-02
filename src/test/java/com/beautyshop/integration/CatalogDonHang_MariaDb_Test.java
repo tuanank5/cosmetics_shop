@@ -128,7 +128,7 @@ class CatalogDonHang_MariaDb_Test {
         long don = taoDon(f, OrderStatus.EXPIRED);
         jdbc.sql("""
             INSERT INTO tam_giu_ton_kho (ma_don_hang, ma_bien_the, so_luong, trang_thai, het_han_luc)
-            VALUES (?, ?, 1, 'HELD', UTC_TIMESTAMP() - INTERVAL 1 MINUTE)
+            VALUES (?, ?, 1, 'HELD', TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 MINUTE)
             """).params(don, f.sku()).update();
         assertThat(ngungHoatDong.dem(PhamVi.BIEN_THE, f.sku())).isEqualTo(1);
         jdbc.sql("UPDATE tam_giu_ton_kho SET trang_thai = 'RELEASED' WHERE ma_don_hang = ?").param(don).update();

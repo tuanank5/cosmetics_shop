@@ -1,8 +1,9 @@
 package com.beautyshop.model;
 
+import com.beautyshop.config.GioVietNam;
+
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "nhat_ky_quan_tri")
@@ -38,7 +39,7 @@ public class NhatKyQuanTri {
         hanhDong = action;
         loaiDoiTuong = targetType;
         maDoiTuong = target;
-        thoiGian = LocalDateTime.now(ZoneOffset.UTC);
+        thoiGian = GioVietNam.bayGio();
         ketQua = result;
         lyDo = reason;
         correlationId = correlation;

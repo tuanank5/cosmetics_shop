@@ -20,10 +20,10 @@ public class TraCuuNhatKy_Repository {
     public TraCuuNhatKy_Repository(JdbcClient jdbc) { this.jdbc = jdbc; }
 
     public record Dong(long id, Long actor, String role, String action, String loai, long target,
-                       LocalDateTime utc, String result, String reason, String correlation, String truoc, String sau) {}
+                       LocalDateTime thoiGian, String result, String reason, String correlation, String truoc, String sau) {}
     private static final String SELECT = """
         SELECT ma_nhat_ky AS id,ma_nguoi_thuc_hien AS actor,vai_tro_nguoi_thuc_hien AS role,
-        hanh_dong AS action,loai_doi_tuong AS loai,ma_doi_tuong AS target,thoi_gian AS utc,
+        hanh_dong AS action,loai_doi_tuong AS loai,ma_doi_tuong AS target,thoi_gian AS thoiGian,
         ket_qua AS result,ly_do AS reason,correlation_id AS correlation,truoc,sau FROM nhat_ky_quan_tri
         """;
 

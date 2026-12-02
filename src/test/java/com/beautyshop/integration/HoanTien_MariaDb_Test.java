@@ -417,7 +417,7 @@ class HoanTien_MariaDb_Test extends DoiTraFixture {
         long phieu = voucher(don, "HELD");
         jdbc.sql("""
             INSERT INTO tam_giu_ton_kho (ma_don_hang,ma_bien_the,so_luong,trang_thai,het_han_luc)
-            VALUES (?,?,1,'HELD',UTC_TIMESTAMP(6)-INTERVAL 1 MINUTE)
+            VALUES (?,?,1,'HELD',TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 1 MINUTE)
             """).params(don, sku.id()).update();
         jdbc.sql("DELETE FROM lan_thanh_toan WHERE ma_don_hang=?").param(don).update();
         jdbc.sql("UPDATE don_hang SET phuong_thuc_thanh_toan='MOMO' WHERE ma_don_hang=?").param(don).update();
@@ -519,7 +519,7 @@ class HoanTien_MariaDb_Test extends DoiTraFixture {
 
     private long daThu(TaiKhoan chu) {
         long don = taoDon(chu.id(), "DELIVERED", 1);
-        jdbc.sql("UPDATE lan_thanh_toan SET ngay_thanh_toan=UTC_TIMESTAMP(6) WHERE ma_don_hang=?").param(don).update();
+        jdbc.sql("UPDATE lan_thanh_toan SET ngay_thanh_toan=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma_don_hang=?").param(don).update();
         return don;
     }
 
@@ -571,7 +571,7 @@ class HoanTien_MariaDb_Test extends DoiTraFixture {
             INSERT INTO so_hoan_tien (ma_yeu_cau_hoan,ma_lan_thanh_toan,cong_thanh_toan,so_tien_thuc_thu,so_tien_yeu_cau,
                 trang_thai,nguon_thuc_thu,correlation_id,khoa_idempotency,ma_nguoi_tao,ma_nguoi_cap_nhat,
                 ngay_tao,ngay_cap_nhat,ma_chung_tu,ngay_thuc_chi)
-            VALUES (UUID(),?,'COD',?,?,?,'COD_RECORDED',UUID(),UUID(),?,?,UTC_TIMESTAMP(6),UTC_TIMESTAMP(6),?,UTC_TIMESTAMP(6))
+            VALUES (UUID(),?,'COD',?,?,?,'COD_RECORDED',UUID(),UUID(),?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
             """).params(lan, thucThu, yeuCau, status, actor, actor).param(7, chungTu, java.sql.Types.VARCHAR).update();
     }
 

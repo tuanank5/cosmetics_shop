@@ -1,5 +1,7 @@
 package com.beautyshop.service;
 
+import com.beautyshop.config.GioVietNam;
+
 import com.beautyshop.recommendation.DiemPhoBien_Policy;
 import com.beautyshop.recommendation.DiemPhoBien_Policy.UngVien;
 import com.beautyshop.repository.DanhGia_Store;
@@ -68,15 +70,15 @@ public class GoiYPhoBien_Service implements GoiYSanPham_Service {
 
     /** Bảng xếp hạng đầy đủ kèm từng thành phần điểm (dùng cho báo cáo/QA và kiểm thử). */
     public DiemPhoBien_Policy.KetQua xepHang() {
-        LocalDateTime tu = LocalDateTime.now(clock.withZone(java.time.ZoneOffset.UTC)).minusDays(DiemPhoBien_Policy.SO_NGAY_TINH);
+        LocalDateTime tu = LocalDateTime.now(clock.withZone(GioVietNam.MUI_GIO)).minusDays(DiemPhoBien_Policy.SO_NGAY_TINH);
         List<UngVien> ungVien = goiYRepository.ungVien(tu);
         // P23: số đánh giá/tổng sao đến từ DanhGia_Store (MongoDB), một aggregation cho mọi ứng viên + một cho toàn cửa hàng.
-        Instant tuUtc = tu.toInstant(java.time.ZoneOffset.UTC);
+        Instant mocDanhGia = tu.atZone(GioVietNam.MUI_GIO).toInstant();
         Map<Long, TomTatDanhGia> theoSanPham;
         TomTatDanhGia cuaHang;
         try {
-            theoSanPham = danhGia.tomTatNhieu(ungVien.stream().map(UngVien::maSanPham).toList(), tuUtc);
-            cuaHang = danhGia.tomTatCuaHang(tuUtc);
+            theoSanPham = danhGia.tomTatNhieu(ungVien.stream().map(UngVien::maSanPham).toList(), mocDanhGia);
+            cuaHang = danhGia.tomTatCuaHang(mocDanhGia);
         } catch (DataAccessException exception) {
             log.warn("Goi y pho bien: khong doc duoc danh gia, tinh diem khong co thanh phan danh gia: {}", exception.getMessage());
             theoSanPham = Map.of();

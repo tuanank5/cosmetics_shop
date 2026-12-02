@@ -1,11 +1,12 @@
 package com.beautyshop.service;
 
+import com.beautyshop.config.GioVietNam;
+
 import com.beautyshop.model.DanhTinhOAuth;
 import com.beautyshop.model.NguoiDung;
 import com.beautyshop.repository.DanhTinhOAuth_Repository;
 import com.beautyshop.repository.NguoiDung_Repository;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.security.access.AccessDeniedException;
@@ -62,7 +63,7 @@ public class DanhTinhOAuth_Service {
 
     private void luuLienKet(NguoiDung user, BangChung proof, String correlation) {
         identities.saveAndFlush(new DanhTinhOAuth(user, proof.provider(), proof.subject(),
-            LocalDateTime.now(ZoneOffset.UTC)));
+            GioVietNam.bayGio()));
         audit.ghi(user.getMaNguoiDung(), "CUSTOMER", "OAUTH_LINKED", "ACCOUNT", user.getMaNguoiDung(),
             "SUCCESS", proof.provider(), correlation);
     }
@@ -97,7 +98,7 @@ public class DanhTinhOAuth_Service {
 
     @Transactional
     public void xacNhanEmail(long id, long version) {
-        khoaCustomer(id, version).xacNhanEmail(LocalDateTime.now(ZoneOffset.UTC));
+        khoaCustomer(id, version).xacNhanEmail(GioVietNam.bayGio());
     }
 
     static void kiemCustomer(NguoiDung user) {

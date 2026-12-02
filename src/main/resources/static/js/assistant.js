@@ -126,7 +126,7 @@
       const time = document.createElement('time');
       const now = new Date();
       time.dateTime = now.toISOString();
-      time.textContent = now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+      time.textContent = now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
       item.append(time);
       feed.append(item);
       lastFailed = !!reply.querySelector('.chat-service-notice');

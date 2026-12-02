@@ -228,10 +228,10 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
         var admin=taiKhoan("ADMIN");
         long don=taoDon(chu.id(),"DELIVERED",2);
         long muc=themMuc(don,taoSku().id());
-        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong='2026-01-01 00:00:00' WHERE ma_don_hang=?").param(don).update();
+        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong='2026-01-01 07:00:00' WHERE ma_don_hang=?").param(don).update();
         new org.springframework.transaction.support.TransactionTemplate(tx).executeWithoutResult(status -> {
             try {
-                jdbc.sql("SET timestamp=1767830400").update(); // 2026-01-08 00:00:00 UTC
+                jdbc.sql("SET timestamp=1767830400").update(); // 2026-01-08 07:00:00 giờ Việt Nam
                 assertThat(sauMua.xemDon(chu.id(),don).don().conHan()).isTrue();
                 jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong=TIMESTAMPADD(MICROSECOND,-1,ngay_giao_thanh_cong) WHERE ma_don_hang=?")
                     .param(don).update();
@@ -290,13 +290,13 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
         } else {
             jdbc.sql("""
                 INSERT INTO tam_giu_ton_kho(ma_don_hang,ma_bien_the,so_luong,trang_thai,het_han_luc)
-                VALUES(?,?,2,'CONSUMED',UTC_TIMESTAMP(6))
+                VALUES(?,?,2,'CONSUMED',TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
                 """).params(don,sku).update();
         }
         long donGiu = taoDon(chu.id(),"PENDING_PAYMENT",0);
         jdbc.sql("""
             INSERT INTO tam_giu_ton_kho(ma_don_hang,ma_bien_the,so_luong,trang_thai,het_han_luc)
-            VALUES(?,?,2,'HELD',TIMESTAMPADD(MINUTE,15,UTC_TIMESTAMP(6)))
+            VALUES(?,?,2,'HELD',TIMESTAMPADD(MINUTE,15,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))))
             """).params(donGiu,sku).update();
         jdbc.sql("UPDATE bien_the_san_pham SET so_luong_tam_giu=2 WHERE ma_bien_the=?").param(sku).update();
         for (String slot:java.util.List.of("HANG","VAN_CHUYEN")) {
@@ -350,7 +350,7 @@ class KiemDinhDoiTra_MariaDb_Test extends DoiTraFixture {
         mvc.perform(lenh(url+"/status",admin,0).param("status","APPROVED")).andExpect(flash().attributeExists("message"));
         String code = UUID.randomUUID().toString();
         // Shipping may finish after the seven-day request window.
-        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong=TIMESTAMPADD(DAY,-12,UTC_TIMESTAMP(6)) WHERE ma_don_hang=?")
+        jdbc.sql("UPDATE don_hang SET ngay_giao_thanh_cong=TIMESTAMPADD(DAY,-12,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))) WHERE ma_don_hang=?")
             .param(don).update();
         for(int i=0;i<2;i++) {
             long version=1+i*3;

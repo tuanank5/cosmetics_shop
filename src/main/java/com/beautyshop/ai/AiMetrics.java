@@ -1,5 +1,7 @@
 package com.beautyshop.ai;
 
+import com.beautyshop.config.GioVietNam;
+
 import io.micrometer.observation.Observation;
 import io.micrometer.observation.ObservationHandler;
 import java.io.IOException;
@@ -32,7 +34,10 @@ public class AiMetrics implements ObservationHandler<ClientRequestObservationCon
                       long timeouts, long rateLimited, long averageMs) {}
     public record Snapshot(List<Row> rows, Instant lastAttempt, Result lastResult, Instant lastResponse,
                            long busy, long deadline, long workerErrors, long invalid, long sensitive, long denied,
-                           long embeddingTokens,long chatTokens,java.math.BigDecimal estimatedEmbeddingUsd) {}
+                           long embeddingTokens,long chatTokens,java.math.BigDecimal estimatedEmbeddingUsd) {
+        public String gioLanGoi() { return GioVietNam.hienThi(lastAttempt); }
+        public String gioPhanHoi() { return GioVietNam.hienThi(lastResponse); }
+    }
     private static final class Counts {
         final long[] results = new long[Result.values().length];
         long elapsed;

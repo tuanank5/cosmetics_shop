@@ -8,7 +8,6 @@ import com.beautyshop.service.DanhTinhOAuth_Service.BangChung;
 import com.beautyshop.service.Email_Service;
 import com.beautyshop.service.MatKhau_Service;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Executors;
@@ -227,7 +226,7 @@ class XacThucDaPhuongThuc_MariaDb_Test {
         assertThatThrownBy(() -> passwords.datLai(second, "short", "short"))
             .isInstanceOf(MatKhau_Service.MatKhauMoiKhongHopLe.class);
         assertThat(passwords.linkConHieuLuc(second)).isTrue();
-        jdbc.sql("UPDATE yeu_cau_dat_lai_mat_khau SET het_han_luc = UTC_TIMESTAMP(6) - INTERVAL 1 SECOND WHERE ma_nguoi_dung=?")
+        jdbc.sql("UPDATE yeu_cau_dat_lai_mat_khau SET het_han_luc = TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) - INTERVAL 1 SECOND WHERE ma_nguoi_dung=?")
             .param(id).update();
         assertThat(passwords.linkConHieuLuc(second)).isFalse();
         assertThat(passwords.datLai(second, NEW, NEW)).isFalse();
@@ -326,7 +325,7 @@ class XacThucDaPhuongThuc_MariaDb_Test {
         String email = email();
         var user = new NguoiDung(email, encoder.encode(OLD), "Account test");
         if (verified) {
-            user.xacNhanEmail(LocalDateTime.now(ZoneOffset.UTC));
+            user.xacNhanEmail(com.beautyshop.config.GioVietNam.bayGio());
         }
         users.saveAndFlush(user);
         if (admin) {

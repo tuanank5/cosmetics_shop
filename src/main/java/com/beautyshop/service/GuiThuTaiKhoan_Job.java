@@ -27,21 +27,21 @@ class GuiThuTaiKhoan_Job {
         this.email = email;
     }
 
-    private record Thu(long id, String correlation, String diaChi, boolean mo, LocalDateTime utc, int lan) {}
+    private record Thu(long id, String correlation, String diaChi, boolean mo, LocalDateTime thoiGian, int lan) {}
 
     @Scheduled(initialDelay = 5000, fixedDelay = 5000)
     void chay() {
         // Hết lease có thể do worker đã gửi xong rồi chết trước khi ghi SENT.
         jdbc.sql("""
             UPDATE thu_trang_thai_tai_khoan SET trang_thai='UNKNOWN',ma_lease=NULL,het_lease=NULL
-            WHERE trang_thai='SENDING' AND het_lease<=UTC_TIMESTAMP(6)
+            WHERE trang_thai='SENDING' AND het_lease<=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
             """).update();
         var lease = UUID.randomUUID().toString();
         var thu = tx.execute(status -> nhan(lease));
         if (thu == null) return;
         String ketQua;
         try {
-            email.guiTrangThai(UUID.fromString(thu.correlation()), thu.diaChi(), thu.mo(), thu.utc());
+            email.guiTrangThai(UUID.fromString(thu.correlation()), thu.diaChi(), thu.mo(), thu.thoiGian());
             ketQua = "SENT";
         } catch (RuntimeException ex) {
             ketQua = phanLoai(ex);
@@ -50,9 +50,9 @@ class GuiThuTaiKhoan_Job {
         int phut = switch (thu.lan()) { case 1 -> 1; case 2 -> 5; default -> 30; };
         jdbc.sql("""
             UPDATE thu_trang_thai_tai_khoan SET
-                trang_thai=CASE WHEN het_lease>UTC_TIMESTAMP(6) THEN ? ELSE 'UNKNOWN' END,
+                trang_thai=CASE WHEN het_lease>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) THEN ? ELSE 'UNKNOWN' END,
                 ma_lease=NULL,het_lease=NULL,
-                gui_tu=TIMESTAMPADD(MINUTE,?,UTC_TIMESTAMP(6))
+                gui_tu=TIMESTAMPADD(MINUTE,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
             WHERE ma_thu=? AND trang_thai='SENDING' AND ma_lease=?
             """).params(ketQua, phut, thu.id(), lease).update();
     }
@@ -60,7 +60,7 @@ class GuiThuTaiKhoan_Job {
     private Thu nhan(String lease) {
         var id = jdbc.sql("""
             SELECT t.ma_thu FROM thu_trang_thai_tai_khoan t
-            WHERE t.trang_thai='PENDING' AND t.so_lan_gui<4 AND t.gui_tu<=UTC_TIMESTAMP(6)
+            WHERE t.trang_thai='PENDING' AND t.so_lan_gui<4 AND t.gui_tu<=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))
             AND NOT EXISTS (SELECT 1 FROM thu_trang_thai_tai_khoan cu
                 WHERE cu.ma_nguoi_dung=t.ma_nguoi_dung AND cu.ma_thu<t.ma_thu
                 AND cu.trang_thai IN ('PENDING','SENDING','UNKNOWN'))
@@ -69,12 +69,12 @@ class GuiThuTaiKhoan_Job {
         if (id.isEmpty()) return null;
         int rows = jdbc.sql("""
             UPDATE thu_trang_thai_tai_khoan SET trang_thai='SENDING',so_lan_gui=so_lan_gui+1,
-                ma_lease=?,het_lease=TIMESTAMPADD(MINUTE,2,UTC_TIMESTAMP(6))
-            WHERE ma_thu=? AND trang_thai='PENDING' AND gui_tu<=UTC_TIMESTAMP(6) AND so_lan_gui<4
+                ma_lease=?,het_lease=TIMESTAMPADD(MINUTE,2,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))
+            WHERE ma_thu=? AND trang_thai='PENDING' AND gui_tu<=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) AND so_lan_gui<4
             """).params(lease, id.get()).update();
         if (rows == 0) return null;
         return jdbc.sql("""
-            SELECT ma_thu AS id,ma_thao_tac AS correlation,nguoi_nhan AS diaChi,mo_khoa AS mo,thoi_diem AS utc,so_lan_gui AS lan
+            SELECT ma_thu AS id,ma_thao_tac AS correlation,nguoi_nhan AS diaChi,mo_khoa AS mo,thoi_diem AS thoiGian,so_lan_gui AS lan
             FROM thu_trang_thai_tai_khoan WHERE ma_thu=?
             """).param(id.get()).query(Thu.class).single();
     }

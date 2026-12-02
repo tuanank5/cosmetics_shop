@@ -51,16 +51,16 @@ public class QuanLySaoLuu_Service {
         kiemTra(user);
         tx.executeWithoutResult(s->{
             jdbc.sql("SELECT ma FROM dieu_phoi_sao_luu WHERE ma=1 FOR UPDATE").query(Integer.class).single();
-            if (jdbc.sql("SELECT COUNT(*) FROM tac_vu_sao_luu WHERE trang_thai IN ('RUNNING','PENDING') OR ngay_tao>UTC_TIMESTAMP()-INTERVAL 5 MINUTE").query(Long.class).single()>0)
+            if (jdbc.sql("SELECT COUNT(*) FROM tac_vu_sao_luu WHERE trang_thai IN ('RUNNING','PENDING') OR ngay_tao>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 5 MINUTE").query(Long.class).single()>0)
                 throw new IllegalStateException("Đã có yêu cầu gần đây hoặc tác vụ đang chạy.");
             String id=UUID.randomUUID().toString();
-            jdbc.sql("INSERT INTO tac_vu_sao_luu(ma,ma_admin,ngay_tao,cap_nhat,trang_thai) VALUES(?,?,UTC_TIMESTAMP(),UTC_TIMESTAMP(),'PENDING')")
+            jdbc.sql("INSERT INTO tac_vu_sao_luu(ma,ma_admin,ngay_tao,cap_nhat,trang_thai) VALUES(?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)),'PENDING')")
                 .params(id,user.getMaNguoiDung()).update();
             ghi(id,user.getMaNguoiDung(),"CREATE");
         });
     }
     private void ghi(String id,long actor,String action) {
-        jdbc.sql("INSERT INTO nhat_ky_sao_luu(tac_vu,ma_admin,thao_tac,ngay) VALUES(?,?,?,UTC_TIMESTAMP())").params(id,actor,action).update();
+        jdbc.sql("INSERT INTO nhat_ky_sao_luu(tac_vu,ma_admin,thao_tac,ngay) VALUES(?,?,?,TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)))").params(id,actor,action).update();
     }
     private final java.util.concurrent.ExecutorService executor =
         java.util.concurrent.Executors.newSingleThreadExecutor(Thread.ofPlatform().daemon().name("beautyshop-backup").factory());
@@ -83,7 +83,7 @@ public class QuanLySaoLuu_Service {
             jdbc.sql("SELECT ma FROM dieu_phoi_sao_luu WHERE ma=1 FOR UPDATE").query(Integer.class).single();
             ghiNhanGianDoan();
             var pending=jdbc.sql("SELECT ma FROM tac_vu_sao_luu WHERE trang_thai='PENDING' ORDER BY ngay_tao LIMIT 1 FOR UPDATE").query(String.class).optional();
-            pending.ifPresent(ma->jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='RUNNING',cap_nhat=UTC_TIMESTAMP() WHERE ma=?").param(ma).update());
+            pending.ifPresent(ma->jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='RUNNING',cap_nhat=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma=?").param(ma).update());
             return pending.orElse(null);
         });
         if (id==null) return;
@@ -93,14 +93,14 @@ public class QuanLySaoLuu_Service {
             if (Arrays.stream(env.getProperty("BACKUP_OPERATOR_IDS","").split(",")).map(String::strip).noneMatch(Long.toString(admin)::equals))
                 throw new AccessDeniedException("Quyền backup đã thay đổi.");
             var result=chay("create",id);
-            jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='PARTIAL',dung_luong=?,flyway=?,nguon=?,sha256=?,ghi_chu='Chờ đối soát liên kho và diễn tập restore',cap_nhat=UTC_TIMESTAMP() WHERE ma=? AND trang_thai='RUNNING'")
+            jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='PARTIAL',dung_luong=?,flyway=?,nguon=?,sha256=?,ghi_chu='Chờ đối soát liên kho và diễn tập restore',cap_nhat=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma=? AND trang_thai='RUNNING'")
                 .params(result.required("bytes").asLong(),result.required("flyway").asText(),result.required("sources").asText(),result.required("sha256").asText(),id).update();
         } catch (Exception ex) {
-            jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Kiểm tra kho lưu, quyền đọc và công cụ dump',cap_nhat=UTC_TIMESTAMP() WHERE ma=?").param(id).update();
+            jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Kiểm tra kho lưu, quyền đọc và công cụ dump',cap_nhat=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma=?").param(id).update();
         }
     }
     public int ghiNhanGianDoan() {
-        return jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Tác vụ gián đoạn',cap_nhat=UTC_TIMESTAMP() WHERE trang_thai='RUNNING' AND cap_nhat<UTC_TIMESTAMP()-INTERVAL 31 MINUTE").update();
+        return jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Tác vụ gián đoạn',cap_nhat=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE trang_thai='RUNNING' AND cap_nhat<TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 31 MINUTE").update();
     }
     public void kiemTraTep(PhienNguoiDung user,UUID id) {
         kiemTra(user);
@@ -110,7 +110,7 @@ public class QuanLySaoLuu_Service {
             jdbc.sql("SELECT ma FROM tac_vu_sao_luu WHERE ma=? FOR UPDATE").param(id.toString()).query(String.class).single();
             int active=jdbc.sql("""
                 SELECT COUNT(*) FROM nhat_ky_sao_luu n WHERE n.tac_vu=? AND n.thao_tac='VERIFY_START'
-                  AND n.ngay>UTC_TIMESTAMP()-INTERVAL 31 MINUTE AND NOT EXISTS(SELECT 1 FROM nhat_ky_sao_luu f
+                  AND n.ngay>TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))-INTERVAL 31 MINUTE AND NOT EXISTS(SELECT 1 FROM nhat_ky_sao_luu f
                     WHERE f.tac_vu=n.tac_vu AND f.ma>n.ma AND f.thao_tac IN ('HASH_OK','HASH_FAILED'))
                 """).param(id.toString()).query(Integer.class).single();
             if (active>0) throw new IllegalStateException("Tác vụ đang được kiểm tra.");
@@ -129,7 +129,7 @@ public class QuanLySaoLuu_Service {
             jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai='FAILED',ghi_chu='Tệp thiếu hoặc sai SHA-256' WHERE ma=?").param(id.toString()).update();
             throw new IllegalStateException("Không xác minh được tính toàn vẹn.");
         }
-        jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai=?,ghi_chu=?,cap_nhat=UTC_TIMESTAMP() WHERE ma=?")
+        jdbc.sql("UPDATE tac_vu_sao_luu SET trang_thai=?,ghi_chu=?,cap_nhat=TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6)) WHERE ma=?")
             .params(state,state.equals("PARTIAL")?"Chờ biên bản đối soát":"Đã xác minh biên bản vận hành",id.toString()).update();
     }
     private com.fasterxml.jackson.databind.JsonNode chay(String action,String id) throws Exception {

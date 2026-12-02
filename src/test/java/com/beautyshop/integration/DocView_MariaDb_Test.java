@@ -202,7 +202,7 @@ class DocView_MariaDb_Test {
     private long taiKhoan(String email, String bam, String vaiTro) {
         return jdbc.sql("""
             INSERT INTO nguoi_dung (email, mat_khau_bam, ho_ten, vai_tro, ngay_xac_minh_email)
-            VALUES (?, ?, 'Fixture', ?, UTC_TIMESTAMP(6)) RETURNING ma_nguoi_dung
+            VALUES (?, ?, 'Fixture', ?, TIMESTAMPADD(HOUR, 7, UTC_TIMESTAMP(6))) RETURNING ma_nguoi_dung
             """).params(email, bam, vaiTro).query(Long.class).single();
     }
 
