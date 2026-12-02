@@ -1,6 +1,8 @@
-**RÀNG BUỘC BẮT BUỘC VỀ WORKSPACE**
+# AGENTS.md — Quy ước làm việc của BeautyShop
 
-Chỉ được làm việc tại `C:\Users\ADMIN\Downloads\.4-HK1\Java_WWW\main\cosmetics_shop`.
+## Ràng buộc bắt buộc về workspace
+
+Xác định thư mục gốc của repository hiện tại bằng `git rev-parse --show-toplevel`. Chỉ làm việc trong thư mục gốc đã xác định và không dùng đường dẫn cố định của máy khác.
 
 NGHIÊM CẤM:
 - Sử dụng `git worktree add`.
@@ -12,8 +14,17 @@ Mọi thay đổi phải được tích hợp, build, kiểm thử và commit tr
 
 Nếu có xung đột Git, hãy xử lý an toàn ngay trong repository hiện tại thay vì tạo worktree mới.
 
-Bổ sung quy tắc này vào AGENTS.md để tất cả phiên Codex tiếp theo tuân thủ.
-# AGENTS.md — Quy ước làm việc của BeautyShop
+## Quy tắc Git tự động
+
+Codex tự thực hiện các thao tác Git trong repository hiện tại.
+
+1. Chạy `git status` để kiểm tra nhánh, index và working tree. Bảo toàn mọi thay đổi chưa commit.
+2. Chạy `git fetch origin`, kiểm tra `origin/main` và xác nhận commit baseline của task trước khi chuyển nhánh.
+3. Tạo nhánh tính năng từ baseline đã xác nhận, dùng tên được chỉ định trong prompt. Nếu nhánh đã tồn tại, kiểm tra nhánh local và remote trước khi tiếp tục trên nhánh phù hợp. Không tạo nhánh trùng, ghi đè dữ liệu, sửa file hoặc commit trực tiếp trên `main`.
+4. Nếu thay đổi local cản trở chuyển nhánh, báo rõ vấn đề và dừng thao tác Git có nguy cơ làm mất dữ liệu. Không dùng `reset`, `clean`, `restore` hoặc `stash` để vượt qua trở ngại này.
+5. Triển khai trên nhánh tính năng, chạy kiểm thử phù hợp và sửa lỗi của task. Chỉ stage thay đổi thuộc task, kiểm tra diff đã stage rồi commit với thông điệp phù hợp.
+6. Push bằng `git push -u origin <branch>`. Nếu GitHub CLI đã được xác thực, tạo Draft Pull Request bằng `gh pr create --draft --base main --head <branch>`. Không force-push hoặc tự merge Pull Request.
+7. Báo tên nhánh, commit SHA, URL Pull Request và kết quả kiểm thử. Nêu lý do nếu có bước chưa hoàn tất.
 
 ## Nguồn yêu cầu
 
