@@ -1,0 +1,36 @@
+﻿17:32:27.387 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=ok latency_ms=915
+17:32:27.535 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=text-embedding-3-small status=ok latency_ms=90
+17:32:27.536 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=text-embedding-3-small tokens=2
+17:32:27.551 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=ok latency_ms=3
+17:32:27.555 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=ok latency_ms=3
+17:32:27.561 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=text-embedding-3-small status=ok latency_ms=5
+17:32:27.564 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=text-embedding-3-small status=ok latency_ms=2
+17:32:27.564 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=text-embedding-3-small tokens=2
+17:32:27.567 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=ok latency_ms=3
+17:32:27.583 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=400 latency_ms=14
+17:32:27.588 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=401 latency_ms=4
+17:32:27.592 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=403 latency_ms=4
+17:32:27.598 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=429 latency_ms=5
+17:32:27.604 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=500 latency_ms=5
+17:32:27.606 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=500 latency_ms=2
+17:32:28.527 [main] INFO com.beautyshop.ai.OpenAiRag_Config -- OpenAI model=gpt-6-luna status=error latency_ms=920
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.926 s -- in com.beautyshop.ai.OpenAiRagTest
+2026-12-02T17:32:52.895+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-1] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small status=ok latency_ms=79
+2026-12-02T17:32:52.896+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-1] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small tokens=5
+2026-12-02T17:32:54.211+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small status=ok latency_ms=7
+2026-12-02T17:32:54.211+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small tokens=5
+2026-12-02T17:32:54.256+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=gpt-6-luna status=ok latency_ms=13
+2026-12-02T17:32:54.404+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small status=ok latency_ms=5
+2026-12-02T17:32:54.405+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small tokens=5
+2026-12-02T17:32:54.420+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=gpt-6-luna status=ok latency_ms=3
+2026-12-02T17:32:54.748+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small status=ok latency_ms=6
+2026-12-02T17:32:54.749+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small tokens=5
+2026-12-02T17:32:54.841+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small status=ok latency_ms=6
+2026-12-02T17:32:54.841+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=text-embedding-3-small tokens=5
+2026-12-02T17:32:54.857+07:00  INFO 22720 --- [BeautyShop] [pool-6-thread-2] com.beautyshop.ai.OpenAiRag_Config       : OpenAI model=gpt-6-luna status=429 latency_ms=3
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.17 s -- in com.beautyshop.ai.OpenAiWebsiteTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.256 s -- in com.beautyshop.controller.TuVan_ControllerTest
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 18.93 s -- in com.beautyshop.integration.TuVanRag_MariaDb_Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.310 s -- in com.beautyshop.service.VectorMariaDbTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS

@@ -30,6 +30,8 @@ class OpenAiWebsiteTest {
     private static final AtomicInteger batches = new AtomicInteger();
     private static final AtomicInteger chats = new AtomicInteger();
     @Autowired MockMvc mvc;
+    @Autowired org.springframework.jdbc.core.simple.JdbcClient jdbc;
+    private static final java.util.concurrent.atomic.AtomicBoolean quota = new java.util.concurrent.atomic.AtomicBoolean();
     @org.springframework.boot.test.web.server.LocalServerPort int port;
 
     @TestConfiguration
@@ -57,7 +59,10 @@ class OpenAiWebsiteTest {
                         var rows = new ArrayList<Object>();
                         for (var input : body.get("input")) {
                             var vector = new float[1536];
-                            vector[input.asText().contains("Đổi trả") ? 0 : 1] = 1;
+                            String text = input.asText();
+                            int axis = text.contains("Đổi trả") ? 0 : text.contains("da khô") ? 2
+                                : text.contains("thiên văn") ? 3 : 1;
+                            vector[axis] = 1;
                             rows.add(Map.of("index", rows.size(), "embedding", vector));
                         }
                         batches.incrementAndGet();
@@ -69,6 +74,10 @@ class OpenAiWebsiteTest {
                             return;
                         }
                         chats.incrementAndGet();
+                        if (quota.get()) {
+                            exchange.sendResponseHeaders(429, -1);
+                            return;
+                        }
                         response = Map.of("status","completed","output",List.of(Map.of("type","message","role","assistant",
                             "content",List.of(Map.of("type","output_text","text","1")))));
                     }
@@ -85,6 +94,28 @@ class OpenAiWebsiteTest {
 
     @Test @QuanTriFixture
     void reindexAndAnswerThroughWebsite() throws Exception {
+        long category = jdbc.sql("INSERT INTO danh_muc(ten_danh_muc,duong_dan) VALUES ('QA 02','qa-openai02') RETURNING ma_danh_muc").query(Long.class).single();
+        long brand = jdbc.sql("INSERT INTO thuong_hieu(ten_thuong_hieu,duong_dan) VALUES ('QA 02','qa-openai02') RETURNING ma_thuong_hieu").query(Long.class).single();
+        long product = jdbc.sql("""
+            INSERT INTO san_pham(ma_danh_muc,ma_thuong_hieu,ten_san_pham,duong_dan,loai_da_phu_hop)
+            VALUES (?,?,'Serum QA','serum-qa-openai02','da khô') RETURNING ma_san_pham
+            """).params(category,brand).query(Long.class).single();
+        long variant = jdbc.sql("""
+            INSERT INTO bien_the_san_pham(ma_san_pham,sku,ten_bien_the,gia_ban,so_luong_trong_kho)
+            VALUES (?,'QA-OPENAI02','30 ml',155000,7) RETURNING ma_bien_the
+            """).param(product).query(Long.class).single();
+        try {
+            verifyWebsite(variant);
+        } finally {
+            quota.set(false);
+            jdbc.sql("DELETE FROM bien_the_san_pham WHERE ma_bien_the=?").param(variant).update();
+            jdbc.sql("DELETE FROM san_pham WHERE ma_san_pham=?").param(product).update();
+            jdbc.sql("DELETE FROM thuong_hieu WHERE ma_thuong_hieu=?").param(brand).update();
+            jdbc.sql("DELETE FROM danh_muc WHERE ma_danh_muc=?").param(category).update();
+        }
+    }
+
+    private void verifyWebsite(long variant) throws Exception {
         mvc.perform(post("/admin/ai/reindex").with(csrf())).andExpect(flash().attributeExists("message"));
         int first = batches.get();
         mvc.perform(post("/admin/ai/reindex").with(csrf())).andExpect(flash().attributeExists("message"));
@@ -97,16 +128,39 @@ class OpenAiWebsiteTest {
             var token = java.util.regex.Pattern.compile("name=\"_csrf\"[^>]*value=\"([^\"]+)").matcher(page.body());
             assertThat(page.statusCode()).isEqualTo(200);
             assertThat(token.find()).isTrue();
-            String form = "_csrf=" + token.group(1) + "&cauHoi=" + java.net.URLEncoder.encode(
-                "Đổi trả trong bao lâu?", java.nio.charset.StandardCharsets.UTF_8);
-            var answer = browser.send(java.net.http.HttpRequest.newBuilder(uri)
-                .header("Content-Type","application/x-www-form-urlencoded;charset=UTF-8")
-                .POST(java.net.http.HttpRequest.BodyPublishers.ofString(form)).build(),
+            String csrf = token.group(1);
+            String faq = ask(browser, uri, csrf, "Đổi trả trong bao lâu?");
+            assertThat(faq).doesNotContain("fixture-website-private").contains("7 ngày", "/account/returns",
+                "Tư vấn AI từ thông tin cửa hàng đã kiểm tra");
+
+            jdbc.sql("UPDATE bien_the_san_pham SET gia_ban=175000,so_luong_tam_giu=4 WHERE ma_bien_the=?")
+                .param(variant).update();
+            String source = "/products/serum-qa-openai02?variant=" + variant;
+            String card = ask(browser, uri, csrf, "Tôi cần sản phẩm cho da khô");
+            assertThat(card).contains(source, "QA-OPENAI02", "175.000", "Số lượng còn mua được: <strong>3</strong>");
+            var detail = browser.send(java.net.http.HttpRequest.newBuilder(uri.resolve(source)).GET().build(),
                 java.net.http.HttpResponse.BodyHandlers.ofString());
-            assertThat(answer.statusCode()).isEqualTo(200);
-            assertThat(answer.body()).doesNotContain("fixture-website-private").contains("7 ngày", "/account/returns", "Tư vấn AI từ thông tin cửa hàng đã kiểm tra");
+            assertThat(detail.statusCode()).isEqualTo(200);
+            assertThat(detail.body()).contains("QA-OPENAI02");
+
+            String missing = ask(browser, uri, csrf, "Hỏi về thiên văn");
+            assertThat(missing).contains("Chưa đủ thông tin").doesNotContain(source, "QA-OPENAI02");
+            assertThat(chats.get()).isEqualTo(2);
+            quota.set(true);
+            String fallback = ask(browser, uri, csrf, "Đổi trả trong bao lâu?");
+            assertThat(fallback).contains("AI hiện chưa sẵn sàng", "7 ngày", "/account/returns");
         }
-        assertThat(chats.get()).isEqualTo(1);
-        assertThat(batches.get()).isEqualTo(first + 1);
+        assertThat(chats.get()).isEqualTo(3);
+        assertThat(batches.get()).isEqualTo(first + 4);
+    }
+
+    private String ask(java.net.http.HttpClient browser, java.net.URI uri, String csrf, String question) throws Exception {
+        String form = "_csrf=" + csrf + "&cauHoi=" + java.net.URLEncoder.encode(question, java.nio.charset.StandardCharsets.UTF_8);
+        var answer = browser.send(java.net.http.HttpRequest.newBuilder(uri)
+            .header("Content-Type","application/x-www-form-urlencoded;charset=UTF-8")
+            .POST(java.net.http.HttpRequest.BodyPublishers.ofString(form)).build(),
+            java.net.http.HttpResponse.BodyHandlers.ofString());
+        assertThat(answer.statusCode()).isEqualTo(200);
+        return answer.body();
     }
 }
