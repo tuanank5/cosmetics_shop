@@ -1,10 +1,11 @@
 **RÀNG BUỘC BẮT BUỘC VỀ WORKSPACE**
 
-Chỉ được làm việc tại `C:\Users\ADMIN\Downloads\.4-HK1\Java_WWW\main\cosmetics_shop`.
+Chỉ được làm việc trong repository root hiện tại của dự án BeautyShop, xác định bằng `git rev-parse --show-toplevel`; không ràng buộc vào đường dẫn tuyệt đối theo máy cá nhân.
 
 NGHIÊM CẤM:
 - Sử dụng `git worktree add`.
 - Clone repository sang thư mục khác.
+- Sử dụng `git reset` hoặc `git clean`.
 - Tạo thêm thư mục dự án hoặc bản sao mã nguồn.
 - Triển khai chức năng riêng biệt bên ngoài dự án chính.
 

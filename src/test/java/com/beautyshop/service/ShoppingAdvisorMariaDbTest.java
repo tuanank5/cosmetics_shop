@@ -18,12 +18,20 @@ import static org.assertj.core.api.Assertions.*;
 @org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
 @EnabledIfEnvironmentVariable(named="QA_SHOPPING_ADVISOR",matches="true")
 @Transactional
-@WithMockUser(roles="ADMIN")
+@com.beautyshop.integration.QuanTriFixture
 class ShoppingAdvisorMariaDbTest {
     @Autowired JdbcClient jdbc;
     @Autowired KienThucSanPham_Service admin;
     @Autowired TuVan_Service chat;
     @Autowired org.springframework.test.web.servlet.MockMvc web;
+
+    private void approveFixture(long id) {
+        String sku=jdbc.sql("SELECT b.sku FROM bien_the_san_pham b JOIN kien_thuc_san_pham k USING(ma_san_pham) WHERE k.ma=? LIMIT 1")
+            .param(id).query(String.class).single();
+        var row=admin.knowledge(sku,"","DRAFT","",0).rows().stream()
+            .filter(r->((Number)r.get("ma")).longValue()==id).findFirst().orElseThrow();
+        admin.reviewBatch(List.of(new KienThucSanPham_Service.Selection(id,row.get("snapshot").toString(),true)),true);
+    }
 
     @Test void approvedCatalogAndLivePrices() throws Exception {
         assertThat(jdbc.sql("SELECT DATABASE()").query(String.class).single()).startsWith("qa_data_ai02_");
@@ -72,7 +80,7 @@ class ShoppingAdvisorMariaDbTest {
         org.springframework.security.core.context.SecurityContextHolder.setContext(security);
         assertThat(chat.hoi("Thành phần DEMO-006?").noiDung()).contains("Chưa đủ");
         for(long id:jdbc.sql("SELECT ma FROM kien_thuc_san_pham WHERE trang_thai='DRAFT'").query(Long.class).list())
-            admin.review(id,true,"fixture");
+            approveFixture(id);
         assertThat(chat.hoi("Sữa rửa mặt cho da dầu").products()).extracting("sku").contains("DEMO-006");
         assertThat(chat.hoi("DEMO-002 dưỡng ẩm cho da dầu?").products()).extracting("sku").contains("DEMO-002");
         assertThat(chat.hoi("Thành phần DEMO-006?").noiDung()).containsIgnoringCase("niacinamide");
@@ -90,8 +98,8 @@ class ShoppingAdvisorMariaDbTest {
         var byConcern=admin.preview(new MockMultipartFile("file","source.csv","text/csv",concern.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         assertThat(byConcern.errors()).isEmpty();
         admin.save(byConcern);
-        admin.review(jdbc.sql("SELECT ma FROM kien_thuc_san_pham WHERE truong='skin_concerns_vi' AND ma_san_pham=?")
-            .param(ids.get("demo-r003")).query(Long.class).single(),true,"fixture");
+        approveFixture(jdbc.sql("SELECT ma FROM kien_thuc_san_pham WHERE truong='skin_concerns_vi' AND ma_san_pham=?")
+            .param(ids.get("demo-r003")).query(Long.class).single());
         assertThat(chat.hoi("Kem chống nắng cho da dễ nổi mụn").products()).extracting("sku").contains("DEMO-003");
         assertThat(chat.hoi("DEMO-003 có trị mụn?").noiDung()).doesNotContain("giúp trị mụn");
         assertThat(chat.hoi("DEMO-013 còn hàng không?").products()).singleElement().satisfies(p->assertThat(p.availability()).isZero());

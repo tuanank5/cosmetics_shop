@@ -9,6 +9,10 @@ import java.math.BigDecimal;
 import java.net.SocketTimeoutException;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.RejectedExecutionException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,8 +34,10 @@ class TuVanSemanticTest {
     private final ChatModel model = mock(ChatModel.class);
     private final ObjectProvider<RagProvider> provider = mock();
     private final KhoTriThuc_Service kho = new KhoTriThuc_Service(catalog, Set.of());
-    private final TuVan_Service service = new TuVan_Service(kho, provider, new AiMetrics(), null, vector, catalog,
-        mock(DanhGia_Store.class), true);
+    private final AiMetrics metrics = new AiMetrics();
+    private final ExecutorService worker = mock(ExecutorService.class);
+    private final TuVan_Service service = new TuVan_Service(kho, provider, metrics, null, vector, catalog,
+        mock(DanhGia_Store.class), true, worker);
 
     private final List<TheSanPham> catalogFixture = List.of(
         product(1, "VAN-4", "Moisturizing Cream", "Vanicream", "Da khô, da nhạy cảm", 245000, 5),
@@ -43,6 +49,11 @@ class TuVanSemanticTest {
         product(7, "OIL-4", "Daily Hydration Cream", "Fixture E", "Da dầu", 350000, 5));
 
     @BeforeEach void fixture() {
+        when(worker.submit(org.mockito.ArgumentMatchers.<Callable<Object>>any())).thenAnswer(invocation -> {
+            var task = new FutureTask<>(invocation.<Callable<Object>>getArgument(0));
+            task.run();
+            return task;
+        });
         when(catalog.bienTheCongKhai()).thenReturn(catalogFixture);
         when(catalog.theCongKhai()).thenReturn(catalogFixture);
         when(catalog.sanPhamCongKhai()).thenReturn(catalogFixture.stream().map(sp -> new TriThuc_Repository.SanPham(
@@ -141,6 +152,20 @@ class TuVanSemanticTest {
             return "1";
         });
         assertThat(service.hoi("Sữa rửa mặt cho da dầu").products()).isEmpty();
+        verify(model).call(contains("Câu hỏi: Sữa rửa mặt cho da dầu"));
+        assertThat(metrics.snapshot().busy()).isZero();
+    }
+
+    @Test void rejectedWorkerFallsBackToCurrentVerifiedCatalog() {
+        doThrow(new RejectedExecutionException("fixture worker busy"))
+            .when(worker).submit(org.mockito.ArgumentMatchers.<Callable<Object>>any());
+        var answer = service.hoi("Sữa rửa mặt cho da dầu dưới 220k");
+        assertThat(answer.aiKhongKhaDung()).isTrue();
+        assertThat(answer.products()).extracting(TheSanPham::sku).containsExactly("OIL-1");
+        assertThat(metrics.snapshot().busy()).isOne();
+        assertThat(metrics.snapshot().deadline()).isZero();
+        assertThat(metrics.snapshot().workerErrors()).isZero();
+        verifyNoInteractions(model, embedding);
     }
 
     @ParameterizedTest
