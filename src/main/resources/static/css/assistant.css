@@ -1,6 +1,3 @@
-﻿.assistant-launch {position:fixed;z-index:25;inset:auto max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) auto;display:inline-flex;align-items:center;gap:.45rem;background:#472737;color:#fff;border-radius:2rem;padding:.75rem 1rem;font-weight:600;text-decoration:none;box-shadow:0 3px 16px #29162330}
-.assistant-launch svg {width:1.2rem;height:1.2rem}
-.assistant-launch--inline {position:static;margin:1rem}
 #assistant-panel {position:fixed;inset:auto 1rem 1rem auto;margin:0;width:min(26rem,calc(100vw - 2rem));max-width:100%;max-height:min(85dvh,44rem);padding:0;border:1px solid #dccdd2;border-radius:1.15rem;color:#36252d;background:#fffcfa;box-shadow:0 12px 60px #32172430}
 #assistant-panel[open] {display:flex;flex-direction:column}
 #assistant-panel::backdrop {background:#23151e4d}
@@ -22,7 +19,7 @@
 .assistant-product {display:grid;grid-template-columns:minmax(40px,25%) 1fr;gap:.65rem;padding:.65rem;background:#fff;border:1px solid #e3d6da;border-radius:.7rem;overflow-wrap:anywhere}
 .assistant-product img {max-width:100%;object-fit:contain}
 .assistant-feed[aria-busy=true]::after {content:"";display:block;width:50%;height:.7rem;background:#e7dade;border-radius:1rem}
-@media(max-width:600px){#assistant-panel {inset:auto 0 0;width:100%;max-height:88dvh;border-radius:1rem 1rem 0 0;padding-bottom:env(safe-area-inset-bottom)}.assistant-launch:not(.assistant-launch--inline) span {position:absolute;clip-path:inset(50%)}}
+@media(max-width:600px){#assistant-panel {inset:auto 0 0;width:100%;max-height:88dvh;border-radius:1rem 1rem 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 #assistant-panel {color-scheme:light}
 #assistant-panel .assistant-head button,#assistant-panel .assistant-prompts button,#assistant-panel .assistant-foot button,
 .assistant-product,.assistant-product .money {color:#36252d}
@@ -32,3 +29,78 @@
 #assistant-panel .assistant-compose textarea::placeholder {color:#65565a}
 #assistant-panel .assistant-compose button {flex:0 0 auto;width:auto;min-width:3rem;background:#472737;color:#fff}
 #assistant-panel .assistant-head button:focus-visible,#assistant-panel :focus-visible {outline:3px solid #885721;outline-offset:2px}
+
+.assistant-launch {
+  position: fixed;
+  z-index: 25;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 94px;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+.assistant-launch--inline {position: static; margin: 1rem 1rem 1rem auto}
+.assistant-launch:focus-visible {outline: 3px solid #885721; outline-offset: 2px}
+.assistant-robot {display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none}
+#assistant-panel .assistant-head {
+  background: linear-gradient(115deg, #342631, #573448);
+  color: #fff9ef;
+  gap: .8rem;
+}
+.assistant-head .assistant-robot {width: 54px; height: 56px; flex: none}
+.assistant-head small {font-size: .82rem}
+.assistant-head .assistant-status {color: #f2d8aa; font-size: .75rem}
+#assistant-panel .assistant-head button {color: #fff9ef; border-radius: 50%; cursor: pointer}
+.assistant-status::before {content: ''; display: inline-block; width: .45em; height: .45em; margin-right: .45em; background: currentColor; border-radius: 50%}
+.assistant-prompts button {cursor: pointer}
+.assistant-compose svg {width: 1.25rem; height: 1.25rem}
+.assistant-feed {min-height: 0; flex: 1 1 auto}
+.assistant-reply {border-bottom-left-radius: .25rem}
+.assistant-question {border-bottom-right-radius: .25rem}
+#assistant-panel {overflow-y: auto}
+@media (max-width:600px) {
+  .assistant-launch {width: 68px; height: 70px; right: max(.6rem, env(safe-area-inset-right))}
+}
+.robot-head {transform-origin: 50px 57px}
+.robot-antenna {transform-origin: 51px 22px}
+.robot-eyes, .robot-mouth, .robot-shadow {transform-box: fill-box; transform-origin: center}
+.robot-arm-right {transform-origin: 65px 65px}
+.robot-arm-left {transform-origin: 35px 65px}
+@media (prefers-reduced-motion: no-preference) {
+  .robot-float {animation: robot-hover 3.6s ease-in-out infinite}
+  .robot-shadow {animation: robot-shade 3.6s ease-in-out infinite}
+  .robot-head {animation: robot-tilt 6s ease-in-out infinite alternate}
+  .robot-eyes {animation: robot-blink 5.9s linear infinite}
+  .robot-antenna {animation: robot-sway 3.6s ease-in-out infinite alternate}
+  .robot-gaze {transform: translate(var(--gaze-x, 0), var(--gaze-y, 0)); transition: transform .12s ease-out}
+  @media (hover: hover) {
+    .assistant-launch[data-state=idle]:hover .robot-arm-right {animation: robot-wave .55s ease-in-out infinite alternate}
+    .assistant-launch[data-state=idle]:hover .robot-eyes {fill: #fff9da; filter: drop-shadow(0 0 2px #ffda9c)}
+  }
+  [data-state=greeting] .robot-arm-right {animation: robot-wave .3s ease-in-out infinite alternate}
+  [data-state=thinking] .robot-eyes {animation: robot-ponder 1.5s ease-in-out infinite alternate}
+  [data-state=thinking] .robot-beacon {animation: robot-pulse 1.5s ease-in-out infinite alternate}
+  [data-state=speaking] .robot-mouth {animation: robot-talk .25s ease-in-out infinite alternate}
+  [data-state=speaking] .robot-arm-left {animation: robot-gesture .6s ease-in-out infinite alternate}
+  .robot-paused .assistant-robot * {animation-play-state: paused}
+}
+[data-state=error] .robot-head {animation: none; transform: rotate(-6deg)}
+[data-state=error] .robot-eyes {fill: #f6cfbf}
+@keyframes robot-hover {50% {transform: translateY(-5px)}}
+@keyframes robot-shade {50% {transform: scaleX(.78); opacity: .13}}
+@keyframes robot-tilt {from {transform: rotate(-3deg)} to {transform: rotate(3deg)}}
+@keyframes robot-blink {0%, 39%, 42%, 100% {transform: scaleY(1)} 40.5% {transform: scaleY(.12)}}
+@keyframes robot-sway {from {transform: rotate(-5deg)} to {transform: rotate(7deg)}}
+@keyframes robot-wave {from {transform: rotate(-80deg)} to {transform: rotate(-116deg)}}
+@keyframes robot-ponder {to {transform: translate(1px,-2px) scaleY(.75)}}
+@keyframes robot-pulse {from {opacity: .2} to {opacity: 1}}
+@keyframes robot-talk {from {transform: scaleY(.5)} to {transform: scaleY(1.6)}}
+@keyframes robot-gesture {to {transform: rotate(20deg)}}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-robot * {animation: none; transition: none}
+}
+.assistant-welcome {display: flex; align-items: flex-start; gap: .45rem}
+.assistant-welcome > svg {width: 1.85rem; height: 1.85rem; flex: none}

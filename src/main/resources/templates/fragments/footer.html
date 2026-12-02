@@ -72,16 +72,16 @@
   </footer>
   <th:block th:unless="${admin or uiPath == '/chat' or #strings.startsWith(uiPath ?: '', '/account/support/')}">
     <a class="assistant-launch" th:classappend="${uiPath == '/cart' or uiPath == '/checkout' or #strings.startsWith(uiPath ?: '', '/products/') ? 'assistant-launch--inline' : ''}"
-       th:href="@{/chat}" aria-label="Mở trợ lý BeautyShop" aria-haspopup="dialog" aria-controls="assistant-panel">
-      <svg th:replace="~{fragments/commerce :: icon('sparkle')}"></svg><span>BeautyShop AI</span>
+       th:href="@{/chat}" aria-label="Mở trợ lý BeautyShop AI" aria-expanded="false" data-state="idle" aria-haspopup="dialog" aria-controls="assistant-panel">
+      <svg th:replace="~{fragments/assistant-robot :: robot(true)}"></svg>
     </a>
     <dialog id="assistant-panel" aria-labelledby="assistant-title">
-      <header class="assistant-head"><img th:src="@{/img/brand/beautyshop-mark.svg}" alt="" width="40" height="40">
-        <div><strong id="assistant-title">BeautyShop AI</strong><small>Trợ lý tư vấn tự động</small></div>
+      <header class="assistant-head"><svg th:replace="~{fragments/assistant-robot :: robot(false)}"></svg>
+        <div><strong id="assistant-title">BeautyShop AI</strong><small>Trợ lý tư vấn mỹ phẩm</small><small class="assistant-status" role="status">Sẵn sàng</small></div>
         <button type="button" data-assistant-close aria-label="Đóng trợ lý">×</button>
       </header>
       <div class="assistant-feed" role="log" aria-live="polite">
-        <p class="assistant-reply">Bạn muốn tìm sản phẩm hay tra cứu chính sách của BeautyShop?</p>
+        <div class="assistant-welcome"><svg viewBox="12 8 76 62" aria-hidden="true"><use href="#assistant-portrait"/></svg><p class="assistant-reply">Chào bạn! Bạn muốn tìm mỹ phẩm hay hỏi về chính sách mua sắm?</p></div>
       </div>
       <div class="assistant-prompts" aria-label="Câu hỏi gợi ý">
         <button type="button">Sản phẩm bán chạy nhất</button><button type="button">Da dầu nên dùng gì?</button>
@@ -90,9 +90,9 @@
       <form class="assistant-compose" method="get" th:action="@{/chat}">
         <label for="assistant-question" class="visually-hidden">Câu hỏi cho BeautyShop AI</label>
         <textarea id="assistant-question" name="cauHoi" rows="2" required maxlength="500" placeholder="Nhập câu hỏi…"></textarea>
-        <button class="btn btn--primary" type="submit">Gửi</button>
+        <button class="btn btn--primary" type="submit" aria-label="Gửi câu hỏi"><svg th:replace="~{fragments/commerce :: icon('send')}"></svg></button>
       </form>
-      <div class="assistant-foot"><span role="status"></span><button data-assistant-retry type="button" hidden>Thử lại</button><a th:href="@{/chat}">Mở trang tư vấn</a></div>
+      <div class="assistant-foot"><span data-assistant-error aria-live="polite"></span><button data-assistant-retry type="button" hidden>Thử lại</button><a th:href="@{/chat}">Mở trang tư vấn</a></div>
     </dialog>
   </th:block>
   <th:block th:replace="~{fragments/contact :: widget(${admin})}"></th:block>

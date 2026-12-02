@@ -1,0 +1,24 @@
+{
+  "demo": [
+    "idle",
+    "blink",
+    "hover",
+    "greeting",
+    "thinking",
+    "speaking",
+    "idle",
+    "product",
+    "single POST"
+  ],
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "retryAfterValidation": true,
+  "checkoutInlineAndChip": true,
+  "adminDashboard": true,
+  "consoleErrors": []
+}
