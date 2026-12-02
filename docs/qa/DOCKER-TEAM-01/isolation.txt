@@ -2,3 +2,4 @@
 PASS service DNS for MariaDB, MongoDB, Redis and Mailpit
 PASS seed rejected non-team schema before opening SQL connection
 PASS .env.team ignored by Git
+PASS previously initialized QA volume: beautyshop_demo_team_collation, deliberately set to latin1_swedish_ci before first migration. App exited nonzero with BEAUTYSHOP_DB_COLLATION_MISMATCH. information_schema.TABLES count remained 0 before/after startup.
