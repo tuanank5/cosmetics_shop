@@ -634,6 +634,7 @@ class GiaoDienPagesTest {
         mvc.perform(post("/register").with(csrf()).param("hoTen", "<script>alert(1)</script>")
                 .param("email", "invalid-email").param("matKhau", "short"))
             .andExpect(status().isOk())
+            .andExpect(model().attributeHasFieldErrors("form", "xacNhanMatKhau"))
             .andExpect(content().string(containsString("&lt;script&gt;")))
             .andExpect(content().string(containsString("value=\"invalid-email\"")))
             .andExpect(content().string(containsString("href=\"#email\"")))
@@ -641,6 +642,22 @@ class GiaoDienPagesTest {
             .andExpect(content().string(containsString("aria-invalid=\"true\"")))
             .andExpect(content().string(containsString("name=\"_csrf\"")))
             .andExpect(content().string(not(containsString("value=\"short\""))));
+    }
+
+    @Test
+    void registerRejectsMismatchedPasswordsBeforeSendingOtp() throws Exception {
+        String password = java.util.UUID.randomUUID().toString();
+        String confirmation = java.util.UUID.randomUUID().toString();
+        mvc.perform(post("/register").with(csrf()).param("hoTen", "Khách thử")
+                .param("email", "register@example.invalid").param("matKhau", password)
+                .param("xacNhanMatKhau", confirmation))
+            .andExpect(status().isOk())
+            .andExpect(model().attributeHasFieldErrorCode("form", "xacNhanMatKhau", "register.passwordMismatch"))
+            .andExpect(content().string(containsString("href=\"#xacNhanMatKhau\"")))
+            .andExpect(content().string(containsString("Mật khẩu nhập lại không khớp.")))
+            .andExpect(content().string(not(containsString(password))))
+            .andExpect(content().string(not(containsString(confirmation))));
+        verifyNoInteractions(nguoiDungService, emailVerificationService);
     }
 
     @Test

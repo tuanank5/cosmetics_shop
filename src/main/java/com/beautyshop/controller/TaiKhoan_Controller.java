@@ -62,6 +62,10 @@ class TaiKhoan_Controller {
         if (errors.hasErrors()) {
             return "auth/register";
         }
+        if (!form.getMatKhau().equals(form.getXacNhanMatKhau())) {
+            errors.rejectValue("xacNhanMatKhau", "register.passwordMismatch", "Mật khẩu nhập lại không khớp.");
+            return "auth/register";
+        }
         String email = NguoiDung_Service.chuanHoaEmail(form.getEmail());
         if (nguoiDungService.emailDaTonTai(email)) {
             errors.rejectValue("email","register.duplicate","Email đã được sử dụng."

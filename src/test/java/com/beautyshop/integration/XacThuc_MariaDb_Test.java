@@ -69,7 +69,7 @@ class XacThuc_MariaDb_Test {
         assertThat(nguoiDung.getMatKhauBam()).isNotEqualTo(matKhau);
         assertThat(passwordEncoder.matches(matKhau, nguoiDung.getMatKhauBam())).isTrue();
         mvc.perform(post("/register").with(csrf()).param("email", email).param("hoTen", "Khách thử")
-                .param("matKhau", matKhau))
+                .param("matKhau", matKhau).param("xacNhanMatKhau", matKhau))
             .andExpect(model().attributeHasFieldErrors("form", "email"))
             .andExpect(content().string(not(containsString(matKhau))));
         mvc.perform(post("/login").with(csrf()).param("username", email).param("password", "a".repeat(73)))

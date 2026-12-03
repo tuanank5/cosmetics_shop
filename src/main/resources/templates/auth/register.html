@@ -43,6 +43,7 @@
                         <li th:if="${#fields.hasErrors('hoTen')}"><a href="#hoTen" th:text="${#fields.errors('hoTen')[0]}"></a></li>
                         <li th:if="${#fields.hasErrors('email')}"><a href="#email" th:text="${#fields.errors('email')[0]}"></a></li>
                         <li th:if="${#fields.hasErrors('matKhau') or #fields.hasErrors('doDaiBcryptHopLe')}"><a href="#matKhau">Kiểm tra độ dài mật khẩu.</a></li>
+                        <li th:if="${#fields.hasErrors('xacNhanMatKhau')}"><a href="#xacNhanMatKhau" th:text="${#fields.errors('xacNhanMatKhau')[0]}"></a></li>
                     </ul>
                 </div>
 
@@ -94,6 +95,16 @@
                     <div th:replace="~{fragments/ui :: fieldError('matKhau', 'matKhau-error')}"></div>
 
                     <div th:replace="~{fragments/ui :: fieldError('doDaiBcryptHopLe', 'bcrypt-error')}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="xacNhanMatKhau">Nhập lại mật khẩu</label>
+                    <div th:replace="~{fragments/ui :: password(~{:: #xacNhanMatKhau}, 'xacNhanMatKhau', 'Hiện mật khẩu nhập lại')}">
+                        <input type="password" id="xacNhanMatKhau" name="xacNhanMatKhau"
+                               th:attr="aria-invalid=${#fields.hasErrors('xacNhanMatKhau') ? 'true' : null},aria-describedby=${#fields.hasErrors('xacNhanMatKhau') ? 'xacNhanMatKhau-error' : null}"
+                               autocomplete="new-password" minlength="12" maxlength="72" required>
+                    </div>
+                    <div th:replace="~{fragments/ui :: fieldError('xacNhanMatKhau', 'xacNhanMatKhau-error')}"></div>
                 </div>
 
                 <button class="btn btn--primary btn--lg" type="submit">

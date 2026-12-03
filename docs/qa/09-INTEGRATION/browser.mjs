@@ -183,7 +183,7 @@ try {
   const password=crypto.randomUUID();
   console.log('QA otp register');
   const signup=await token(await guest('/register'));
-  assert.equal((await guest('/register',{_csrf:signup,email,hoTen:'Fixture Integration',matKhau:password})).status,302);
+  assert.equal((await guest('/register',{_csrf:signup,email,hoTen:'Fixture Integration',matKhau:password,xacNhanMatKhau:password})).status,302);
   const otp=(await mail('Xác thực email đăng ký')).match(/\b[0-9]{6}\b/)?.[0];
   assert.ok(otp,'OTP absent');
   const otpToken=await token(await guest('/register'));

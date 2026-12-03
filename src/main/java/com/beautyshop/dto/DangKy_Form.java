@@ -17,6 +17,10 @@ public class DangKy_Form {
     @Size(min = 12, max = 72, message = "Mật khẩu phải có từ 12 đến 72 ký tự.")
     private String matKhau;
 
+    @NotBlank(message = "Vui lòng nhập lại mật khẩu.")
+    @Size(max = 72, message = "Mật khẩu nhập lại tối đa 72 ký tự.")
+    private String xacNhanMatKhau;
+
     @AssertTrue(message = "Mật khẩu quá dài. Hãy nhập mật khẩu ngắn hơn.")
     public boolean isDoDaiBcryptHopLe() {
         return matKhau == null || matKhau.getBytes(StandardCharsets.UTF_8).length <= 72;
@@ -28,4 +32,6 @@ public class DangKy_Form {
     public void setHoTen(String hoTen) { this.hoTen = hoTen; }
     public String getMatKhau() { return matKhau; }
     public void setMatKhau(String matKhau) { this.matKhau = matKhau; }
+    public String getXacNhanMatKhau() { return xacNhanMatKhau; }
+    public void setXacNhanMatKhau(String xacNhanMatKhau) { this.xacNhanMatKhau = xacNhanMatKhau; }
 }

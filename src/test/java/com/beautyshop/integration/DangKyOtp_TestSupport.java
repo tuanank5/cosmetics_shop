@@ -21,7 +21,8 @@ final class DangKyOtp_TestSupport {
         when(otp.xacThucOTP(emailChuan, ma)).thenReturn(true);
         var session = new MockHttpSession();
         mvc.perform(post("/register").session(session).with(csrf())
-                .param("email", email).param("hoTen", "Khách thử").param("matKhau", matKhau).param("vaiTro", "ADMIN"))
+                .param("email", email).param("hoTen", "Khách thử").param("matKhau", matKhau)
+                .param("xacNhanMatKhau", matKhau).param("vaiTro", "ADMIN"))
             .andExpect(redirectedUrl("/register")).andExpect(unauthenticated());
         mvc.perform(post("/register/verify-otp").session(session).with(csrf()).param("otp", ma))
             .andExpect(redirectedUrl("/login?registered")).andExpect(unauthenticated());
