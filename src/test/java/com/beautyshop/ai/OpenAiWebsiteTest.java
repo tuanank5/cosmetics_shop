@@ -104,10 +104,12 @@ class OpenAiWebsiteTest {
             INSERT INTO bien_the_san_pham(ma_san_pham,sku,ten_bien_the,gia_ban,so_luong_trong_kho)
             VALUES (?,'QA-OPENAI02','30 ml',155000,7) RETURNING ma_bien_the
             """).param(product).query(Long.class).single();
+        com.beautyshop.integration.SyntheticKnowledge.approved(jdbc,product,"skin_types_vi","da khô");
         try {
             verifyWebsite(variant);
         } finally {
             quota.set(false);
+            jdbc.sql("DELETE FROM kien_thuc_san_pham WHERE ma_san_pham=?").param(product).update();
             jdbc.sql("DELETE FROM bien_the_san_pham WHERE ma_bien_the=?").param(variant).update();
             jdbc.sql("DELETE FROM san_pham WHERE ma_san_pham=?").param(product).update();
             jdbc.sql("DELETE FROM thuong_hieu WHERE ma_thuong_hieu=?").param(brand).update();
@@ -162,6 +164,10 @@ class OpenAiWebsiteTest {
         }
         assertThat(chats.get()).isEqualTo(initialChats + 4);
         assertThat(batches.get()).isEqualTo(first + 4);
+        if("BEAUTYSHOP-FINAL-ACCEPTANCE-01".equals(System.getenv("MASTER_QA_TASK"))) {
+            java.nio.file.Files.writeString(java.nio.file.Path.of("docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/openai-http-mock-calls.json"),
+                "{\"embedding_batches\":"+batches.get()+",\"responses\":"+chats.get()+",\"live_calls\":0,\"scope\":\"OpenAiWebsiteTest loopback HTTP fixture\"}");
+        }
     }
 
     private String ask(java.net.http.HttpClient browser, java.net.URI uri, String csrf, String question) throws Exception {

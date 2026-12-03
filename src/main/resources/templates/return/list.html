@@ -9,6 +9,7 @@
         </nav>
     </th:block>
     <h1>Yêu cầu đổi trả</h1>
+    <th:block th:if="${base == '/admin/returns'}"><div th:replace="~{fragments/export :: buttons('returns', 'đổi trả')}"></div></th:block>
     <p class="notice" th:if="${#lists.isEmpty(yeuCau)}">Chưa có yêu cầu đổi trả.</p>
     <p class="list-result-count" tabindex="-1" th:attr="data-scroll-list-start=${listSource != null ? 'admin-row' : 'customer-return'}"
        th:classappend="${base == '/account/returns' ? 'list-result-count--end' : null}"

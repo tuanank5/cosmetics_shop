@@ -1,0 +1,5 @@
+﻿schema=qa_master_20261203_083024
+MariaDB=127.0.0.1:33392
+AI=MOCK/OFF; live key not passed
+tests=BusinessPlus_MariaDb_Test,CatalogXlsx_ReaderTest,NhapCatalog_MariaDb_Test,DonHangCOD_MariaDb_Test,AdminExcel_MariaDb_Test,ThongTinCuaHang_MariaDb_Test,ThongBaoKhuyenMai_MariaDb_Test,ThuTaiKhoanSmtpTest,KhuyenMaiEmail_MariaDb_Test#hanMucVaTuChoiXacThucSmtp+chienDichVoucherChiGuiNhomDaChon+retryHanMucVaMatPhanHoi+xacNhanGuiThuVaHopThuTheoChu
+started_utc=2026-12-03T01:30:25.8311981+00:00

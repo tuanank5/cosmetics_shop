@@ -1,0 +1,52 @@
+{
+  "phase": "consent-vector-final",
+  "build": "PASS",
+  "totals": {
+    "PASS": 8
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "cases": [
+        {
+          "name": "browserConsentResponsiveAndRestart",
+          "status": "PASS"
+        },
+        {
+          "name": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+          "status": "PASS"
+        },
+        {
+          "name": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+          "status": "PASS"
+        },
+        {
+          "name": "consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice",
+          "status": "PASS"
+        },
+        {
+          "name": "gioiHanSpamVaXoaKhiHetHan",
+          "status": "PASS"
+        },
+        {
+          "name": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.VectorMariaDbTest",
+      "cases": [
+        {
+          "name": "fixture",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

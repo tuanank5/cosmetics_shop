@@ -1,0 +1,5497 @@
+{
+  "baseline": {
+    "skipped": 264,
+    "passed_in_separate_run": 227,
+    "without_separate_pass": 37,
+    "suites": [
+      {
+        "suite": "com.beautyshop.ai.OpenAi04WebsiteTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"DB_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/openai04_qa\")"
+        ],
+        "cases": [
+          {
+            "case": "catalogEvidenceAndCartRenderThroughChat",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/openai04_qa]",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.ai.OpenAiWebsiteTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_OPENAI_WEBSITE\", matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "reindexAndAnswerThroughWebsite",
+            "reason": "Environment variable [QA_OPENAI_WEBSITE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "gioiHanSpamVaXoaKhiHetHan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"LOCAL_BOOTSTRAP_MIGRATION_FIXTURE\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"SKU_AUTO_CODE_MIGRATION_FIXTURE\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"PRODUCT_IMAGE_MIGRATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "nangCapV19CapMaSanPhamCuVaGiuSku",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapV17GiuMaVoucherDonHangVaLichSu",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapV18GiuDuongDanAnhBienThe",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "tuChoiChecksumKhongKhopTruocKhiChayBanMoi",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "tuChoiSchemaCuKhongCoLichSu",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"V17_COLLATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "blocksEmptyMismatchBeforeHistoryCreation",
+            "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "recognizesRealFailedMigrationAndPreservesPartialDdl",
+            "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "usesExistingParentAtV16AndVerifiesCompletedV17",
+            "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "locNgayTheoGioVietNamVaGiuKhoangNgayKhiQuayLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2",
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          },
+          {
+            "case": "phanTrangOnDinhVaGiuBoLocQuaPost",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2",
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          },
+          {
+            "case": "locHieuLucVaDemCungMotTapDon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2",
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"PRODUCT_IMAGE_PLAYWRIGHT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "trinhDuyetThucUploadXemTruocVaResponsive",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "kiemTraNoiDungKichThuocVaQuyenGhi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "taoThayXoaAnhVaHienThiTheoBienThe",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "loiLuuDatabaseDonAnhMoiVaGiuAnhCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.Audit_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\", matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "commitRollbackVaKetQuaRieng",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "adminKhongDuocPhanCong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "batchBoundaryBaoLuuReplayVaRollback",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "dryRunKhongTinhHoSoChuaCoNguonDuyet",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "luuLaiDanhMucKhongSinhSuccess",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "rangBuocCorrelationActionVaBaoLuuDonChoDoiSoat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.BanSaoFixture_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"BACKUP_SYNTHETIC_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "dumpVaPhucHoiSqlBsonIndexVaAnhSangDichRieng",
+            "reason": "Environment variable [BACKUP_SYNTHETIC_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "rollbackCheckoutHoanCaTonVaDauGhiNhan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "customerKhongDuocQuanTriSku",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "giuChotVaTraHangCoIdempotencyVaKhongTuGiaiPhongKhiHetHan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "crudSkuVaAnhKiemTraQuyenSoHuuBienTheVaTonDangGiu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "maDaBiChiemVaSanPhamThieuMaDuocXuLyAnToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "checkoutDaDocSkuVanDungSoTonMoiNhatSauKhiKhoa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "haiMuoiYeuCauDongThoiCapLienTiepTheoCungSanPham",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "kiemTraToanBoSkuVaCacDuongLuuTrangThai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "donKetThucVanChanNeuTonThanhToanHoacDoiTraConTreo",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "locTiengVietSapXepTheoSkuVaPhanTrang",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "chonSkuDocGiaTonVaAnhHienHanh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "mucChuaCoSanPhamVanGiuBanGhiVaGanTrangThaiLap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "catalogCrudUsesV1ConstraintsAndPreservesProducts",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "trangThaiChaChiDoiVisibilityVaGiuSkuFkCungSnapshotDon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.DocView_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "doCotSoTruyVanVaHtmlCuaNhungDuongDoc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-performance"
+            ]
+          },
+          {
+            "case": "gioKhachDocNhieuSkuTrongMotTruyVan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-performance"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "haiPostMuaLaiCungYeuCauChiGhiMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "xacNhanLaiGiaVaBaoToanDonGoc(int)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "checkoutHetHangGiuNguyenMucKhacVaAdminHuyHoanTonMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "haiCustomerTranhSkuVaRollbackKhoVoucherVaGio",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "formMuaLaiChiApDungChoDonVaPhienDaCap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "locDonCustomerCungPredicateChoCountVaTrang",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "checkoutHuyVaGiaoCodEndToEnd",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "voucherConMotLuotChiChoMotDonKhiHaiSkuKhacNhau",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "rollbackRetryVaHaiYeuCauTranhDonViCuoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "skuMoiVaDemoGiuMaQuaGioVaDatCod",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "bangLichSuThanhToanGiuQuyenHienThiVaLienKetHoanTien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "khoaTrangThaiSanPhamDenKhiGhiGioHoanTat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "quotaKhachVaRollbackHaiSlot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P21_DEMO_REPORT\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "inBangDiemTop5",
+            "reason": "Environment variable [P21_DEMO_REPORT] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.GoiYSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "demBanDanhGiaYeuThichDungDieuKien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"REFUND_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "soTienThangThuVaThangHoanDocLap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "webKitRefundSsr",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "haiAdminKhacKhoaMotAttemptVaKhoaDungLaiChoDonKhac",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "codChuaThuHuyDongThoiVaPaidThieuMocThuBiChan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "mariaDbChanVuotTranSaiAttemptVaHaiNghiaVu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "momoDenMuonCallbackLapVaGiuNguyenHangVaVoucherDangHeld",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiCungChungTuChiMotYeuCauThanhCong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "rollbackGiuLedgerVaAuditNguyenTu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiHoSoChiTaoYeuCauKhiDuVaBaoGomPhiThucTra",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "cungAdminXacMinhCoChungTuVaReplayChiGhiAuditMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "cungKhoaDongThoiTraCungMaVaThuLaiKhiMatPhanHoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "xacMinhCodRollbackCungAuditVaChanPhienAdminCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "thuLaiGiuPendingKhiNguonLoiMockHoacChungTuKhongKhop",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "codDaThuChoDoiSoatReplayVaKiemQuyenCsrf",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"REFUND_MIGRATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "freshTuV1VaValidate",
+            "reason": "Environment variable [REFUND_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangV11CoAttemptVaV12CoYeuCauCho",
+            "reason": "Environment variable [REFUND_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "guiLapGioiHanTanSuatVaKhoaGuiSauKhiDong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "lichSuPhanTrangVaCursorKhongDuocDungChoPhongKhac",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "haiAdminGuiDongThoiVaLuuDanhTinhChiChoAdmin",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "khachCoMotPhongVaKhongTheTruyCapPhongKhacHayApiAdmin",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HttpLoi_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "httpThucGiuStatusSoHuuRoleCsrfVaErrorDispatch",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": []
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapV16KhongBatConsentCu",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": []
+          },
+          {
+            "case": "chienDichVoucherChiGuiNhomDaChon",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "backupCanAllowlistVaCsrf",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": []
+          },
+          {
+            "case": "xacNhanGuiThuVaHopThuTheoChu",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "hanMucVaTuChoiXacThucSmtp",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "retryHanMucVaMatPhanHoi",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"RETURN_BROWSER_SCRIPT\",matches=\".+\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "nhieuDotReplayVaChungTuNghiaVu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "webKitKiemDinhVaXemTheoChu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "traDuChiDoiChieuKhongNhapKho",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "bienBayNgayVaHoSoCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "giuChungTuHaiSlotVaAttempt(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiAdminVaRollbackGiuaHaiDong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "kienSaiChuaNhanVaHaiPostCungMa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "doiHangMoiChiChinhKhoBangLenhRieng",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "hopThuDoiHangTimLocXacNhanDaDocVaKhongGuiTrung",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "bangChungRiengTuCoGioiHanVaKiemNoiDung",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"AI_HISTORY_IT\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "listCursorSurvivesInsertAndDelete",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "boundsCursorAndExpiry",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "concurrentReplayAndDeletion",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "ownerGuardProviderAndCsrf",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "crashAfterSlotAndRecover",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "webKitHistory",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "topologyFlywayAndJpa",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "permissionRotationAndDisabledWriter",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "ledgerConfigurationFailsClosedBeforeNamespaceWrites",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "validationAccessAndOutputBoundaries",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "restoreDeletedAndExpired",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "repairDerivedMetadataAndReportLateDeletion",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "stalledPublisherCannotResurrectDeletedConversation",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"CORE01_FRESH_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/core01_qa_[0-9_]+\")"
+        ],
+        "cases": [
+          {
+            "case": "capMaQuaNgayRollbackVaNhieuKetNoi",
+            "reason": "Environment variable [CORE01_FRESH_URL] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.Momo_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "callbackDongThoiVaAttemptCuSauKhiDaChot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiRetrySauFailedChiTaoMotLanMoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "ipnKySaiSaiSoTienVaReplayKhongTruTonHaiLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "rollbackSauKhiGiuSlotDau",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "retryTransportGiuMaCuRetrySauTuChoiCoMaMoiVaDoiSoat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "giuQuotaKhachVaChoDoiSoatKhoanDaThu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "doiSoatHaiSlotDenGatewayVaRangBuocSql",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "huyVaCallbackChayDuaKhongTraQuaLuot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "chiGiaiPhongKhiCongXacNhanHetHanVaDanhDauThanhCongMuon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "trangChinhVanChayKhiMongoTat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"IMPORT08_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"IMPORT08_PLAYWRIGHT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "motSanPhamMotSkuChiGhiSauXacNhanVaMuaCod",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "xungDotSauPreviewRollbackCaSpSkuBienNhanVaJob",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "loMuoiSanPhamMuoiLamSkuVaHaiLanXacNhanCungLuc",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "smokeTrinhDuyet1440Va390",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "loiDongDanhMucThuongHieuRefVaCsrfChanXacNhan",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"AUTH_BROWSER_SCRIPT\", matches = \".+\")",
+          "@EnabledIfEnvironmentVariable(named = \"ACCOUNT_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "webKitKhoaMoBaPhuongThuc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "callbackDenMuonVaThuHoiPhien(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "oauthChuaCoMatKhauCanCallbackDungDanhTinhVaOtpDeThietLap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "googleOidcKiemChuKyNonceVaEmailDaXacMinh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "baCachLoginCungIdVaMoiPhienGopGioDungMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "callbackDoiCodeKiemStateVaDangNhapBangUserId",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "haiPhienGoDongThoiVanConMotDuongDangNhap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "chonRongKhongMoRongVaLuuKhongGuiThongBao",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "kiemTraThoiGianDieuKienDonVaTranGiam",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "adminCrudGiuMaVaKhoaQuyenGhi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "endpointPhamViChiDocVaKiemTraDauVao",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "goiYHaiSlotToiUuSauPhiShipVaGiuRiengTu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "capMaTheoNgayVietNamVaRollbackKhongMatSo",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "maTranPhamViVaCheckout",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "taoDongThoiVaGuiLaiCungMotForm",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "luuPhamViQuotaVaAuditChiGhiKhiThayDoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"P23_MONGO_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "timTaiChoTheoChuVaChongThanhCongGiaKhiSkuDaTat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "yeuThichYeuCauDangNhapIdempotentVaChiThayGioCuaMinh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "danhGiaDaGiaoChiChuMucVaChiCongKhaiSauDuyet",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "adminChiMoDonKhopVaQuayLaiDungBoLoc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"NOTIFY_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "webKitSoanGuiVaDocHaiTabKhongJs",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "chanDichNgoaiVaCustomerKhongDuocSoan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "toanBoCustomerRollbackVaGuiLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "thayDoiNguoiNhanVaQuyenDocHaiTab",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "chanSanPhamNgungBanTruocKhiGui",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "luaChonTuCatalogVaCacTrangTaiKhoan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "trangDashboardRenderTrenMariaDb",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          },
+          {
+            "case": "doanhThuTheoNgayVietNamLoaiDonHuyVaCustomerBiChan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"SHOP_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "webKitDiTuFooterDenChinTrangVaTimBangBanPhim",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "shippingLienHeNoIndexVaKhongCoThaoTacGhi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "faqVaChatDocCungBanCapNhatChiTuNguonHopLe",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "faqGioiHanDauVaoVaEscapeTuKhoa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"IMAGE07_PLAYWRIGHT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "trinhDuyet1440Va390",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "roleCsrfVaAnhSkuChiTacDongLenBienThe",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "themMotHaiBaAnhDoiThuTuAnhChinhThayVaXoa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "chanAnhThuTuSaiMimeQuaLonVaDonTepKhiRollback",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"AI_OPS_BROWSER\", matches=\".+\")"
+        ],
+        "cases": [
+          {
+            "case": "duongDanTuVanCuDaGo",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "webKitFaqVaTrangThaiChuaKiem",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "faqTimTiengVietLocNguonVaEscapeHtml",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "csrfGioiHanKyTuVaTanSuat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "faqMauVeBienTheDungCungNoiDungTrongMariaDbVaTrangTuVan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"AI_OPS_BROWSER\", matches=\".+\")"
+        ],
+        "cases": [
+          {
+            "case": "ragCoNguonGiaTonMoiVaFallbackKhiModelSaiHoacLoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "haiWorkerQuaHanVaYeuCauThuBaDungFaq",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "webKitReindexAdmin",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "customerKhongDuocNapChiMuc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "cauHoiChuaDuLieuCaNhanKhongGoiEmbeddingHayChat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "phanBietIndexQueryChatVaAuditKhiRollback",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.WishlistBadge_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "badgeDemSanPhamDuyNhatTheoChuSauMoiThaoTacVaKhiTaiLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "haiRequestGopCungSnapshotKhongCongHaiLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "gioiHanMuoiDiaChiTuMayChuVanChoPhepSua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "hoSoVaDiaChiChiChoPhepChuTaiKhoan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "haiThietBiCungTaiKhoanMoiSnapshotGopMotLanVaCoNoticeRieng",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "luuDiaChiSongSongChiCoMotMacDinh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "gioGuestGopMotLanVaKiemTraTonLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "customerVaAdminDangNhapDungQuyenVaLogoutCoCsrf",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "dangKyBcryptEmailDuyNhatVaKhongNhanVaiTroTuClient",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "noticeCheckoutChiDungMotLanQuaHaiTabVaChiTietTonDuong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "rollbackGopKhongPhatNoticeVaThuLaiCungSnapshot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "adminTimPhanTrangKhoaMoVaThuHoiPhienCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "serviceChiChoPhepChuDon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "adminGuiLinkKhachTuDatTokenChiMotLanVaPhienCuBiThuHoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "goCanPhuongThucConLaiVaHaiProviderDungCungNguoiDung",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "taiKhoanChiCoOAuthDaXacMinhEmailVanCanQuyenTaiProvider",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "doiMatKhauTuChoiTrungVaChoThuLaiCungPhien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "haiCustomerTranhCungDanhTinhChiGhiNhanChoMotChu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "smtpThatBaiKhongDoiHashVaHetHanLink",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "guestThayCungPhanHoiVaPostCanCsrf",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "oauthGiuaCacLanDangNhapNhanDungIdVaKhongGhiDeEmail",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "capLinkMoiVoHieuLinkCuVaChiChoDungTrongMuoiLamPhut",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"AUTH_02_MIGRATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)",
+            "reason": "Environment variable [AUTH_02_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P23_MONGO_TEST\", matches = \"true\")",
+          "@EnabledIfSystemProperty(named = \"data01.backup\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"DATA_01_MONGOD\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "phanTrangAdminVaCongKhaiMoiNhatTruoc",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "taoMauSaoLuu",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "findAndModifyTheoPhienBanVaTrangThaiLocAdmin",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "indexSaiChanGhiVaKhongSuaDuLieu",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "khiTrungThoiDiemThiSapTheoIdVaDemDungBoLocQuaCacTrang",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "aggregationTrungBinhPhanBoNhieuSanPhamVaToanCuaHang",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "haiNguoiGhiCungMucChiMotLanThanhCong",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "indexDuocTaoVaKhoaDuyNhatChanTrungDongDon",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"ARCH_01_BSON_PHASE\", matches = \"old-write|new-roundtrip|old-read\")"
+        ],
+        "cases": [
+          {
+            "case": "documentRoundTripAcrossPackageVersions",
+            "reason": "Environment variable [ARCH_01_BSON_PHASE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"DB_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh\")"
+        ],
+        "cases": [
+          {
+            "case": "archiveKhongCapQuyenOauthChoAdmin",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh]",
+            "passed_in": []
+          },
+          {
+            "case": "dangNhapVaChuyenPhuongThucTrenSchemaMoi",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://localhost:3306/beautyshop_demo] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh]",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "schedulerFindsCommittedProductWithoutAdminReindex",
+            "reason": "Environment variable [QA_KNOWLEDGE] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.KienThucBulkMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "downstreamFailureRollsBackSupersedeNewApprovalAuditAndQueue",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "rejectsManyAndKeepsPreviousApprovedEvidence",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "finalConfirmationChecksSnapshotAgainAndCannotUseAnotherSession",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "invalidSecondFieldRollsBackAllAndWritesFailedAudit",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "approvalAndRejectionNeedExplicitConfirmationAndTokenCannotReplay",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "allStatusFilterUsesContiguousDraftFormIndexesAndRejectsTamperedInput",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "rendersOneDraftAndBlockedReasonWithSeparateVerificationAction",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "guestMustSignIn",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "oneQueueEntryPerProductEvenAcrossTwoCallsInSameTransaction",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "filtersGroupsAndPaginatesWithoutMultiplyingFieldsBySku",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "requiresPerFieldAttestationBeforeConfirmation",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "concurrentReviewersWithSameBaselineHaveExactlyOneWinner",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "customerCannotReadOrBulkWrite",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "replacesOnlyTheApprovedEvidenceForChosenField",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "queuesEachChangedProductExactlyOnceInOneBatch",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "adminStillNeedsCsrfAndLegacyRouteCannotBypassReview",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "approvesMultipleFieldsQueuesOnceAndAuditsEachField",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "competingDraftsDuplicateIdsAndReplayCannotDoubleApproveOrQueue",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "duplicateCsvOnlyCreatesOneDraftAndNeverApprovesOrQueues",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "haiAdminKhacNhauXacNhanDongThoiChiMotNguoiThangVaAuditDungActor",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.KienThucMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "committedCatalogAndModeratedImport",
+            "reason": "Environment variable [QA_KNOWLEDGE] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_SHOPPING_ADVISOR\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "approvedCatalogAndLivePrices",
+            "reason": "Environment variable [QA_SHOPPING_ADVISOR] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"ACCOUNT_OUTBOX_DB_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_outbox_fixture\")"
+        ],
+        "cases": [
+          {
+            "case": "chanThayDoiQuanTriVienDuoiKhoa",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "replayDongThoiVaThuHoiQuyenAdmin",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "rollbackTheoTungDiemVaRetry(String)",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "leaseNguoiNhanVaKetQuaGui",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "workerChiThayEventSauCommitVaGiuThuTu",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "haiAdminVaRollback",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "workerHetLeaseTruocKhiGhiKetQua",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "thuLaiDungLichVaDungSauBonLan",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "sauSmtpMatKetNoiKhiGhiSent",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "khoaAdminTrongKhiGhi",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "workerCuTraVeSauKhiPollerDaThuHoiLease",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "phanBietKhongDoiVaFormCuSauKhoaMo",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "hetLeaseKhongGuiLai",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.VectorMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_VECTOR_NATIVE\",matches=\"true|false\")"
+        ],
+        "cases": [
+          {
+            "case": "fixture",
+            "reason": "Environment variable [QA_VECTOR_NATIVE] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "final-default": {
+    "skipped": 276,
+    "passed_in_separate_run": 239,
+    "without_separate_pass": 37,
+    "suites": [
+      {
+        "suite": "com.beautyshop.ai.OpenAi04WebsiteTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"DB_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/openai04_qa\")"
+        ],
+        "cases": [
+          {
+            "case": "catalogEvidenceAndCartRenderThroughChat",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/openai04_qa]",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.ai.OpenAiWebsiteTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_OPENAI_WEBSITE\", matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "reindexAndAnswerThroughWebsite",
+            "reason": "Environment variable [QA_OPENAI_WEBSITE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"MASTER_ANALYTICS_BROWSER\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "browserConsentResponsiveAndRestart",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "gioiHanSpamVaXoaKhiHetHan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          },
+          {
+            "case": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase4-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "previewImportRepeatAndRejectWithoutApproval",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"LOCAL_BOOTSTRAP_MIGRATION_FIXTURE\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"SKU_AUTO_CODE_MIGRATION_FIXTURE\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"PRODUCT_IMAGE_MIGRATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "nangCapV19CapMaSanPhamCuVaGiuSku",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapV17GiuMaVoucherDonHangVaLichSu",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapV18GiuDuongDanAnhBienThe",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "tuChoiChecksumKhongKhopTruocKhiChayBanMoi",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "tuChoiSchemaCuKhongCoLichSu",
+            "reason": "Environment variable [LOCAL_BOOTSTRAP_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"V17_COLLATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "blocksEmptyMismatchBeforeHistoryCreation",
+            "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "recognizesRealFailedMigrationAndPreservesPartialDdl",
+            "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "usesExistingParentAtV16AndVerifiesCompletedV17",
+            "reason": "Environment variable [V17_COLLATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.AdminExcel_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-export",
+              "phase5-r3",
+              "phase5-r5",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-export",
+              "phase5-r3",
+              "phase5-r5",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "everyModuleDownloadsRealWorkbookWithFiltersAuditAndReconciledTotals",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-export",
+              "phase5-r3",
+              "phase5-r5",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "exportsRequireAdminAndRejectInvalidFiltersAndModules",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-export",
+              "phase5-r3",
+              "phase5-r5",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "locNgayTheoGioVietNamVaGiuKhoangNgayKhiQuayLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2",
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          },
+          {
+            "case": "phanTrangOnDinhVaGiuBoLocQuaPost",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2",
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          },
+          {
+            "case": "locHieuLucVaDemCungMotTapDon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2",
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"PRODUCT_IMAGE_PLAYWRIGHT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "trinhDuyetThucUploadXemTruocVaResponsive",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "kiemTraNoiDungKichThuocVaQuyenGhi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "taoThayXoaAnhVaHienThiTheoBienThe",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "loiLuuDatabaseDonAnhMoiVaGiuAnhCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.Audit_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\", matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "commitRollbackVaKetQuaRieng",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "adminKhongDuocPhanCong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "batchBoundaryBaoLuuReplayVaRollback",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "dryRunKhongTinhHoSoChuaCoNguonDuyet",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "luuLaiDanhMucKhongSinhSuccess",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "rangBuocCorrelationActionVaBaoLuuDonChoDoiSoat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.BanSaoFixture_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"BACKUP_SYNTHETIC_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "dumpVaPhucHoiSqlBsonIndexVaAnhSangDichRieng",
+            "reason": "Environment variable [BACKUP_SYNTHETIC_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "rollbackCheckoutHoanCaTonVaDauGhiNhan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "customerKhongDuocQuanTriSku",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "giuChotVaTraHangCoIdempotencyVaKhongTuGiaiPhongKhiHetHan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "crudSkuVaAnhKiemTraQuyenSoHuuBienTheVaTonDangGiu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "maDaBiChiemVaSanPhamThieuMaDuocXuLyAnToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "checkoutDaDocSkuVanDungSoTonMoiNhatSauKhiKhoa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "haiMuoiYeuCauDongThoiCapLienTiepTheoCungSanPham",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"MASTER_UI_BROWSER\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "final-services-r2",
+              "final-ui",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "final-services-r2",
+              "final-ui",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "browserAdminAndCustomer",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ui"
+            ]
+          },
+          {
+            "case": "updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "final-services-r2",
+              "final-ui",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "final-services-r2",
+              "final-ui",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "kiemTraToanBoSkuVaCacDuongLuuTrangThai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "donKetThucVanChanNeuTonThanhToanHoacDoiTraConTreo",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "locTiengVietSapXepTheoSkuVaPhanTrang",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "chonSkuDocGiaTonVaAnhHienHanh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "mucChuaCoSanPhamVanGiuBanGhiVaGanTrangThaiLap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "catalogCrudUsesV1ConstraintsAndPreservesProducts",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "trangThaiChaChiDoiVisibilityVaGiuSkuFkCungSnapshotDon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.DocView_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "doCotSoTruyVanVaHtmlCuaNhungDuongDoc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-performance"
+            ]
+          },
+          {
+            "case": "gioKhachDocNhieuSkuTrongMotTruyVan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-performance"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "haiPostMuaLaiCungYeuCauChiGhiMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "xacNhanLaiGiaVaBaoToanDonGoc(int)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "checkoutHetHangGiuNguyenMucKhacVaAdminHuyHoanTonMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "haiCustomerTranhSkuVaRollbackKhoVoucherVaGio",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "formMuaLaiChiApDungChoDonVaPhienDaCap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "locDonCustomerCungPredicateChoCountVaTrang",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "checkoutHuyVaGiaoCodEndToEnd",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "voucherConMotLuotChiChoMotDonKhiHaiSkuKhacNhau",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "rollbackRetryVaHaiYeuCauTranhDonViCuoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "skuMoiVaDemoGiuMaQuaGioVaDatCod",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "bangLichSuThanhToanGiuQuyenHienThiVaLienKetHoanTien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "khoaTrangThaiSanPhamDenKhiGhiGioHoanTat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "quotaKhachVaRollbackHaiSlot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P21_DEMO_REPORT\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "inBangDiemTop5",
+            "reason": "Environment variable [P21_DEMO_REPORT] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.GoiYSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "demBanDanhGiaYeuThichDungDieuKien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"REFUND_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "soTienThangThuVaThangHoanDocLap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "webKitRefundSsr",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "haiAdminKhacKhoaMotAttemptVaKhoaDungLaiChoDonKhac",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "codChuaThuHuyDongThoiVaPaidThieuMocThuBiChan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "mariaDbChanVuotTranSaiAttemptVaHaiNghiaVu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "momoDenMuonCallbackLapVaGiuNguyenHangVaVoucherDangHeld",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiCungChungTuChiMotYeuCauThanhCong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "rollbackGiuLedgerVaAuditNguyenTu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiHoSoChiTaoYeuCauKhiDuVaBaoGomPhiThucTra",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "cungAdminXacMinhCoChungTuVaReplayChiGhiAuditMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "cungKhoaDongThoiTraCungMaVaThuLaiKhiMatPhanHoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "xacMinhCodRollbackCungAuditVaChanPhienAdminCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "thuLaiGiuPendingKhiNguonLoiMockHoacChungTuKhongKhop",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "codDaThuChoDoiSoatReplayVaKiemQuyenCsrf",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"REFUND_MIGRATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "freshTuV1VaValidate",
+            "reason": "Environment variable [REFUND_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "nangV11CoAttemptVaV12CoYeuCauCho",
+            "reason": "Environment variable [REFUND_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "guiLapGioiHanTanSuatVaKhoaGuiSauKhiDong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "lichSuPhanTrangVaCursorKhongDuocDungChoPhongKhac",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "haiAdminGuiDongThoiVaLuuDanhTinhChiChoAdmin",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "khachCoMotPhongVaKhongTheTruyCapPhongKhacHayApiAdmin",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HttpLoi_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "httpThucGiuStatusSoHuuRoleCsrfVaErrorDispatch",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": []
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": []
+          },
+          {
+            "case": "nangCapV16KhongBatConsentCu",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": []
+          },
+          {
+            "case": "chienDichVoucherChiGuiNhomDaChon",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "backupCanAllowlistVaCsrf",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": []
+          },
+          {
+            "case": "xacNhanGuiThuVaHopThuTheoChu",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "hanMucVaTuChoiXacThucSmtp",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "retryHanMucVaMatPhanHoi",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)]",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"RETURN_BROWSER_SCRIPT\",matches=\".+\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "nhieuDotReplayVaChungTuNghiaVu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "webKitKiemDinhVaXemTheoChu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "traDuChiDoiChieuKhongNhapKho",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "bienBayNgayVaHoSoCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "giuChungTuHaiSlotVaAttempt(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiAdminVaRollbackGiuaHaiDong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "kienSaiChuaNhanVaHaiPostCungMa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "doiHangMoiChiChinhKhoBangLenhRieng",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "hopThuDoiHangTimLocXacNhanDaDocVaKhongGuiTrung",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          },
+          {
+            "case": "bangChungRiengTuCoGioiHanVaKiemNoiDung",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"AI_HISTORY_IT\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "listCursorSurvivesInsertAndDelete",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "boundsCursorAndExpiry",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "concurrentReplayAndDeletion",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "ownerGuardProviderAndCsrf",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "crashAfterSlotAndRecover",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "webKitHistory",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "topologyFlywayAndJpa",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "permissionRotationAndDisabledWriter",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "ledgerConfigurationFailsClosedBeforeNamespaceWrites",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "validationAccessAndOutputBoundaries",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "restoreDeletedAndExpired",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "repairDerivedMetadataAndReportLateDeletion",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          },
+          {
+            "case": "stalledPublisherCannotResurrectDeletedConversation",
+            "reason": "Environment variable [AI_HISTORY_IT] does not exist",
+            "passed_in": [
+              "final-history-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"CORE01_FRESH_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/core01_qa_[0-9_]+\")"
+        ],
+        "cases": [
+          {
+            "case": "capMaQuaNgayRollbackVaNhieuKetNoi",
+            "reason": "Environment variable [CORE01_FRESH_URL] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.Momo_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "callbackDongThoiVaAttemptCuSauKhiDaChot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "haiRetrySauFailedChiTaoMotLanMoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "ipnKySaiSaiSoTienVaReplayKhongTruTonHaiLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "rollbackSauKhiGiuSlotDau",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "retryTransportGiuMaCuRetrySauTuChoiCoMaMoiVaDoiSoat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "giuQuotaKhachVaChoDoiSoatKhoanDaThu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "doiSoatHaiSlotDenGatewayVaRangBuocSql",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "huyVaCallbackChayDuaKhongTraQuaLuot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          },
+          {
+            "case": "chiGiaiPhongKhiCongXacNhanHetHanVaDanhDauThanhCongMuon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "trangChinhVanChayKhiMongoTat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"IMPORT08_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"IMPORT08_PLAYWRIGHT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "motSanPhamMotSkuChiGhiSauXacNhanVaMuaCod",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "xungDotSauPreviewRollbackCaSpSkuBienNhanVaJob",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "loMuoiSanPhamMuoiLamSkuVaHaiLanXacNhanCungLuc",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "smokeTrinhDuyet1440Va390",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "loiDongDanhMucThuongHieuRefVaCsrfChanXacNhan",
+            "reason": "Environment variable [IMPORT08_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"AUTH_BROWSER_SCRIPT\", matches = \".+\")",
+          "@EnabledIfEnvironmentVariable(named = \"ACCOUNT_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "webKitKhoaMoBaPhuongThuc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "callbackDenMuonVaThuHoiPhien(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "oauthChuaCoMatKhauCanCallbackDungDanhTinhVaOtpDeThietLap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "googleOidcKiemChuKyNonceVaEmailDaXacMinh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "baCachLoginCungIdVaMoiPhienGopGioDungMotLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "callbackDoiCodeKiemStateVaDangNhapBangUserId",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "haiPhienGoDongThoiVanConMotDuongDangNhap",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "chonRongKhongMoRongVaLuuKhongGuiThongBao",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "kiemTraThoiGianDieuKienDonVaTranGiam",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "adminCrudGiuMaVaKhoaQuyenGhi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "endpointPhamViChiDocVaKiemTraDauVao",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "goiYHaiSlotToiUuSauPhiShipVaGiuRiengTu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "capMaTheoNgayVietNamVaRollbackKhongMatSo",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "maTranPhamViVaCheckout",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "taoDongThoiVaGuiLaiCungMotForm",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "luuPhamViQuotaVaAuditChiGhiKhiThayDoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"P23_MONGO_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"MONGODB_TEST_URI\", matches = \"mongodb://127[.]0[.]0[.]1:[0-9]+/(?:qa_master_[a-z0-9_]+|beautyshop_test_mongo)(?:[?].*)?\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "timTaiChoTheoChuVaChongThanhCongGiaKhiSkuDaTat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "yeuThichYeuCauDangNhapIdempotentVaChiThayGioCuaMinh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "danhGiaDaGiaoChiChuMucVaChiCongKhaiSauDuyet",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "adminChiMoDonKhopVaQuayLaiDungBoLoc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"NOTIFY_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "webKitSoanGuiVaDocHaiTabKhongJs",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "chanDichNgoaiVaCustomerKhongDuocSoan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "toanBoCustomerRollbackVaGuiLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "thayDoiNguoiNhanVaQuyenDocHaiTab",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "chanSanPhamNgungBanTruocKhiGui",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "luaChonTuCatalogVaCacTrangTaiKhoan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "trangDashboardRenderTrenMariaDb",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          },
+          {
+            "case": "doanhThuTheoNgayVietNamLoaiDonHuyVaCustomerBiChan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase5-r3",
+              "phase5-r5"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"SHOP_BROWSER_SCRIPT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "webKitDiTuFooterDenChinTrangVaTimBangBanPhim",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "shippingLienHeNoIndexVaKhongCoThaoTacGhi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "faqVaChatDocCungBanCapNhatChiTuNguonHopLe",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2",
+              "phase6-r4"
+            ]
+          },
+          {
+            "case": "faqGioiHanDauVaoVaEscapeTuKhoa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2",
+              "phase6-r4"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"IMAGE07_PLAYWRIGHT\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "trinhDuyet1440Va390",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "roleCsrfVaAnhSkuChiTacDongLenBienThe",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "themMotHaiBaAnhDoiThuTuAnhChinhThayVaXoa",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          },
+          {
+            "case": "chanAnhThuTuSaiMimeQuaLonVaDonTepKhiRollback",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-services-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"AI_OPS_BROWSER\", matches=\".+\")"
+        ],
+        "cases": [
+          {
+            "case": "duongDanTuVanCuDaGo",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "webKitFaqVaTrangThaiChuaKiem",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "faqTimTiengVietLocNguonVaEscapeHtml",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "csrfGioiHanKyTuVaTanSuat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "faqMauVeBienTheDungCungNoiDungTrongMariaDbVaTrangTuVan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"AI_OPS_BROWSER\", matches=\".+\")"
+        ],
+        "cases": [
+          {
+            "case": "ragCoNguonGiaTonMoiVaFallbackKhiModelSaiHoacLoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "haiWorkerQuaHanVaYeuCauThuBaDungFaq",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "webKitReindexAdmin",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "customerKhongDuocNapChiMuc",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "cauHoiChuaDuLieuCaNhanKhongGoiEmbeddingHayChat",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "phanBietIndexQueryChatVaAuditKhiRollback",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.WishlistBadge_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          },
+          {
+            "case": "badgeDemSanPhamDuyNhatTheoChuSauMoiThaoTacVaKhiTaiLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-catalog-auth"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "haiRequestGopCungSnapshotKhongCongHaiLan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "gioiHanMuoiDiaChiTuMayChuVanChoPhepSua",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "hoSoVaDiaChiChiChoPhepChuTaiKhoan",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "haiThietBiCungTaiKhoanMoiSnapshotGopMotLanVaCoNoticeRieng",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "luuDiaChiSongSongChiCoMotMacDinh",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "gioGuestGopMotLanVaKiemTraTonLai",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "customerVaAdminDangNhapDungQuyenVaLogoutCoCsrf",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "dangKyBcryptEmailDuyNhatVaKhongNhanVaiTroTuClient",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "noticeCheckoutChiDungMotLanQuaHaiTabVaChiTietTonDuong",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "rollbackGopKhongPhatNoticeVaThuLaiCungSnapshot",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "adminTimPhanTrangKhoaMoVaThuHoiPhienCu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "serviceChiChoPhepChuDon",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "adminGuiLinkKhachTuDatTokenChiMotLanVaPhienCuBiThuHoi",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "goCanPhuongThucConLaiVaHaiProviderDungCungNguoiDung",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "taiKhoanChiCoOAuthDaXacMinhEmailVanCanQuyenTaiProvider",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "doiMatKhauTuChoiTrungVaChoThuLaiCungPhien",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "haiCustomerTranhCungDanhTinhChiGhiNhanChoMotChu",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "smtpThatBaiKhongDoiHashVaHetHanLink",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "guestThayCungPhanHoiVaPostCanCsrf",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "oauthGiuaCacLanDangNhapNhanDungIdVaKhongGhiDeEmail",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          },
+          {
+            "case": "capLinkMoiVoHieuLinkCuVaChiChoDungTrongMuoiLamPhut",
+            "reason": "Environment variable [P01_MARIADB_TEST] does not exist",
+            "passed_in": [
+              "final-ci-commerce",
+              "phase1-r2"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"AUTH_02_MIGRATION_FIXTURE\", matches = \"true\")"
+        ],
+        "cases": [
+          {
+            "case": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)",
+            "reason": "Environment variable [AUTH_02_MIGRATION_FIXTURE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"P23_MONGO_TEST\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"MONGODB_TEST_URI\", matches = \"mongodb://127[.]0[.]0[.]1:[0-9]+/(?:qa_master_[a-z0-9_]+|beautyshop_test_mongo)(?:[?].*)?\")",
+          "@EnabledIfSystemProperty(named = \"data01.backup\", matches = \"true\")",
+          "@EnabledIfEnvironmentVariable(named = \"DATA_01_MONGOD\", matches = \".+\")"
+        ],
+        "cases": [
+          {
+            "case": "phanTrangAdminVaCongKhaiMoiNhatTruoc",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "taoMauSaoLuu",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": []
+          },
+          {
+            "case": "findAndModifyTheoPhienBanVaTrangThaiLocAdmin",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "indexSaiChanGhiVaKhongSuaDuLieu",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "khiTrungThoiDiemThiSapTheoIdVaDemDungBoLocQuaCacTrang",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "aggregationTrungBinhPhanBoNhieuSanPhamVaToanCuaHang",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "haiNguoiGhiCungMucChiMotLanThanhCong",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "indexDuocTaoVaKhoaDuyNhatChanTrungDongDon",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+            "reason": "Environment variable [P23_MONGO_TEST] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"ARCH_01_BSON_PHASE\", matches = \"old-write|new-roundtrip|old-read\")"
+        ],
+        "cases": [
+          {
+            "case": "documentRoundTripAcrossPackageVersions",
+            "reason": "Environment variable [ARCH_01_BSON_PHASE] does not exist",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"DB_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh\")"
+        ],
+        "cases": [
+          {
+            "case": "archiveKhongCapQuyenOauthChoAdmin",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh]",
+            "passed_in": []
+          },
+          {
+            "case": "dangNhapVaChuyenPhuongThucTrenSchemaMoi",
+            "reason": "Environment variable [DB_URL] with value [jdbc:mariadb://127.0.0.1:1/qa_default_offline] does not match regular expression [jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/oauth26_fresh]",
+            "passed_in": []
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "schedulerFindsCommittedProductWithoutAdminReindex",
+            "reason": "Environment variable [QA_KNOWLEDGE] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.KienThucBulkMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+\")"
+        ],
+        "cases": [
+          {
+            "case": "downstreamFailureRollsBackSupersedeNewApprovalAuditAndQueue",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "rejectsManyAndKeepsPreviousApprovedEvidence",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "finalConfirmationChecksSnapshotAgainAndCannotUseAnotherSession",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "invalidSecondFieldRollsBackAllAndWritesFailedAudit",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "approvalAndRejectionNeedExplicitConfirmationAndTokenCannotReplay",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "allStatusFilterUsesContiguousDraftFormIndexesAndRejectsTamperedInput",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "rendersOneDraftAndBlockedReasonWithSeparateVerificationAction",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "guestMustSignIn",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "oneQueueEntryPerProductEvenAcrossTwoCallsInSameTransaction",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "filtersGroupsAndPaginatesWithoutMultiplyingFieldsBySku",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "requiresPerFieldAttestationBeforeConfirmation",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "concurrentReviewersWithSameBaselineHaveExactlyOneWinner",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "customerCannotReadOrBulkWrite",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "replacesOnlyTheApprovedEvidenceForChosenField",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "queuesEachChangedProductExactlyOnceInOneBatch",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "adminStillNeedsCsrfAndLegacyRouteCannotBypassReview",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "approvesMultipleFieldsQueuesOnceAndAuditsEachField",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "competingDraftsDuplicateIdsAndReplayCannotDoubleApproveOrQueue",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          },
+          {
+            "case": "duplicateCsvOnlyCreatesOneDraftAndNeverApprovesOrQueues",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")",
+          "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+\")"
+        ],
+        "cases": [
+          {
+            "case": "haiAdminKhacNhauXacNhanDongThoiChiMotNguoiThangVaAuditDungActor",
+            "reason": "Environment variable [QA_KNOWLEDGE_BULK] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.KienThucMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "committedCatalogAndModeratedImport",
+            "reason": "Environment variable [QA_KNOWLEDGE] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_SHOPPING_ADVISOR\",matches=\"true\")"
+        ],
+        "cases": [
+          {
+            "case": "approvedCatalogAndLivePrices",
+            "reason": "Environment variable [QA_SHOPPING_ADVISOR] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named = \"ACCOUNT_OUTBOX_DB_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(?:qa_master_[a-z0-9_]+|account_outbox_fixture)\")"
+        ],
+        "cases": [
+          {
+            "case": "chanThayDoiQuanTriVienDuoiKhoa",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "replayDongThoiVaThuHoiQuyenAdmin",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "rollbackTheoTungDiemVaRetry(String)",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "leaseNguoiNhanVaKetQuaGui",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "workerChiThayEventSauCommitVaGiuThuTu",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "haiAdminVaRollback",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "workerHetLeaseTruocKhiGhiKetQua",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "thuLaiDungLichVaDungSauBonLan",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "sauSmtpMatKetNoiKhiGhiSent",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "khoaAdminTrongKhiGhi",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "workerCuTraVeSauKhiPollerDaThuHoiLease",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "phanBietKhongDoiVaFormCuSauKhoaMo",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          },
+          {
+            "case": "hetLeaseKhongGuiLai",
+            "reason": "Environment variable [ACCOUNT_OUTBOX_DB_URL] does not exist",
+            "passed_in": [
+              "final-data-r2",
+              "final-data-r3"
+            ]
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.VectorMariaDbTest",
+        "gates": [
+          "@EnabledIfEnvironmentVariable(named=\"QA_VECTOR_NATIVE\",matches=\"true|false\")"
+        ],
+        "cases": [
+          {
+            "case": "fixture",
+            "reason": "Environment variable [QA_VECTOR_NATIVE] does not exist",
+            "passed_in": [
+              "final-ci-knowledge",
+              "phase3-r3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "FINAL-ACCEPTANCE-01": {
+    "original_skipped": 276,
+    "prior_task_pass_manifest": 239,
+    "newly_closed_methods": 32,
+    "covered_with_prior_manifest": 271,
+    "excluded_backup_restore": 4,
+    "statuses": {
+      "PASS": 32,
+      "NOT RUN": 4,
+      "BLOCKED": 1
+    },
+    "cases": [
+      {
+        "suite": "com.beautyshop.ai.OpenAi04WebsiteTest",
+        "case": "catalogEvidenceAndCartRenderThroughChat",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "openai04-r2",
+            "invocations": [
+              "catalogEvidenceAndCartRenderThroughChat"
+            ],
+            "xml": "surefire/openai04-r2/TEST-com.beautyshop.ai.OpenAi04WebsiteTest.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.ai.OpenAiWebsiteTest",
+        "case": "reindexAndAnswerThroughWebsite",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "openai-http-r2",
+            "invocations": [
+              "reindexAndAnswerThroughWebsite"
+            ],
+            "xml": "surefire/openai-http-r2/TEST-com.beautyshop.ai.OpenAiWebsiteTest.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapV19CapMaSanPhamCuVaGiuSku",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapV19CapMaSanPhamCuVaGiuSku"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapV17GiuMaVoucherDonHangVaLichSu",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapV17GiuMaVoucherDonHangVaLichSu"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapV18GiuDuongDanAnhBienThe",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapV18GiuDuongDanAnhBienThe"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 17,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[1]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[2]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[3]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[4]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[5]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[6]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[7]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[8]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[9]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[10]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[11]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[12]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[13]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[14]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[15]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[16]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[17]"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "tuChoiChecksumKhongKhopTruocKhiChayBanMoi",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "tuChoiChecksumKhongKhopTruocKhiChayBanMoi"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "tuChoiSchemaCuKhongCoLichSu",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "tuChoiSchemaCuKhongCoLichSu"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "case": "blocksEmptyMismatchBeforeHistoryCreation",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "blocksEmptyMismatchBeforeHistoryCreation"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "case": "recognizesRealFailedMigrationAndPreservesPartialDdl",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "recognizesRealFailedMigrationAndPreservesPartialDdl"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "case": "usesExistingParentAtV16AndVerifiesCompletedV17",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "usesExistingParentAtV16AndVerifiesCompletedV17"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+        "case": "trinhDuyetThucUploadXemTruocVaResponsive",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "trinhDuyetThucUploadXemTruocVaResponsive"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.BanSaoFixture_MariaDb_Test",
+        "case": "dumpVaPhucHoiSqlBsonIndexVaAnhSangDichRieng",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+        "case": "inBangDiemTop5",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "popular",
+            "invocations": [
+              "inBangDiemTop5"
+            ],
+            "xml": "surefire/popular/TEST-com.beautyshop.integration.GoiYPhoBienDemoReport_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+        "case": "webKitRefundSsr",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitRefundSsr"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+        "case": "freshTuV1VaValidate",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "freshTuV1VaValidate"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+        "case": "nangV11CoAttemptVaV12CoYeuCauCho",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangV11CoAttemptVaV12CoYeuCauCho"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "marketing-upgrade",
+            "invocations": [
+              "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan"
+            ],
+            "xml": "surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "marketing-upgrade",
+            "invocations": [
+              "haiYeuCauDongThoiKhongVuotSoLuongDaMua"
+            ],
+            "xml": "surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "nangCapV16KhongBatConsentCu",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "marketing-upgrade",
+            "invocations": [
+              "nangCapV16KhongBatConsentCu"
+            ],
+            "xml": "surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "backupCanAllowlistVaCsrf",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+        "case": "restoreDeletedAndExpired",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+        "case": "capMaQuaNgayRollbackVaNhieuKetNoi",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "capMaQuaNgayRollbackVaNhieuKetNoi"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.integration.MaNghiepVu_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+        "case": "trangChinhVanChayKhiMongoTat",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "mongo-off",
+            "invocations": [
+              "trangChinhVanChayKhiMongoTat"
+            ],
+            "xml": "surefire/mongo-off/TEST-com.beautyshop.integration.MongoTat_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+        "case": "smokeTrinhDuyet1440Va390",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "smokeTrinhDuyet1440Va390"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+        "case": "webKitKhoaMoBaPhuongThuc",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "webKitKhoaMoBaPhuongThuc"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+        "case": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+        "case": "webKitSoanGuiVaDocHaiTabKhongJs",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitSoanGuiVaDocHaiTabKhongJs"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+        "case": "trinhDuyet1440Va390",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "trinhDuyet1440Va390"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+        "case": "webKitFaqVaTrangThaiChuaKiem",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitFaqVaTrangThaiChuaKiem"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.TuVanFaq_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+        "case": "webKitReindexAdmin",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitReindexAdmin"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml"
+          },
+          {
+            "phase": "rag-browser-r2",
+            "invocations": [
+              "webKitReindexAdmin"
+            ],
+            "xml": "surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+        "case": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 2,
+        "evidence": [
+          {
+            "phase": "auth-upgrade",
+            "invocations": [
+              "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[1]",
+              "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[2]"
+            ],
+            "xml": "surefire/auth-upgrade/TEST-com.beautyshop.integration.XacThucMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+        "case": "taoMauSaoLuu",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+        "case": "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "mongo-recovery-r2",
+            "invocations": [
+              "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi"
+            ],
+            "xml": "surefire/mongo-recovery-r2/TEST-com.beautyshop.repository.MongoDanhGia_Store_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+        "case": "documentRoundTripAcrossPackageVersions",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "BLOCKED",
+        "reason": "Only current new-roundtrip binary verified with synthetic legacy BSON. Historical entity-package binary required for old-write and old-read; no source copies permitted.",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "bson-current-only",
+            "invocations": [
+              "documentRoundTripAcrossPackageVersions"
+            ],
+            "xml": "surefire/bson-current-only/TEST-com.beautyshop.repository.ReviewBsonCompatibilityTest.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+        "case": "archiveKhongCapQuyenOauthChoAdmin",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "oauth-schema",
+            "invocations": [
+              "archiveKhongCapQuyenOauthChoAdmin"
+            ],
+            "xml": "surefire/oauth-schema/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+        "case": "dangNhapVaChuyenPhuongThucTrenSchemaMoi",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "oauth-schema",
+            "invocations": [
+              "dangNhapVaChuyenPhuongThucTrenSchemaMoi"
+            ],
+            "xml": "surefire/oauth-schema/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml"
+          }
+        ]
+      }
+    ],
+    "scope_note": "PASS counts methods/placeholders from the original default run; invocation lists are explicit. Prior 239 retained as prior-task manifests, not relabeled as new executions."
+  }
+}

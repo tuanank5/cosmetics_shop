@@ -1,0 +1,5 @@
+﻿schema=qa_data_ai02_ci_20261203_090004
+MariaDB=127.0.0.1:33392
+AI=MOCK/OFF; live key not passed
+tests=AdminExcel_MariaDb_Test
+started_utc=2026-12-03T02:00:06.4600630+00:00

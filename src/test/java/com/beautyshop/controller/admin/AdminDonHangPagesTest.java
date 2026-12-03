@@ -22,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class AdminDonHangPagesTest {
     @Autowired MockMvc mvc;
     @MockitoBean DonHang_Service donHang;
+    @MockitoBean com.beautyshop.service.VanChuyen_Service vanChuyen;
     @MockitoBean LoginSuccess_Handler loginSuccess;
     @MockitoBean NguoiDung_Repository nguoiDung;
 

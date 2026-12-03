@@ -20,11 +20,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties={
-    "spring.datasource.url=jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_02_20261203",
+    "spring.datasource.url=${DB_URL}",
     "app.ai.enabled=false", "app.ai.index-initial-delay=3600000", "app.history.enabled=false",
     "app.promo.enabled=false", "app.account.mail-enabled=false"})
 @AutoConfigureMockMvc(print=org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint.NONE)
 @EnabledIfEnvironmentVariable(named="QA_KNOWLEDGE_BULK",matches="true")
+@EnabledIfEnvironmentVariable(named="DB_URL",matches="jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+")
 @QuanTriFixture
 class KienThucHaiAdminMariaDbTest {
     @Autowired JdbcClient jdbc;
@@ -35,7 +36,7 @@ class KienThucHaiAdminMariaDbTest {
     private record Reviewer(UserDetails user,long actor,long field,MockHttpSession session,String token) {}
 
     @Test void haiAdminKhacNhauXacNhanDongThoiChiMotNguoiThangVaAuditDungActor() throws Exception {
-        assertThat(jdbc.sql("SELECT DATABASE()").query(String.class).single()).isEqualTo("qa_ai_knowledge_bulk_02_20261203");
+        assertThat(jdbc.sql("SELECT DATABASE()").query(String.class).single()).startsWith("qa_data_ai02_");
         String suffix=UUID.randomUUID().toString().substring(0,8),slug="two-admin-"+suffix,sku=slug.toUpperCase(Locale.ROOT);
         String secondEmail="qa-bulk-"+suffix+"@example.invalid";
         long secondActor=jdbc.sql("""

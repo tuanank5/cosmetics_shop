@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.controller.AnhSanPham_ControllerTest" tests="3" failures="0" errors="0" skipped="0" time="0.022"><testcase name="servesOnlyNamedAngleFilesAndRejectsOtherPaths" classname="com.beautyshop.controller.AnhSanPham_ControllerTest" time="0.013" /><testcase name="rejectsUnknownSkuAndMissingImage" classname="com.beautyshop.controller.AnhSanPham_ControllerTest" time="0.004" /><testcase name="servesOnlyExistingSkuMainAsPng" classname="com.beautyshop.controller.AnhSanPham_ControllerTest" time="0.005" /></testsuite>

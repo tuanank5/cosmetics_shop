@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.repository.MongoDanhGiaStoreNghiTest" tests="2" failures="0" errors="0" skipped="0" time="0.731"><testcase name="maKhongPhaiObjectIdThiKhongGoiMongo" classname="com.beautyshop.repository.MongoDanhGiaStoreNghiTest" time="0.009" /><testcase name="loiKetNoiThiNghiRoiThuLaiSauKhoangNghi" classname="com.beautyshop.repository.MongoDanhGiaStoreNghiTest" time="0.409" /></testsuite>

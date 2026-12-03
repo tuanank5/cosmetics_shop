@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.order.NganSachHoanTienTest" tests="3" failures="0" errors="0" skipped="0" time="0.002"><testcase name="tuChoiSoAmLeDongVaVuotKieuDecimal" classname="com.beautyshop.order.NganSachHoanTienTest" time="0.001" /><testcase name="chiGiuToanPhanTuNganSachDuongConNguyen" classname="com.beautyshop.order.NganSachHoanTienTest" time="0.0" /><testcase name="truCaDaHoanVaDangGiuDenBienSoTienThucThu" classname="com.beautyshop.order.NganSachHoanTienTest" time="0.0" /></testsuite>

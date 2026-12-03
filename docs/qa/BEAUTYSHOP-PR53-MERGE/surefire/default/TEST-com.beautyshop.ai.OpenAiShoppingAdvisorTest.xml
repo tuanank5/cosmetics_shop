@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.ai.OpenAiShoppingAdvisorTest" tests="1" failures="0" errors="0" skipped="0" time="0.19"><testcase name="validatesToolsAndStructuredResponseOverLoopback" classname="com.beautyshop.ai.OpenAiShoppingAdvisorTest" time="0.19" /></testsuite>

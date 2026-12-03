@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "browser": "isolated headless Chrome",
+  "widths": [
+    {
+      "width": 390,
+      "overflow": false,
+      "hidden": true,
+      "status": true
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "hidden": true,
+      "status": true
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "hidden": true,
+      "status": true
+    }
+  ],
+  "checks": [
+    "banner consent returns to products and disappears",
+    "accessibility tree exposes named disclosure control",
+    "keyboard opens choice; withdrawal shared by two tabs",
+    "direct success hides form; refresh and browser restart retain choice",
+    "first-visit refusal hides notice and persists on direct privacy navigation"
+  ]
+}

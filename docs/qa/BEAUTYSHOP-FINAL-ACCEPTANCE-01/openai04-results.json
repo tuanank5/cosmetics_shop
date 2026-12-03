@@ -1,0 +1,19 @@
+{
+  "phase": "openai04",
+  "build": "FAIL",
+  "totals": {
+    "FAIL": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.ai.OpenAi04WebsiteTest",
+      "cases": [
+        {
+          "name": "catalogEvidenceAndCartRenderThroughChat",
+          "status": "FAIL"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

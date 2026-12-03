@@ -1,0 +1,56 @@
+[
+  {
+    "file": "docs/data/product-research.csv",
+    "sha256": "d218d73eb389e299a362947ace1c0ed6b23a1d2c76ab5f2aeea16a123a5c9d30",
+    "rows": 32,
+    "header": [
+      "research_id",
+      "brand",
+      "product_name",
+      "category",
+      "variant_sku",
+      "variant_label",
+      "demo_price_vnd",
+      "ingredients",
+      "skin_type",
+      "source_url",
+      "image_source",
+      "image_license",
+      "reviewed_at",
+      "verified",
+      "description",
+      "reviewer",
+      "image_path",
+      "usage"
+    ],
+    "applied_to_demo": false
+  },
+  {
+    "file": "docs/qa/DATA-AI-02/data-ai-01-review.csv",
+    "sha256": "34f3a684ee9d9979bcec4db7bc5e083f046b7f692912ee1e23cf77a8c52da0c0",
+    "rows": 32,
+    "header": [
+      "sku",
+      "source_url",
+      "source_market",
+      "source_checked_at",
+      "description_vi",
+      "skin_types_vi",
+      "skin_concerns_vi",
+      "usage_area_vi",
+      "product_type_vi",
+      "texture_vi",
+      "key_ingredients_vi",
+      "verified_benefits_vi",
+      "how_to_use_vi",
+      "precautions_vi"
+    ],
+    "applied_to_demo": false
+  },
+  {
+    "file": "docs/qa/DATA-AI-02/product-knowledge-template.csv",
+    "sha256": "f3adf9d7a5ff7bd2fccf8dc25687a9c70f0600dd33a229e66f19796a70856f70",
+    "rows": 0,
+    "applied_to_demo": false
+  }
+]

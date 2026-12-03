@@ -1,0 +1,46 @@
+{
+  "phase": "ci",
+  "build": "PASS",
+  "totals": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.AdminExcel_MariaDb_Test",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "everyModuleDownloadsRealWorkbookWithFiltersAuditAndReconciledTotals",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "exportsRequireAdminAndRejectInvalidFiltersAndModules",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

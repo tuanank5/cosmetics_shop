@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "business": "Đăng ký, đăng nhập",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 2,
+    "business": "OAuth, xác minh email",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 3,
+    "business": "Tài khoản, địa chỉ, mật khẩu",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 4,
+    "business": "Catalog, danh mục, thương hiệu",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 5,
+    "business": "Sản phẩm, SKU",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 6,
+    "business": "Ảnh sản phẩm",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 7,
+    "business": "Giỏ Guest/Customer",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 8,
+    "business": "Checkout, báo giá",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 9,
+    "business": "Voucher",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 10,
+    "business": "Đơn COD",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 11,
+    "business": "MoMo",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 12,
+    "business": "Tồn kho",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 13,
+    "business": "Hủy đơn",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 14,
+    "business": "Mua lại",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 15,
+    "business": "Vận chuyển",
+    "priority": "P1",
+    "missing_paths": []
+  },
+  {
+    "id": 16,
+    "business": "Đánh giá",
+    "priority": "P1",
+    "missing_paths": []
+  },
+  {
+    "id": 17,
+    "business": "Wishlist",
+    "priority": "P1",
+    "missing_paths": []
+  },
+  {
+    "id": 18,
+    "business": "Đổi trả, kiểm định",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 19,
+    "business": "Hoàn tiền",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 20,
+    "business": "Chat hỗ trợ",
+    "priority": "P1",
+    "missing_paths": []
+  },
+  {
+    "id": 21,
+    "business": "AI Chatbot, RAG",
+    "priority": "P1",
+    "missing_paths": []
+  },
+  {
+    "id": 22,
+    "business": "Quản lý kiến thức AI",
+    "priority": "P1",
+    "missing_paths": []
+  },
+  {
+    "id": 23,
+    "business": "Analytics",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 24,
+    "business": "Marketing, thông báo",
+    "priority": "P1",
+    "missing_paths": []
+  },
+  {
+    "id": 25,
+    "business": "Dashboard quản trị",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 26,
+    "business": "Import, Export Excel",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 27,
+    "business": "Phân quyền, bảo mật",
+    "priority": "P0",
+    "missing_paths": []
+  },
+  {
+    "id": 28,
+    "business": "UI, responsive, accessibility",
+    "priority": "P1",
+    "missing_paths": []
+  }
+]

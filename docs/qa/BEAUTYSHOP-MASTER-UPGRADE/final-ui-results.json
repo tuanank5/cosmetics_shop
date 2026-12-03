@@ -1,0 +1,52 @@
+{
+  "phase": "final-ui",
+  "build": "PASS",
+  "totals": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 5
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")",
+        "@EnabledIfEnvironmentVariable(named=\"MASTER_UI_BROWSER\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "browserAdminAndCustomer",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

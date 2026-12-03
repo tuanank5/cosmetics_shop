@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.KienThucBulkSecurityTest" tests="1" failures="0" errors="0" skipped="0" time="0.047"><testcase name="customerCannotBypassController" classname="com.beautyshop.service.KienThucBulkSecurityTest" time="0.004" /></testsuite>

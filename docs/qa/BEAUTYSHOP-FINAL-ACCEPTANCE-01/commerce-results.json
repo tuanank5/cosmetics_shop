@@ -1,0 +1,570 @@
+{
+  "phase": "commerce",
+  "build": "PASS",
+  "totals": {
+    "PASS": 119,
+    "SKIPPED": 7
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "cases": [
+        {
+          "name": "browserConsentResponsiveAndRestart",
+          "status": "PASS"
+        },
+        {
+          "name": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+          "status": "PASS"
+        },
+        {
+          "name": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+          "status": "PASS"
+        },
+        {
+          "name": "consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice",
+          "status": "PASS"
+        },
+        {
+          "name": "gioiHanSpamVaXoaKhiHetHan",
+          "status": "PASS"
+        },
+        {
+          "name": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "browserAdminAndCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory",
+          "status": "PASS"
+        },
+        {
+          "name": "shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+      "cases": [
+        {
+          "name": "kiemTraToanBoSkuVaCacDuongLuuTrangThai",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[6]",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[7]",
+          "status": "PASS"
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[8]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[6]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[7]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[8]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[9]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[10]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[11]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[12]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[13]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[14]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[15]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[16]",
+          "status": "PASS"
+        },
+        {
+          "name": "donKetThucVanChanNeuTonThanhToanHoacDoiTraConTreo",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "cases": [
+        {
+          "name": "haiPostMuaLaiCungYeuCauChiGhiMotLan",
+          "status": "PASS"
+        },
+        {
+          "name": "xacNhanLaiGiaVaBaoToanDonGoc(int)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "xacNhanLaiGiaVaBaoToanDonGoc(int)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutHetHangGiuNguyenMucKhacVaAdminHuyHoanTonMotLan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiCustomerTranhSkuVaRollbackKhoVoucherVaGio",
+          "status": "PASS"
+        },
+        {
+          "name": "formMuaLaiChiApDungChoDonVaPhienDaCap",
+          "status": "PASS"
+        },
+        {
+          "name": "locDonCustomerCungPredicateChoCountVaTrang",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutHuyVaGiaoCodEndToEnd",
+          "status": "PASS"
+        },
+        {
+          "name": "voucherConMotLuotChiChoMotDonKhiHaiSkuKhacNhau",
+          "status": "PASS"
+        },
+        {
+          "name": "rollbackRetryVaHaiYeuCauTranhDonViCuoi",
+          "status": "PASS"
+        },
+        {
+          "name": "skuMoiVaDemoGiuMaQuaGioVaDatCod",
+          "status": "PASS"
+        },
+        {
+          "name": "bangLichSuThanhToanGiuQuyenHienThiVaLienKetHoanTien",
+          "status": "PASS"
+        },
+        {
+          "name": "khoaTrangThaiSanPhamDenKhiGhiGioHoanTat",
+          "status": "PASS"
+        },
+        {
+          "name": "quotaKhachVaRollbackHaiSlot",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "soTienThangThuVaThangHoanDocLap",
+          "status": "PASS"
+        },
+        {
+          "name": "webKitRefundSsr",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "haiAdminKhacKhoaMotAttemptVaKhoaDungLaiChoDonKhac",
+          "status": "PASS"
+        },
+        {
+          "name": "codChuaThuHuyDongThoiVaPaidThieuMocThuBiChan",
+          "status": "PASS"
+        },
+        {
+          "name": "mariaDbChanVuotTranSaiAttemptVaHaiNghiaVu",
+          "status": "PASS"
+        },
+        {
+          "name": "momoDenMuonCallbackLapVaGiuNguyenHangVaVoucherDangHeld",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiCungChungTuChiMotYeuCauThanhCong",
+          "status": "PASS"
+        },
+        {
+          "name": "rollbackGiuLedgerVaAuditNguyenTu",
+          "status": "PASS"
+        },
+        {
+          "name": "haiHoSoChiTaoYeuCauKhiDuVaBaoGomPhiThucTra",
+          "status": "PASS"
+        },
+        {
+          "name": "cungAdminXacMinhCoChungTuVaReplayChiGhiAuditMotLan",
+          "status": "PASS"
+        },
+        {
+          "name": "cungKhoaDongThoiTraCungMaVaThuLaiKhiMatPhanHoi",
+          "status": "PASS"
+        },
+        {
+          "name": "xacMinhCodRollbackCungAuditVaChanPhienAdminCu",
+          "status": "PASS"
+        },
+        {
+          "name": "thuLaiGiuPendingKhiNguonLoiMockHoacChungTuKhongKhop",
+          "status": "PASS"
+        },
+        {
+          "name": "codDaThuChoDoiSoatReplayVaKiemQuyenCsrf",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "nhieuDotReplayVaChungTuNghiaVu",
+          "status": "PASS"
+        },
+        {
+          "name": "webKitKiemDinhVaXemTheoChu",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "traDuChiDoiChieuKhongNhapKho",
+          "status": "PASS"
+        },
+        {
+          "name": "bienBayNgayVaHoSoCu",
+          "status": "PASS"
+        },
+        {
+          "name": "giuChungTuHaiSlotVaAttempt(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "giuChungTuHaiSlotVaAttempt(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "haiAdminVaRollbackGiuaHaiDong",
+          "status": "PASS"
+        },
+        {
+          "name": "kienSaiChuaNhanVaHaiPostCungMa",
+          "status": "PASS"
+        },
+        {
+          "name": "doiHangMoiChiChinhKhoBangLenhRieng",
+          "status": "PASS"
+        },
+        {
+          "name": "hopThuDoiHangTimLocXacNhanDaDocVaKhongGuiTrung",
+          "status": "PASS"
+        },
+        {
+          "name": "bangChungRiengTuCoGioiHanVaKiemNoiDung",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "cases": [
+        {
+          "name": "callbackDongThoiVaAttemptCuSauKhiDaChot",
+          "status": "PASS"
+        },
+        {
+          "name": "haiRetrySauFailedChiTaoMotLanMoi",
+          "status": "PASS"
+        },
+        {
+          "name": "ipnKySaiSaiSoTienVaReplayKhongTruTonHaiLan",
+          "status": "PASS"
+        },
+        {
+          "name": "rollbackSauKhiGiuSlotDau",
+          "status": "PASS"
+        },
+        {
+          "name": "retryTransportGiuMaCuRetrySauTuChoiCoMaMoiVaDoiSoat",
+          "status": "PASS"
+        },
+        {
+          "name": "giuQuotaKhachVaChoDoiSoatKhoanDaThu",
+          "status": "PASS"
+        },
+        {
+          "name": "doiSoatHaiSlotDenGatewayVaRangBuocSql",
+          "status": "PASS"
+        },
+        {
+          "name": "huyVaCallbackChayDuaKhongTraQuaLuot",
+          "status": "PASS"
+        },
+        {
+          "name": "chiGiaiPhongKhiCongXacNhanHetHanVaDanhDauThanhCongMuon",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "cases": [
+        {
+          "name": "motSanPhamMotSkuChiGhiSauXacNhanVaMuaCod",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "xungDotSauPreviewRollbackCaSpSkuBienNhanVaJob",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "loMuoiSanPhamMuoiLamSkuVaHaiLanXacNhanCungLuc",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "smokeTrinhDuyet1440Va390",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "loiDongDanhMucThuongHieuRefVaCsrfChanXacNhan",
+          "status": "SKIPPED"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "cases": [
+        {
+          "name": "chonRongKhongMoRongVaLuuKhongGuiThongBao",
+          "status": "PASS"
+        },
+        {
+          "name": "maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa",
+          "status": "PASS"
+        },
+        {
+          "name": "kiemTraThoiGianDieuKienDonVaTranGiam",
+          "status": "PASS"
+        },
+        {
+          "name": "adminCrudGiuMaVaKhoaQuyenGhi",
+          "status": "PASS"
+        },
+        {
+          "name": "endpointPhamViChiDocVaKiemTraDauVao",
+          "status": "PASS"
+        },
+        {
+          "name": "goiYHaiSlotToiUuSauPhiShipVaGiuRiengTu",
+          "status": "PASS"
+        },
+        {
+          "name": "capMaTheoNgayVietNamVaRollbackKhongMatSo",
+          "status": "PASS"
+        },
+        {
+          "name": "maTranPhamViVaCheckout",
+          "status": "PASS"
+        },
+        {
+          "name": "taoDongThoiVaGuiLaiCungMotForm",
+          "status": "PASS"
+        },
+        {
+          "name": "luuPhamViQuotaVaAuditChiGhiKhiThayDoi",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "cases": [
+        {
+          "name": "haiRequestGopCungSnapshotKhongCongHaiLan",
+          "status": "PASS"
+        },
+        {
+          "name": "gioiHanMuoiDiaChiTuMayChuVanChoPhepSua",
+          "status": "PASS"
+        },
+        {
+          "name": "hoSoVaDiaChiChiChoPhepChuTaiKhoan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiThietBiCungTaiKhoanMoiSnapshotGopMotLanVaCoNoticeRieng",
+          "status": "PASS"
+        },
+        {
+          "name": "luuDiaChiSongSongChiCoMotMacDinh",
+          "status": "PASS"
+        },
+        {
+          "name": "gioGuestGopMotLanVaKiemTraTonLai",
+          "status": "PASS"
+        },
+        {
+          "name": "customerVaAdminDangNhapDungQuyenVaLogoutCoCsrf",
+          "status": "PASS"
+        },
+        {
+          "name": "dangKyBcryptEmailDuyNhatVaKhongNhanVaiTroTuClient",
+          "status": "PASS"
+        },
+        {
+          "name": "noticeCheckoutChiDungMotLanQuaHaiTabVaChiTietTonDuong",
+          "status": "PASS"
+        },
+        {
+          "name": "rollbackGopKhongPhatNoticeVaThuLaiCungSnapshot",
+          "status": "PASS"
+        },
+        {
+          "name": "adminTimPhanTrangKhoaMoVaThuHoiPhienCu",
+          "status": "PASS"
+        },
+        {
+          "name": "serviceChiChoPhepChuDon",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "cases": [
+        {
+          "name": "adminGuiLinkKhachTuDatTokenChiMotLanVaPhienCuBiThuHoi",
+          "status": "PASS"
+        },
+        {
+          "name": "goCanPhuongThucConLaiVaHaiProviderDungCungNguoiDung",
+          "status": "PASS"
+        },
+        {
+          "name": "taiKhoanChiCoOAuthDaXacMinhEmailVanCanQuyenTaiProvider",
+          "status": "PASS"
+        },
+        {
+          "name": "doiMatKhauTuChoiTrungVaChoThuLaiCungPhien",
+          "status": "PASS"
+        },
+        {
+          "name": "haiCustomerTranhCungDanhTinhChiGhiNhanChoMotChu",
+          "status": "PASS"
+        },
+        {
+          "name": "smtpThatBaiKhongDoiHashVaHetHanLink",
+          "status": "PASS"
+        },
+        {
+          "name": "guestThayCungPhanHoiVaPostCanCsrf",
+          "status": "PASS"
+        },
+        {
+          "name": "oauthGiuaCacLanDangNhapNhanDungIdVaKhongGhiDeEmail",
+          "status": "PASS"
+        },
+        {
+          "name": "capLinkMoiVoHieuLinkCuVaChiChoDungTrongMuoiLamPhut",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

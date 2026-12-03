@@ -10,6 +10,10 @@
     </th:block>
     <h1 th:text="${base == '/admin/orders' ? 'Quản lý đơn hàng' : 'Đơn hàng của bạn'}">Đơn hàng</h1>
     <p class="admin-subtitle" th:if="${orderOrigin != null}">Theo dõi đơn hàng, thanh toán và các bước giao hàng.</p>
+    <th:block th:if="${base == '/admin/orders'}">
+        <div th:replace="~{fragments/export :: buttons('orders', 'đơn hàng')}"></div>
+        <div th:replace="~{fragments/export :: buttons('payments', 'thanh toán')}"></div>
+    </th:block>
     <dl class="order-summary" th:if="${tongQuan}" aria-label="Tổng quan đơn hàng toàn hệ thống">
         <div><dt>Tổng số đơn</dt><dd th:text="${tongQuan.tongSoDon}"></dd></div>
         <div><dt>Chờ xác nhận</dt><dd th:text="${tongQuan.choXacNhan}"></dd></div>

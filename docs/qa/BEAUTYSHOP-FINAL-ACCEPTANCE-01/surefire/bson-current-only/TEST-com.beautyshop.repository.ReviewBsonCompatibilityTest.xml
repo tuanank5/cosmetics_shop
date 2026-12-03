@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.repository.ReviewBsonCompatibilityTest" tests="1" failures="0" errors="0" skipped="0" time="2.891"><testcase name="documentRoundTripAcrossPackageVersions" classname="com.beautyshop.repository.ReviewBsonCompatibilityTest" time="0.707" /></testsuite>

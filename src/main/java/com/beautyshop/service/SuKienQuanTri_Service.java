@@ -18,7 +18,7 @@ public class SuKienQuanTri_Service {
     enum HanhDong { ORDER_STATUS, SKU_STOCK, CATALOG_CREATE, CATALOG_UPDATE, CATALOG_ACTIVE,
                     VOUCHER_CREATE, VOUCHER_UPDATE, VOUCHER_DELETE, AUDIT_PREVIEW, AUDIT_PURGE, ACCOUNT_LOCK, ACCOUNT_UNLOCK,
                     RETURN_INFO, RETURN_CONTACT, RETURN_EXCHANGE, RETURN_STOCK, RETURN_APPROVE, RETURN_REJECT, RETURN_RECEIVE, RETURN_INSPECT, RETURN_CONFIRM, RETURN_RECONCILE, RETURN_CLOSE,
-                    AI_REINDEX, KNOWLEDGE_APPROVE, KNOWLEDGE_REJECT, NOTIFY_SEND, SUPPORT_REPLY, SUPPORT_RESOLVE }
+                    AI_REINDEX, KNOWLEDGE_APPROVE, KNOWLEDGE_REJECT, NOTIFY_SEND, SUPPORT_REPLY, SUPPORT_RESOLVE, REPORT_EXPORT, SHIPPING_UPDATE }
 
     private final JdbcClient jdbc;
     private final TransactionTemplate sauRollback;
@@ -35,6 +35,15 @@ public class SuKienQuanTri_Service {
                 || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             throw new AccessDeniedException("Yêu cầu phiên quản trị.");
         }
+        return phien;
+    }
+
+    /** New sensitive operations hold the account row until their transaction finishes. */
+    PhienNguoiDung phienAdminHieuLuc() {
+        var phien=phienAdmin();
+        if(jdbc.sql("SELECT ma_nguoi_dung FROM nguoi_dung WHERE ma_nguoi_dung=? AND kich_hoat=TRUE AND vai_tro='ADMIN' AND phien_ban_xac_thuc=? FOR UPDATE")
+                .params(phien.getMaNguoiDung(),phien.getPhienBanXacThuc()).query(Long.class).optional().isEmpty())
+            throw new AccessDeniedException("Phiên quản trị đã thay đổi.");
         return phien;
     }
 
@@ -62,6 +71,10 @@ public class SuKienQuanTri_Service {
 
     void thanhCongTaiKhoan(SuKien e, long ma, boolean moKhoa, LyDoTaiKhoan lyDo) {
         ghi(e, ma, "SUCCESS", snapshot(!moKhoa), snapshot(moKhoa), lyDo.name());
+    }
+
+    void xuatBaoCao(SuKien e,int rows,String filterHash) {
+        ghi(e,e.ma(),"SUCCESS",null,Integer.toString(rows),"F_"+filterHash.substring(0,32));
     }
 
     static String snapshot(Object v) {

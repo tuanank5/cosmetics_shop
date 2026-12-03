@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test" tests="1" failures="0" errors="0" skipped="0" time="5.19"><testcase name="webKitSoanGuiVaDocHaiTabKhongJs" classname="com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test" time="3.752" /></testsuite>

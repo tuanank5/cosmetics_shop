@@ -1,0 +1,249 @@
+{
+  "phase": "phase5-r3",
+  "totals": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 30
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.controller.admin.AdminCatalogSecurityTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "customerCannotReadOrWriteCatalogAdmin",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminCanRenderFormButNeedsCsrfToSubmit",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "guestMustLogIn",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "statusPostCanCsrfVaChiNhanNhomVaGiaTriHopLe",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "routesCuChiConSoftStopSanPham",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.controller.admin.AdminDanhGiaPagesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "clampTrangCuoiGiuFlashVaDatFocusVaoKetQua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminLocTrangThaiSaoSanPhamPhanTrangVaGuiPhienBan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminDuyetSaiPhienBanHoacKhoLoiThiBaoLoiQuaFlash",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminBoLocKhongHopLeVeMacDinhVaKhoLoiVanHienTrang",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "giuBoLocVaTrangSauKhiDuyetHoacAn",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.controller.admin.AdminDashboardPagesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "boLocSaiHienThongBaoKhongPhai500",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "guestBiChuyenToiDangNhap",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "dashboardV2HienTamTheVaCacBangMoi",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "customerBiTuChoi",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminXemDashboardVaDuongDanGocChuyenHuong",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.controller.admin.AdminPhieuGiamGiaPagesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "xoaCanCsrfVaQuayLaiBoLoc",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bangHienThiMaGiaTriHieuLucVaGiuBoLoc",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "phieuTatVaDanhSachTrong",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "customerKhongDuocXemHoacXoaVoucherAdmin",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.AdminExcel_MariaDb_Test",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "everyModuleDownloadsRealWorkbookWithFiltersAuditAndReconciledTotals",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "exportsRequireAdminAndRejectInvalidFiltersAndModules",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "locNgayTheoGioVietNamVaGiuKhoangNgayKhiQuayLai",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "phanTrangOnDinhVaGiuBoLocQuaPost",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "locHieuLucVaDemCungMotTapDon",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "trangDashboardRenderTrenMariaDb",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "doanhThuTheoNgayVietNamLoaiDonHuyVaCustomerBiChan",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.BaoCaoExcelWriterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "typedCellsPreventFormulaInjectionAndKeepCodesAndVietnamTime",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rowLimitIsExplicitInsteadOfReturningPartialWorkbook",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "build": "PASS"
+}

@@ -1,0 +1,113 @@
+{
+  "head": "edb85d0910274e37261df1ad076ed417c2012209",
+  "base": "d972defa8ef86702cb054bab4e6ad13423daf1d0",
+  "pr": {
+    "baseRefName": "main",
+    "headRefOid": "edb85d0910274e37261df1ad076ed417c2012209",
+    "isDraft": false,
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "number": 53,
+    "reviewDecision": "",
+    "state": "OPEN",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:26:55Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027523017/job/143983994769",
+        "name": "integration (commerce, DonHangCOD_MariaDb_Test,PhieuGiamGia_MariaDb_Test,Momo_MariaDb_Test,Busine...",
+        "startedAt": "2026-12-03T03:25:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Business integration QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:28:03Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027522952/job/143983994313",
+        "name": "compose",
+        "startedAt": "2026-12-03T03:25:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Docker team stack"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:28:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027510681/job/143983956372",
+        "name": "compose",
+        "startedAt": "2026-12-03T03:25:21Z",
+        "status": "COMPLETED",
+        "workflowName": "Docker team stack"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:26:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027522853/job/143983993936",
+        "name": "build",
+        "startedAt": "2026-12-03T03:25:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Maven CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:26:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027510596/job/143983955689",
+        "name": "build",
+        "startedAt": "2026-12-03T03:25:21Z",
+        "status": "COMPLETED",
+        "workflowName": "Maven CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:26:55Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027523017/job/143983994756",
+        "name": "integration (export, AdminExcel_MariaDb_Test, qa_master_accept_ci)",
+        "startedAt": "2026-12-03T03:25:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Business integration QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:26:48Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027523017/job/143983994295",
+        "name": "integration (export-acceptance, ExportAcceptance_MariaDb_Test,ExportLimitsTest, qa_master_accept_ci)",
+        "startedAt": "2026-12-03T03:25:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Business integration QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:26:30Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027523017/job/143983994801",
+        "name": "integration (migration-v34, FlywayV34Acceptance_MariaDb_Test, qa_master_accept_ci)",
+        "startedAt": "2026-12-03T03:25:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Business integration QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-03T03:26:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/tuanank5/cosmetics_shop/actions/runs/47027523017/job/143983994738",
+        "name": "integration (knowledge, KienThucMariaDbTest,KienThucBulkMariaDbTest,KienThucHaiAdminMariaDbTest,S...",
+        "startedAt": "2026-12-03T03:25:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Business integration QA"
+      }
+    ]
+  },
+  "reviews": [],
+  "protected": false,
+  "rulesets": [],
+  "unresolved_threads": 0,
+  "bypass": false,
+  "merge_gate": "PASS",
+  "deploy": "DEPLOY_BLOCKED"
+}

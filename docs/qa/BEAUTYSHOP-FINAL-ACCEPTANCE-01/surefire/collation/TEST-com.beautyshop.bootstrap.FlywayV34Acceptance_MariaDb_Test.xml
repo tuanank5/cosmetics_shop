@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test" tests="2" failures="0" errors="0" skipped="0" time="2.752"><testcase name="currentAndHistoricalV34HaveDifferentFlywayChecksums" classname="com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test" time="0.4" /><testcase name="freshAndV33UpgradePreserveExistingBusinessDataAndHistory" classname="com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test" time="2.31" /></testsuite>

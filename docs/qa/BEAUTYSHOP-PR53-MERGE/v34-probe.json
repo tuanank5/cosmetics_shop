@@ -1,0 +1,15 @@
+{
+  "fresh_schema" : "qa_pr53_fresh_da145a9ade7c",
+  "upgrade_schema" : "qa_pr53_upgrade_da145a9ade7c",
+  "server" : "127.0.0.1:33491",
+  "fresh_migrations" : 31,
+  "upgrade_migrations" : 1,
+  "replay_migrations" : 0,
+  "current_v34_checksum" : -200607138,
+  "historical_time_v34_checksum" : 1107788507,
+  "old_history_unchanged" : true,
+  "sentinel_preserved" : true,
+  "constraint_rejections" : 4,
+  "history_initially_empty" : true,
+  "status" : "PASS"
+}

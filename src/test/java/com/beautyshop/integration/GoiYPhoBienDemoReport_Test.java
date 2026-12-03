@@ -26,6 +26,18 @@ class GoiYPhoBienDemoReport_Test {
     @Autowired GoiYPhoBien_Service goiYService;
     @Autowired JdbcClient jdbc;
 
+    @org.junit.jupiter.api.BeforeEach
+    void syntheticQaCandidates() {
+        if(!"true".equals(System.getenv("QA_POPULAR_FIXTURE")))return;
+        assertThat(jdbc.sql("SELECT DATABASE()").query(String.class).single()).startsWith("qa_master_accept_");
+        long category=jdbc.sql("INSERT INTO danh_muc(ten_danh_muc,duong_dan) VALUES('QA','qa-popular') RETURNING ma_danh_muc").query(Long.class).single();
+        long brand=jdbc.sql("INSERT INTO thuong_hieu(ten_thuong_hieu,duong_dan) VALUES('QA','qa-popular') RETURNING ma_thuong_hieu").query(Long.class).single();
+        for(int i=1;i<=5;i++) {
+            long product=jdbc.sql("INSERT INTO san_pham(ma_danh_muc,ma_thuong_hieu,ten_san_pham,duong_dan) VALUES(?,?,'QA',?) RETURNING ma_san_pham").params(category,brand,"qa-popular-"+i).query(Long.class).single();
+            jdbc.sql("INSERT INTO bien_the_san_pham(ma_san_pham,sku,ten_bien_the,gia_ban,so_luong_trong_kho) VALUES(?,?,'QA',10000,10)").params(product,"QA-POPULAR-"+i).update();
+        }
+    }
+
     @Test
     void inBangDiemTop5() {
         DiemPhoBien_Policy.KetQua kq = goiYService.xepHang();

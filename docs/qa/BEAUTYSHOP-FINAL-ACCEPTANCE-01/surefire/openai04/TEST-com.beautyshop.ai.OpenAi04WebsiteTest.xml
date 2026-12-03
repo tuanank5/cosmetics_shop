@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.ai.OpenAi04WebsiteTest" tests="1" failures="1" errors="0" skipped="0" time="11.38"><testcase name="catalogEvidenceAndCartRenderThroughChat" classname="com.beautyshop.ai.OpenAi04WebsiteTest" time="1.432"><failure message="See local diagnostic log; content omitted to prevent credentials in artifacts." /></testcase></testsuite>

@@ -6,6 +6,8 @@
 <main id="main" class="page-content ai-knowledge">
 <a th:href="@{/admin/ai}">Quản trị AI và đối soát toàn bộ</a>
 <h1>Kiến thức sản phẩm</h1>
+<div th:replace="~{fragments/export :: buttons('knowledge', 'kiến thức')}"></div>
+<div th:replace="~{fragments/export :: buttons('rag', 'tiến độ RAG')}"></div>
 <p role="status" th:if="${message}" th:text="${message}"></p>
 <p role="alert" th:if="${error}" th:text="${error}"></p>
 <form method="post" enctype="multipart/form-data" th:action="@{/admin/ai/knowledge/preview}">

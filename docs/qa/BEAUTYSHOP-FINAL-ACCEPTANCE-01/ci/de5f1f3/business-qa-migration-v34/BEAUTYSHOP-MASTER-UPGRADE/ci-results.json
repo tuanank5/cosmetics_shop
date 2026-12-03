@@ -1,0 +1,36 @@
+{
+  "phase": "ci",
+  "build": "PASS",
+  "totals": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 2
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\", matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "currentAndHistoricalV34HaveDifferentFlywayChecksums",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "freshAndV33UpgradePreserveExistingBusinessDataAndHistory",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

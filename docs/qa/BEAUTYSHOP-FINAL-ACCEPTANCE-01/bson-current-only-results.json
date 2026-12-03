@@ -1,0 +1,19 @@
+{
+  "phase": "bson-current-only",
+  "build": "PASS",
+  "totals": {
+    "PASS": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+      "cases": [
+        {
+          "name": "documentRoundTripAcrossPackageVersions",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

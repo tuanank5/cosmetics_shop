@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.MongoTat_MariaDb_Test" tests="1" failures="0" errors="0" skipped="0" time="12.996"><testcase name="trangChinhVanChayKhiMongoTat" classname="com.beautyshop.integration.MongoTat_MariaDb_Test" time="1.343" /></testsuite>

@@ -1,0 +1,7 @@
+{
+  "values_redacted": true,
+  "tracked_files_scanned": 4731,
+  "new_commit_objects_scanned": 926,
+  "findings": [],
+  "limitations": "Pattern and exact environment-secret scan; no access to retained historical tool transcript, no credentials queried from mysql.user."
+}

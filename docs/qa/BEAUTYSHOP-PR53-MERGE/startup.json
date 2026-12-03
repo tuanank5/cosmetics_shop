@@ -1,0 +1,22 @@
+{
+  "migration-consent-sku-r2": {
+    "spring_context_started": true,
+    "jpa_initialized": true,
+    "build_success": true
+  },
+  "knowledge": {
+    "spring_context_started": true,
+    "jpa_initialized": true,
+    "build_success": true
+  },
+  "final-export-r2": {
+    "spring_context_started": true,
+    "jpa_initialized": true,
+    "build_success": true
+  },
+  "commerce": {
+    "spring_context_started": true,
+    "jpa_initialized": true,
+    "build_success": true
+  }
+}

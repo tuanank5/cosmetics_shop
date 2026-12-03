@@ -79,7 +79,9 @@ class ShoppingAdvisorMariaDbTest {
             .andExpect(mvc.is3xxRedirection());
         org.springframework.security.core.context.SecurityContextHolder.setContext(security);
         assertThat(chat.hoi("Thành phần DEMO-006?").noiDung()).contains("Chưa đủ");
-        for(long id:jdbc.sql("SELECT ma FROM kien_thuc_san_pham WHERE trang_thai='DRAFT'").query(Long.class).list())
+        // Only approve evidence created by this fixture. Other suites deliberately retain blocked drafts.
+        for(long id:jdbc.sql("SELECT ma FROM kien_thuc_san_pham WHERE trang_thai='DRAFT' AND ma_san_pham IN (:products)")
+                .param("products",ids.values()).query(Long.class).list())
             approveFixture(id);
         assertThat(chat.hoi("Sữa rửa mặt cho da dầu").products()).extracting("sku").contains("DEMO-006");
         assertThat(chat.hoi("DEMO-002 dưỡng ẩm cho da dầu?").products()).extracting("sku").contains("DEMO-002");

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.repository.CuaHangNoiBatRepositoryTest" tests="2" failures="0" errors="0" skipped="0" time="3.358"><testcase name="anhTheChiDocSkuVaCayDanhMucDangHoatDongTheoThuTuOnDinh" classname="com.beautyshop.repository.CuaHangNoiBatRepositoryTest" time="0.146" /><testcase name="chiLaySanPhamActiveConHangMoiNhatVaGioiHanSoLuong" classname="com.beautyshop.repository.CuaHangNoiBatRepositoryTest" time="0.035" /></testsuite>

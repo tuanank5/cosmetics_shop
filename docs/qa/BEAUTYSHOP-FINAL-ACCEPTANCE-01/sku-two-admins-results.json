@@ -1,0 +1,40 @@
+{
+  "phase": "sku-two-admins",
+  "build": "PASS",
+  "totals": {
+    "PASS": 5,
+    "SKIPPED": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "twoIndependentAdminsCannotOverwriteEachOthersSkuPreview",
+          "status": "PASS"
+        },
+        {
+          "name": "browserAdminAndCustomer",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory",
+          "status": "PASS"
+        },
+        {
+          "name": "shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

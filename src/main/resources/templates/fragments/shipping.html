@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"><body>
+<section th:fragment="history" th:if="${shipment != null and shipment.shipment != null}" class="admin-panel card" aria-labelledby="shipment-title">
+  <h2 id="shipment-title">Theo dõi vận chuyển</h2><p>Thông tin được cửa hàng cập nhật thủ công.</p>
+  <dl>
+    <div th:if="${shipment.shipment.maVanDon != null}"><dt>Mã vận đơn</dt><dd th:text="${shipment.shipment.maVanDon}"></dd></div>
+    <div th:if="${shipment.shipment.donViVanChuyen != null}"><dt>Đơn vị vận chuyển</dt><dd th:text="${shipment.shipment.donViVanChuyen}"></dd></div>
+    <div th:if="${shipment.shipment.gioBanGiao() != null}"><dt>Bàn giao (giờ Việt Nam)</dt><dd th:text="${#temporals.format(shipment.shipment.gioBanGiao(),'dd/MM/yyyy HH:mm')}"></dd></div>
+    <div th:if="${shipment.shipment.ngayDuKien != null}"><dt>Ngày giao dự kiến</dt><dd th:text="${#temporals.format(shipment.shipment.ngayDuKien,'dd/MM/yyyy')}"></dd></div>
+    <div th:if="${shipment.shipment.ghiChuGiaoThatBai != null}"><dt>Ghi chú giao hàng</dt><dd th:text="${shipment.shipment.ghiChuGiaoThatBai}"></dd></div>
+  </dl>
+  <h3>Lịch sử cập nhật</h3>
+  <p th:if="${shipment.history.empty}">Chưa có mốc cập nhật mới được ghi nhận.</p>
+  <ol><li th:each="event : ${shipment.history}"><time th:text="${#temporals.format(event.gioVietNam(),'dd/MM/yyyy HH:mm')}"></time> ·
+    <span th:switch="${event.trangThai}"><span th:case="'SHIPPING'">Bắt đầu giao</span><span th:case="'DELIVERED'">Đã giao</span><span th:case="*">Cập nhật thông tin giao hàng</span></span>
+    <span th:if="${event.ghiChu != null}" th:text="| · ${event.ghiChu}|"></span>
+  </li></ol>
+</section>
+</body></html>

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.GoiYPhoBienDemoReport_Test" tests="1" failures="0" errors="0" skipped="1" time="0.0"><testcase name="inBangDiemTop5" classname="com.beautyshop.integration.GoiYPhoBienDemoReport_Test" time="0.0"><skipped message="See local diagnostic log; content omitted to prevent credentials in artifacts." /></testcase></testsuite>

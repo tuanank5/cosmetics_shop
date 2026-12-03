@@ -1,0 +1,5 @@
+﻿schema=qa_master_accept_20261203_092919
+test_schema=oauth26_fresh
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=DanhTinhOAuthSchema_MariaDb_Test

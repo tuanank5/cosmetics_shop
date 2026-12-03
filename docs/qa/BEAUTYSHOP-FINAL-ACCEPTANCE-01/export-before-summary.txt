@@ -1,0 +1,5 @@
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 21.11 s <<< FAILURE! -- in com.beautyshop.integration.ExportAcceptance_MariaDb_Test
+[ERROR] Tests run: 2, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.642 s <<< FAILURE! -- in com.beautyshop.service.ExportLimitsTest
+[ERROR] Tests run: 19, Failures: 1, Errors: 1, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Total time:  34.288 s

@@ -1,0 +1,43 @@
+[
+  {
+    "scope": "commerce",
+    "head": "edb85d0910274e37261df1ad076ed417c2012209",
+    "totals": {
+      "SKIPPED": 3,
+      "PASS": 69
+    },
+    "xml_files": 8
+  },
+  {
+    "scope": "export",
+    "head": "edb85d0910274e37261df1ad076ed417c2012209",
+    "totals": {
+      "PASS": 4
+    },
+    "xml_files": 1
+  },
+  {
+    "scope": "export-acceptance",
+    "head": "edb85d0910274e37261df1ad076ed417c2012209",
+    "totals": {
+      "PASS": 21
+    },
+    "xml_files": 2
+  },
+  {
+    "scope": "knowledge",
+    "head": "edb85d0910274e37261df1ad076ed417c2012209",
+    "totals": {
+      "PASS": 25
+    },
+    "xml_files": 7
+  },
+  {
+    "scope": "migration-v34",
+    "head": "edb85d0910274e37261df1ad076ed417c2012209",
+    "totals": {
+      "PASS": 2
+    },
+    "xml_files": 1
+  }
+]

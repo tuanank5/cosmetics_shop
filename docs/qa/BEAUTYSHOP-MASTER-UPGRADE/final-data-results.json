@@ -1,0 +1,13 @@
+{
+  "phase": "final-data",
+  "build": "NOT_RUN_OR_INTERRUPTED",
+  "totals": {
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0
+  },
+  "suites": [],
+  "incomplete_suites": []
+}

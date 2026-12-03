@@ -252,3 +252,11 @@ Form tạo và sửa mã hiển thị giao các nhóm sản phẩm, danh mục v
 ## AI-KNOWLEDGE-UX-01 · Đối chiếu nguồn và bộ lọc · 03/12/2026
 
 Đã bổ sung danh sách xác nhận đối chiếu nguồn hàng loạt riêng với chọn tất cả, chặn trường không đủ điều kiện, xóa kiểm chứng khi bỏ chọn và căn bộ lọc bằng grid responsive. Java 21/Maven: 370 PASS, 221 SKIPPED; JavaScript mô phỏng DOM: 12 PASS; package và kiểm tra tĩnh PASS. Visual QA 1440/768/390px còn NOT RUN vì không có browser. Cập nhật trên nhánh của Draft PR #44, không đổi trạng thái nghiệm thu nghiệp vụ hay dữ liệu demo. [Báo cáo và giới hạn](reviews/AI-KNOWLEDGE-UX-01-chon-hang-loat-bo-loc.md).
+
+## BEAUTYSHOP-MASTER-UPGRADE · 03/12/2026
+
+Trên nhánh `audit/beautyshop-master-upgrade`, các phase đã kiểm chứng COD, kho, voucher, MoMo mock, đổi trả và hoàn tiền trên QA. Đã bổ sung CLI kiến thức DRAFT, sửa consent, triển khai 13 export quản trị, cập nhật SKU bằng Excel có phiên bản và lịch sử vận chuyển thủ công. Regression có MariaDB, MongoDB, SMTP loopback, Chrome và WebKit. Trạng thái từng lượt, phần phụ thuộc provider và phạm vi chưa nghiệm thu được ghi trong [báo cáo master](reviews/BEAUTYSHOP-MASTER-UPGRADE.md).
+
+## BEAUTYSHOP-FINAL-ACCEPTANCE-01 · 03/12/2026
+
+Đã đồng bộ main PR #52 và nghiệm thu trên QA riêng; V34 fresh/V33 upgrade đạt, giữ cách ly lineage TIME cũ và không ghi demo. Đóng 32/37 mục thiếu PASS (49 invocation); 4 Backup/Restore loại khỏi phạm vi, 1 kiểm BSON legacy còn thiếu binary cũ. Sửa phạm vi DRAFT mặc định và thông tin riêng tư trong metadata Excel; kiểm hai Admin tranh cập nhật SKU, consent Chrome 390/768/1440, vận chuyển/IDOR và RAG mock. Maven cuối 401 PASS/287 SKIPPED, package đạt; Business CI 121 PASS/3 SKIPPED trên MariaDB 11.4/MongoDB 7. [PR Draft #53](https://github.com/tuanank5/cosmetics_shop/pull/53) giữ chờ owner xem nghiệm thu, không auto merge. READY_TO_MERGE trong scope kỹ thuật theo [báo cáo cuối](reviews/BEAUTYSHOP-FINAL-ACCEPTANCE-01.md); phiên bản mới chưa READY_FOR_DEMO/READY_FOR_LIVE.

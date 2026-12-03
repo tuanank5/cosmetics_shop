@@ -25,11 +25,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /** Opt-in; the URL is fixed to a dedicated QA schema before Flyway or any fixture writes. */
 @SpringBootTest(properties={
-    "spring.datasource.url=jdbc:mariadb://127.0.0.1:3306/qa_ai_knowledge_bulk_01_20261203",
+    "spring.datasource.url=${DB_URL}",
     "app.ai.enabled=false", "app.ai.index-initial-delay=3600000", "app.history.enabled=false",
     "app.promo.enabled=false", "app.account.mail-enabled=false"})
 @AutoConfigureMockMvc(print=org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint.NONE)
 @EnabledIfEnvironmentVariable(named="QA_KNOWLEDGE_BULK",matches="true")
+@EnabledIfEnvironmentVariable(named="DB_URL",matches="jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+")
 @QuanTriFixture
 class KienThucBulkMariaDbTest {
     @Autowired JdbcClient jdbc;
@@ -39,7 +40,7 @@ class KienThucBulkMariaDbTest {
     long product;String sku;String slug;
 
     @BeforeEach void fixture() {
-        assertThat(jdbc.sql("SELECT DATABASE()").query(String.class).single()).isEqualTo("qa_ai_knowledge_bulk_01_20261203");
+        assertThat(jdbc.sql("SELECT DATABASE()").query(String.class).single()).startsWith("qa_data_ai02_");
         slug="bulk-"+UUID.randomUUID().toString().substring(0,8);sku=slug.toUpperCase(Locale.ROOT);
         long brand=jdbc.sql("INSERT INTO thuong_hieu(ten_thuong_hieu,duong_dan) VALUES(?,?) RETURNING ma_thuong_hieu")
             .params(slug,slug).query(Long.class).single();

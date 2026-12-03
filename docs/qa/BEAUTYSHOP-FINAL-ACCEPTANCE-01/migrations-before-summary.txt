@@ -1,0 +1,5 @@
+[ERROR] Tests run: 21, Failures: 20, Errors: 0, Skipped: 0, Time elapsed: 17.24 s <<< FAILURE! -- in com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 1.297 s <<< FAILURE! -- in com.beautyshop.integration.HoanTienMigration_MariaDb_Test
+[ERROR] Tests run: 23, Failures: 22, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Total time:  22.686 s

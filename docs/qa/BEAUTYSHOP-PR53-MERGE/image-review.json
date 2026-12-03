@@ -1,0 +1,47 @@
+[
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-MASTER-UPGRADE/analytics-1440.webp",
+    "sha256": "257e87883857a41e21bad71613c7d956d41aeaed9ba1ef93cfc49249a42c534a",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-MASTER-UPGRADE/analytics-390.webp",
+    "sha256": "38208b8d2c703b21e540343e116a1c96ab81e7e2a4ce134aa289c707f816f49d",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-MASTER-UPGRADE/analytics-768.webp",
+    "sha256": "8b61fd316f2a3705505dbf2946d0ffb56bbbb7703329f7d88f1020e6acea5356",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-FINAL-ACCEPTANCE-01/analytics-1440.webp",
+    "sha256": "43a22af5560579879f3dd9d644d70018c5db18e8592e726155fc48b2a295fe19",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-FINAL-ACCEPTANCE-01/analytics-390.webp",
+    "sha256": "38e783a2b5367d14bb3267fec32589d4e542a990b6371da9adaf1b8cc3c16551",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-FINAL-ACCEPTANCE-01/analytics-768.webp",
+    "sha256": "4368078af71a9604a4d61a00046a78da480e740c41cf4e746b02e6445d3a9347",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-PR53-MERGE/analytics-1440.webp",
+    "sha256": "5d449fdfffe5207df0498c733c19c4416b25b7502166184b45bf1ae285e11578",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-PR53-MERGE/analytics-390.webp",
+    "sha256": "162cfac8ab2c0af5e675cfe78f25e289164e742af2c60c0b9bd92cddf9e72f49",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  },
+  {
+    "path": "docs/ui/screenshots/BEAUTYSHOP-PR53-MERGE/analytics-768.webp",
+    "sha256": "4368078af71a9604a4d61a00046a78da480e740c41cf4e746b02e6445d3a9347",
+    "visual_review": "Public privacy page, Guest; no customer account/order/contact data displayed."
+  }
+]

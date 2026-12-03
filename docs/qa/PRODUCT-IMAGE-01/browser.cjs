@@ -11,7 +11,7 @@ const fixture = { name: 'fixture.png', mimeType: 'image/png', buffer: png };
 let stage = 'launch';
 
 async function verify() {
-  const browser = await chromium.launch({ channel: 'msedge' });
+  const browser = await chromium.launch({ channel: process.env.QA_CHROMIUM_CHANNEL || 'msedge' });
   try {
     const context = await browser.newContext({ baseURL });
     await context.route('**/*', route => new URL(route.request().url()).origin === baseURL
@@ -86,7 +86,7 @@ async function verify() {
     assert.equal((await context.request.get(url)).status(), 404);
     assert.deepEqual(errors, []);
     fs.writeFileSync(process.env.PRODUCT_IMAGE_QA_RESULTS || path.join(__dirname, 'browser.json'),
-      JSON.stringify({ browser: 'Edge', widths, preview: true, clientValidation: true,
+      JSON.stringify({ browser: process.env.QA_CHROMIUM_CHANNEL || 'Edge', widths, preview: true, clientValidation: true,
         multipartUpload: true, reload: true, oversizedRejected: true, deletion: true }, null, 2) + '\n');
   } finally {
     await browser.close();

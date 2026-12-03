@@ -1,0 +1,14 @@
+{
+  "browser": "chrome",
+  "widths": [
+    375,
+    768,
+    1440
+  ],
+  "preview": true,
+  "clientValidation": true,
+  "multipartUpload": true,
+  "reload": true,
+  "oversizedRejected": true,
+  "deletion": true
+}

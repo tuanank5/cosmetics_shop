@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.NoiDungTuVanTest" tests="2" failures="0" errors="0" skipped="0" time="0.076"><testcase name="chiLapChiMucUrlDaDuyetVaCatalogCongKhaiSach" classname="com.beautyshop.service.NoiDungTuVanTest" time="0.073" /><testcase name="locTruocKhiChiaDoanHoacTimNguon" classname="com.beautyshop.service.NoiDungTuVanTest" time="0.001" /></testsuite>

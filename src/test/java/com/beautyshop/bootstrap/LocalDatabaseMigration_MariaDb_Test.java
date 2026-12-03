@@ -48,8 +48,7 @@ class LocalDatabaseMigration_MariaDb_Test {
             assertThat(users.next()).isFalse();
         }
         var info = Flyway.configure().dataSource(url, USER, PASSWORD).load().info();
-        assertThat(info.current().getVersion().toString()).isEqualTo("23");
-        assertThat(info.applied()).hasSize(22);
+        com.beautyshop.integration.MigrationManifest.assertComplete(Flyway.configure().dataSource(url, USER, PASSWORD).load());
         try (var c = DriverManager.getConnection(url, USER, PASSWORD); var st = c.createStatement();
              var rows = st.executeQuery("SELECT COUNT(*) FROM thu_trang_thai_tai_khoan")) {
             assertThat(rows.next()).isTrue();
@@ -89,7 +88,9 @@ class LocalDatabaseMigration_MariaDb_Test {
                 SELECT ma_san_pham,CONCAT(ma_hien_thi,'-BT009'),'Fixture',100,FALSE FROM san_pham WHERE ma_san_pham=2
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isEqualTo(3);
+            int pending=latest.info().pending().length;
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(pending);
+            com.beautyshop.integration.MigrationManifest.assertComplete(latest);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT s.ma_hien_thi,s.so_thu_tu_bien_the,b.sku,b.url_hinh_anh
@@ -126,7 +127,9 @@ class LocalDatabaseMigration_MariaDb_Test {
                 VALUES (1,'DEMO-001','Fixture',100,'/product-images/DEMO-001/main.png')
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isEqualTo(4);
+            int pending=latest.info().pending().length;
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(pending);
+            com.beautyshop.integration.MigrationManifest.assertComplete(latest);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT s.url_anh_dai_dien,b.url_hinh_anh FROM san_pham s JOIN bien_the_san_pham b USING(ma_san_pham)
@@ -165,7 +168,9 @@ class LocalDatabaseMigration_MariaDb_Test {
                 VALUES(1,1,'HANG','CONSUMED',5000)
                 """);
             var latest = config.target("latest").load();
-            assertThat(latest.migrate().migrationsExecuted).isEqualTo(5);
+            int pending=latest.info().pending().length;
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(pending);
+            com.beautyshop.integration.MigrationManifest.assertComplete(latest);
             latest.validate();
             try (var rows = st.executeQuery("""
                 SELECT p.ma_ap_dung,p.gia_tri_giam,p.so_luot_da_dung,d.tong_thanh_toan,g.trang_thai,g.so_tien_giam
@@ -267,11 +272,12 @@ class LocalDatabaseMigration_MariaDb_Test {
     @Test
     void tuChoiChecksumKhongKhopTruocKhiChayBanMoi() throws Exception {
         String url = fixtureUrl("drift");
-        Flyway.configure().dataSource(url, USER, PASSWORD).target("1").load().migrate();
-        try (var connection = DriverManager.getConnection(url, USER, PASSWORD);
-             var statement = connection.createStatement()) {
-            statement.executeUpdate("UPDATE flyway_schema_history SET checksum = 1 WHERE version = '1'");
-        }
+        var folder=java.nio.file.Path.of(System.getProperty("java.io.tmpdir")).toAbsolutePath();
+        java.nio.file.Files.createDirectories(folder);
+        var fixture=java.nio.file.Files.createTempDirectory(folder,"migration-drift-");
+        // A different, synthetic V1 lineage; never edit an applied checksum or production SQL.
+        java.nio.file.Files.writeString(fixture.resolve("V1__fixture_khac.sql"),"CREATE TABLE fixture_marker(id INT PRIMARY KEY);");
+        Flyway.configure().dataSource(url, USER, PASSWORD).locations("filesystem:"+fixture).load().migrate();
         assertThatThrownBy(() -> LocalDatabaseMigration.migrate(url, USER, PASSWORD))
             .isInstanceOf(FlywayException.class).hasMessageContaining("checksum");
         try (var connection = DriverManager.getConnection(url, USER, PASSWORD);

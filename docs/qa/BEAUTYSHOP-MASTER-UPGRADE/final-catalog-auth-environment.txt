@@ -1,0 +1,5 @@
+﻿schema=qa_master_20261203_090103
+MariaDB=127.0.0.1:33392
+AI=MOCK/OFF; live key not passed
+tests=OAuth2Callback_MariaDb_Test,BienTheSanPham_MariaDb_Test,CuaHang_MariaDb_Test,DanhMucSanPhamThuongHieu_MariaDb_Test,GoiYSanPham_MariaDb_Test,HttpLoi_MariaDb_Test,TuVanFaq_MariaDb_Test,WishlistBadge_MariaDb_Test,Audit_MariaDb_Test
+started_utc=2026-12-03T02:01:05.0049043+00:00

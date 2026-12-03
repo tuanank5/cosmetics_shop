@@ -1,0 +1,8 @@
+{
+  "v1_v33_unchanged": true,
+  "changed": [
+    "src/main/resources/db/migration/V34__cap_nhat_sku_va_van_chuyen.sql"
+  ],
+  "qa_probe": "v34-probe.json",
+  "deploy": "DEPLOY_BLOCKED: no demo/production migration authorized; old TIME V34 lineage incompatible and quarantined."
+}

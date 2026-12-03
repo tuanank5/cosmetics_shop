@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.HoanTienMigration_MariaDb_Test" tests="2" failures="0" errors="0" skipped="0" time="1.63"><testcase name="freshTuV1VaValidate" classname="com.beautyshop.integration.HoanTienMigration_MariaDb_Test" time="0.871" /><testcase name="nangV11CoAttemptVaV12CoYeuCauCho" classname="com.beautyshop.integration.HoanTienMigration_MariaDb_Test" time="0.757" /></testsuite>

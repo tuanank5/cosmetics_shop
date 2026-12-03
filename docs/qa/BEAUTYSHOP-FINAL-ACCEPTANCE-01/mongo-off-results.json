@@ -1,0 +1,19 @@
+{
+  "phase": "mongo-off",
+  "build": "PASS",
+  "totals": {
+    "PASS": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+      "cases": [
+        {
+          "name": "trangChinhVanChayKhiMongoTat",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

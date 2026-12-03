@@ -1,0 +1,5 @@
+﻿schema=qa_master_accept_20261203_093627
+test_schema=qa_master_accept_20261203_093627
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=MongoDanhGia_Store_Test#khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi

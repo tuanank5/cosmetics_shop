@@ -1,0 +1,1999 @@
+{
+  "files": [
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/.gitignore",
+      "size": 9,
+      "sha256": "fdcd0183a4babd894e7cce83ec87bd24f385c424cc83571009ed07ab34722d9f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/MigrationProbe.java",
+      "size": 6492,
+      "sha256": "1cc401813d6510e68cf90a5a4b546a81ebbca02a4917c18b487ccc73a5c898bb"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/analytics-browser.json",
+      "size": 737,
+      "sha256": "341170f6da3ab5767f01cc7c9017b6efce252b07eed463e84662ffb7611dfab8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/api-pagination.json",
+      "size": 763,
+      "sha256": "b11f0047851b972d1b5581480526e9b5670737fdd52a90f90943e10317a3325a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/archive-ci.py",
+      "size": 1574,
+      "sha256": "83164ef29ef5d22c3fb890f7c812a6c69ab99a5ca010d02b93958405fa2b95da"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/before-sync.json",
+      "size": 1459,
+      "sha256": "cf0d5c5fb19fd60f5c882437e50c8fbffbaf32171a3269fd66862a5021460a62"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/branch-policy.json",
+      "size": 124,
+      "sha256": "c5f5d5fc2047b00936932952a11a8635facff1ed3334f0cc01fabee564f1385b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/business-browser.json",
+      "size": 2508,
+      "sha256": "fbb558b4e2e7350b53c488064e29b815eace647837f69152a90816f22097b839"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci-integration-summary.json",
+      "size": 778,
+      "sha256": "fcf3c6dc81902552034bd27a58d79cdae550761e50f28e4f0b11e2e7aea61a52"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci-status.json",
+      "size": 1624,
+      "sha256": "0d0fd275fe11f73d87542a69b104309eb5b0b418d3c16adeeeaf7da35fea0f44"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+      "size": 1231,
+      "sha256": "27a2882fd331a7dde4f23381c14b4ae042fbbee560aee344f2d9e769419e2b47"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+      "size": 1151,
+      "sha256": "7eeecac8a9960bc7375d3e3bd53b20646fc14032d7ef2355b7ce322a312434f2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+      "size": 2067,
+      "sha256": "837da942da93b646a3715c68ffa08f051cd508e1842f6e4250325b5b27f826a0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+      "size": 1332,
+      "sha256": "23308f6798eb77f0bf7e97c2213443772680f2377f048636033a6d42a629d14a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml",
+      "size": 968,
+      "sha256": "a27258ffb8d13546d4dee5874c3525ecdebdea400ce575329f5bd734b15b6678"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+      "size": 1505,
+      "sha256": "b5c057d551f4eb17dfd9d5de48dc20f0068999b89d941c368a785d52d190ebb1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+      "size": 1544,
+      "sha256": "85c3ddab075c05a652025bd10eda91d0277ba048629326af560a674336a58eba"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+      "size": 1780,
+      "sha256": "f5d3dcf2c215258f48feab4316968153c737721c53725c0feccf1821181b9b24"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/commerce/ci-results.json",
+      "size": 8936,
+      "sha256": "a33b5e092ea3a0f34329907325d86e6a97af3e686f7a604e42a423ca54c716e8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "size": 3265,
+      "sha256": "589617a2f1fb9008a505e168c2adc02ca1684dcf7cf60374d253edbfdf9a056e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/export-acceptance/TEST-com.beautyshop.service.ExportLimitsTest.xml",
+      "size": 452,
+      "sha256": "71e5fbc9bcaf8530c3dfd62d4266f32a27d939657eb57dde79846e3b82f74eb8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/export-acceptance/ci-results.json",
+      "size": 3049,
+      "sha256": "298da475fdf1904a58d83064b74ee9fd300fede8efae1a5715055deaf3f1cb94"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/export/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+      "size": 770,
+      "sha256": "b1379fc9cf719281914d17508fa60a6388569c3d00a8e5adf36bb87840930d8d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/export/ci-results.json",
+      "size": 708,
+      "sha256": "9a4eb06802b36a3e3c13f87d899d6719e5eede9eb8309c0f7c887b741b6956f9"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/TEST-com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest.xml",
+      "size": 326,
+      "sha256": "27df0afc455922f8b88ab7fdaee9876a9863270a5539a75f3a9df71fde0a78fb"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/TEST-com.beautyshop.service.DongBoTuDongMariaDbTest.xml",
+      "size": 316,
+      "sha256": "0fd74f66a3da7e695ed3890e5d0d7057a05977b56451de5eba1e69f2553c81e6"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+      "size": 2890,
+      "sha256": "426dfb231c4f14ab0da09490f3b60e3c96f2b63f0ffb6f583ab6e4ddd608697b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/TEST-com.beautyshop.service.KienThucHaiAdminMariaDbTest.xml",
+      "size": 338,
+      "sha256": "97fc4723daf13257c1c5f77a95894a777ca0d10da566b310a5040a7f71b8b029"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/TEST-com.beautyshop.service.KienThucMariaDbTest.xml",
+      "size": 293,
+      "sha256": "e7d2389d3fba12db6218685848c7e13dd87bd808c84c14a7699d0e14ab110cd9"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/TEST-com.beautyshop.service.ShoppingAdvisorMariaDbTest.xml",
+      "size": 301,
+      "sha256": "7396cd45df59d97a7acdeea809053f5f73c31311f6771f18bb6525db84f0a23e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/TEST-com.beautyshop.service.VectorMariaDbTest.xml",
+      "size": 262,
+      "sha256": "a41a515bb3b30f63a8cf767c7480b8c803ae5e9dd84adcf78aee1ee4c15c3d75"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/knowledge/ci-results.json",
+      "size": 3774,
+      "sha256": "ff488e36dec0dbff2e1d97f6d0dbf182c60fc566bf93f71b28e0758971715167"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/migration-v34/TEST-com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test.xml",
+      "size": 497,
+      "sha256": "be54a1709ba451ba60938be9ee9b4cb7dd0609af53e83d2ef674602b7025f7a7"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/ci/migration-v34/ci-results.json",
+      "size": 475,
+      "sha256": "7aa2c8fdf2766f2b40e14cfddfe6560fad05c39b60f4df8298cd9a6560237357"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/commerce-data-counts.tsv",
+      "size": 83,
+      "sha256": "bcbf116b0a443ff19ff2be16dc0ce6c18fe53edd9c3cef94ba3017d3091b3e03"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/commerce-environment.txt",
+      "size": 285,
+      "sha256": "d73ade7c88410094b87b58ebd979c35fc5cc5346fbbafc598b2dd483e024346d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/commerce-results.json",
+      "size": 10708,
+      "sha256": "ee4dc5735c9a2f06c3cff227a0972821e48972404888bad039ac3842652ab868"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/commerce-started.txt",
+      "size": 37,
+      "sha256": "94dabeaac0e65ff7c9c50475acdcca669c44ea24deee540c80457ad3a2b1ef53"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/commerce-summary.txt",
+      "size": 935,
+      "sha256": "2a9da3a64999429a443e3d59197062b75fbe28c40ed78e811f234c729d3f76e1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/default-package.txt",
+      "size": 52,
+      "sha256": "796c84674d6703179767fc68c31c61a205ef12055101d7e2063c92e0b681dbc0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/default-results.json",
+      "size": 91152,
+      "sha256": "d9e12232ffc203e22dff2b8f0c3b7b288f51174c0e4e28b6a40c8787ab819dc3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/default-started.txt",
+      "size": 37,
+      "sha256": "dfff79f5fbfdbb3c28055c24accdcc8c9463b539bab8f59f066cd98e99be0a66"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/default-summary.txt",
+      "size": 17047,
+      "sha256": "bc2bbddc9df182cc855241f6e2867a739d971125ae5c2ab3a43b67e3771c7f27"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/diff-summary.json",
+      "size": 9909,
+      "sha256": "e7c0a15170933f9a48807657edd4e4a9861da2d80ce15a8a31511dcd2bcc5559"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-acceptance-data-counts.tsv",
+      "size": 142,
+      "sha256": "8896b3346c08895717e0184d1dcaeccd681cfba15bfa98ee369430588779ac8e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-acceptance-environment.txt",
+      "size": 186,
+      "sha256": "4563e585af54e4eb4c0e92d94c2af65877b4f5b8274a8f2e364184371a6abf13"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-acceptance-results.json",
+      "size": 3064,
+      "sha256": "3ea6ba6cbf74b8fcc3a8dd961b01f03884aea5851c4a53088c1522faa44f29d2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-acceptance-started.txt",
+      "size": 37,
+      "sha256": "685a6ba986f97323034238a7b3107ba648c9604143c6f1b09d421824e1eae592"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-acceptance-summary.txt",
+      "size": 374,
+      "sha256": "bf931c2ea9fc6f8c5e4c6db519ef1cfbc484804bef7017f5cf8cdc12c49b3db1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-data-counts.tsv",
+      "size": 106,
+      "sha256": "bed5d1157520f9dfaa0ab22d5d19e69dadb99311cf46271c1a35c74d5e9efe3d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-environment.txt",
+      "size": 163,
+      "sha256": "c16b0c6aa4fd963de5149bcdab7d231b2c9bcb09fa7f8bc21ff3caadc6b3c518"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-orders-verified.xlsx",
+      "size": 8067,
+      "sha256": "8cd08506b9224a4cbe95f1ceea4f1b113015af0a94643540296e9c3417d84e1c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-results.json",
+      "size": 712,
+      "sha256": "40c13c625f259f7987f9855ae09eda5f5d6a75918791fbae558b10f1c55dd8ad"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-started.txt",
+      "size": 37,
+      "sha256": "9af4d06e0d45feab7963a0a94c241f801e291338b4d68465d8a2369230c59474"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/export-summary.txt",
+      "size": 241,
+      "sha256": "ce36fa88ba8b2c2424f00059a9af3e2c7114b13bc631f95ec5fcf34000f11708"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/file-inventory.json",
+      "size": 492173,
+      "sha256": "7f9d23bbba210e8012bc978143a1b1ddeba2995c9ea6473664823bb169df1c33"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-default-package.txt",
+      "size": 52,
+      "sha256": "bb00cd18b0c3e8adec0e61b9d8f3cb4cbbc15634738abda95778a8da6cbfc95a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-default-results.json",
+      "size": 91282,
+      "sha256": "9b2016211018e9141b1f8d537945dee0b251d6811b1d48fea7ab65f58090fbff"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-default-started.txt",
+      "size": 37,
+      "sha256": "034a722ce271efef28be5d097b1137df264a4aa460aade634fe38eb89ffec4a8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-default-summary.txt",
+      "size": 17063,
+      "sha256": "a1b1daa2be1a1e5690a9b734dde1c8fdf824680ae8800725ed6f3839c3df05ca"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-environment.txt",
+      "size": 186,
+      "sha256": "85f3e2f43dd63fd5f16478ec1fe60ff1aa1f32b65d37350823d1adcfde3a6ec1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-r2-data-counts.tsv",
+      "size": 142,
+      "sha256": "8896b3346c08895717e0184d1dcaeccd681cfba15bfa98ee369430588779ac8e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-r2-environment.txt",
+      "size": 186,
+      "sha256": "9c2e35450c814e197707a998ca201652d1a588e7197f3247360ac01621f9c419"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-r2-results.json",
+      "size": 3062,
+      "sha256": "7e63ded8e255155c170ad53e9ec560ce326290564417b37e3577e44f5a3e23da"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-r2-started.txt",
+      "size": 37,
+      "sha256": "bc6f5ef96f9bd25ecedd897e819b22cd59e1aa31eed661c3eb6236529a79fd1d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-r2-summary.txt",
+      "size": 374,
+      "sha256": "59d5a58a4e37efeac4e820db73d8717058605206c7b46598473e37c17ac5143d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-results.json",
+      "size": 107,
+      "sha256": "6f5a23b0d132af00b31da082f5d79d6857078d93f12f8850bdcd36604b32a059"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-started.txt",
+      "size": 37,
+      "sha256": "e477435d4dcd8f9c2723d8096197e5ba96a24555137b92bb6222b4f7def6c00e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-export-summary.txt",
+      "size": 48,
+      "sha256": "afe7bad3a09303cadf93ccb9b1700292d2e47826b0a1b2d4d5ac035ed325f7a0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/git-before.json",
+      "size": 3127,
+      "sha256": "1f218fb748475eae24283214ffe3468d3b4135694ed67a8dd8da7143252adfbc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/image-review.json",
+      "size": 2456,
+      "sha256": "7a93edcbf1a0a863fc8472510ead1028b8abded695dbddee25d00936c867b6a5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/input-diff-summary.json",
+      "size": 9909,
+      "sha256": "b6c1b0e9accb687044047a9f2d49c9928c7a8c2836b405c454ce64594488d6d4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/input-pr.json",
+      "size": 255,
+      "sha256": "2d73b7d944a67d95dd69a744f32c1932c82321154b892f39ddc0356471e9bf0f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/integration.ps1",
+      "size": 1123,
+      "sha256": "105bf039b251e6dfd9bead87eaded6d6d6d1477dcbfbf0ee7a74aacb40e9305a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/knowledge-data-counts.tsv",
+      "size": 215,
+      "sha256": "545289c34ad629c29268a9a2f84cf295008347b918d82286da2d1fa956ebe6cd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/knowledge-environment.txt",
+      "size": 298,
+      "sha256": "3af736030d629d63b94f785c0e48445ea7b4a4bbe715e1b28ab2423104feb617"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/knowledge-flags.ps1",
+      "size": 117,
+      "sha256": "8a77081227e14eb0c672497b639c4e580515abb5e51d0bb119fadbce67c2a435"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/knowledge-results.json",
+      "size": 3781,
+      "sha256": "5ad45d33d09f1d21829a939f264babdc37afede78a1297d84dfddb27c1e35812"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/knowledge-started.txt",
+      "size": 37,
+      "sha256": "2b1e315868e67fa33ed55375c812a0da8b8a03d331443af0558584a841847fed"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/knowledge-summary.txt",
+      "size": 1036,
+      "sha256": "f626ef61d96088a597dbf18e3b21ca67527882a3a09d7dd08dd782ecdd3db435"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/local-test-summary.json",
+      "size": 1672,
+      "sha256": "95e1a3cb920db2c71ca3c89b8bda4b7af78b05b2da087a98b5063e514e6afb07"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/merge-check.py",
+      "size": 2947,
+      "sha256": "5e727455b3ef0f12082b40c99c657e4ce2bb949bdf3b16a9581d118dfedcce8a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/merge-result.json",
+      "size": 262,
+      "sha256": "b3acff2a179d8eda3b31afc197bd44a8407af93764613e0a3f60f4c4c76a8e08"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/migration-browser-flags.ps1",
+      "size": 492,
+      "sha256": "29da730d96e7c695fe20a41dc3d77cab6c8235ef2829bcf883b18767186e96cf"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/migration-consent-sku-r2-data-counts.tsv",
+      "size": 82,
+      "sha256": "8d36cc2cc3879e1710860d2a67683917f314db505f79fc88fa2ec97a9b9c9202"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/migration-consent-sku-r2-environment.txt",
+      "size": 170,
+      "sha256": "f454767a534a38cd903f74ea86da9231124b895880a61c819eece995e0b69c2c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/migration-consent-sku-r2-results.json",
+      "size": 1832,
+      "sha256": "b933bda636fc469fd096e9d3690007f55827623da73debfc2d8812cdfa374391"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/migration-consent-sku-r2-started.txt",
+      "size": 37,
+      "sha256": "d7670ecc83eedec9994ac87c9a187be01205217e94afff2dde93deff8ea22ce2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/migration-consent-sku-r2-summary.txt",
+      "size": 377,
+      "sha256": "8ee9af43a6f437aa496d72969434e60e1fa84bf51adae7c4d68501e8b69336cf"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/migration-diff.json",
+      "size": 279,
+      "sha256": "db2a61d14d0e43effc5939f575ef7c6987d20d009d28b08efb56d39325a9692a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/pr-before.json",
+      "size": 258,
+      "sha256": "4d96906c9c342590c0f841fc3dbd08dd3ca7aaefcacbcc5641086ba047534b29"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/precision-red-results.json",
+      "size": 615,
+      "sha256": "89f68726f2f25d7ff036884b0ef6ac64a035c71d75c8dffbe74b27a2694d9857"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/precision-red-started.txt",
+      "size": 37,
+      "sha256": "40fb449e46bc82af9fa432fe1d6d031b7c206550606a7b8b1aec007ea4eb2143"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/precision-red-summary.txt",
+      "size": 250,
+      "sha256": "e3d747d9ef09a2ba3b591c3779dc79fc44fbdd6a3cfc49610d335c76bb6635fd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/precision-red-value-results.json",
+      "size": 621,
+      "sha256": "5c2fd86ee40bcbadca0a4fa969ecc3d70979316a162f52a9ab89e5dd192f70a4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/precision-red-value-started.txt",
+      "size": 37,
+      "sha256": "00fb0a5f1249270dfee38e7468d043d3c43ce93264178c7714007d59a79baa00"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/precision-red-value-summary.txt",
+      "size": 250,
+      "sha256": "4c8f335a81322d059c39b549b1b4ae0558c8c7880bf2e1d9145bc36b955b8fd1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/premerge-gate.json",
+      "size": 4466,
+      "sha256": "491b8ffecc73e8910d7aa235b8d2cccb21de4014b21b02962dbaa9d08eb9048e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/preserved-untracked.json",
+      "size": 19185,
+      "sha256": "0d02c319a0363635a392a4f671c6064c417e9d11bb521e0ef78e6ae6ef82cb39"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/reconcile.py",
+      "size": 5109,
+      "sha256": "112ec22d761c1ef7f373c471b9013b6dbc07cd06b26f7fc58ce898a12ee04258"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/results.py",
+      "size": 315,
+      "sha256": "bda0b4f41a5d194ad22d1429e4bc4f5073d07b4fca08f64f209427824510e0b4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/review-audit.py",
+      "size": 8371,
+      "sha256": "8c773a2505ec9a9207582eafb3b246ca415bab37294b62b216bf8208962d8768"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/review-threads.json",
+      "size": 39,
+      "sha256": "16bbfa614a7959d9d04496812e422adee74cb626776ba07b586a4cb57714dda5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/reviews.json",
+      "size": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/run.ps1",
+      "size": 740,
+      "sha256": "14b9182804cd4f17c38285c2d160f5c90dd986f997141ba395afa5ba6b6e17a3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/scan-staged.py",
+      "size": 2243,
+      "sha256": "db3b70808a8882c24d1c2b2f13bdeb54d719f85f6bdb92b144a9b7aecf1ecbf3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/secret-scan.json",
+      "size": 91,
+      "sha256": "52bc50b3628939461cb8dc7e8c980672a5aa48aff111c8ca610ed9beaf6a6792"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/skipped-invocations.json",
+      "size": 188583,
+      "sha256": "f5185803f92d252905256d344c8703ce254b8a3641ec64534847b5824702b67a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/startup.json",
+      "size": 474,
+      "sha256": "1655b90da8cb6d508db979f562d10f2f9e43287289c9b519a3933b96e4b4a156"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+      "size": 4198,
+      "sha256": "61ee8103bb2295628ed7cc3af9f10b2e33a0e07f2492cae8052060a4e9bc2546"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+      "size": 2066,
+      "sha256": "0e04a8a3f2ddc7024889ea1850c5956f0b52de338492499719966b13541dc8c9"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+      "size": 2464,
+      "sha256": "47a1dd9fa7bb376d8671ebe69904dfc394099ccc95b3707c544984b491a8a248"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+      "size": 2031,
+      "sha256": "85e2045908ab85e518f099679c78b82ab279e1a05cdef765bf8ba9613366fb27"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+      "size": 1331,
+      "sha256": "80de682e861f2668b92ee31ef86939c501d029f81bf1760348cf34b881c390b1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+      "size": 1506,
+      "sha256": "eeb693dec30b66d781e2ba25db07b05abde7c0ada08616276ea6ab64a6a827da"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.ai.AiMetricsHttpTest.xml",
+      "size": 271,
+      "sha256": "60cce69a5362e30f162334721147e365e33912fbdaeff63f9de23a8e4c4ed190"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.ai.OpenAi04WebsiteTest.xml",
+      "size": 395,
+      "sha256": "f0d78d8ab5079487a6d4967aa94c0c0b4d2043667bb216e5abd0220e77facb4c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.ai.OpenAiRagTest.xml",
+      "size": 381,
+      "sha256": "c79c491b39d398760d12e387bf24a2d39cbe8d6027cf29372459133959d3b055"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.ai.OpenAiShoppingAdvisorTest.xml",
+      "size": 306,
+      "sha256": "56cee2d3d9cd2599edd6bf1302a61ef711bf6d5465c6e785ed44ce586d33f85b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.ai.OpenAiWebsiteTest.xml",
+      "size": 382,
+      "sha256": "8fb9e130b198294ddc277c55e5026cb1df07e25e051f7f3e7645352da07b9c39"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.analytics.AnalyticsConsentPagesTest.xml",
+      "size": 2406,
+      "sha256": "75c6b2ccadfe77dcfedca0cec6fc9549695981f75757d3cc489f8481f02214c3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.analytics.AnalyticsServiceTest.xml",
+      "size": 416,
+      "sha256": "3c9bf4d5a4996d2d2ad4f606d4959b3d4615e484ff6e7ec642044925d90bac9b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+      "size": 1872,
+      "sha256": "07fab661df3dd3b1795fdb3c8771debd5902fa91e3298ae6eef5792c913e9ff8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.backup.BanSaoFixture_ManifestTest.xml",
+      "size": 690,
+      "sha256": "1a93c409e04da821eefe4d7fdd906f70bfd22d7dd414e837a67ebfeaaf0ad08e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test.xml",
+      "size": 711,
+      "sha256": "bd5162b24285b91e3bd6b1bb13475b0b79d094d8098c1118e1580506addb75a8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest.xml",
+      "size": 431,
+      "sha256": "df52c8114cb9a3409f8d2051335bbbb6940f7f0cb626a04bce5bb94133483124"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml",
+      "size": 1676,
+      "sha256": "ed291cfb3c6f8c36eb88803059cd11bb9f046c3de3210905f1ae26efb1a1d1f7"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml",
+      "size": 977,
+      "sha256": "453b5daf68faea4e0348bded5e5d5c7ed11491479dbca2e4ef4ed961c28f085d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.config.GioVietNamTest.xml",
+      "size": 627,
+      "sha256": "54868fc6914fd17878b649fc77e43f37341ecf395f247d502fedef61cb1bbfea"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.config.LienHeCuaHangTest.xml",
+      "size": 539,
+      "sha256": "a09e95bc6c08782de09ccaa33006e1935b37f7dd6c908acd38db46bca07789f4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.AnhSanPham_ControllerTest.xml",
+      "size": 578,
+      "sha256": "e0fb329e27428e75e6ad666a419008364a8adaa1e895e977d937d152d4875d08"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.AnhTaiLenAdviceTest.xml",
+      "size": 584,
+      "sha256": "2db238d0f4c32e26cd5c611dcca75da848de63559a25d8b95b7b202cc5a702c5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.BoLocDonKhachTest.xml",
+      "size": 544,
+      "sha256": "2ed31ad3c6e7bd8160fd3d92e99d6b5ac691c9d6ad17d05c8c175d87af7772a0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.BootstrapPagesTest.xml",
+      "size": 1286,
+      "sha256": "e9ec504421870b6cfa4feae5576f67699eaac313208fb0a7bc47ae7dc6592ca5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.CheckoutPagesTest.xml",
+      "size": 4782,
+      "sha256": "cb67fd5fc7deb3a6d1f78467e3d8120dec83770173514b63d75c5a2593a4717a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.DanhGiaPagesTest.xml",
+      "size": 675,
+      "sha256": "1a276517a8e4f5e8935919a9d03c80d835b09612efc2bb9141b7c3c3cc403361"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.DonHangPagesTest.xml",
+      "size": 684,
+      "sha256": "7900aa85ff1e58a57684253d9161e15ed52cbd887d5ed0bd0fdfcd021e7bcbd4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.GiaoDienPagesTest.xml",
+      "size": 10347,
+      "sha256": "0c367e875e1a8a520de27d001341ff11dd129ee7eb9bc744665be689be0792d8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.GioHangPagesTest.xml",
+      "size": 1597,
+      "sha256": "267a07dcd49afa57e4ec2c79eddefa4ff1345d390caf1e6c37837446a4017c11"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.MomoHttpContractTest.xml",
+      "size": 343,
+      "sha256": "2c4ea117ba8892b802b077337ab0a3695736c01ab9e6f459f365b12dc2adf4e6"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.ThongTinCuaHang_ControllerTest.xml",
+      "size": 733,
+      "sha256": "7b3aad09977101de7aeed77304e6322c0301191a65808d919746f9512b70c0e3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.TrangChuPagesTest.xml",
+      "size": 1171,
+      "sha256": "c4cc53d70e979d9c5a59b7473f199af54f67d05c6e745a9492d641573b88f215"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.TuVan_ControllerTest.xml",
+      "size": 993,
+      "sha256": "dd77c0053cb240d05e41fa194aef6aab28d4cdf6216b11eab25d415cac71e220"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminAnalyticsTest.xml",
+      "size": 314,
+      "sha256": "64fef3a63cd015fb88e13340b9ef8c4c2cff1c6f0bcf604abcb5d256c47da8bb"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminBaoMatTaiKhoanPagesTest.xml",
+      "size": 620,
+      "sha256": "2194275b7c860d809bc128a80d1f1562616470182a16858f7218f6bf3c8ef87c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminCatalogSecurityTest.xml",
+      "size": 856,
+      "sha256": "4e05b1c99200a2f340ab3446ebf30c7bd835c6077ae820d70a474d4928724ea1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminDanhGiaPagesTest.xml",
+      "size": 896,
+      "sha256": "3f4dc25f9aa27215e7ed556125d7087818769207382355136254dec1c6e793c0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminDashboardPagesTest.xml",
+      "size": 835,
+      "sha256": "866a36e26f3c78e12e4adfba1025716f6a4bf9e0a188959c94af4e7621af6d82"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminDonHangPagesTest.xml",
+      "size": 473,
+      "sha256": "4bb659216da4a97f3552b969e48380b5ade6cfcaceea03ad1a4b33bd71799968"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminNhapCatalogCsvTest.xml",
+      "size": 332,
+      "sha256": "a63432218de26b3117cc7af4a1874a9dc99a45ce2a94068d82f6bf717d40467c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.controller.admin.AdminPhieuGiamGiaPagesTest.xml",
+      "size": 725,
+      "sha256": "060920ce3f5521acdf42ea50a74043a4c830d4cf5cd6720903342fe6a8719682"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.dto.AnhTheSanPhamTest.xml",
+      "size": 643,
+      "sha256": "2e413c249c4cee65d615e1770ad4e12e03db0931dcd511905acd5d3141617451"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.dto.LanThanhToanTest.xml",
+      "size": 278,
+      "sha256": "01c95c474e7886536d200f1f681a4f7d7a2f09eb938529c424fc02b4a6344154"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+      "size": 1198,
+      "sha256": "771f9d9be7e27b8ce79eef6bc57fb8b715a071ffa9a93b33ac1dd5f1d1b2af09"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.AdminOrderList_MariaDb_Test.xml",
+      "size": 908,
+      "sha256": "5c802f9bc4742820c0392fcdd3dfd054a39d6cdd132fb22ac16a5126f14ed76e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test.xml",
+      "size": 1163,
+      "sha256": "cd7a46d560f19edfeb9f67420304a143248a7ceb0bcc4161e8dc0a62c8630c61"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.Audit_MariaDb_Test.xml",
+      "size": 1554,
+      "sha256": "931cd3bea0b2234a7125f8186dfc5ccdd73abee75e8dd2c61f500f5dab1bf126"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.BanSaoFixture_MariaDb_Test.xml",
+      "size": 429,
+      "sha256": "19af8dce02cdc40d198d947ab285558cd5cc30d5061ee889b99d16460ee4849d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.BienTheSanPham_MariaDb_Test.xml",
+      "size": 2190,
+      "sha256": "edeaab9749ff2ad93972385cbdd1739f2000125fa333f50e79144fcd3a39dc2f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+      "size": 1685,
+      "sha256": "66167473e5e7416f15d4e331df0db8a207b5645eefd058ac21cccba2935132aa"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+      "size": 1198,
+      "sha256": "1614b3e81379c5d548fbab89714c572684245c00e2d520ad092f4a1c9b9eede4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.CuaHang_MariaDb_Test.xml",
+      "size": 639,
+      "sha256": "415c5935037532a9ecdca5d84acc705e548bef0164029fe74f1274ca91fc158a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test.xml",
+      "size": 988,
+      "sha256": "e60453fc0a9a8da1bd3a22ddf99465c676eb613687f2fec48d8a8d3046dacc43"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.DocView_MariaDb_Test.xml",
+      "size": 644,
+      "sha256": "921983511ad533042a2b299755bfbbf39475153fa26963011b9afcc6d153ec5a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+      "size": 3323,
+      "sha256": "41e4d4845efce911a4a55da43a22b19f41cccb243f52845db9e638a78fdf79f3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "size": 2039,
+      "sha256": "bcd37c3f5035244442b0156dc444e65ed77ba447b8d8f4c98d3eabc5ecfca5af"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.GoiYPhoBienDemoReport_Test.xml",
+      "size": 400,
+      "sha256": "e6789934b21b78348c34054b92a99209d42ba1f85c72d917602f8ed00312b32c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.GoiYSanPham_MariaDb_Test.xml",
+      "size": 415,
+      "sha256": "bbb799fd5b3063ba88e339358c83d7d216e3279452cb2615bcd80f259190a905"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.HoTroChung_MariaDb_Test.xml",
+      "size": 1411,
+      "sha256": "6a5602097511f3e15410efec1be82d6bd33ac70dcb08a2bc25385491fcb8142e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml",
+      "size": 655,
+      "sha256": "e0609cf517f791bcd104348c157a8a44a0cba650f2975a02dacb32c41b497426"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+      "size": 4069,
+      "sha256": "7f4bbb3a30895ebc9afbbdb830c9fbf92c40f2a2c5dc108d67f9f9ed614f1b73"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.HttpLoi_MariaDb_Test.xml",
+      "size": 419,
+      "sha256": "ec64f764724bcca9accddd3623911e03143fcaa8fa6bf06d87d730061ccc1d36"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml",
+      "size": 2084,
+      "sha256": "e536618d161c98b620cf16611ab72a25a05e1ed2bb41f8b5d8e9a795cb3e1edd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+      "size": 3069,
+      "sha256": "507376efd288d02eb00f6192adcb75e442ff66c17a57071889f023c323b3bf5f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.LichSuTuVan_Mongo_Test.xml",
+      "size": 3204,
+      "sha256": "cdb87a384406d1f71af7dbeb57aa19006f571c80670625f8c9869cf9c63c331d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.MaNghiepVu_MariaDb_Test.xml",
+      "size": 413,
+      "sha256": "ce31724ce7490c3f366a61538f1fd13b64f594221c9820fcfe461b7a341fe454"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+      "size": 2295,
+      "sha256": "72a41e4f0be2c3c9148f2a5d195aa4a7d9d1158f655d00e5135d074b0f6289dc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.MongoTat_MariaDb_Test.xml",
+      "size": 404,
+      "sha256": "72493c7f6df6f32b9a869fb691a84d7fe81da85e9280a8e17feb2479a2fd5070"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml",
+      "size": 1396,
+      "sha256": "3634871e29387cd974d70e40da2f0194105a7e13fe51e73b34c93956879e347a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml",
+      "size": 2427,
+      "sha256": "ebe59035b0d31c256eb1eff3761e063af0d9ba321d6dceb981295eb76269311c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+      "size": 2575,
+      "sha256": "06fce71cbd3e7ef06514ecd8be99a973de48f13e843ad30795068710c47b92aa"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.SauMua_MongoDanhGia_Test.xml",
+      "size": 1665,
+      "sha256": "62cf9d3f39760a0788631878736682c607cfb81bd7d8010dbcc0180d0bb67158"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+      "size": 2145,
+      "sha256": "2fcb514b7551dd79080bbc0f1f7408e35ba2ec3e33c60a6e54547d464c840efe"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.ThongKe_MariaDb_Test.xml",
+      "size": 654,
+      "sha256": "1d0e5cc2e82c7081ac652031515c661c8168d734ded1a4eae6cf38478cc156f3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test.xml",
+      "size": 1169,
+      "sha256": "c42df6a19f74be598953af0e177a8ed6bb1f92aa5e47a0f5c37824343f3b8dda"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test.xml",
+      "size": 1163,
+      "sha256": "ce1bf87cc030d7fee5f199525216d43c72cb979482076833214e72b04a8d3f82"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.TuVanFaq_MariaDb_Test.xml",
+      "size": 1340,
+      "sha256": "5b53c77e9688c8ab4cdcdba8da1712085d58c76c53025159fe001b6c6427cfd0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+      "size": 1593,
+      "sha256": "3a59e18ce04d9a6d4cd48d6fca96c262e9dda63befe644dfbd1a0c0d19df4413"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.WishlistBadge_MariaDb_Test.xml",
+      "size": 939,
+      "sha256": "e6c023a87f591ba5ee48be01a1b7db9fbf503e869593c613639584f315873ebb"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+      "size": 2508,
+      "sha256": "aecfa17c6e4d224eb241662072cae1e2c65e55a18fb7e1fac6f4b0883cd21d59"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.XacThucMigration_MariaDb_Test.xml",
+      "size": 442,
+      "sha256": "37a92aa9027c29df817fa3f6e042cbcd8233016383270015d3b5495eb5ad099a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+      "size": 3063,
+      "sha256": "92a871577c35bfe03fd22a308edb802ca57403ff54fa527ff19e7397db64a2ef"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.inventory.InventoryRulesTest.xml",
+      "size": 400,
+      "sha256": "a9472fb491172106c5de5762912095b0f1498b84592c79d472e8d11a2004d9fc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.order.BaoPhuHoanTienTest.xml",
+      "size": 541,
+      "sha256": "21616d63682b8ae9513b5953e8479bd14f4502e356f6401f90eda67e8fa6aeee"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.order.NganSachHoanTienTest.xml",
+      "size": 542,
+      "sha256": "f9e84fd66ed636c76c49e278e78a0f8db6233eb1820677b636dda069bdd5fa38"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.order.OrderStatePolicyTest.xml",
+      "size": 381,
+      "sha256": "ed40395c3b0a3d7d0f4294f55108a3f146f62a02d9cb69da42198cb8218a513b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.payment.MomoReconciliationJobTest.xml",
+      "size": 308,
+      "sha256": "4b0990211126a2e6b94d170dadfe0afbf371365e565c7176b136dad9b0d753e7"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.payment.MomoSignatureTest.xml",
+      "size": 538,
+      "sha256": "4ed6778c3afa7596d71f22dc4eb6df45f2c54a5bbfb70c5a7c764f3e126a9461"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.recommendation.DiemPhoBienPolicyTest.xml",
+      "size": 723,
+      "sha256": "05777d7c3a8a93a1239193d1cd49f4d08688fd7346514dff923c2460c136c300"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.repository.CuaHangNoiBatRepositoryTest.xml",
+      "size": 482,
+      "sha256": "f4c8a27948549dcb8c3bb4c75c070f42ed0604fdb069b36561f98dbddc1eeecf"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.repository.CuaHangTimKiemThanhPhanTest.xml",
+      "size": 700,
+      "sha256": "a546c6a9a540a3d0c3a3c59b0987dc22bacdc8b9eef0597ccd22286632c6a559"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.repository.GioHangRepositoryTest.xml",
+      "size": 2456,
+      "sha256": "bbce69c84fee2ccddc06aaca686da3b34a6020983cd139317245588a995cb722"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.repository.MongoDanhGiaStoreNghiTest.xml",
+      "size": 447,
+      "sha256": "46481b1cba7c8c6163e5654457cf566d66ef98fd6ff87340ff8049f265a69436"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.repository.MongoDanhGia_Store_Test.xml",
+      "size": 2346,
+      "sha256": "5c25023b03e0c362dfaa9bc1d043c90dd87d8f640debbe1516f62aa587dcf20b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.repository.ReviewBsonCompatibilityTest.xml",
+      "size": 424,
+      "sha256": "031b48d3879398ac28dc4b68c0224d400965e0e1a6d7f630e6f976c8676e1ba6"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.repository.ThuTuNhatKyTest.xml",
+      "size": 288,
+      "sha256": "2d001cbea3355463d1554516d500ed85b2b89a6ad9b091109303964b899a2507"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.security.LoginRedirectTest.xml",
+      "size": 875,
+      "sha256": "aff48e3e6ee908db628895707087740336e77f8e843fcf4aeeb20e0a423d9e60"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.security.OAuth2BaselineTest.xml",
+      "size": 575,
+      "sha256": "655defd9429b0cb3476922990cd4a3e4519373c8827f1a291c08a7a717d6be12"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.security.OAuth2YeuCauTest.xml",
+      "size": 292,
+      "sha256": "74cdce10bc227c59d3c80deba7945ad9ba670a7ee71777cc768bc3ea5850bba3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.AdminServiceMethodSecurityTest.xml",
+      "size": 683,
+      "sha256": "2e9c41e0fff8df69b3649cdd051bd1319ac17f2aec2c27744bf9b018170b70c3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.AnhCatalogUploadTest.xml",
+      "size": 407,
+      "sha256": "9601b6ca9b287dbe11fe06a255067187959ed245ccb3968cfe0fe7ad965b87b5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.AnhTheSanPhamServiceTest.xml",
+      "size": 591,
+      "sha256": "29ae42d5e86ab51ea87b17557cc1c98b5563d5011ae742521fa80f294011cbce"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.BaoCaoExcelWriterTest.xml",
+      "size": 463,
+      "sha256": "7064376fc4f603aa65c5938b783837711cc95b4d383897c86d2f3a03ce14f1d2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.CatalogXlsx_ReaderTest.xml",
+      "size": 563,
+      "sha256": "9eea5d59fbb1f1efc44e5645701b614cb6b0e4e756999b1c9f491c44f084451b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.CheckoutIntegrityTest.xml",
+      "size": 2102,
+      "sha256": "44a1df5a9ee3d185e3e51778439c16323ad9c5ba353f138bd30d463c46cd91fb"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml",
+      "size": 672,
+      "sha256": "8aa4643fb6314f01f7eca31ce2d5ecc0bb29eb415e2992331fb5882f507cbf82"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.DonHangTransitionsTest.xml",
+      "size": 698,
+      "sha256": "721593fcadbe423d7b0643733cd54ef0f21e45ab1f3ad19057203dff46d3fa0b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.DongBoTuDongMariaDbTest.xml",
+      "size": 421,
+      "sha256": "d258ddcec24c452c3b025313ee47c0f0b1de95612bf955d06736c48d266fa8d0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.ExportLimitsTest.xml",
+      "size": 453,
+      "sha256": "e2f50d6d57851f574a4a9b8f5c0f006e0d9c7dd0c28c187550e4d9a9d3d3f1a6"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.GoiYPhoBienServiceTest.xml",
+      "size": 674,
+      "sha256": "a68af739bf21d112e8f34576b02fe4277f25b70b9af88bad9e5b8d54afadbb95"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.HoTroChungServiceTest.xml",
+      "size": 298,
+      "sha256": "db9145168f69779315f224240478ee429e0716b2c64cb951db979915855f67cd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.HoanTienGateTest.xml",
+      "size": 302,
+      "sha256": "45b6206d19b51b60d744b8a661f589a55126a37e86e62be781dac651a68b5fee"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.KiemDinhDoiTraTest.xml",
+      "size": 295,
+      "sha256": "067513d636d4dc174fd79a5ac9b2dadc3f794aed5cb1ecbe4cbc0cd4195aab78"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+      "size": 4927,
+      "sha256": "13d670e2fa6bc62119416153a4ae2fd5ae589fd2a5444b82f1766822cdaa63ba"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.KienThucBulkRulesTest.xml",
+      "size": 3023,
+      "sha256": "e13b8cf5311c5d2a99fdb2f36f3cab3b9d18a199723029c38d66bb75935cce96"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.KienThucBulkSecurityTest.xml",
+      "size": 299,
+      "sha256": "19d822eab2876596fd5dd2d2774568447e446300900f09a3d29d1a1debb1ee28"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.KienThucHaiAdminMariaDbTest.xml",
+      "size": 445,
+      "sha256": "c2279192b64dbd00883fbec41ae5c3f601acb9f97f3bf175811c30ec91868466"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.KienThucMariaDbTest.xml",
+      "size": 398,
+      "sha256": "cb9a79688d23ee5b2b0ed3608cd8efbe3550ec9bd5e9c9a8e99e9ca8221def0e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.LichSuTuVanTest.xml",
+      "size": 531,
+      "sha256": "9ee531d3dbf6fe94cf24498735cdf28d3f12dee4ba8726973e4122c8c1e334f4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.MatKhauMoiTest.xml",
+      "size": 404,
+      "sha256": "14b175d5d341f82c7bf0b6abc021ad195876355684333cd307db2b37271fbe41"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.MuaLaiTest.xml",
+      "size": 847,
+      "sha256": "f4bac48eafa0c4c57af084995cd2c803e138d86a8cf09c389472c1839e507c1a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.NoiDungTuVanTest.xml",
+      "size": 412,
+      "sha256": "4b5ee03c28247f196e1f773059ac29b923d5d66483cb572068d68e9db07b13f5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.SauMuaDanhGiaServiceTest.xml",
+      "size": 1390,
+      "sha256": "c371d57e6f7d41da4b45c7c6005b45738660792204ca11a1ae67c97a04eebf06"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.ShoppingAdvisorMariaDbTest.xml",
+      "size": 406,
+      "sha256": "d26205b3405d319abf5231490fd025d442964ec52af3409a138988abd5a45efe"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.SnapshotAuditTest.xml",
+      "size": 278,
+      "sha256": "15185cd94df7e9589e11d6f3a2d0fa2e6d5b16b97074cf9e9fc0e95447f719a4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.ThongKeServiceTest.xml",
+      "size": 693,
+      "sha256": "19e3f8043783b581e9023041e8e688a17ff3a0eaf6bd5744186cb8d62fea7e68"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.ThuTaiKhoanSmtpTest.xml",
+      "size": 724,
+      "sha256": "a63b287ff42fe46877413b6e5f25f1374856a2b3f03e144dbb30fbf83f51c331"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.ThuTaiKhoan_MariaDb_Test.xml",
+      "size": 3149,
+      "sha256": "ed1133eab3fa467363cb7d95b95409befd6c13d3f671618c34c47f9d44510920"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.TrangChuServiceTest.xml",
+      "size": 683,
+      "sha256": "ec2b1ae62bf0b3fb30090ee58721e56c342e024b745a0f356c5a69c5c4255516"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.TuVanSemanticTest.xml",
+      "size": 3364,
+      "sha256": "a6af86bf2e3297db781975e6aa3926a8f031e04aa713267421ee42c887c68fcd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.service.VectorMariaDbTest.xml",
+      "size": 367,
+      "sha256": "404941012c378210596d2247ecdb32e039f3989ab6a5b9856ac5b07c74b4489f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/default/TEST-com.beautyshop.shipping.ShippingFeePolicyTest.xml",
+      "size": 495,
+      "sha256": "c38ae739fd62b13e2d04f8802a3b1f217dd1e1b8cc2fa31299dcb1482e8271e8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "size": 3264,
+      "sha256": "fcf7acb4da68cd81c2aff639e7d2a70d4aa2536dc23f2bba8ecb788f08e03951"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.service.ExportLimitsTest.xml",
+      "size": 453,
+      "sha256": "fac049da3c627a70a18d8004101f36aac3c5c17b853f1c9de28159ed37cc180f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+      "size": 771,
+      "sha256": "7af99636a5aca2b48615bfaeecc82b30906fb351b8635a6e8941db987b7f8fd5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.ai.AiMetricsHttpTest.xml",
+      "size": 274,
+      "sha256": "9be1e266a1c37a1996dc53f4ef744005061bd2c0193e0312a04a35d89965ee3f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.ai.OpenAi04WebsiteTest.xml",
+      "size": 393,
+      "sha256": "0ff4764486aa429cf22805c00cffe766850669d3a664cdef2a5c12647ccd2d63"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.ai.OpenAiRagTest.xml",
+      "size": 381,
+      "sha256": "d9a4d0448bd57fc7d8fa0f69f405725b42edb9f9c1fb50d83e9db6c04bc2bcef"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.ai.OpenAiShoppingAdvisorTest.xml",
+      "size": 308,
+      "sha256": "413d141eb029b3c8b8f64c83f5e35e94169108f9f2cb28b8aa61821895c48593"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.ai.OpenAiWebsiteTest.xml",
+      "size": 380,
+      "sha256": "d853995f235866a7ba80dc8beaecc6ffdd0a9503b261aaf51bbeb2dfb11cbde2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.analytics.AnalyticsConsentPagesTest.xml",
+      "size": 2404,
+      "sha256": "820c62e76b78480c19dc2ccaf06e31c096a358a1d5037436545ad5831a7ce05e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.analytics.AnalyticsServiceTest.xml",
+      "size": 417,
+      "sha256": "705f31bfaa4bc94ce4f0f8b2b61cffe9ff7999aeb201d4b4b75525b87e8b592d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+      "size": 1872,
+      "sha256": "07fab661df3dd3b1795fdb3c8771debd5902fa91e3298ae6eef5792c913e9ff8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.backup.BanSaoFixture_ManifestTest.xml",
+      "size": 689,
+      "sha256": "44d35d98041c3a7fcfc3184a36075d7696542a0e6f2864fe7f372d5c58fdef95"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test.xml",
+      "size": 711,
+      "sha256": "bd5162b24285b91e3bd6b1bb13475b0b79d094d8098c1118e1580506addb75a8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest.xml",
+      "size": 431,
+      "sha256": "df52c8114cb9a3409f8d2051335bbbb6940f7f0cb626a04bce5bb94133483124"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml",
+      "size": 1676,
+      "sha256": "ed291cfb3c6f8c36eb88803059cd11bb9f046c3de3210905f1ae26efb1a1d1f7"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml",
+      "size": 975,
+      "sha256": "5868de6b6f6026fd879b2bbbd3464fabee155eb6f83b7d6c9a8680da67ae6fd6"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.config.GioVietNamTest.xml",
+      "size": 629,
+      "sha256": "50dfbae624a0283ecc8cad42e2cfb6d354807dedb51573a7b7b4946d28ea1a4e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.config.LienHeCuaHangTest.xml",
+      "size": 539,
+      "sha256": "7873e3e99b1a47f766fccd1dd2c14b383f182412fed2aa7bce01d2abe5ae7b6b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.AnhSanPham_ControllerTest.xml",
+      "size": 578,
+      "sha256": "8612cc17da4e32855e3bb60a5abcca3f9139dc661a75f3c9bc6d69ddf32b3aba"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.AnhTaiLenAdviceTest.xml",
+      "size": 584,
+      "sha256": "d268d3691a5e7a199c52dd38cc235aaab5ba4dce6c350772cb3b96b61272a73f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.BoLocDonKhachTest.xml",
+      "size": 544,
+      "sha256": "34a220e948271139b262abaa814729f59386cbb9830bb54b302babfde912bb99"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.BootstrapPagesTest.xml",
+      "size": 1287,
+      "sha256": "a61fa96f58bfd55862d3a081a03892d151ffd2857c8a55346f733a38ef573157"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.CheckoutPagesTest.xml",
+      "size": 4783,
+      "sha256": "2240c823718a65c4fd7fec85537c402bf706c2e7ee6b4c5fa14603ca877bfa17"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.DanhGiaPagesTest.xml",
+      "size": 675,
+      "sha256": "823b0b5e03a5b02bb9e8db7b1391915372e480c297e50e7a0b961fdf94469c4e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.DonHangPagesTest.xml",
+      "size": 684,
+      "sha256": "5645089db93c821ac5b61c49bd32185aa19d0c667601fdc5ce1a5f7c3906ee5e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.GiaoDienPagesTest.xml",
+      "size": 10352,
+      "sha256": "bc8d7be45b770d19444662a57db0f1afb3532908718f821d244546276bc738fc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.GioHangPagesTest.xml",
+      "size": 1598,
+      "sha256": "b30a92440c4d2f74b47a9185a1c94a128c4cc53e0267bf6c13ce9260334ecba2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.MomoHttpContractTest.xml",
+      "size": 341,
+      "sha256": "72b0685b7e1546573a1633a8878a5f6fec43274deaf2523726736580b274d14f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.ThongTinCuaHang_ControllerTest.xml",
+      "size": 733,
+      "sha256": "49f3a82df81592dc0b8b410c21ac1289e9d79cfccd9d3d17d9ae9c4c1093c2f0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.TrangChuPagesTest.xml",
+      "size": 1173,
+      "sha256": "2f5dfaa658b3a7a370250c33e06ee8dbdf273b4ec397d96e17bc97a6b53e695c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.TuVan_ControllerTest.xml",
+      "size": 994,
+      "sha256": "4ecfe9aeb29f1cdd4cadd9976d1a61c9c20ded02054c2fbc579b4436e163bf30"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminAnalyticsTest.xml",
+      "size": 313,
+      "sha256": "ca8a392ebc66d2e0a89a909959fee40e8bc44fdf00a4823b6377936fcd99ca69"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminBaoMatTaiKhoanPagesTest.xml",
+      "size": 620,
+      "sha256": "8e8f4e8a0c882e61bd2c66163a36aefa5e09db1e1cb8bc22e280c0c69d370113"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminCatalogSecurityTest.xml",
+      "size": 856,
+      "sha256": "31a5a53f8124838f927d78bbda8c40ec5bfc1b04d7d5e09be65789344c2d5e90"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminDanhGiaPagesTest.xml",
+      "size": 896,
+      "sha256": "0b86d8ac43fbf662962df2696d26258f78452b25276edddfdd2998c5ba95fba2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminDashboardPagesTest.xml",
+      "size": 833,
+      "sha256": "4d3c635eacf7c738e5631113272ffa10c3c0910202eddd0176eb7d85a0ae8e99"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminDonHangPagesTest.xml",
+      "size": 473,
+      "sha256": "a45d507d9dda6cd4e516ed67f21c036a1fd280d62199f8811739d2356c1de688"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminNhapCatalogCsvTest.xml",
+      "size": 332,
+      "sha256": "a63432218de26b3117cc7af4a1874a9dc99a45ce2a94068d82f6bf717d40467c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.controller.admin.AdminPhieuGiamGiaPagesTest.xml",
+      "size": 725,
+      "sha256": "0b834dcfdd8097b8024c447f85d7d26415013800de201bde831418473ab22237"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.dto.AnhTheSanPhamTest.xml",
+      "size": 645,
+      "sha256": "dc48187329b5a01fd54eb365348b56d792fbc90466845047e1da0440a5f606c3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.dto.LanThanhToanTest.xml",
+      "size": 278,
+      "sha256": "49f7d87b3c0cd7a11269fda186fc19bfe01cd0ef25eb83e48891ae2fea68d1e0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+      "size": 1198,
+      "sha256": "771f9d9be7e27b8ce79eef6bc57fb8b715a071ffa9a93b33ac1dd5f1d1b2af09"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.AdminOrderList_MariaDb_Test.xml",
+      "size": 910,
+      "sha256": "f852ad6308759230eeb7341f2da689b03788320c8a5c338193c532e7ada551ad"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test.xml",
+      "size": 1163,
+      "sha256": "cd7a46d560f19edfeb9f67420304a143248a7ceb0bcc4161e8dc0a62c8630c61"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.Audit_MariaDb_Test.xml",
+      "size": 1556,
+      "sha256": "d8b418ad3968b677e4efcbd0a2f0b064e64642d4c7aa3061471c5e92dc9fec14"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.BanSaoFixture_MariaDb_Test.xml",
+      "size": 431,
+      "sha256": "86b6389cd4babeb22b1d664ee2187edb3ab82a593969b2081749e267bb486fdc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.BienTheSanPham_MariaDb_Test.xml",
+      "size": 2190,
+      "sha256": "edeaab9749ff2ad93972385cbdd1739f2000125fa333f50e79144fcd3a39dc2f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+      "size": 1685,
+      "sha256": "66167473e5e7416f15d4e331df0db8a207b5645eefd058ac21cccba2935132aa"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+      "size": 1200,
+      "sha256": "121e32584c496128959f3dcc5ae6c5d491460811d7aa4018380821e1f95f7fcf"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.CuaHang_MariaDb_Test.xml",
+      "size": 641,
+      "sha256": "50caa4c8e2132d0c5437d4c3790ca5406bed4e7e1cee9adf99f1711bf96bec44"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test.xml",
+      "size": 988,
+      "sha256": "e60453fc0a9a8da1bd3a22ddf99465c676eb613687f2fec48d8a8d3046dacc43"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.DocView_MariaDb_Test.xml",
+      "size": 644,
+      "sha256": "921983511ad533042a2b299755bfbbf39475153fa26963011b9afcc6d153ec5a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+      "size": 3323,
+      "sha256": "41e4d4845efce911a4a55da43a22b19f41cccb243f52845db9e638a78fdf79f3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "size": 2037,
+      "sha256": "d78151e91c07fee5b6a442d31b6507706d26a4d022ebd957947bf62345a2ec92"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.GoiYPhoBienDemoReport_Test.xml",
+      "size": 400,
+      "sha256": "e6789934b21b78348c34054b92a99209d42ba1f85c72d917602f8ed00312b32c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.GoiYSanPham_MariaDb_Test.xml",
+      "size": 415,
+      "sha256": "bbb799fd5b3063ba88e339358c83d7d216e3279452cb2615bcd80f259190a905"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.HoTroChung_MariaDb_Test.xml",
+      "size": 1411,
+      "sha256": "6a5602097511f3e15410efec1be82d6bd33ac70dcb08a2bc25385491fcb8142e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml",
+      "size": 655,
+      "sha256": "e0609cf517f791bcd104348c157a8a44a0cba650f2975a02dacb32c41b497426"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+      "size": 4069,
+      "sha256": "7f4bbb3a30895ebc9afbbdb830c9fbf92c40f2a2c5dc108d67f9f9ed614f1b73"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.HttpLoi_MariaDb_Test.xml",
+      "size": 419,
+      "sha256": "ec64f764724bcca9accddd3623911e03143fcaa8fa6bf06d87d730061ccc1d36"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml",
+      "size": 2084,
+      "sha256": "e536618d161c98b620cf16611ab72a25a05e1ed2bb41f8b5d8e9a795cb3e1edd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+      "size": 3069,
+      "sha256": "507376efd288d02eb00f6192adcb75e442ff66c17a57071889f023c323b3bf5f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.LichSuTuVan_Mongo_Test.xml",
+      "size": 3204,
+      "sha256": "cdb87a384406d1f71af7dbeb57aa19006f571c80670625f8c9869cf9c63c331d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.MaNghiepVu_MariaDb_Test.xml",
+      "size": 413,
+      "sha256": "ce31724ce7490c3f366a61538f1fd13b64f594221c9820fcfe461b7a341fe454"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+      "size": 2295,
+      "sha256": "72a41e4f0be2c3c9148f2a5d195aa4a7d9d1158f655d00e5135d074b0f6289dc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.MongoTat_MariaDb_Test.xml",
+      "size": 404,
+      "sha256": "72493c7f6df6f32b9a869fb691a84d7fe81da85e9280a8e17feb2479a2fd5070"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml",
+      "size": 1396,
+      "sha256": "3634871e29387cd974d70e40da2f0194105a7e13fe51e73b34c93956879e347a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml",
+      "size": 2427,
+      "sha256": "ebe59035b0d31c256eb1eff3761e063af0d9ba321d6dceb981295eb76269311c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+      "size": 2575,
+      "sha256": "06fce71cbd3e7ef06514ecd8be99a973de48f13e843ad30795068710c47b92aa"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.SauMua_MongoDanhGia_Test.xml",
+      "size": 1665,
+      "sha256": "62cf9d3f39760a0788631878736682c607cfb81bd7d8010dbcc0180d0bb67158"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+      "size": 2145,
+      "sha256": "2fcb514b7551dd79080bbc0f1f7408e35ba2ec3e33c60a6e54547d464c840efe"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.ThongKe_MariaDb_Test.xml",
+      "size": 654,
+      "sha256": "1d0e5cc2e82c7081ac652031515c661c8168d734ded1a4eae6cf38478cc156f3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test.xml",
+      "size": 1169,
+      "sha256": "c42df6a19f74be598953af0e177a8ed6bb1f92aa5e47a0f5c37824343f3b8dda"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test.xml",
+      "size": 1163,
+      "sha256": "ce1bf87cc030d7fee5f199525216d43c72cb979482076833214e72b04a8d3f82"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.TuVanFaq_MariaDb_Test.xml",
+      "size": 1342,
+      "sha256": "ad8b9c0e128364943e783b842f4a99466993def667efc0640a751043a1d48d45"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+      "size": 1593,
+      "sha256": "3a59e18ce04d9a6d4cd48d6fca96c262e9dda63befe644dfbd1a0c0d19df4413"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.WishlistBadge_MariaDb_Test.xml",
+      "size": 939,
+      "sha256": "e6c023a87f591ba5ee48be01a1b7db9fbf503e869593c613639584f315873ebb"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+      "size": 2510,
+      "sha256": "eedaf8951e13e2f195cafdaf3b0c24736510eb3ea04d9d028c2bbbeaba9e83e7"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.XacThucMigration_MariaDb_Test.xml",
+      "size": 442,
+      "sha256": "37a92aa9027c29df817fa3f6e042cbcd8233016383270015d3b5495eb5ad099a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+      "size": 3063,
+      "sha256": "92a871577c35bfe03fd22a308edb802ca57403ff54fa527ff19e7397db64a2ef"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.inventory.InventoryRulesTest.xml",
+      "size": 402,
+      "sha256": "ee1acb469d409f5e4243b76fb6d7776222cb00a29158d7f37a549f5c0d34d213"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.order.BaoPhuHoanTienTest.xml",
+      "size": 537,
+      "sha256": "2757a20856404a0dbe65412fa5d0882128615bc2c09d3489f8157b96a83f150c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.order.NganSachHoanTienTest.xml",
+      "size": 542,
+      "sha256": "fe5175f595b8e3cc28e483ce4c970848598d2ec93e86cc60833bafebb46c5cc2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.order.OrderStatePolicyTest.xml",
+      "size": 383,
+      "sha256": "31367309d70cde410d5950fc58183e9ea4617ea4d05594dce9a585d8e9594eb5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.payment.MomoReconciliationJobTest.xml",
+      "size": 308,
+      "sha256": "0a4d227a7f0cd53271be3ad5a1d867bd597bdd1d2b4b98d431d5f5ee830874be"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.payment.MomoSignatureTest.xml",
+      "size": 538,
+      "sha256": "0ff5f7a7d5bd5954ce1b2b43342eb865764d8f7323fcf8b3cfd27b666a7dee67"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.recommendation.DiemPhoBienPolicyTest.xml",
+      "size": 725,
+      "sha256": "0749b0e586a734d8210ff5058d79fedcc4ba24300a207130129fd6e3b37a39ce"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.repository.CuaHangNoiBatRepositoryTest.xml",
+      "size": 483,
+      "sha256": "4e4f7464372605cc611b14fd9527463ac31714eb1fa4858de263cdcaa328691c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.repository.CuaHangTimKiemThanhPhanTest.xml",
+      "size": 701,
+      "sha256": "54e91552c603fd361e262b8084eafb79dcbac1a9a1537792df39a74bb28a0f2c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.repository.GioHangRepositoryTest.xml",
+      "size": 2446,
+      "sha256": "9c2cb5a4a00552b93d5516ad6e5706f4caab3cbe50c117a7f050b61576fc015a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.repository.MongoDanhGiaStoreNghiTest.xml",
+      "size": 447,
+      "sha256": "2c334a3c66448de258650faf0f6219ee1f694c6df2652c4dcc5d7c25b85da5c1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.repository.MongoDanhGia_Store_Test.xml",
+      "size": 2346,
+      "sha256": "5c25023b03e0c362dfaa9bc1d043c90dd87d8f640debbe1516f62aa587dcf20b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.repository.ReviewBsonCompatibilityTest.xml",
+      "size": 424,
+      "sha256": "031b48d3879398ac28dc4b68c0224d400965e0e1a6d7f630e6f976c8676e1ba6"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.repository.ThuTuNhatKyTest.xml",
+      "size": 288,
+      "sha256": "822420ed4bcaeb2f925789895120150557438655279d416d240c26c772ceef6e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.security.LoginRedirectTest.xml",
+      "size": 874,
+      "sha256": "5b2d3bac63db001a1a12baeb5f6a0fac5469dab537e5db267b9c1a5e7884e9bc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.security.OAuth2BaselineTest.xml",
+      "size": 574,
+      "sha256": "74bd41f163e3865d768109c14288aff543c5be4418eb283722e203405b628021"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.security.OAuth2YeuCauTest.xml",
+      "size": 292,
+      "sha256": "93046aa2aeb6a79366b8e2715df8a2928919fa1093d027a9b2c3dc411c4d885e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.AdminServiceMethodSecurityTest.xml",
+      "size": 683,
+      "sha256": "e6c3d0f280d636128b5dc85a2ce0a37a28eab015c061c7cffe0039266e5238c2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.AnhCatalogUploadTest.xml",
+      "size": 407,
+      "sha256": "9ec69dab83244dda813152a5ffde31aa0ef9f7c9dcbdc04825013b1caba47f66"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.AnhTheSanPhamServiceTest.xml",
+      "size": 591,
+      "sha256": "548da7abe405b32e7661237571b7559c57a661e07496df6ae7f0b0e4794db34f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.BaoCaoExcelWriterTest.xml",
+      "size": 607,
+      "sha256": "5c10783114dc55ca3db94398465d56e390a88ce4c38fd998cf72c0fdb085f6df"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.CatalogXlsx_ReaderTest.xml",
+      "size": 563,
+      "sha256": "2bb41fd61deb2acf9c6448ececbfa836f511f9f7abf20308e74dd15582b56e0e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.CheckoutIntegrityTest.xml",
+      "size": 2104,
+      "sha256": "b8642e861583eed14e9e40268d653fdec205aaa49e37bb7b26611bd35a88695b"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml",
+      "size": 670,
+      "sha256": "7b6c478ea1a56626d90e85aeaeb37d8aa95bd4c665e1246b4eddd73ffea8377f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.DonHangTransitionsTest.xml",
+      "size": 697,
+      "sha256": "56713aaaba6506b160d0b8c8abcfb84e79343f244705dbe8f2eee5b57e595df4"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.DongBoTuDongMariaDbTest.xml",
+      "size": 421,
+      "sha256": "d258ddcec24c452c3b025313ee47c0f0b1de95612bf955d06736c48d266fa8d0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.ExportLimitsTest.xml",
+      "size": 453,
+      "sha256": "f2e899711b24f28942d837f1b8c0163a8a341c1cfc4a62f89bd9802e0eb737e8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.GoiYPhoBienServiceTest.xml",
+      "size": 674,
+      "sha256": "f849093a548d63e51be511297d96a8fee2e9d24e716ed3dd9501b03791c0e74e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.HoTroChungServiceTest.xml",
+      "size": 300,
+      "sha256": "6ba18b6e80d29faf8ce7115793c38bc6ed4fc832932b111e80662b617d89f569"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.HoanTienGateTest.xml",
+      "size": 302,
+      "sha256": "ae7a6819a3d9d0ec2981f816c1ffe19c4b24a6c5b74fba13966e7a1cf7133b03"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.KiemDinhDoiTraTest.xml",
+      "size": 295,
+      "sha256": "067513d636d4dc174fd79a5ac9b2dadc3f794aed5cb1ecbe4cbc0cd4195aab78"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+      "size": 4929,
+      "sha256": "e5e56ae0d938b539a4c28a3a1afc90d110f230d29f56518509718db2fb48aa64"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.KienThucBulkRulesTest.xml",
+      "size": 3013,
+      "sha256": "63ee77ecdfa776b5e9fb283dc7632928084f1d97f740ff901a561d4db861a2f5"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.KienThucBulkSecurityTest.xml",
+      "size": 299,
+      "sha256": "63b6f953e3de5af0d3b06081cd96c668204eef91d7614a35297512c9bbc95936"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.KienThucHaiAdminMariaDbTest.xml",
+      "size": 443,
+      "sha256": "f0b4fe9fb31976b3670199fe89fe73a42249702ac10620ccf9ed88c9e6e9cff1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.KienThucMariaDbTest.xml",
+      "size": 400,
+      "sha256": "71e7ade9b14a24ffc1142756c3762f696d387ce661093868f5517a1cac101432"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.LichSuTuVanTest.xml",
+      "size": 530,
+      "sha256": "f0141171944583eb10690b109b496848962277238c248c0eb1970a34004ebfdc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.MatKhauMoiTest.xml",
+      "size": 405,
+      "sha256": "7d8b2bded90da0923c3ef0ad3a866a5ea6cfd68c140ba6230db727bd48c23677"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.MuaLaiTest.xml",
+      "size": 847,
+      "sha256": "2e87b0025fa7397d903970fd41b555b50910408f42c9de9d33e49ca624e8e47d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.NoiDungTuVanTest.xml",
+      "size": 412,
+      "sha256": "b0c419bb81e850f396dff97263b8f74756db0e94fa359e1d5a91e7bf6e48905d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.SauMuaDanhGiaServiceTest.xml",
+      "size": 1389,
+      "sha256": "1d7755b87382870c613c7212a0a3b7f66571b8e5e3ba6bc91417475c91a4e622"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.ShoppingAdvisorMariaDbTest.xml",
+      "size": 408,
+      "sha256": "497a1e7030ea0b3a5d086f651b81ecebe5dd91f7dc684d80921bec317b626a37"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.SnapshotAuditTest.xml",
+      "size": 278,
+      "sha256": "0b8c4086ec3f9e2b57ba83cf209c335989b6d51284dc88e547aaeae5036cd95c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.ThongKeServiceTest.xml",
+      "size": 693,
+      "sha256": "87a9faa701eeb1541db4052a223857fdf02de39509ddb91788f934bb9ef0acd1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.ThuTaiKhoanSmtpTest.xml",
+      "size": 725,
+      "sha256": "0f62fb2bdbb52318dc498a1942ce6f18c54b348b595374033347bbcd5c3c7218"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.ThuTaiKhoan_MariaDb_Test.xml",
+      "size": 3149,
+      "sha256": "ed1133eab3fa467363cb7d95b95409befd6c13d3f671618c34c47f9d44510920"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.TrangChuServiceTest.xml",
+      "size": 685,
+      "sha256": "2a1d5e29375be7c9e4b393c58d3a7fbb51750d99445dfd2b81948ed4b2e5d38c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.TuVanSemanticTest.xml",
+      "size": 3365,
+      "sha256": "ea1447bbf778ae34c35a5ca78332cc7ce2dc2e8f16f05058096884bf7590a722"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.service.VectorMariaDbTest.xml",
+      "size": 367,
+      "sha256": "404941012c378210596d2247ecdb32e039f3989ab6a5b9856ac5b07c74b4489f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-default/TEST-com.beautyshop.shipping.ShippingFeePolicyTest.xml",
+      "size": 493,
+      "sha256": "c9c615c2391a53f5bcb6d12722d4b0c22e0da4fb5d585e97cd95939472513b09"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "size": 3265,
+      "sha256": "f87a3d404022298ad8cb2af0c3b39bdc0f441e18c1f5aeab00f0b2b98ac263b0"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.service.ExportLimitsTest.xml",
+      "size": 452,
+      "sha256": "7b1e7834315e38a0f05fb47cd48a87f55bc81cf89921cfd443fe0b9fb9dfcfad"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest.xml",
+      "size": 327,
+      "sha256": "aed7df43bbb8f5ee27570e5d3e4b156185e9dc0ecc91267049dfa55e013b8cac"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.DongBoTuDongMariaDbTest.xml",
+      "size": 316,
+      "sha256": "4462dd64278a6f0b2b3c0344e3fefda55a1494eea0ea9e6ecf7c3bd41d6d8dc9"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+      "size": 2893,
+      "sha256": "b3cef9ce1e3c4a8b0676e290b08c8b99e3754bb6c74480431643cbc9ab00caef"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucHaiAdminMariaDbTest.xml",
+      "size": 338,
+      "sha256": "f5d5895f53f5ed700b00b91c5f3e2c561861869e9dfef02dc96a02aa2ab81a94"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucMariaDbTest.xml",
+      "size": 293,
+      "sha256": "56a0b4481b6a041719a73b4e151b2ae8b6494f2a261fefe95031898798f1ff8e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.ShoppingAdvisorMariaDbTest.xml",
+      "size": 301,
+      "sha256": "3717373d1ebed7262d60b2ef76c8f56704cfabc3b0a4f8787c353de4d6ac8da1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.VectorMariaDbTest.xml",
+      "size": 262,
+      "sha256": "978ec6e8dcadcfd38a5f52d5d487852238122a958e145f367474e43d8b5a333f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+      "size": 1125,
+      "sha256": "450271c553f09b1c724a68409f421e02ae0a78ebaf42fd425a9d7ea06a85decd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+      "size": 1045,
+      "sha256": "5bdafa37578cabce17504c4db4df49454cdd18ef71f12d7089cd6a2b3d311aa1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/precision-red-value/TEST-com.beautyshop.service.BaoCaoExcelWriterTest.xml",
+      "size": 715,
+      "sha256": "7fef230545063991c58661ee3a8aa56d792810726b1b1bbd0190f1727999b5a6"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/precision-red/TEST-com.beautyshop.service.BaoCaoExcelWriterTest.xml",
+      "size": 714,
+      "sha256": "d9d63f89473116e60437ef25d0a9b90be1785fbe6912e0bab95e897658f29876"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/sync-main.py",
+      "size": 2326,
+      "sha256": "d8d5fda3326df69663a823bcb75aa7e5537c3975ff6590dee3a4e20424182bab"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/sync-result.json",
+      "size": 340,
+      "sha256": "de96b3fb9263bc4db5e3de2dd4f3d6a2537d4fe230e89e442df497d91a525402"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/untracked-before.json",
+      "size": 95753,
+      "sha256": "ccb4ebbb31ff5680cf06f2215acd6410ce5137f2de97b3e6bbb347fa0e708a7e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/v34-probe.json",
+      "size": 457,
+      "sha256": "4e03762fb53717f296beba053d1aaf3ec6ab2b4b3f09d20ec3b1b23c1ed4229f"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP-PR53-MERGE-REPORT.md",
+      "size": 17381,
+      "sha256": "193cf25c882cadfcab6b000f84850ca85ba759c4b91cd767c4eb57528a4ef123"
+    },
+    {
+      "path": "docs/ui/screenshots/BEAUTYSHOP-PR53-MERGE/analytics-1440.webp",
+      "size": 84862,
+      "sha256": "5d449fdfffe5207df0498c733c19c4416b25b7502166184b45bf1ae285e11578"
+    },
+    {
+      "path": "docs/ui/screenshots/BEAUTYSHOP-PR53-MERGE/analytics-390.webp",
+      "size": 78452,
+      "sha256": "162cfac8ab2c0af5e675cfe78f25e289164e742af2c60c0b9bd92cddf9e72f49"
+    },
+    {
+      "path": "docs/ui/screenshots/BEAUTYSHOP-PR53-MERGE/analytics-768.webp",
+      "size": 79584,
+      "sha256": "4368078af71a9604a4d61a00046a78da480e740c41cf4e746b02e6445d3a9347"
+    }
+  ],
+  "findings": [],
+  "credential_values_emitted": false,
+  "runtime_or_build_staged": false,
+  "largest": [
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/file-inventory.json",
+      "size": 492173,
+      "sha256": "7f9d23bbba210e8012bc978143a1b1ddeba2995c9ea6473664823bb169df1c33"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/skipped-invocations.json",
+      "size": 188583,
+      "sha256": "f5185803f92d252905256d344c8703ce254b8a3641ec64534847b5824702b67a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/untracked-before.json",
+      "size": 95753,
+      "sha256": "ccb4ebbb31ff5680cf06f2215acd6410ce5137f2de97b3e6bbb347fa0e708a7e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/final-default-results.json",
+      "size": 91282,
+      "sha256": "9b2016211018e9141b1f8d537945dee0b251d6811b1d48fea7ab65f58090fbff"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-PR53-MERGE/default-results.json",
+      "size": 91152,
+      "sha256": "d9e12232ffc203e22dff2b8f0c3b7b288f51174c0e4e28b6a40c8787ab819dc3"
+    }
+  ]
+}

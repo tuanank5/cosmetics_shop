@@ -6,8 +6,8 @@ const { chromium } = require(process.env.IMPORT08_PLAYWRIGHT);
 const baseURL = process.argv[2];
 const root = '/admin/catalog/products/import';
 const repo = path.resolve(__dirname, '../../..');
-const runtime = path.join(repo, 'target/import08-browser/profile');
-const screenshots = path.join(repo, 'docs/ui/screenshots/IMPORT-08');
+const runtime = process.env.QA_RUN_DIR ? path.join(process.env.QA_RUN_DIR,'import-profile') : path.join(repo, 'target/import08-browser/profile');
+const screenshots = process.env.QA_SCREENSHOT_DIR || path.join(repo, 'docs/ui/screenshots/IMPORT-08');
 const fixture = {
   name: 'catalog-qa.xlsx',
   mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -20,7 +20,7 @@ async function main() {
   fs.mkdirSync(runtime, { recursive: true });
   fs.mkdirSync(screenshots, { recursive: true });
   const context = await chromium.launchPersistentContext(runtime, {
-    channel: 'msedge',
+    channel: process.env.QA_CHROMIUM_CHANNEL || 'msedge',
     headless: true,
     baseURL,
     downloadsPath: runtime,
@@ -49,7 +49,7 @@ async function main() {
           return [...row.children].every(cell => cell.getBoundingClientRect().bottom <= bottom + 1);
         });
       }));
-      await page.screenshot({ path: path.join(screenshots, section + '-' + width + '.png') });
+      if(process.env.QA_SCREENSHOTS !== 'false')await page.screenshot({ path: path.join(screenshots, section + '-' + width + '.png') });
     };
 
     stage = 'login and catalog navigation';
@@ -102,7 +102,7 @@ async function main() {
       checks: ['Catalog entry point', 'XLSX template download', 'Multipart preview of 1 product/2 variants',
         'Whole-batch confirm', 'System SKU codes', 'CSV export', 'Duplicate upload returns original receipt'],
     };
-    fs.writeFileSync(path.join(__dirname, 'browser.json'), JSON.stringify(evidence, null, 2) + '\n');
+    fs.writeFileSync(process.env.QA_EVIDENCE_DIR ? path.join(process.env.QA_EVIDENCE_DIR,'import-browser.json') : path.join(__dirname,'browser.json'), JSON.stringify(evidence, null, 2) + '\n');
   } finally {
     await context.close();
   }

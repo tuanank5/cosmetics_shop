@@ -21,17 +21,18 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * P23: chạy lại toàn bộ kịch bản sau mua của {@link SauMua_MariaDb_Test} với store {@code mongo}: BR16 kiểm ở MariaDB thật,
- * nội dung đánh giá ghi/đọc ở MongoDB thật ({@code beautyshop_test_mongo}). Cần cả {@code P01_MARIADB_TEST} và
+ * nội dung đánh giá ghi/đọc ở MongoDB thật ({@code qa_master_*} / {@code beautyshop_test_mongo}). Cần cả {@code P01_MARIADB_TEST} và
  * {@code P23_MONGO_TEST}.
  */
 @EnabledIfEnvironmentVariable(named = "P01_MARIADB_TEST", matches = "true")
 @EnabledIfEnvironmentVariable(named = "P23_MONGO_TEST", matches = "true")
+@EnabledIfEnvironmentVariable(named = "MONGODB_TEST_URI", matches = "mongodb://127[.]0[.]0[.]1:[0-9]+/(?:qa_master_[a-z0-9_]+|beautyshop_test_mongo)(?:[?].*)?")
 class SauMua_MongoDanhGia_Test extends SauMua_MariaDb_Test {
     @Autowired MongoTemplate mongo;
 
     @BeforeEach
     void xoaDanhGiaMongo() {
-        assertThat(mongo.getDb().getName()).isEqualTo("beautyshop_test_mongo");
+        assertThat(mongo.getDb().getName()).matches("qa_master_[a-z0-9_]+|beautyshop_test_mongo");
         // Database MariaDB kiểm thử mới tạo nên mã dòng đơn bắt đầu lại từ 1: xóa document cũ, giữ index.
         mongo.remove(new Query(), DanhGia_Document.class);
     }

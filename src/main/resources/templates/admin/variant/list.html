@@ -9,6 +9,7 @@
     </nav>
     <header class="admin-page-head">
         <div><h1>Biến thể sản phẩm</h1><p class="admin-subtitle" th:text="${sanPham.ten}"></p></div>
+        <div th:replace="~{fragments/export :: buttons('inventory', 'tồn kho')}"></div>
         <a class="btn btn--primary" th:href="@{${'/admin/catalog/products/' + sanPham.ma + '/variants/new' + variantQuery}}">Thêm biến thể</a>
     </header>
     <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>

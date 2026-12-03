@@ -28,11 +28,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * P23: MongoDB thật (local, không Docker/embedded). Bật bằng {@code P23_MONGO_TEST=true}; chạy trên database
- * {@code beautyshop_test_mongo} (src/test/resources/config/application.properties), collection được xóa trước mỗi test.
+ * {@code qa_master_*} / {@code beautyshop_test_mongo} (MONGODB_TEST_URI), collection được xóa trước mỗi test.
  */
 @DataMongoTest
 @Import(MongoDanhGia_Config.class)
 @EnabledIfEnvironmentVariable(named = "P23_MONGO_TEST", matches = "true")
+@EnabledIfEnvironmentVariable(named = "MONGODB_TEST_URI", matches = "mongodb://127[.]0[.]0[.]1:[0-9]+/(?:qa_master_[a-z0-9_]+|beautyshop_test_mongo)(?:[?].*)?")
 class MongoDanhGia_Store_Test {
     private static final Instant T0 = Instant.parse("2026-11-01T03:00:00Z");
 
@@ -42,7 +43,7 @@ class MongoDanhGia_Store_Test {
 
     @BeforeEach
     void sach() {
-        assertThat(mongo.getDb().getName()).isEqualTo("beautyshop_test_mongo");
+        assertThat(mongo.getDb().getName()).matches("qa_master_[a-z0-9_]+|beautyshop_test_mongo");
         mongo.dropCollection(DanhGia_Document.class);
         store = luc(T0);
         store.taoIndex();

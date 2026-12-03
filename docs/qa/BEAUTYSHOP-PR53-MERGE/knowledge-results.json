@@ -1,0 +1,145 @@
+{
+  "phase": "knowledge",
+  "build": "PASS",
+  "totals": {
+    "PASS": 25
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest",
+      "cases": [
+        {
+          "name": "previewImportRepeatAndRejectWithoutApproval",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+      "cases": [
+        {
+          "name": "schedulerFindsCommittedProductWithoutAdminReindex",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "cases": [
+        {
+          "name": "downstreamFailureRollsBackSupersedeNewApprovalAuditAndQueue",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsManyAndKeepsPreviousApprovedEvidence",
+          "status": "PASS"
+        },
+        {
+          "name": "finalConfirmationChecksSnapshotAgainAndCannotUseAnotherSession",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidSecondFieldRollsBackAllAndWritesFailedAudit",
+          "status": "PASS"
+        },
+        {
+          "name": "approvalAndRejectionNeedExplicitConfirmationAndTokenCannotReplay",
+          "status": "PASS"
+        },
+        {
+          "name": "allStatusFilterUsesContiguousDraftFormIndexesAndRejectsTamperedInput",
+          "status": "PASS"
+        },
+        {
+          "name": "rendersOneDraftAndBlockedReasonWithSeparateVerificationAction",
+          "status": "PASS"
+        },
+        {
+          "name": "guestMustSignIn",
+          "status": "PASS"
+        },
+        {
+          "name": "oneQueueEntryPerProductEvenAcrossTwoCallsInSameTransaction",
+          "status": "PASS"
+        },
+        {
+          "name": "filtersGroupsAndPaginatesWithoutMultiplyingFieldsBySku",
+          "status": "PASS"
+        },
+        {
+          "name": "requiresPerFieldAttestationBeforeConfirmation",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentReviewersWithSameBaselineHaveExactlyOneWinner",
+          "status": "PASS"
+        },
+        {
+          "name": "customerCannotReadOrBulkWrite",
+          "status": "PASS"
+        },
+        {
+          "name": "replacesOnlyTheApprovedEvidenceForChosenField",
+          "status": "PASS"
+        },
+        {
+          "name": "queuesEachChangedProductExactlyOnceInOneBatch",
+          "status": "PASS"
+        },
+        {
+          "name": "adminStillNeedsCsrfAndLegacyRouteCannotBypassReview",
+          "status": "PASS"
+        },
+        {
+          "name": "approvesMultipleFieldsQueuesOnceAndAuditsEachField",
+          "status": "PASS"
+        },
+        {
+          "name": "competingDraftsDuplicateIdsAndReplayCannotDoubleApproveOrQueue",
+          "status": "PASS"
+        },
+        {
+          "name": "duplicateCsvOnlyCreatesOneDraftAndNeverApprovesOrQueues",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+      "cases": [
+        {
+          "name": "haiAdminKhacNhauXacNhanDongThoiChiMotNguoiThangVaAuditDungActor",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucMariaDbTest",
+      "cases": [
+        {
+          "name": "committedCatalogAndModeratedImport",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+      "cases": [
+        {
+          "name": "approvedCatalogAndLivePrices",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.VectorMariaDbTest",
+      "cases": [
+        {
+          "name": "fixture",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

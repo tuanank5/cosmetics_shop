@@ -1,0 +1,330 @@
+{
+  "phase": "final-catalog-auth",
+  "build": "PASS",
+  "totals": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "passed": 38
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\", matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "commitRollbackVaKetQuaRieng",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminKhongDuocPhanCong",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "batchBoundaryBaoLuuReplayVaRollback",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "dryRunKhongTinhHoSoChuaCoNguonDuyet",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "luuLaiDanhMucKhongSinhSuccess",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rangBuocCorrelationActionVaBaoLuuDonChoDoiSoat",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "rollbackCheckoutHoanCaTonVaDauGhiNhan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "customerKhongDuocQuanTriSku",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "giuChotVaTraHangCoIdempotencyVaKhongTuGiaiPhongKhiHetHan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "crudSkuVaAnhKiemTraQuyenSoHuuBienTheVaTonDangGiu",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "maDaBiChiemVaSanPhamThieuMaDuocXuLyAnToan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "checkoutDaDocSkuVanDungSoTonMoiNhatSauKhiKhoa",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiMuoiYeuCauDongThoiCapLienTiepTheoCungSanPham",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "locTiengVietSapXepTheoSkuVaPhanTrang",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "chonSkuDocGiaTonVaAnhHienHanh",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "mucChuaCoSanPhamVanGiuBanGhiVaGanTrangThaiLap",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogCrudUsesV1ConstraintsAndPreservesProducts",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "trangThaiChaChiDoiVisibilityVaGiuSkuFkCungSnapshotDon",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.GoiYSanPham_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "demBanDanhGiaYeuThichDungDieuKien",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.HttpLoi_MariaDb_Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "httpThucGiuStatusSoHuuRoleCsrfVaErrorDispatch",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+        "@EnabledIfEnvironmentVariable(named = \"AUTH_BROWSER_SCRIPT\", matches = \".+\")",
+        "@EnabledIfEnvironmentVariable(named = \"ACCOUNT_BROWSER_SCRIPT\", matches = \".+\")"
+      ],
+      "cases": [
+        {
+          "name": "webKitKhoaMoBaPhuongThuc",
+          "status": "SKIPPED",
+          "reason": "Environment variable [ACCOUNT_BROWSER_SCRIPT] does not exist"
+        },
+        {
+          "name": "callbackDenMuonVaThuHoiPhien(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "callbackDenMuonVaThuHoiPhien(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "oauthChuaCoMatKhauCanCallbackDungDanhTinhVaOtpDeThietLap",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "googleOidcKiemChuKyNonceVaEmailDaXacMinh",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "baCachLoginCungIdVaMoiPhienGopGioDungMotLan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "callbackDoiCodeKiemStateVaDangNhapBangUserId",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+          "status": "SKIPPED",
+          "reason": "Environment variable [AUTH_BROWSER_SCRIPT] does not exist"
+        },
+        {
+          "name": "haiPhienGoDongThoiVanConMotDuongDangNhap",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+        "@EnabledIfEnvironmentVariable(named=\"AI_OPS_BROWSER\", matches=\".+\")"
+      ],
+      "cases": [
+        {
+          "name": "duongDanTuVanCuDaGo",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "webKitFaqVaTrangThaiChuaKiem",
+          "status": "SKIPPED",
+          "reason": "Environment variable [AI_OPS_BROWSER] does not exist"
+        },
+        {
+          "name": "faqTimTiengVietLocNguonVaEscapeHtml",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "csrfGioiHanKyTuVaTanSuat",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "faqMauVeBienTheDungCungNoiDungTrongMariaDbVaTrangTuVan",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.WishlistBadge_MariaDb_Test",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "badgeDemSanPhamDuyNhatTheoChuSauMoiThaoTacVaKhiTaiLai",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}
