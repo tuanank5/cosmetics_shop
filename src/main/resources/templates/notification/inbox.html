@@ -4,6 +4,9 @@
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" class="page-content" tabindex="-1">
+    <nav th:replace="~{fragments/ui :: breadcrumb('Thông báo', ~{:: .crumb-parent})}">
+        <li class="crumb-parent"><a th:href="@{/account}">Tài khoản</a></li>
+    </nav>
     <h1>Thông báo</h1>
     <a class="text-link" th:href="@{/account/notification-preferences}">Cài đặt nhận email khuyến mãi</a>
     <p th:if="${#lists.isEmpty(cacThongBao)}">Bạn chưa có thông báo.</p>

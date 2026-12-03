@@ -1,0 +1,10 @@
+﻿[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.83 s -- in com.beautyshop.integration.HoTroChung_MariaDb_Test
+[ACCOUNT WebKit] PASS admin sidebar and mobile menu icons at 1440px and 390px
+[ACCOUNT WebKit] PASS support inbox spacing, all-status default and new-chat filter
+[ACCOUNT WebKit] PASS audit breadcrumb preserves filter, page and row
+[ACCOUNT WebKit] PASS audit and review reset links restore unfiltered lists
+[ACCOUNT WebKit] PASS account breadcrumb and unlock spacing at 390px and 1440px
+[ACCOUNT WebKit] PASS password, Google OIDC fixture, GitHub fixture, stale sessions and fresh login
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.16 s -- in com.beautyshop.integration.OAuth2Callback_MariaDb_Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

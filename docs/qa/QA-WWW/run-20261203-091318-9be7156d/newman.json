@@ -1,0 +1,1270 @@
+{
+  "plannedRequests": 69,
+  "executedRequests": 69,
+  "assertionCounts": {
+    "passed": 211,
+    "failed": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "executions": [
+    {
+      "request": "UC005 · Tìm đúng serum QA",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Đúng fixture QA riêng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC005 · Không có sản phẩm khớp",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Dữ liệu không xuất hiện",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC005 · Phân trang sai kiểu",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC005 · Slug không tồn tại",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC005 · Chi tiết SKU",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu variantId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu productId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC008 · Khách chưa đăng nhập bị chuyển tới login",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC006 · Thêm giỏ thiếu CSRF",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Mở form đăng nhập CUSTOMER",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Đăng nhập CUSTOMER",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC008 · Lịch sử đơn ban đầu",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Dữ liệu không xuất hiện",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC007 · Customer bị chặn ở trang voucher",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Giỏ rỗng không thể đặt",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Không có mã báo giá hợp lệ",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC006 · Thêm SKU vào giỏ",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC006 · Giỏ hiển thị sản phẩm vừa thêm",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Khớp tên sản phẩm",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC006 · Số lượng vượt tồn",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC006 · Xem lỗi vượt tồn",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Số lượng vẫn bằng 1",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Nạp địa chỉ và báo giá",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu addressId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu quoteId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Voucher sai",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Voucher hết hạn",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Báo giá COD hợp lệ",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu quoteId",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Đặt COD để hủy",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu orderId",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Gửi lại cùng báo giá",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC004 · COD ở trạng thái chưa thu",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Chờ xác nhận",
+          "result": "passed"
+        },
+        {
+          "name": "COD chưa thu tiền",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC002 · Customer hủy đơn COD",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC002 · Đọc lại đơn đã hủy",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC002 · Gửi lại yêu cầu hủy",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC006 · Thêm SKU cho đơn xác nhận",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Báo giá đơn COD thứ hai",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu quoteId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu addressId",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC001 · Đặt COD để xác nhận",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu confirmedOrderId",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC008 · Lịch sử có đơn vừa tạo",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Có hai đơn vừa tạo",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Thêm SKU trước khi đặt MoMo",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Báo giá riêng cho đơn MoMo",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu quoteId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu addressId",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC004 · Đặt đơn MoMo mock",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu momoOrderId",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC004 · Đọc form giao dịch mock",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu momoRequestId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC004 · Xác nhận thanh toán mock",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC004 · MoMo đã chuyển sang chờ xác nhận",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC004 · IPN JSON sai cú pháp",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "passed"
+        },
+        {
+          "name": "Không có nội dung phản hồi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC004 · IPN thiếu dữ liệu giao dịch",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "result": "passed"
+        },
+        {
+          "name": "JSON báo lỗi xác thực",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Đăng xuất CUSTOMER",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Mở form đăng nhập CUSTOMER thứ hai",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Đăng nhập CUSTOMER thứ hai",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC008 · Không thấy đơn của khách thứ nhất trong lịch sử",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Dữ liệu không xuất hiện",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC008 · Đọc trực tiếp đơn khách khác nhận 404",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC002 · Hủy đơn khách khác nhận 404",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Đăng xuất CUSTOMER thứ hai",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Mở form đăng nhập ADMIN",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Đăng nhập ADMIN",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC009 · Mở dashboard",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Xác định ID tài khoản CUSTOMER fixture",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu userId",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC009 · Kỳ thống kê đảo ngược",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003 · Từ chối enum không hợp lệ",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003 · Không xác nhận được đơn đã hủy",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003 · Đọc lỗi xác nhận đơn đã hủy",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Chuyển đơn sang CONFIRMED",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Kiểm tra CONFIRMED",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Đúng trạng thái đơn",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Chuyển đơn sang PACKING",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Kiểm tra PACKING",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Đúng trạng thái đơn",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Chuyển đơn sang SHIPPING",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Kiểm tra SHIPPING",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Đúng trạng thái đơn",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Chuyển đơn sang DELIVERED",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC003/UC004 · Kiểm tra DELIVERED",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Đúng trạng thái đơn",
+          "result": "passed"
+        },
+        {
+          "name": "COD đã thu tiền",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC009 · Đọc dashboard sau khi thu COD",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Tổng thực thu 350.000 đồng gồm một COD và một MoMo mock",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC007 · Tìm voucher chuyên dùng để sửa",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu voucherId",
+          "result": "passed"
+        },
+        {
+          "name": "Lưu csrf",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC007 · Xem trước phạm vi voucher qua JSON",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type JSON",
+          "result": "passed"
+        },
+        {
+          "name": "Phạm vi một sản phẩm và một SKU",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC007 · Mở voucher cần chỉnh",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Giá trị cũ là 10000",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC007 · Giá trị giảm âm bị từ chối",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC007 · Lưu giá trị giảm hợp lệ",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "UC007 · Mở lại và xác minh voucher đã lưu",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "Content-Type HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Nội dung HTML",
+          "result": "passed"
+        },
+        {
+          "name": "Giá trị mới là 12000",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Đăng xuất ADMIN",
+      "status": 302,
+      "assertions": [
+        {
+          "name": "HTTP 302",
+          "result": "passed"
+        },
+        {
+          "name": "Đích chuyển hướng",
+          "result": "passed"
+        }
+      ]
+    }
+  ]
+}

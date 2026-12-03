@@ -8,7 +8,9 @@
                tenTaiKhoan=${#strings.isEmpty(#strings.trim(hoTen)) ? thieu : hoTen},
                maHienThi=${#strings.isEmpty(#strings.trim(maKhach)) ? thieu : maKhach},
                trangThai=${kichHoatTaiKhoan == null ? thieu : (kichHoatTaiKhoan ? 'Đang hoạt động' : 'Đã khóa')}">
-    <a class="back-link text-link" th:href="@{${backToUsers}}">Quay lại danh sách tài khoản</a>
+    <nav th:replace="~{fragments/ui :: breadcrumbTrail('Chi tiết tài khoản', ~{:: .crumb-parent}, false)}">
+        <li class="crumb-parent"><a th:href="@{${backToUsers}}">Quản lý tài khoản</a></li>
+    </nav>
     <header class="admin-detail-head admin-user-detail__head">
         <h1 th:text="${tenTaiKhoan}"></h1>
         <div class="admin-inline">

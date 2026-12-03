@@ -72,7 +72,7 @@ public class HoTroChung_Service {
         if (trang < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         long admin = phien.getMaNguoiDung();
         String dieuKien = switch (loc) {
-            case DANG_MO -> "c.trang_thai <> 'DA_XU_LY'";
+            case TAT_CA -> "1=1";
             case MOI -> "c.trang_thai = 'MOI'";
             case DA_TRA_LOI -> "c.trang_thai = 'DA_TRA_LOI'";
             case DA_XU_LY -> "c.trang_thai = 'DA_XU_LY'";
@@ -274,7 +274,7 @@ public class HoTroChung_Service {
         public String nhan() { return nhan; }
     }
     public enum Loc {
-        DANG_MO("Đang mở"), MOI("Mới"), DA_TRA_LOI("Đã trả lời"), DA_XU_LY("Đã xử lý");
+        TAT_CA("Tất cả"), MOI("Mới"), DA_TRA_LOI("Đã trả lời"), DA_XU_LY("Đã xử lý");
 
         private final String nhan;
         Loc(String nhan) { this.nhan = nhan; }

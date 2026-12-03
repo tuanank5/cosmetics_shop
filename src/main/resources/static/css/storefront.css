@@ -616,6 +616,7 @@
 .shop-catalog .catalog-filter-panel > summary { padding-block: 12px; font-size: 14px; font-weight: 400; letter-spacing: .04em; }
 .shop-catalog .store-filters { grid-template-columns: repeat(3,minmax(0,1fr)); padding-bottom: 24px; }
 .shop-catalog .store-filters .btn { align-self: end; }
+.shop-catalog .catalog-clear-filters { border-color: #fff; }
 .shop-catalog .store-filters :is(input,select) { border-width: 0 0 1px; border-radius: 0; background: transparent; }
 .shop-catalog .catalog-results-head h2 { font: 400 14px/1.6 var(--font-body); text-transform: uppercase; letter-spacing: .08em; }
 .shop-catalog .catalog-count, .shop-catalog .catalog-progress { font-size: 14px; }

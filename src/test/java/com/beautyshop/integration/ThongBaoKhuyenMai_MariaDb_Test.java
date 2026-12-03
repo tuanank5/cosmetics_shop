@@ -115,9 +115,19 @@ class ThongBaoKhuyenMai_MariaDb_Test extends DoiTraFixture {
         String inbox = "/account/notifications";
         String tin = inbox + "/" + ma;
         mvc.perform(get(inbox).session(a.session())).andExpect(status().isOk())
-            .andExpect(content().string(containsString("id=\"notify-unread\"")));
+            .andExpect(content().string(containsString("id=\"notify-unread\"")))
+            .andDo(result -> assertThat(result.getResponse().getContentAsString()).containsSubsequence(
+                "class=\"page-breadcrumb\"", "href=\"/\">Trang chủ</a>", "href=\"/account\">Tài khoản</a>",
+                "aria-current=\"page\">Thông báo</li>"));
         mvc.perform(get(tin).session(a.session())).andExpect(status().isOk())
-            .andExpect(content().string(containsString("&lt;b&gt;Khuyến mãi&lt;/b&gt;")));
+            .andExpect(content().string(containsString("&lt;b&gt;Khuyến mãi&lt;/b&gt;")))
+            .andDo(result -> assertThat(result.getResponse().getContentAsString()).containsSubsequence(
+                "class=\"page-breadcrumb\"", "href=\"/account\">Tài khoản</a>",
+                "href=\"/account/notifications\">Thông báo</a>", "aria-current=\"page\">Chi tiết</li>"));
+        mvc.perform(get("/account/notification-preferences").session(a.session())).andExpect(status().isOk())
+            .andDo(result -> assertThat(result.getResponse().getContentAsString()).containsSubsequence(
+                "class=\"page-breadcrumb\"", "href=\"/account\">Tài khoản</a>",
+                "href=\"/account/notifications\">Thông báo</a>", "aria-current=\"page\">Cài đặt thông báo</li>"));
         mvc.perform(get(tin + "/open").session(a.session())).andExpect(redirectedUrl("/products"));
         mvc.perform(get(tin).session(c.session())).andExpect(status().isNotFound());
         mvc.perform(get(tin + "/open").session(c.session())).andExpect(status().isNotFound());
