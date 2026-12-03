@@ -4,6 +4,7 @@
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content admin-reviews">
     <h1>Duyệt đánh giá</h1>
+    <div th:replace="~{fragments/export :: buttons('reviews', 'đánh giá')}"></div>
     <form class="review-filter" method="get" th:action="@{/admin/reviews}" aria-label="Lọc đánh giá">
         <label>Trạng thái
             <select name="status">

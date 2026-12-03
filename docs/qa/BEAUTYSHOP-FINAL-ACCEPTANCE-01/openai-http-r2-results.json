@@ -1,0 +1,19 @@
+{
+  "phase": "openai-http-r2",
+  "build": "PASS",
+  "totals": {
+    "PASS": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.ai.OpenAiWebsiteTest",
+      "cases": [
+        {
+          "name": "reindexAndAnswerThroughWebsite",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

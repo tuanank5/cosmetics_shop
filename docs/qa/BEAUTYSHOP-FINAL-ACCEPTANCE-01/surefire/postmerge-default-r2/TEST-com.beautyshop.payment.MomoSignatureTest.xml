@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.payment.MomoSignatureTest" tests="3" failures="0" errors="0" skipped="0" time="0.01"><testcase name="ipnCanonicalFieldOrderingMatchesCaptureWallet" classname="com.beautyshop.payment.MomoSignatureTest" time="0.002" /><testcase name="hmacSha256MatchesRfc4231Case2" classname="com.beautyshop.payment.MomoSignatureTest" time="0.004" /><testcase name="mockOnlyEnabledInDevOrTestWithoutProd" classname="com.beautyshop.payment.MomoSignatureTest" time="0.002" /></testsuite>

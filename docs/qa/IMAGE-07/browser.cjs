@@ -7,22 +7,22 @@ const [baseURL, slug, product, skuA, skuB] = process.argv.slice(2);
 const admin = '/admin/catalog/products';
 const edit = admin + '/' + product + '/edit';
 const detail = '/products/' + slug;
-const screenshots = path.resolve(__dirname, '../../ui/screenshots/IMAGE-07');
+const screenshots = process.env.QA_SCREENSHOT_DIR || path.resolve(__dirname, '../../ui/screenshots/IMAGE-07');
 const widths = [1440, 390];
 const fixture = i => ({
   name: 'image-' + i + '.png',
   mimeType: 'image/png',
   buffer: Buffer.from(process.env['IMAGE07_QA_IMAGE_' + i], 'base64'),
 });
-const result = { browser: 'Edge', widths, checks: [] };
+const result = { browser: process.env.QA_CHROMIUM_CHANNEL || 'Edge', widths, checks: [] };
 let stage = 'launch';
 
 async function checkBrowser() {
-  const profile = path.resolve(__dirname, '../../../target/image07-browser/runtime');
+  const profile = process.env.QA_RUN_DIR ? path.join(process.env.QA_RUN_DIR,'image-profile') : path.resolve(__dirname, '../../../target/image07-browser/runtime');
   fs.mkdirSync(profile, { recursive: true });
   fs.mkdirSync(screenshots, { recursive: true });
   const context = await chromium.launchPersistentContext(profile, {
-    channel: 'msedge',
+    channel: process.env.QA_CHROMIUM_CHANNEL || 'msedge',
     headless: true,
     baseURL,
     viewport: { width: 1440, height: 900 },
@@ -84,7 +84,7 @@ async function checkBrowser() {
         el.scrollIntoView({ block: 'start' });
         window.scrollBy(0, -80);
       });
-      await page.screenshot({ path: path.join(screenshots, 'admin-' + width + '.png') });
+      if(process.env.QA_SCREENSHOTS !== 'false')await page.screenshot({ path: path.join(screenshots, 'admin-' + width + '.png') });
     }
     result.checks.push('Actual authenticated multipart POST, persisted order and primary');
 
@@ -102,7 +102,7 @@ async function checkBrowser() {
       assert.equal(await page.locator('.pdp-sku-photo img').getAttribute('src'),
         ['/product-images/DEMO-026/main.png', '/product-images/DEMO-026-B/main.png'][index]);
       urls.push(await main.getAttribute('src'));
-      await page.screenshot({ path: path.join(screenshots, 'storefront-' + width + '.png') });
+      if(process.env.QA_SCREENSHOTS !== 'false')await page.screenshot({ path: path.join(screenshots, 'storefront-' + width + '.png') });
     }
     assert.equal(urls[0], urls[1]);
     result.checks.push('Same 3 shared photos with both Vanicream URLs isolated per selected SKU');
@@ -134,7 +134,7 @@ async function checkBrowser() {
     assert.equal(catalog.status(), 200);
     assert.deepEqual(errors, []);
     result.checks.push('Secondary photo removal and catalog regression');
-    fs.writeFileSync(path.join(__dirname, 'browser.json'), JSON.stringify(result, null, 2) + '\n');
+    fs.writeFileSync(process.env.QA_EVIDENCE_DIR ? path.join(process.env.QA_EVIDENCE_DIR,'image-browser.json') : path.join(__dirname,'browser.json'), JSON.stringify(result, null, 2) + '\n');
   } finally {
     await context.close();
   }

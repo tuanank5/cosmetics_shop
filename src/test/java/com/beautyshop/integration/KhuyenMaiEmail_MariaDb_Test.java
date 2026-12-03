@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(properties={"app.promo.initial-delay-ms=3600000","app.notify.sending-enabled=true","app.promo.enabled=true","app.promo.host=127.0.0.1",
     "app.promo.public-url=http://127.0.0.1","app.promo.sender-info=BeautyShop QA","app.promo.batch-size=1"})
 @AutoConfigureMockMvc(print=MockMvcPrint.NONE)
-@EnabledIfEnvironmentVariable(named="DB_URL",matches="jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_app")
+@EnabledIfEnvironmentVariable(named="DB_URL",matches="jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(account_app|qa_master_[a-z0-9_]+)")
 class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
     @Autowired ThuQuangCao_Service thu;
     @Autowired com.beautyshop.backup.QuanLySaoLuu_Service saoLuu;
@@ -96,7 +96,10 @@ class KhuyenMaiEmail_MariaDb_Test extends DoiTraFixture {
         try (var conn=java.sql.DriverManager.getConnection(dest,System.getenv("DB_USER"),System.getenv("DB_PASSWORD"));
              var stmt=conn.createStatement()) {
             stmt.executeUpdate("INSERT INTO nguoi_dung(email,mat_khau_bam,ho_ten,vai_tro,ngay_xac_minh_email) VALUES('legacy@example.invalid','fixture','QA','CUSTOMER',UTC_TIMESTAMP())");
-            assertThat(config.target("latest").load().migrate().migrationsExecuted).isEqualTo(4);
+            var latest=config.target("latest").load();
+            int pending=latest.info().pending().length;
+            assertThat(latest.migrate().migrationsExecuted).isEqualTo(pending);
+            MigrationManifest.assertComplete(latest);
             assertThat(config.load().migrate().migrationsExecuted).isZero();
             try (var rows=stmt.executeQuery("SELECT (SELECT COUNT(*) FROM nguoi_dung), (SELECT COUNT(*) FROM tuy_chon_thu),(SELECT COUNT(*) FROM thu_quang_cao)")) {
                 rows.next(); assertThat(rows.getInt(1)).isOne(); assertThat(rows.getInt(2)).isZero(); assertThat(rows.getInt(3)).isZero();

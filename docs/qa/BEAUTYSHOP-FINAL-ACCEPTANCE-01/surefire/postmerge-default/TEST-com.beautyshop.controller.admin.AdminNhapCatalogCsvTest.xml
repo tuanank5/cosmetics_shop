@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.controller.admin.AdminNhapCatalogCsvTest" tests="1" failures="0" errors="0" skipped="0" time="0.009"><testcase name="chanCongThucNgayCaKhiCoKhoangTrangVaKyTuUnicode" classname="com.beautyshop.controller.admin.AdminNhapCatalogCsvTest" time="0.005" /></testsuite>

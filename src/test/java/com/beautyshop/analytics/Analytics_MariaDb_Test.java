@@ -25,7 +25,8 @@ import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest(properties = {"app.analytics.flush-ms=3600000", "app.analytics.cleanup-ms=3600000"})
+@SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = {"app.analytics.flush-ms=3600000", "app.analytics.cleanup-ms=3600000"})
 @AutoConfigureMockMvc
 @EnabledIfEnvironmentVariable(named = "P01_MARIADB_TEST", matches = "true")
 class Analytics_MariaDb_Test {
@@ -33,6 +34,35 @@ class Analytics_MariaDb_Test {
     @Autowired JdbcClient jdbc;
     @Autowired Analytics_Service analytics;
     @Autowired PasswordEncoder encoder;
+    @org.springframework.boot.test.web.server.LocalServerPort int port;
+
+    @Test
+    @EnabledIfEnvironmentVariable(named="MASTER_ANALYTICS_BROWSER",matches="true")
+    void browserConsentResponsiveAndRestart() throws Exception {
+        var process=new ProcessBuilder("node","docs/qa/BEAUTYSHOP-MASTER-UPGRADE/analytics-browser.mjs","http://127.0.0.1:"+port)
+            .redirectErrorStream(true).redirectOutput(java.nio.file.Path.of("docs/qa",System.getenv().getOrDefault("MASTER_QA_TASK","BEAUTYSHOP-MASTER-UPGRADE"),"analytics-browser.log").toFile()).start();
+        try {
+            assertThat(process.waitFor(90,java.util.concurrent.TimeUnit.SECONDS)).isTrue();
+            assertThat(process.exitValue()).isZero();
+        } finally { if(process.isAlive())process.destroyForcibly(); }
+    }
+
+    @Test
+    void consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice() throws Exception {
+        var consent=chon("on");
+        mvc.perform(get("/analytics/privacy").cookie(consent)).andExpect(model().attribute("analyticsChoice","on"));
+        jdbc.sql("UPDATE lua_chon_phan_tich SET ngay_het_han=UTC_TIMESTAMP()-INTERVAL 1 SECOND WHERE ma_lua_chon=?")
+            .param(bam(consent)).update();
+        mvc.perform(get("/analytics/privacy").cookie(consent)).andExpect(model().attribute("analyticsChoice","unknown"));
+        mvc.perform(post("/analytics/consent").with(csrf()).cookie(consent).param("choice","on").param("returnTo","/products"))
+            .andExpect(redirectedUrl("/products")).andExpect(cookie().exists(Analytics_Adapter.COOKIE));
+        var active=chon("on");
+        mvc.perform(post("/analytics/consent").with(csrf()).cookie(active).param("choice","off")).andExpect(status().is3xxRedirection());
+        mvc.perform(post("/analytics/events/ai").with(csrf()).cookie(active)).andExpect(status().isUnauthorized());
+        mvc.perform(get("/analytics/privacy").cookie(active)).andExpect(model().attribute("analyticsChoice","unknown"));
+        mvc.perform(get("/analytics/privacy").cookie(new Cookie(Analytics_Adapter.COOKIE,"broken")))
+            .andExpect(model().attribute("analyticsChoice","unknown"));
+    }
 
     @Test
     void guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem() throws Exception {

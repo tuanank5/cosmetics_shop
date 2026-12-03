@@ -78,6 +78,10 @@ class OpenAi04WebsiteTest {
         themSanPham(94001, "Fresh Face Wash", "Đã ghi loại da", "Da dầu", 219000, 5);
         themSanPham(94002, "Daily Facial Cleanser", "Đã ghi loại da", "Da dầu, da nhạy cảm", 249000, 4);
         themSanPham(94003, "Unavailable Face Wash", "Đã ghi loại da", "Da dầu", 149000, 0);
+        for(long product:List.of(94001L,94002L,94003L)) {
+            com.beautyshop.integration.SyntheticKnowledge.approved(jdbc,product,"skin_types_vi","Da dầu");
+            com.beautyshop.integration.SyntheticKnowledge.approved(jdbc,product,"skin_concerns_vi","da dễ nổi mụn");
+        }
         tuVan.napLai();
         int indexCalls = EMBEDDINGS.get();
         assertThat(indexCalls).isPositive();

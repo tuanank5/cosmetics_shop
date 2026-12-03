@@ -1,0 +1,177 @@
+{
+  "phase": "postmerge-commerce",
+  "build": "PASS",
+  "totals": {
+    "PASS": 31,
+    "SKIPPED": 3
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "cases": [
+        {
+          "name": "browserConsentResponsiveAndRestart",
+          "status": "PASS"
+        },
+        {
+          "name": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+          "status": "PASS"
+        },
+        {
+          "name": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+          "status": "PASS"
+        },
+        {
+          "name": "consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice",
+          "status": "PASS"
+        },
+        {
+          "name": "gioiHanSpamVaXoaKhiHetHan",
+          "status": "PASS"
+        },
+        {
+          "name": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "browserAdminAndCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory",
+          "status": "PASS"
+        },
+        {
+          "name": "shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+      "cases": [
+        {
+          "name": "guiLapGioiHanTanSuatVaKhoaGuiSauKhiDong",
+          "status": "PASS"
+        },
+        {
+          "name": "locTatCaGomCaCuocDaXuLyTrongHtmlVaApi",
+          "status": "PASS"
+        },
+        {
+          "name": "lichSuPhanTrangVaCursorKhongDuocDungChoPhongKhac",
+          "status": "PASS"
+        },
+        {
+          "name": "haiAdminGuiDongThoiVaLuuDanhTinhChiChoAdmin",
+          "status": "PASS"
+        },
+        {
+          "name": "khachCoMotPhongVaKhongTheTruyCapPhongKhacHayApiAdmin",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "cases": [
+        {
+          "name": "motSanPhamMotSkuChiGhiSauXacNhanVaMuaCod",
+          "status": "PASS"
+        },
+        {
+          "name": "xungDotSauPreviewRollbackCaSpSkuBienNhanVaJob",
+          "status": "PASS"
+        },
+        {
+          "name": "loMuoiSanPhamMuoiLamSkuVaHaiLanXacNhanCungLuc",
+          "status": "PASS"
+        },
+        {
+          "name": "smokeTrinhDuyet1440Va390",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "loiDongDanhMucThuongHieuRefVaCsrfChanXacNhan",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "webKitSoanGuiVaDocHaiTabKhongJs",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "chanDichNgoaiVaCustomerKhongDuocSoan",
+          "status": "PASS"
+        },
+        {
+          "name": "toanBoCustomerRollbackVaGuiLai",
+          "status": "PASS"
+        },
+        {
+          "name": "thayDoiNguoiNhanVaQuyenDocHaiTab",
+          "status": "PASS"
+        },
+        {
+          "name": "chanSanPhamNgungBanTruocKhiGui",
+          "status": "PASS"
+        },
+        {
+          "name": "luaChonTuCatalogVaCacTrangTaiKhoan",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+      "cases": [
+        {
+          "name": "webKitDiTuFooterDenChinTrangVaTimBangBanPhim",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "shippingLienHeNoIndexVaKhongCoThaoTacGhi",
+          "status": "PASS"
+        },
+        {
+          "name": "faqVaChatDocCungBanCapNhatChiTuNguonHopLe",
+          "status": "PASS"
+        },
+        {
+          "name": "faqGioiHanDauVaoVaEscapeTuKhoa",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

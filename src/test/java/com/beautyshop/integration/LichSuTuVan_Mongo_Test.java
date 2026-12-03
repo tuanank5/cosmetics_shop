@@ -125,11 +125,15 @@ class LichSuTuVan_Mongo_Test {
             SELECT version FROM flyway_schema_history
             WHERE success = 1 AND version IS NOT NULL ORDER BY installed_rank
             """).query(String.class).list();
-        var expected = java.util.stream.IntStream.concat(
-            java.util.stream.IntStream.rangeClosed(1, 21), java.util.stream.IntStream.of(23, 24, 26));
-        assertThat(versions).containsExactlyElementsOf(expected.mapToObj(Integer::toString).toList());
+        try (var migrations=Files.list(Path.of("src/main/resources/db/migration"))) {
+            var expected=migrations.map(p->p.getFileName().toString())
+                .filter(name->name.matches("V[0-9]+__.*[.]sql"))
+                .mapToInt(name->Integer.parseInt(name.substring(1,name.indexOf("__"))))
+                .sorted().mapToObj(Integer::toString).toList();
+            assertThat(expected).contains("1","23","24","26","34");
+            assertThat(versions).containsExactlyElementsOf(expected);
+        } catch(java.io.IOException ex) {throw new java.io.UncheckedIOException(ex);}
         assertThat(entityManagerFactory.getProperties().get("hibernate.hbm2ddl.auto")).isEqualTo("validate");
-        System.out.println("[AI-HISTORY Schema] PASS standalone 6.0.8, Flyway V1-V21 + V23, V24, V26, Hibernate validate");
     }
     @Test void ownerGuardProviderAndCsrf() throws Exception {
         long owner=a.getMaNguoiDung();

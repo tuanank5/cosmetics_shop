@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div th:fragment="buttons(module, label)" class="admin-inline export-actions" sec:authorize="hasRole('ADMIN')">
+  <a class="btn btn--secondary" th:href="@{${excelLinks.filtered(module)}}" th:text="|Xuất Excel · ${label}|">Xuất Excel</a>
+  <a class="btn btn--secondary" th:href="@{${excelLinks.all(module)}}" th:aria-label="|Xuất toàn bộ ${label} ra Excel|">Xuất tất cả</a>
+</div>
+</body>
+</html>

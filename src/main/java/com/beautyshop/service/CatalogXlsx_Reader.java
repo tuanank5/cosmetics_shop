@@ -64,8 +64,18 @@ public class CatalogXlsx_Reader {
         "Giá (VNĐ)", "Tồn kho", "Hoạt động");
 
     public record DuLieu(String bam, List<SanPhamNhap> sanPham, List<BienTheNhap> bienThe, List<DongBaoCao> loi) {}
+    public record TepAnToan(String bam,byte[] bytes) {}
 
     public DuLieu doc(MultipartFile tep) {
+        var file=docGoiAnToan(tep);
+        try(var sach=new XSSFWorkbook(new ByteArrayInputStream(file.bytes()))) {
+            return docSach(file.bam(),sach);
+        } catch(IllegalArgumentException ex){throw ex;}
+        catch(IOException | RuntimeException ex){throw new IllegalArgumentException("Cấu trúc workbook XLSX không hợp lệ.",ex);}
+    }
+
+    /** Shared package/XML protection; CREATE and UPDATE validate their own sheet contracts afterwards. */
+    public TepAnToan docGoiAnToan(MultipartFile tep) {
         String ten = Objects.toString(tep.getOriginalFilename(), "").toLowerCase(Locale.ROOT);
         String mime = Objects.toString(tep.getContentType(), "").split(";", 2)[0].strip().toLowerCase(Locale.ROOT);
         if (tep.isEmpty() || tep.getSize() > GIOI_HAN_TEP || !ten.endsWith(".xlsx") || !MIME.contains(mime)) {
@@ -75,13 +85,7 @@ public class CatalogXlsx_Reader {
             byte[] raw = in.readNBytes(GIOI_HAN_TEP + 1);
             if (raw.length > GIOI_HAN_TEP) throw new IllegalArgumentException("Tệp vượt quá 2 MiB.");
             byte[] anToan = goiXlsx(raw);
-            try (var sach = new XSSFWorkbook(new ByteArrayInputStream(anToan))) {
-                return docSach(bam(raw), sach);
-            } catch (IllegalArgumentException exception) {
-                throw exception;
-            } catch (RuntimeException exception) {
-                throw new IllegalArgumentException("Cấu trúc workbook XLSX không hợp lệ.", exception);
-            }
+            return new TepAnToan(bam(raw),anToan);
         } catch (IOException | XMLStreamException exception) {
             throw new IllegalArgumentException("Không thể đọc cấu trúc XLSX an toàn.", exception);
         }

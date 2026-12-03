@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.controller.BoLocDonKhachTest" tests="3" failures="0" errors="0" skipped="0" time="0.006"><testcase name="ngaySaiBiTuChoiVaSortLaChiNhanGiaTriDaDuyet" classname="com.beautyshop.controller.BoLocDonKhachTest" time="0.003" /><testcase name="chiDungNguonNoiBoVaXuLyTrangBien" classname="com.beautyshop.controller.BoLocDonKhachTest" time="0.0" /><testcase name="duongVeGiuBoLocVaCoTrangCoDinh" classname="com.beautyshop.controller.BoLocDonKhachTest" time="0.001" /></testsuite>

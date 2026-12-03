@@ -17,8 +17,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @RequestMapping("/admin/orders")
 class AdminDonHang_Controller {
     private final DonHang_Service donHangService;
+    private final com.beautyshop.service.VanChuyen_Service vanChuyenService;
 
-    AdminDonHang_Controller(DonHang_Service donHangService) { this.donHangService = donHangService; }
+    AdminDonHang_Controller(DonHang_Service donHangService,com.beautyshop.service.VanChuyen_Service vanChuyenService) {
+        this.donHangService = donHangService;this.vanChuyenService=vanChuyenService;
+    }
 
     @GetMapping
     String danhSach(@RequestParam(name = "status", required = false) List<OrderStatus> loc,
@@ -43,6 +46,7 @@ class AdminDonHang_Controller {
     String chiTiet(@PathVariable long id, @RequestParam Map<String, String> thamSo,
                    @RequestParam(name = "listStatus", required = false) List<OrderStatus> loc, Model model) {
         var chiTiet = donHangService.chiTietAdmin(id);
+        model.addAttribute("shipment",vanChuyenService.xemAdmin(id));
         model.addAttribute("butToanHoan",donHangService.butToanHoanAdmin(id));
         var nguon = NguonDieuHuong.donAdmin(thamSo, loc, true);
         model.addAttribute("chiTiet", chiTiet);
@@ -59,6 +63,21 @@ class AdminDonHang_Controller {
         model.addAttribute("backToOrders", nguon.quayLai(id));
         model.addAttribute("orderBack", ky.isEmpty() ? null : NguonDieuHuong.veDashboard(ky));
         return "order/detail";
+    }
+
+    @PostMapping("/{id}/shipment")
+    String shipping(@PathVariable long id,@jakarta.validation.Valid @ModelAttribute("shippingForm") com.beautyshop.dto.VanChuyen_Form form,
+            org.springframework.validation.BindingResult errors,@RequestParam Map<String,String> thamSo,
+            @RequestParam(name="listStatus",required=false) List<OrderStatus> loc,RedirectAttributes flash) {
+        if(errors.hasErrors())flash.addFlashAttribute("error","Kiểm tra định dạng và độ dài thông tin vận chuyển.");
+        else try {
+            boolean changed=vanChuyenService.update(id,form);
+            flash.addFlashAttribute("message",changed?"Đã cập nhật vận chuyển thủ công.":"Thông tin vận chuyển đã được ghi nhận.");
+        }catch(IllegalArgumentException | org.springframework.web.server.ResponseStatusException ex) {
+            flash.addFlashAttribute("error",ex instanceof org.springframework.web.server.ResponseStatusException?"Vận chuyển đã thay đổi; hãy tải lại trang.":ex.getMessage());
+        }
+        NguonDieuHuong.donAdmin(thamSo,loc,true).giuQuaRedirect(flash);
+        return "redirect:/admin/orders/"+id;
     }
 
     @PostMapping("/{id}/status")

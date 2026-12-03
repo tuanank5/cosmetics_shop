@@ -1,0 +1,128 @@
+{
+  "unique_passing_surefire_identities": 646,
+  "runs": [
+    {
+      "phase": "auth-upgrade",
+      "PASS": 2
+    },
+    {
+      "phase": "browser-images-auth",
+      "PASS": 5
+    },
+    {
+      "phase": "browser-refund-final",
+      "PASS": 4
+    },
+    {
+      "phase": "bson-current-only",
+      "PASS": 1
+    },
+    {
+      "phase": "collation",
+      "PASS": 6
+    },
+    {
+      "phase": "commerce",
+      "PASS": 119,
+      "SKIPPED": 7
+    },
+    {
+      "phase": "consent-vector-final",
+      "PASS": 8
+    },
+    {
+      "phase": "default",
+      "PASS": 389,
+      "SKIPPED": 276
+    },
+    {
+      "phase": "export-final",
+      "PASS": 21
+    },
+    {
+      "phase": "export-original",
+      "PASS": 4
+    },
+    {
+      "phase": "export-r3",
+      "PASS": 19
+    },
+    {
+      "phase": "export-reconciled",
+      "PASS": 21
+    },
+    {
+      "phase": "final-default",
+      "PASS": 391,
+      "SKIPPED": 285
+    },
+    {
+      "phase": "knowledge",
+      "PASS": 25
+    },
+    {
+      "phase": "marketing-upgrade",
+      "PASS": 3
+    },
+    {
+      "phase": "migrations-after",
+      "PASS": 24
+    },
+    {
+      "phase": "mongo-off",
+      "PASS": 1
+    },
+    {
+      "phase": "mongo-recovery-r2",
+      "PASS": 1
+    },
+    {
+      "phase": "oauth-schema",
+      "PASS": 2
+    },
+    {
+      "phase": "openai-http-r2",
+      "PASS": 1
+    },
+    {
+      "phase": "openai04-r2",
+      "PASS": 1
+    },
+    {
+      "phase": "popular",
+      "PASS": 1
+    },
+    {
+      "phase": "postmerge-commerce",
+      "PASS": 31,
+      "SKIPPED": 3
+    },
+    {
+      "phase": "postmerge-default-r2",
+      "PASS": 401,
+      "SKIPPED": 286
+    },
+    {
+      "phase": "postmerge-export",
+      "PASS": 21
+    },
+    {
+      "phase": "rag-browser-r2",
+      "PASS": 6
+    },
+    {
+      "phase": "release-default",
+      "PASS": 401,
+      "SKIPPED": 287
+    },
+    {
+      "phase": "sku-two-admins",
+      "PASS": 5,
+      "SKIPPED": 1
+    },
+    {
+      "phase": "v34",
+      "PASS": 2
+    }
+  ]
+}

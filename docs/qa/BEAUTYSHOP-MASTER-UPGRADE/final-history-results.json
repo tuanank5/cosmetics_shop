@@ -1,0 +1,81 @@
+{
+  "phase": "final-history",
+  "build": "FAIL",
+  "totals": {
+    "tests": 11,
+    "failures": 1,
+    "errors": 1,
+    "skipped": 0,
+    "passed": 9
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "tests": 11,
+      "failures": 1,
+      "errors": 1,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"AI_HISTORY_IT\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "listCursorSurvivesInsertAndDelete",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "boundsCursorAndExpiry",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "concurrentReplayAndDeletion",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "ownerGuardProviderAndCsrf",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "crashAfterSlotAndRecover",
+          "status": "ERROR",
+          "reason": ""
+        },
+        {
+          "name": "topologyFlywayAndJpa",
+          "status": "FAIL",
+          "reason": ""
+        },
+        {
+          "name": "permissionRotationAndDisabledWriter",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "ledgerConfigurationFailsClosedBeforeNamespaceWrites",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "validationAccessAndOutputBoundaries",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "repairDerivedMetadataAndReportLateDeletion",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "stalledPublisherCannotResurrectDeletedConversation",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

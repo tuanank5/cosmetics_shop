@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.ai.OpenAiWebsiteTest" tests="1" failures="1" errors="0" skipped="0" time="11.618"><testcase name="reindexAndAnswerThroughWebsite" classname="com.beautyshop.ai.OpenAiWebsiteTest" time="2.143"><failure message="See local diagnostic log; content omitted to prevent credentials in artifacts." /></testcase></testsuite>

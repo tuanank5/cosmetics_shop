@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.XacThucMigration_MariaDb_Test" tests="2" failures="0" errors="0" skipped="0" time="2.194"><testcase name="baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[1]" classname="com.beautyshop.integration.XacThucMigration_MariaDb_Test" time="1.453" /><testcase name="baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[2]" classname="com.beautyshop.integration.XacThucMigration_MariaDb_Test" time="0.694" /></testsuite>

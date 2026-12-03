@@ -1153,3 +1153,7 @@
 .analytics-notice p { margin: 0 0 var(--space-2); }
 .analytics-notice a { text-decoration: underline; }
 .analytics-choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.analytics-change summary { cursor: pointer; min-height: 44px; padding: 10px 0; text-decoration: underline; }
+.analytics-change summary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+.analytics-change[open] .analytics-choices { margin: var(--space-2) 0; }
+.analytics-change:not([open]) > .analytics-choices { display: none; }

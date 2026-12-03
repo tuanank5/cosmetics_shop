@@ -1,0 +1,46 @@
+{
+  "phase": "browser-refund-final",
+  "build": "PASS",
+  "totals": {
+    "PASS": 4
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "cases": [
+        {
+          "name": "webKitRefundSsr",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "cases": [
+        {
+          "name": "webKitSoanGuiVaDocHaiTabKhongJs",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "cases": [
+        {
+          "name": "webKitFaqVaTrangThaiChuaKiem",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "cases": [
+        {
+          "name": "webKitReindexAdmin",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

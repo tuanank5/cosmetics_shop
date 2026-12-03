@@ -97,6 +97,54 @@ public class DonHang_Repository {
         + ThanhToanMomo_Repository.sqlTrangThaiHienThi("d.ma_don_hang") + ") ELSE ("
         + sqlTrangThaiCOD("CONCAT('COD-', d.ma_don_hang)") + ") END";
 
+    /** Export uses exactly the list predicate and sorting; never a UI page limit. */
+    public List<java.util.Map<String,Object>> xuatDon(BoLocDonHangAdmin loc,Long maDon,int limit) {
+        var params=new LinkedHashMap<String,Object>();
+        var where=boLocXuat(loc,maDon,params);
+        return jdbc.sql("""
+            SELECT d.ma_don_hang_hien_thi AS don,d.ngay_tao,d.trang_thai,d.phuong_thuc_thanh_toan AS phuong_thuc,
+                d.tam_tinh,d.so_tien_giam,d.tam_tinh-d.so_tien_giam AS sau_giam,d.phi_chuan,d.giam_van_chuyen,
+                d.phi_van_chuyen,d.tong_thanh_toan,
+                COALESCE(h.thuc,0) AS hoan_thuc,COALESCE(h.mo_phong,0) AS hoan_mock,COALESCE(h.cho,0) AS hoan_cho,
+            """+TRANG_THAI_HIEU_LUC+"""
+                AS thanh_toan FROM don_hang d LEFT JOIN (
+                    SELECT t.ma_don_hang,
+                        SUM(CASE WHEN h.trang_thai='SUCCEEDED' AND h.nguon_thuc_thu<>'MOCK' AND h.ma_chung_tu IS NOT NULL THEN h.so_tien_yeu_cau ELSE 0 END) AS thuc,
+                        SUM(CASE WHEN h.trang_thai='SUCCEEDED' AND h.nguon_thuc_thu='MOCK' THEN h.so_tien_yeu_cau ELSE 0 END) AS mo_phong,
+                        SUM(CASE WHEN h.trang_thai='PENDING' THEN h.so_tien_yeu_cau ELSE 0 END) AS cho
+                    FROM so_hoan_tien h JOIN lan_thanh_toan t USING(ma_lan_thanh_toan) GROUP BY t.ma_don_hang
+                ) h ON h.ma_don_hang=d.ma_don_hang
+            """+where+" ORDER BY "+thuTu(loc)+" LIMIT :limit").params(params).param("limit",limit).query().listOfRows();
+    }
+
+    public List<java.util.Map<String,Object>> xuatChiTiet(BoLocDonHangAdmin loc,Long maDon,int limit) {
+        var params=new LinkedHashMap<String,Object>();var where=boLocXuat(loc,maDon,params);
+        return jdbc.sql("""
+            SELECT d.ma_don_hang_hien_thi AS don,c.sku_khi_dat AS sku,c.ten_san_pham_khi_dat AS san_pham,
+                c.ten_bien_the_khi_dat AS bien_the,c.so_luong,c.don_gia,c.don_gia*c.so_luong AS truoc_giam,
+                c.giam_hang,c.don_gia*c.so_luong-c.giam_hang AS sau_giam
+            FROM don_hang d JOIN chi_tiet_don_hang c USING(ma_don_hang)
+            """+where+" ORDER BY "+thuTu(loc)+",c.ma_chi_tiet_don_hang LIMIT :limit")
+            .params(params).param("limit",limit).query().listOfRows();
+    }
+
+    public List<java.util.Map<String,Object>> xuatThanhToan(BoLocDonHangAdmin loc,Long maDon,int limit) {
+        var params=new LinkedHashMap<String,Object>();var where=boLocXuat(loc,maDon,params);
+        return jdbc.sql("""
+            SELECT d.ma_don_hang_hien_thi AS don,t.ma_hien_thi AS lan,t.cong_thanh_toan AS cong,
+                t.so_tien,t.trang_thai,t.ngay_tao,t.ngay_thanh_toan,
+                CASE WHEN t.cong_thanh_toan='MOMO_MOCK' THEN 'MOCK' ELSE 'Theo cấu hình provider; chưa chứng minh LIVE' END AS moi_truong
+            FROM don_hang d JOIN lan_thanh_toan t USING(ma_don_hang)
+            """+where+" ORDER BY "+thuTu(loc)+",t.ma_lan_thanh_toan LIMIT :limit")
+            .params(params).param("limit",limit).query().listOfRows();
+    }
+
+    private static String boLocXuat(BoLocDonHangAdmin loc,Long maDon,java.util.Map<String,Object> params) {
+        var where=new StringBuilder(" WHERE 1=1");themBoLoc(loc,params,where);
+        if(maDon!=null){where.append(" AND d.ma_don_hang=:don");params.put("don",maDon);}
+        return where.toString();
+    }
+
     public Page<DongDonAdmin> danhSachAdmin(BoLocDonHangAdmin loc, Pageable pageable) {
         var thamSo = new LinkedHashMap<String, Object>();
         var dieuKien = new StringBuilder(" WHERE 1 = 1");
@@ -217,6 +265,13 @@ public class DonHang_Repository {
             INSERT INTO van_chuyen (ma_don_hang, trang_thai, ngay_gui_hang)
             VALUES (?, 'SHIPPING', UTC_TIMESTAMP(6))
             """).param(maDon).update();
+    }
+
+    public void ghiMocVanChuyen(long order,long actor,String status) {
+        jdbc.sql("""
+            INSERT INTO lich_su_van_chuyen(ma_don_hang,ma_admin,trang_thai,ma_van_don,don_vi_van_chuyen)
+            SELECT ma_don_hang,?,?,ma_van_don,don_vi_van_chuyen FROM van_chuyen WHERE ma_don_hang=?
+            """).params(actor,status,order).update();
     }
 
     public Optional<VanChuyen> timVanChuyen(long maDon) {

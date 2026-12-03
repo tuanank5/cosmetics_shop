@@ -1,0 +1,5 @@
+﻿schema=qa_data_ai02_ci_20261203_085918
+MariaDB=127.0.0.1:33392
+AI=MOCK/OFF; live key not passed
+tests=DonHangCOD_MariaDb_Test,PhieuGiamGia_MariaDb_Test,Momo_MariaDb_Test,BusinessPlus_MariaDb_Test,Analytics_MariaDb_Test,XacThuc_MariaDb_Test,XacThucDaPhuongThuc_MariaDb_Test,NhapCatalog_MariaDb_Test
+started_utc=2026-12-03T01:59:19.9113433+00:00

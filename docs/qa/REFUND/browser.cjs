@@ -79,14 +79,14 @@ let step = 'launch';
     step = 'cash dashboard';
     await admin.goto('/admin/dashboard');
     const summary = admin.getByRole('region', {name:'Dòng tiền theo kỳ và tháng'});
-    const shots = path.resolve(__dirname, '../../ui/screenshots/02-REFUND');
+    const shots = process.env.QA_SCREENSHOT_DIR || path.resolve(__dirname, '../../ui/screenshots/02-REFUND');
     fs.mkdirSync(shots, {recursive:true});
     for (const width of [320,768,1920]) {
       await admin.setViewportSize({width,height:900});
       assert.match(await summary.innerText(), /Thực thu ròng/);
       const bounds=await summary.boundingBox();
       assert.ok(bounds.width <= width, 'table exceeds viewport');
-      await summary.screenshot({path:path.join(shots,'dong-tien-'+width+'.png')});
+      if(process.env.QA_SCREENSHOTS !== 'false')await summary.screenshot({path:path.join(shots,'dong-tien-'+width+'.png')});
     }
     console.log('[REFUND WebKit] PASS Admin SSR/PRG, CSRF, COD unpaid, ownership, full RETURN and same-Admin fixture verification');
   } finally {

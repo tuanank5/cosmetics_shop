@@ -1,0 +1,2837 @@
+{
+  "mode": "SELECT ONLY; no app context, migration, grants or writes",
+  "schemas": [
+    {
+      "schema": "beautyshop_demo",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1490427686",
+          "0"
+        ]
+      ]
+    },
+    {
+      "schema": "beautyshop_demo_20261202",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ],
+        [
+          "28",
+          "cho phep goi y phieu giam gia",
+          "V28__cho_phep_goi_y_phieu_giam_gia.sql",
+          "-912758981",
+          "1"
+        ],
+        [
+          "29",
+          "thu vien anh san pham",
+          "V29__thu_vien_anh_san_pham.sql",
+          "1187491535",
+          "1"
+        ],
+        [
+          "30",
+          "phan tich truy cap",
+          "V30__phan_tich_truy_cap.sql",
+          "-1478115821",
+          "1"
+        ],
+        [
+          "32",
+          "bien nhan nhap catalog",
+          "V32__bien_nhan_nhap_catalog.sql",
+          "-1459851109",
+          "1"
+        ],
+        [
+          "33",
+          "tro chuyen ho tro chung",
+          "V33__tro_chuyen_ho_tro_chung.sql",
+          "-1220581549",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [
+        [
+          "APPROVED",
+          "7"
+        ],
+        [
+          "DRAFT",
+          "206"
+        ]
+      ],
+      "job_counts": [
+        [
+          "INACTIVE",
+          "1"
+        ],
+        [
+          "READY",
+          "31"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "42"
+        ]
+      ]
+    },
+    {
+      "schema": "beautyshop_demo_v17",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ]
+      ]
+    },
+    {
+      "schema": "core01_qa_20261130_0119",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ]
+      ]
+    },
+    {
+      "schema": "core01_qa_20261130_0121",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1225323721",
+          "1"
+        ]
+      ]
+    },
+    {
+      "schema": "core01_qa_20261130_0124",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "-1496234329",
+          "1"
+        ]
+      ]
+    },
+    {
+      "schema": "core01_qa_20261130_0124_restore",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "-1496234329",
+          "1"
+        ]
+      ]
+    },
+    {
+      "schema": "core01_qa_20261130_0130",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "-1496234329",
+          "1"
+        ]
+      ]
+    },
+    {
+      "schema": "core01_release_34b88d7de24a421a9c4218f616003c0e",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_ai_knowledge_bulk_01_20261203",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [
+        [
+          "APPROVED",
+          "152"
+        ],
+        [
+          "DRAFT",
+          "629"
+        ],
+        [
+          "REJECTED",
+          "29"
+        ],
+        [
+          "SUPERSEDED",
+          "10"
+        ]
+      ],
+      "job_counts": [
+        [
+          "FAILED",
+          "10"
+        ],
+        [
+          "PENDING",
+          "172"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_ai_knowledge_bulk_02_20261203",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [
+        [
+          "APPROVED",
+          "4"
+        ],
+        [
+          "DRAFT",
+          "4"
+        ]
+      ],
+      "job_counts": [
+        [
+          "PENDING",
+          "4"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_data_ai02_20261202",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [
+        [
+          "APPROVED",
+          "13"
+        ]
+      ],
+      "job_counts": [
+        [
+          "INACTIVE",
+          "14"
+        ],
+        [
+          "READY",
+          "10"
+        ]
+      ],
+      "vectors": [
+        [
+          "5"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "5"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_data_ai02_bulk_02_20261203",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [
+        [
+          "APPROVED",
+          "1"
+        ]
+      ],
+      "job_counts": [
+        [
+          "INACTIVE",
+          "1"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "5"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_data_ai02_bulk_20261203",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [
+        [
+          "APPROVED",
+          "1"
+        ]
+      ],
+      "job_counts": [
+        [
+          "INACTIVE",
+          "1"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "5"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_data_ai02_provider_20261202",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [
+        [
+          "APPROVED",
+          "3"
+        ]
+      ],
+      "job_counts": [
+        [
+          "INACTIVE",
+          "1"
+        ],
+        [
+          "READY",
+          "2"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_data_ai02_transition_20261202",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [],
+      "job_counts": [
+        [
+          "PENDING",
+          "1"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "schema": "qa_master_20261203_061512",
+      "server": "127.0.0.1:3306",
+      "history": [
+        [
+          "1",
+          "khoi tao co so du lieu",
+          "V1__khoi_tao_co_so_du_lieu.sql",
+          "-1659280632",
+          "1"
+        ],
+        [
+          "2",
+          "ghi nhan tru kho cod",
+          "V2__ghi_nhan_tru_kho_cod.sql",
+          "1666293548",
+          "1"
+        ],
+        [
+          "3",
+          "ghi nhan gop gio hang",
+          "V3__ghi_nhan_gop_gio_hang.sql",
+          "-534203273",
+          "1"
+        ],
+        [
+          "4",
+          "them phien ban xac thuc",
+          "V4__them_phien_ban_xac_thuc.sql",
+          "1565813462",
+          "1"
+        ],
+        [
+          "5",
+          "nap faq beautyshop",
+          "V5__nap_faq_beautyshop.sql",
+          "-487335215",
+          "1"
+        ],
+        [
+          "6",
+          "them danh tinh oauth",
+          "V6__them_danh_tinh_oauth.sql",
+          "-413680991",
+          "1"
+        ],
+        [
+          "7",
+          "xac thuc da phuong thuc",
+          "V7__xac_thuc_da_phuong_thuc.sql",
+          "-1742517093",
+          "1"
+        ],
+        [
+          "8",
+          "nhat ky nghiep vu",
+          "V8__nhat_ky_nghiep_vu.sql",
+          "-1065799483",
+          "1"
+        ],
+        [
+          "9",
+          "phieu giam gia hai slot",
+          "V9__phieu_giam_gia_hai_slot.sql",
+          "-760843847",
+          "1"
+        ],
+        [
+          "10",
+          "thu trang thai tai khoan",
+          "V10__thu_trang_thai_tai_khoan.sql",
+          "1246516888",
+          "1"
+        ],
+        [
+          "11",
+          "kiem dinh hang tra",
+          "V11__kiem_dinh_hang_tra.sql",
+          "-1921380098",
+          "1"
+        ],
+        [
+          "12",
+          "so hoan tien",
+          "V12__so_hoan_tien.sql",
+          "-649184741",
+          "1"
+        ],
+        [
+          "13",
+          "chung tu hoan cod",
+          "V13__chung_tu_hoan_cod.sql",
+          "-425203011",
+          "1"
+        ],
+        [
+          "14",
+          "thong bao khuyen mai",
+          "V14__thong_bao_khuyen_mai.sql",
+          "-1377653175",
+          "1"
+        ],
+        [
+          "15",
+          "ma nghiep vu",
+          "V15__ma_nghiep_vu.sql",
+          "1961304180",
+          "1"
+        ],
+        [
+          "16",
+          "ma khach hang va thanh toan",
+          "V16__ma_khach_hang_va_thanh_toan.sql",
+          "-1617065937",
+          "1"
+        ],
+        [
+          "17",
+          "kenh khuyen mai va sao luu",
+          "V17__kenh_khuyen_mai_va_sao_luu.sql",
+          "1516480124",
+          "1"
+        ],
+        [
+          "18",
+          "ma phieu giam gia tu dong",
+          "V18__ma_phieu_giam_gia_tu_dong.sql",
+          "813619614",
+          "1"
+        ],
+        [
+          "19",
+          "anh dai dien san pham",
+          "V19__anh_dai_dien_san_pham.sql",
+          "-339576747",
+          "1"
+        ],
+        [
+          "20",
+          "ma bien the tu dong",
+          "V20__ma_bien_the_tu_dong.sql",
+          "-1411640712",
+          "1"
+        ],
+        [
+          "21",
+          "loai yeu cau doi tra",
+          "V21__loai_yeu_cau_doi_tra.sql",
+          "1136233342",
+          "1"
+        ],
+        [
+          "23",
+          "tro chuyen ho tro",
+          "V23__tro_chuyen_ho_tro.sql",
+          "-1702225566",
+          "1"
+        ],
+        [
+          "24",
+          "chi muc tu van json",
+          "V24__chi_muc_tu_van_json.sql",
+          "1464606215",
+          "1"
+        ],
+        [
+          "26",
+          "luu tru va bo oauth legacy",
+          "V26__luu_tru_va_bo_oauth_legacy.sql",
+          "1056496926",
+          "1"
+        ],
+        [
+          "27",
+          "kien thuc va hang doi",
+          "V27__kien_thuc_va_hang_doi.sql",
+          "1830750897",
+          "1"
+        ],
+        [
+          "28",
+          "cho phep goi y phieu giam gia",
+          "V28__cho_phep_goi_y_phieu_giam_gia.sql",
+          "-912758981",
+          "1"
+        ],
+        [
+          "29",
+          "thu vien anh san pham",
+          "V29__thu_vien_anh_san_pham.sql",
+          "1187491535",
+          "1"
+        ],
+        [
+          "30",
+          "phan tich truy cap",
+          "V30__phan_tich_truy_cap.sql",
+          "-1478115821",
+          "1"
+        ],
+        [
+          "32",
+          "bien nhan nhap catalog",
+          "V32__bien_nhan_nhap_catalog.sql",
+          "-1459851109",
+          "1"
+        ],
+        [
+          "33",
+          "tro chuyen ho tro chung",
+          "V33__tro_chuyen_ho_tro_chung.sql",
+          "-1220581549",
+          "1"
+        ]
+      ],
+      "knowledge_counts": [],
+      "job_counts": [
+        [
+          "DISABLED",
+          "5"
+        ],
+        [
+          "PENDING",
+          "45"
+        ]
+      ],
+      "json_vectors": [
+        [
+          "0"
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

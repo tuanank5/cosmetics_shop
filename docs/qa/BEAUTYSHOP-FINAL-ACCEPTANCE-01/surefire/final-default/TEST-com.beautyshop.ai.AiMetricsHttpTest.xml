@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.ai.AiMetricsHttpTest" tests="1" failures="0" errors="0" skipped="0" time="0.988"><testcase name="readTimeoutKhongTaoPhanHoiGia" classname="com.beautyshop.ai.AiMetricsHttpTest" time="0.958" /></testsuite>

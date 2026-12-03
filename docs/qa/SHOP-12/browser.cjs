@@ -16,18 +16,20 @@ async function verify(baseUrl) {
         };
         const pages = new Map([
             ['about', 'Giới thiệu'], ['contact', 'Liên hệ'], ['buying', 'Hướng dẫn mua hàng'],
-            ['payment', 'Thanh toán'], ['shipping', 'Vận chuyển'], ['returns', 'Đổi trả'],
-            ['privacy', 'Bảo mật'], ['terms', 'Điều khoản'], ['faq', 'Câu hỏi thường gặp']
+            ['payment', 'Chính sách mua hàng và thanh toán'], ['warranty','Chính sách bảo hành'],
+            ['shipping', 'Vận chuyển'], ['returns', 'Chính sách đổi trả và hoàn tiền'],
+            ['privacy', 'Chính sách bảo mật thông tin'], ['terms', 'Điều khoản'], ['faq', 'Câu hỏi thường gặp']
         ]);
         for (const [path, label] of pages) {
             await go('/');
-            const group = page.locator('[data-shop-links]');
-            await group.locator('summary').press('Enter');
-            await group.getByRole('link', { name: label, exact: true }).press('Enter');
+            const link=page.locator('footer a[href="/shop/'+path+'"]');
+            assert.equal(await link.isVisible(),true);
+            await link.press('Enter');
             await page.waitForURL(baseUrl + '/shop/' + path);
             assert.equal(await page.locator('main h1').textContent(), label);
             assert.equal(await page.locator('.footer-brand img').getAttribute('alt'), 'BeautyShop');
-            assert.equal(await page.locator('.footer-contact iframe').count(), 1);
+            assert.equal(await page.locator('.footer-map a[href^="https://www.google.com/maps/"]').isVisible(),true);
+            assert.equal(await page.locator('.footer-map iframe').count(),0);
         }
         const search = page.getByRole('searchbox', { name: 'Từ khóa' });
         await search.fill('doi tra');
@@ -40,7 +42,7 @@ async function verify(baseUrl) {
         const resultLink = page.locator('main').getByRole('link', { name: 'Xem trang liên quan' });
         await resultLink.press('Enter');
         await page.waitForURL(new URL('/login', baseUrl).href);
-        console.log('[SHOP-12 WebKit] PASS 9 footer destinations, mobile keyboard with JavaScript disabled, FAQ filter and guest auth boundary');
+        console.log('[SHOP-12 WebKit] PASS 10 footer destinations, mobile keyboard with JavaScript disabled, FAQ filter and guest auth boundary');
     } finally {
         await browser.close();
     }

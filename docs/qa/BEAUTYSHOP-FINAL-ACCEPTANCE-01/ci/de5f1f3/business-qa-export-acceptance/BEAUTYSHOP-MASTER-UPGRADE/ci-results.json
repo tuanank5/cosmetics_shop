@@ -1,0 +1,141 @@
+{
+  "phase": "ci",
+  "build": "PASS",
+  "totals": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 21
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "freeTextEmailFilterMustNotLeakIntoWorkbookMetadata",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "knowledgeDefaultKeepsDraftScopeAndAllIncludesApproved",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "cashflowKeepsActualReceiptAndRefundDatesSeparateFromOperationalRevenue",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[7]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[8]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[9]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[10]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[11]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[12]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[13]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "analyticsWorkbookMatchesDateGroupsAndRetentionWithoutConsentIdentifiers",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.ExportLimitsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "tenThousandRowsAcceptedAndOversizeOutputCleansSpillFiles",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "twoExportsProceedThirdIsRejectedAndSlotsRecoverAfterFailure",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

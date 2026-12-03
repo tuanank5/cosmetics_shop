@@ -1,0 +1,2 @@
+$env:MASTER_ANALYTICS_BROWSER='true'
+$env:QA_VECTOR_NATIVE='false'

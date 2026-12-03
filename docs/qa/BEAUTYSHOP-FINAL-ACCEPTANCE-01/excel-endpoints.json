@@ -1,0 +1,249 @@
+[
+  {
+    "endpoint": "/admin/exports/orders.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "orderId + trạng thái + ngày VN",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[1]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/products.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "product/category/brand/active",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[2]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/payments.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "orderId + trạng thái",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[3]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/revenue.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS aggregate-specific test",
+    "filter_contract": "from/to + ngày thu/chi",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[4]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/users.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "q/role/active",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[5]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/vouchers.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "q/active",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[6]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/returns.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "orderId",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[7]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/refunds.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "orderId",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[8]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/inventory.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "product/category/brand/active",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[9]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/reviews.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "product/stars/status",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[10]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/knowledge.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "sku/state/field/name; mặc định DRAFT",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[11]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/rag.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS",
+    "filter_contract": "jobState",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[12]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  },
+  {
+    "endpoint": "/admin/exports/analytics.xlsx",
+    "status": "PASS",
+    "admin": "PASS",
+    "guest": "DENIED",
+    "customer_a": "DENIED",
+    "customer_b": "DENIED",
+    "filtered_and_all": "PASS",
+    "page_99_does_not_limit": "PASS",
+    "poi_open": "PASS",
+    "row_reconciliation": "PASS aggregate-specific test",
+    "filter_contract": "from/to + retention 30 ngày",
+    "capacity_checks": "Shared writer/service: 10000/10001 rows, 20 MB, 2 simultaneous tasks",
+    "evidence": [
+      "surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+      "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[13]",
+      "surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml"
+    ]
+  }
+]

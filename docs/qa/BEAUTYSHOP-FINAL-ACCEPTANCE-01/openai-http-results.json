@@ -1,0 +1,19 @@
+{
+  "phase": "openai-http",
+  "build": "FAIL",
+  "totals": {
+    "FAIL": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.ai.OpenAiWebsiteTest",
+      "cases": [
+        {
+          "name": "reindexAndAnswerThroughWebsite",
+          "status": "FAIL"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

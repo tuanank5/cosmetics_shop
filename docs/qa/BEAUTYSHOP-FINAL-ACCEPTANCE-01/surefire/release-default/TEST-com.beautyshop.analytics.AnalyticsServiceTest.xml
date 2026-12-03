@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.analytics.AnalyticsServiceTest" tests="2" failures="0" errors="0" skipped="0" time="0.134"><testcase name="hangDoiGioiHanVaChiGhiMotLoNho" classname="com.beautyshop.analytics.AnalyticsServiceTest" time="0.073" /><testcase name="chiLuuBamCuaLuaChonVaDungMocUtc" classname="com.beautyshop.analytics.AnalyticsServiceTest" time="0.003" /></testsuite>

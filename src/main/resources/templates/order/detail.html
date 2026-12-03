@@ -13,6 +13,7 @@
     </a>
     <header class="admin-detail-head">
         <h1>Chi tiết đơn hàng</h1>
+        <div th:replace="~{fragments/export :: buttons('payments', 'thanh toán')}"></div>
         <div class="admin-inline">
             <div class="admin-order-detail__identity">
                 <strong class="admin-code" data-order-code th:text="${don.maHienThi}"></strong>
@@ -83,6 +84,20 @@
         </section>
     </div>
     <div th:replace="~{fragments/lich-su-thanh-toan :: lichSu(true)}"></div>
+      <div th:replace="~{fragments/shipping :: history}"></div>
+      <section class="admin-panel" th:if="${shipment != null and shipment.shipment != null and don.trangThai.name() == 'SHIPPING'}">
+        <h2>Cập nhật vận chuyển thủ công</h2>
+        <form method="post" th:action="@{/admin/orders/{id}/shipment(id=${don.maDonHang})}" class="catalog-form">
+          <input type="hidden" name="phienBan" th:value="${shipment.shipment.phienBan}">
+          <th:block th:replace="~{fragments/admin-table :: listSource(${orderListFields})}"></th:block>
+          <label>Mã vận đơn<input name="maVanDon" maxlength="100" th:value="${shipment.shipment.maVanDon}"></label>
+          <label>Đơn vị vận chuyển<input name="donViVanChuyen" maxlength="100" th:value="${shipment.shipment.donViVanChuyen}"></label>
+          <label>Bàn giao (giờ Việt Nam)<input name="banGiaoLuc" type="datetime-local" th:value="${shipment.shipment.gioBanGiao() == null ? null : #temporals.format(shipment.shipment.gioBanGiao(),'yyyy-MM-dd''T''HH:mm')}"></label>
+          <label>Ngày giao dự kiến<input name="ngayDuKien" type="date" th:value="${shipment.shipment.ngayDuKien}"></label>
+          <label>Ghi chú giao thất bại<textarea name="ghiChuGiaoThatBai" maxlength="500" th:text="${shipment.shipment.ghiChuGiaoThatBai}"></textarea></label>
+          <button class="btn btn--primary">Lưu vận chuyển</button>
+        </form>
+      </section>
     <div class="admin-order-layout">
         <div class="admin-stack">
             <section class="admin-panel admin-panel--table">

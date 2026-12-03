@@ -1,0 +1,225 @@
+{
+  "phase": "ci",
+  "build": "PASS",
+  "totals": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 25
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"P01_MARIADB_TEST\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "previewImportRepeatAndRejectWithoutApproval",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "schedulerFindsCommittedProductWithoutAdminReindex",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")",
+        "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+\")"
+      ],
+      "cases": [
+        {
+          "name": "downstreamFailureRollsBackSupersedeNewApprovalAuditAndQueue",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rejectsManyAndKeepsPreviousApprovedEvidence",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "finalConfirmationChecksSnapshotAgainAndCannotUseAnotherSession",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "invalidSecondFieldRollsBackAllAndWritesFailedAudit",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "approvalAndRejectionNeedExplicitConfirmationAndTokenCannotReplay",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "allStatusFilterUsesContiguousDraftFormIndexesAndRejectsTamperedInput",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rendersOneDraftAndBlockedReasonWithSeparateVerificationAction",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "guestMustSignIn",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "oneQueueEntryPerProductEvenAcrossTwoCallsInSameTransaction",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "filtersGroupsAndPaginatesWithoutMultiplyingFieldsBySku",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "requiresPerFieldAttestationBeforeConfirmation",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "concurrentReviewersWithSameBaselineHaveExactlyOneWinner",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "customerCannotReadOrBulkWrite",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "replacesOnlyTheApprovedEvidenceForChosenField",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "queuesEachChangedProductExactlyOnceInOneBatch",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminStillNeedsCsrfAndLegacyRouteCannotBypassReview",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "approvesMultipleFieldsQueuesOnceAndAuditsEachField",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "competingDraftsDuplicateIdsAndReplayCannotDoubleApproveOrQueue",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "duplicateCsvOnlyCreatesOneDraftAndNeverApprovesOrQueues",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE_BULK\",matches=\"true\")",
+        "@EnabledIfEnvironmentVariable(named=\"DB_URL\",matches=\"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_data_ai02_[a-z0-9_]+\")"
+      ],
+      "cases": [
+        {
+          "name": "haiAdminKhacNhauXacNhanDongThoiChiMotNguoiThangVaAuditDungActor",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.KienThucMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_KNOWLEDGE\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "committedCatalogAndModeratedImport",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_SHOPPING_ADVISOR\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "approvedCatalogAndLivePrices",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.VectorMariaDbTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"QA_VECTOR_NATIVE\",matches=\"true|false\")"
+      ],
+      "cases": [
+        {
+          "name": "fixture",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

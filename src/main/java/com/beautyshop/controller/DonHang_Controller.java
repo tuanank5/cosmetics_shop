@@ -31,8 +31,11 @@ class DonHang_Controller {
     private final GioHang_Service gioHang;
 
     private final PhienMuaLai phienMuaLai;
+    private final com.beautyshop.service.VanChuyen_Service vanChuyenService;
 
-    DonHang_Controller(DonHang_Service donHangService, SauMua_Service sauMua, GioHang_Service gioHang, PhienMuaLai phienMuaLai) {
+    DonHang_Controller(DonHang_Service donHangService, SauMua_Service sauMua, GioHang_Service gioHang, PhienMuaLai phienMuaLai,
+            com.beautyshop.service.VanChuyen_Service vanChuyenService) {
+        this.vanChuyenService=vanChuyenService;
         this.phienMuaLai = phienMuaLai;
         this.gioHang = gioHang;
         this.donHangService = donHangService;
@@ -68,6 +71,7 @@ class DonHang_Controller {
                    @RequestParam Map<String, String> thamSo,
                    @RequestParam(name = "listStatus", required = false) List<OrderStatus> trangThai, Model model) {
         var chiTiet = donHangService.chiTietCustomer(id);
+        model.addAttribute("shipment",vanChuyenService.xemCustomer(id));
         var don = chiTiet.don();
         List<OrderStatus> tienTrinh = "MOMO".equals(don.phuongThuc())
             ? TIEN_TRINH : TIEN_TRINH.subList(1, TIEN_TRINH.size());

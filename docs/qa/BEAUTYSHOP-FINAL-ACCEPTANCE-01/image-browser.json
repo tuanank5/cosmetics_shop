@@ -1,0 +1,14 @@
+{
+  "browser": "chrome",
+  "widths": [
+    1440,
+    390
+  ],
+  "checks": [
+    "3 previews, invalid content, oversize, reorder, representative selection",
+    "Actual authenticated multipart POST, persisted order and primary",
+    "Same 3 shared photos with both Vanicream URLs isolated per selected SKU",
+    "ArrowRight, Home, click, and fallback to representative after a missing image returned HTTP 404",
+    "Secondary photo removal and catalog regression"
+  ]
+}

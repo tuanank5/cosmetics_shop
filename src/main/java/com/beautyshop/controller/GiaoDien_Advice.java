@@ -1,6 +1,5 @@
 package com.beautyshop.controller;
 
-import com.beautyshop.analytics.Analytics_Adapter;
 import com.beautyshop.cart.GioKhach;
 import com.beautyshop.config.GioVietNam;
 import com.beautyshop.config.LienHeCuaHang;
@@ -46,7 +45,6 @@ public class GiaoDien_Advice {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         model.addAttribute("uiPath", path);
         model.addAttribute("gioVietNam", gioVietNam);
-        model.addAttribute("analyticsChoice", Analytics_Adapter.trangThaiLuaChon(request));
         model.addAttribute("lienHeCuaHang", lienHe);
         if (!"GET".equals(request.getMethod()) && !"POST".equals(request.getMethod())) return;
         if (path.equals("/error") || path.equals("/admin") || path.startsWith("/payment/") || path.startsWith("/admin/")) return;

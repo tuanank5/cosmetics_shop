@@ -1,0 +1,5 @@
+﻿schema=qa_master_20261203_090237
+MariaDB=127.0.0.1:33392
+AI=MOCK/OFF; live key not passed
+tests=ThuTaiKhoan_MariaDb_Test,SauMua_MongoDanhGia_Test,MongoDanhGia_Store_Test#haiNguoiGhiCungMucChiMotLanThanhCong+indexSaiChanGhiVaKhongSuaDuLieu+indexDuocTaoVaKhoaDuyNhatChanTrungDongDon+aggregationTrungBinhPhanBoNhieuSanPhamVaToanCuaHang+findAndModifyTheoPhienBanVaTrangThaiLocAdmin+phanTrangAdminVaCongKhaiMoiNhatTruoc+khiTrungThoiDiemThiSapTheoIdVaDemDungBoLocQuaCacTrang
+started_utc=2026-12-03T02:02:38.8392563+00:00

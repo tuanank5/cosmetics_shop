@@ -1,0 +1,4 @@
+﻿schema=qa_master_accept_20261203_092218
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=DonHangCOD_MariaDb_Test,PhieuGiamGia_MariaDb_Test,Momo_MariaDb_Test,BusinessPlus_MariaDb_Test,Analytics_MariaDb_Test,XacThuc_MariaDb_Test,XacThucDaPhuongThuc_MariaDb_Test,NhapCatalog_MariaDb_Test,HoanTien_MariaDb_Test,KiemDinhDoiTra_MariaDb_Test,CatalogDonHang_MariaDb_Test

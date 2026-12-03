@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.CatalogXlsx_ReaderTest" tests="3" failures="0" errors="0" skipped="0" time="0.231"><testcase name="docMauTiengVietVaGiaNhapTheoDinhDangDiaPhuong" classname="com.beautyshop.service.CatalogXlsx_ReaderTest" time="0.09" /><testcase name="tuChoiSheetSaiCongThucVaQuaNhieuDong" classname="com.beautyshop.service.CatalogXlsx_ReaderTest" time="0.13" /><testcase name="chanDungLuongMacroLienKetNgoaiVaDtd" classname="com.beautyshop.service.CatalogXlsx_ReaderTest" time="0.009" /></testsuite>

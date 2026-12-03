@@ -1,0 +1,575 @@
+{
+  "phase": "phase4",
+  "totals": {
+    "tests": 100,
+    "failures": 0,
+    "errors": 1,
+    "skipped": 0,
+    "passed": 99
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "gioiHanSpamVaXoaKhiHetHan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.analytics.AnalyticsConsentPagesTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[7]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[8]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[9]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[10]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[11]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "unsafeReturnTargetsNeverRedirect(String)[12]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "initialAndKnownChoicesAreDistinct",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "csrfAndInvalidChoiceCannotWrite",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "storageFailureDoesNotPublishCookieOrSuccessAndRetainsRetry",
+          "status": "ERROR",
+          "reason": ""
+        },
+        {
+          "name": "saveReturnsToValidatedOriginAndKeepsCookieSecurity",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.analytics.AnalyticsServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "hangDoiGioiHanVaChiGhiMotLoNho",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "chiLuuBamCuaLuaChonVaDungMocUtc",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.controller.admin.AdminAnalyticsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "baoCaoHienLoiKhiKhoPhanTichKhongSanSang",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.controller.GiaoDienPagesTest",
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "registerValidationKeepsSafeFieldsAndLinksErrorsWithoutEchoingPassword",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "accordionRenderNguonAnhVaKhongLongRadioTrongLinkChiTiet(int)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "accordionRenderNguonAnhVaKhongLongRadioTrongLinkChiTiet(int)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "accordionRenderNguonAnhVaKhongLongRadioTrongLinkChiTiet(int)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "footerAdminCoQuanTriVaKhongCoDichCustomer",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[7]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "bootErrorsUseVietnameseViewsAndDoNotExposeDetails(int, String)[8]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "loginKeepsPasswordFormWhenNoOAuthProviderIsConfigured",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "badgeDemDonViVaCoTenTruyCap(int, int)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "badgeDemDonViVaCoTenTruyCap(int, int)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "badgeDemDonViVaCoTenTruyCap(int, int)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "badgeDemDonViVaCoTenTruyCap(int, int)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "theSanPhamHienSaoTrungBinhTuMotTruyVanTomTat",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "footerGuestChiCoDichCongKhai",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "guestCanCompareSkusAndOnlySubmitTheCurrentSku",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "productActionsFollowTheAuthenticatedRole(String, boolean)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "productActionsFollowTheAuthenticatedRole(String, boolean)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "currentChiDanhDauDungTrang(String, String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "currentChiDanhDauDungTrang(String, String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "currentChiDanhDauDungTrang(String, String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "currentChiDanhDauDungTrang(String, String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogChiChapNhanHaiTrangThaiHienThiBoLoc(String, String, boolean)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogChiChapNhanHaiTrangThaiHienThiBoLoc(String, String, boolean)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogChiChapNhanHaiTrangThaiHienThiBoLoc(String, String, boolean)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogChiChapNhanHaiTrangThaiHienThiBoLoc(String, String, boolean)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "guestBadgeCountsUnitsAndNavigationMarksCurrentPage",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "footerKhachGanNhanDiaChiDemoVaChiTaoIframeKhiTuongTac",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "wishlistTrongHeaderDanhChoGuestVaCustomer",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "homeChuong5VanHienLoiMoiKhiRongHoacCatalogLoi",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogFragmentsFormatMoneyEscapeNamesAndKeepPaginationFilters",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "khoDanhGiaLoiThiTrangChiTietVanHienVaBaoTamThoi",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogExplainsEmptyStatesAndEscapesTheSearchValueInBothFieldAndChip",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogTienDoLayDungPageVaTuDocLaiTrangCuoi(int, int, int)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogTienDoLayDungPageVaTuDocLaiTrangCuoi(int, int, int)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogTienDoLayDungPageVaTuDocLaiTrangCuoi(int, int, int)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogTienDoLayDungPageVaTuDocLaiTrangCuoi(int, int, int)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogTienDoLayDungPageVaTuDocLaiTrangCuoi(int, int, int)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogTienDoLayDungPageVaTuDocLaiTrangCuoi(int, int, int)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogTienDoLayDungPageVaTuDocLaiTrangCuoi(int, int, int)[7]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "soldOutSelectionHasItsOwnImageAndPublicReviewsButNoPurchaseForm",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogKhongBiaKhoangKhiPageRongNhungTongConSanPham",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "errorPageOffersAdminDashboardOnlyToAdmin",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "menuKhamPhaDungDichBoLocVaGiuFormTimKiem",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "footerCustomerCoDanhSachCaNhan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogOptionalPreviewDoesNotInventWishlistPostOrChangeTheProductLink",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[7]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogDemBaBoLocKhongDemTuKhoaSapXepHayPhanTrang(int)[8]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "danhGiaPhanTrangGiuBienTheVaNeoVeKhuDanhGia",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogAnhCoFallbackSsrVaKhongGuiUrlRong(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogAnhCoFallbackSsrVaKhongGuiUrlRong(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogAnhCoFallbackSsrVaKhongGuiUrlRong(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogAnhCoFallbackSsrVaKhongGuiUrlRong(String)[4]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogAnhCoFallbackSsrVaKhongGuiUrlRong(String)[5]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "catalogAnhCoFallbackSsrVaKhongGuiUrlRong(String)[6]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "headerDemYeuThichMotLanMoiTrangVaAnKhiLoiCoSoDuLieu",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "homeHienSanPhamNoiBatTruocFooterVaDungLaiTheSanPham",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "menuKhamPhaGiuDungVaiTro(String, boolean)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "menuKhamPhaGiuDungVaiTro(String, boolean)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "productReturnKeepsOnlyTypedSourceAndRespectsContextPath",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.controller.ThongTinCuaHang_ControllerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [],
+      "cases": [
+        {
+          "name": "productionTatKeCaKhiBatCoVaKemProfileDev",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "coXemTruocMoDongThoiTrangVaLinkTrenDev",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "duyetChinhSachMoTrangProduction",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "macDinhTatCaTrangVaLinkXemTruoc",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "build": "FAIL"
+}

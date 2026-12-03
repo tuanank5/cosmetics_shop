@@ -1,0 +1,5 @@
+﻿schema=qa_data_ai02_accept_20261203
+test_schema=qa_data_ai02_accept_20261203
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=KienThucMariaDbTest,KienThucBulkMariaDbTest,KienThucHaiAdminMariaDbTest,ShoppingAdvisorMariaDbTest,DongBoTuDongMariaDbTest,KnowledgeImportCliMariaDbTest,VectorMariaDbTest

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.NhapCatalog_MariaDb_Test" tests="1" failures="0" errors="0" skipped="0" time="6.933"><testcase name="smokeTrinhDuyet1440Va390" classname="com.beautyshop.integration.NhapCatalog_MariaDb_Test" time="5.555" /></testsuite>

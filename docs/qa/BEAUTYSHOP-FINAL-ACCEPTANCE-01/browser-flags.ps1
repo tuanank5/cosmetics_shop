@@ -1,0 +1,2 @@
+$env:MASTER_ANALYTICS_BROWSER='true'
+$env:MASTER_UI_BROWSER='true'

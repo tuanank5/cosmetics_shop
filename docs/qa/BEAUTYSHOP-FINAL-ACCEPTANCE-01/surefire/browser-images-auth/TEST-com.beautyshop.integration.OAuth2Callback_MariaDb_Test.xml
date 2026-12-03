@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.OAuth2Callback_MariaDb_Test" tests="2" failures="0" errors="0" skipped="0" time="15.668"><testcase name="webKitKhoaMoBaPhuongThuc" classname="com.beautyshop.integration.OAuth2Callback_MariaDb_Test" time="8.198" /><testcase name="webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab" classname="com.beautyshop.integration.OAuth2Callback_MariaDb_Test" time="3.689" /></testsuite>

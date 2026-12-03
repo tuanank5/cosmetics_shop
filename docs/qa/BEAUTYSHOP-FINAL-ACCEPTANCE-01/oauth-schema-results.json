@@ -1,0 +1,23 @@
+{
+  "phase": "oauth-schema",
+  "build": "PASS",
+  "totals": {
+    "PASS": 2
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+      "cases": [
+        {
+          "name": "archiveKhongCapQuyenOauthChoAdmin",
+          "status": "PASS"
+        },
+        {
+          "name": "dangNhapVaChuyenPhuongThucTrenSchemaMoi",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

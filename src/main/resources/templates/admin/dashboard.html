@@ -7,6 +7,8 @@
   <header class="dashboard-head">
     <div class="dashboard-title">
       <h1>Tổng quan cửa hàng</h1>
+      <div th:replace="~{fragments/export :: buttons('revenue', 'doanh thu')}"></div>
+      <div th:replace="~{fragments/export :: buttons('refunds', 'hoàn tiền')}"></div>
       <p class="dashboard-period" th:text="|Kỳ ${#temporals.format(ky.tu, 'dd/MM/yyyy')} – ${#temporals.format(ky.den, 'dd/MM/yyyy')} (${ky.soNgay()} ngày, giờ Việt Nam) · so với ${#temporals.format(tq.kyTruoc.tu, 'dd/MM/yyyy')} – ${#temporals.format(tq.kyTruoc.den, 'dd/MM/yyyy')}|">Kỳ</p>
     </div>
     <form class="dashboard-filter" method="get" th:action="@{/admin/dashboard}" th:object="${boLoc}" aria-labelledby="filter-title">

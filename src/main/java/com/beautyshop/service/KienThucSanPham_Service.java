@@ -41,7 +41,16 @@ public class KienThucSanPham_Service {
         if(file.isEmpty() || file.getSize()>262144 || !MIME.contains(Objects.toString(file.getContentType(),"").split(";")[0])
                 || !Objects.toString(file.getOriginalFilename(),"").toLowerCase(Locale.ROOT).endsWith(".csv"))
             throw new IllegalArgumentException("Chọn tệp CSV UTF-8 tối đa 256 KiB.");
-        String input=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(file.getBytes())).toString();
+        return preview(file.getOriginalFilename(),file.getContentType(),file.getBytes());
+    }
+
+    /** Shared by the Admin upload and the local import command; neither path approves evidence. */
+    @Transactional(readOnly=true)
+    public Preview preview(String filename,String contentType,byte[] bytes) throws IOException {
+        if(bytes.length==0 || bytes.length>262144 || !MIME.contains(Objects.toString(contentType,"").split(";")[0])
+                || !Objects.toString(filename,"").toLowerCase(Locale.ROOT).endsWith(".csv"))
+            throw new IllegalArgumentException("Chọn tệp CSV UTF-8 tối đa 256 KiB.");
+        String input=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
         var fields=new LinkedHashMap<String,Field>();
         var errors=new ArrayList<String>();
         var validSkus=new ArrayList<String>();

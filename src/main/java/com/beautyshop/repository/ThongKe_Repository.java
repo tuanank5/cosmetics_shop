@@ -18,16 +18,21 @@ public class ThongKe_Repository {
      * Đơn đã thu tiền: có đúng một lần thanh toán PAID khớp tổng đơn (lấy mốc thu sớm nhất), đơn không ở CANCELLED/EXPIRED.
      * Thanh toán đang hoàn (REFUND_PENDING/REFUNDED) không phải PAID nên tự loại.
      */
-    static final String DON_DA_THU = """
+    static final String DON_DA_THU = donDaThu(false);
+
+    private static String donDaThu(boolean loaiMock) {
+        return """
         WITH don_da_thu AS (
             SELECT d.ma_don_hang, d.tong_thanh_toan, d.phuong_thuc_thanh_toan, MIN(tt.ngay_thanh_toan) AS ngay_thu
             FROM don_hang d
             JOIN lan_thanh_toan tt ON tt.ma_don_hang = d.ma_don_hang
             WHERE tt.trang_thai = 'PAID' AND tt.so_tien = d.tong_thanh_toan AND tt.ngay_thanh_toan IS NOT NULL
               AND d.trang_thai NOT IN ('CANCELLED', 'EXPIRED')
+              %s
             GROUP BY d.ma_don_hang, d.tong_thanh_toan, d.phuong_thuc_thanh_toan
         )
-        """;
+        """.formatted(loaiMock?"AND tt.cong_thanh_toan IN ('COD','MOMO')":"");
+    }
     /** Đơn đã đặt thành công: loại đơn online chưa thanh toán hoặc đã hết hạn giữ hàng. */
     static final String DON_DA_DAT = "trang_thai NOT IN ('PENDING_PAYMENT', 'EXPIRED')";
     public static final List<String> TRANG_THAI_CHO_XU_LY = List.of("PENDING_CONFIRMATION", "CONFIRMED", "PACKING");
@@ -110,6 +115,10 @@ public class ThongKe_Repository {
     }
 
     public List<DongTien> dongTien(LocalDateTime a,LocalDateTime b) {
+        return dongTien(a,b,Integer.MAX_VALUE);
+    }
+
+    public List<DongTien> dongTien(LocalDateTime a,LocalDateTime b,int limit) {
         // Mỗi lượt thu/hoàn tạo sự kiện theo ngày tiền thực sự di chuyển.
         // Tách UNION ALL để JOIN ledger không nhân đôi số thu.
         return jdbc.sql("""
@@ -129,14 +138,26 @@ public class ThongKe_Repository {
                 SELECT h.ngay_tao,h.cong_thanh_toan,0,0,h.so_tien_yeu_cau
                 FROM so_hoan_tien h WHERE h.trang_thai='PENDING' AND h.nguon_thuc_thu<>'MOCK'
                   AND h.ngay_tao>=:a AND h.ngay_tao<:b
-            ) tien GROUP BY ngay,cong ORDER BY ngay,cong
-            """).param("a",a).param("b",b).query(DongTien.class).list();
+            ) tien GROUP BY ngay,cong ORDER BY ngay,cong LIMIT :limit
+            """).param("a",a).param("b",b).param("limit",limit).query(DongTien.class).list();
     }
 
     public List<Ngay> doanhThuTheoNgay(LocalDateTime a, LocalDateTime b) {
+        return doanhThuTheoNgay(a,b,Integer.MAX_VALUE);
+    }
+
+    public List<Ngay> doanhThuTheoNgay(LocalDateTime a,LocalDateTime b,int limit) {
+        return doanhThuTheoNgay(a,b,limit,false);
+    }
+
+    public List<Ngay> doanhThuTheoNgayThuc(LocalDateTime a,LocalDateTime b,int limit) {
+        return doanhThuTheoNgay(a,b,limit,true);
+    }
+
+    private List<Ngay> doanhThuTheoNgay(LocalDateTime a,LocalDateTime b,int limit,boolean loaiMock) {
         String ngay = ngayBaoCao("ngay_thu");
-        return jdbc.sql(DON_DA_THU + "SELECT " + ngay + " AS ngay, COALESCE(SUM(tong_thanh_toan), 0), COUNT(*)"
-            + " FROM don_da_thu WHERE ngay_thu >= :a AND ngay_thu < :b GROUP BY " + ngay + " ORDER BY ngay").param("a", a).param("b", b)
+        return jdbc.sql(donDaThu(loaiMock) + "SELECT " + ngay + " AS ngay, COALESCE(SUM(tong_thanh_toan), 0), COUNT(*)"
+            + " FROM don_da_thu WHERE ngay_thu >= :a AND ngay_thu < :b GROUP BY " + ngay + " ORDER BY ngay LIMIT :limit").param("a", a).param("b", b).param("limit",limit)
             .query((rs, row) -> new Ngay(rs.getObject(1, LocalDate.class), rs.getBigDecimal(2), rs.getLong(3))).list();
     }
 

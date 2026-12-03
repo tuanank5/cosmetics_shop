@@ -1,0 +1,5 @@
+﻿schema=qa_master_accept_20261203_093610
+test_schema=openai04_qa
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=OpenAi04WebsiteTest

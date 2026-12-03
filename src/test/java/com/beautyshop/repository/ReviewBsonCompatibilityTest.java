@@ -22,6 +22,22 @@ class ReviewBsonCompatibilityTest {
     @Autowired MongoTemplate mongo;
     @Autowired DanhGiaMongo_Repository repository;
 
+    @org.junit.jupiter.api.BeforeEach
+    void syntheticLegacyInputForCurrentBinary() {
+        if(!"true".equals(System.getenv("QA_BSON_SYNTHETIC")))return;
+        assertThat(System.getenv("ARCH_01_BSON_PHASE")).isEqualTo("new-roundtrip");
+        assertThat(mongo.getDb().getName()).isEqualTo("arch_01_copy");
+        assertThat(mongo.count(new org.springframework.data.mongodb.core.query.Query(),DanhGia_Document.class)).isZero();
+        for(long item: new long[]{1,2}) {
+            var document=new Document("_id",new ObjectId(id(item))).append("maChiTietDonHang",item)
+                .append("maNguoiDung",10L).append("maDonHang",20L).append("maSanPham",30L).append("maBienThe",40L)
+                .append("tenHienThi","Fixture").append("soSao",5).append("noiDung","Fixture review")
+                .append("hienThi",false).append("phienBan",0L).append("ngayTao",Date.from(CREATED)).append("ngayCapNhat",Date.from(CREATED));
+            if(item==1)document.append("_class",OLD);
+            mongo.getCollection(DanhGia_Document.COLLECTION).insertOne(document);
+        }
+    }
+
     @Test
     void documentRoundTripAcrossPackageVersions() {
         String phase = System.getenv("ARCH_01_BSON_PHASE");

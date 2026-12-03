@@ -1,0 +1,23 @@
+{
+  "phase": "v34",
+  "build": "PASS",
+  "totals": {
+    "PASS": 2
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test",
+      "cases": [
+        {
+          "name": "currentAndHistoricalV34HaveDifferentFlywayChecksums",
+          "status": "PASS"
+        },
+        {
+          "name": "freshAndV33UpgradePreserveExistingBusinessDataAndHistory",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

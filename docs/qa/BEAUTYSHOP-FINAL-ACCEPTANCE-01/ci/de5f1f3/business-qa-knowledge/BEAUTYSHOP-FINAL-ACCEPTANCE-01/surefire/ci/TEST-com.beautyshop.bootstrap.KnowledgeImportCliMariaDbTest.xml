@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest" tests="1" failures="0" errors="0" skipped="0" time="10.882"><testcase name="previewImportRepeatAndRejectWithoutApproval" classname="com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest" time="0.931" /></testsuite>

@@ -7,6 +7,7 @@
   <header class="dashboard-head">
     <div class="dashboard-title">
       <h1>Phân tích truy cập</h1>
+      <div th:replace="~{fragments/export :: buttons('analytics', 'analytics')}"></div>
       <p th:text="|${ky.tu} – ${ky.den} (giờ Việt Nam)|"></p>
     </div>
     <form class="dashboard-filter" method="get" th:action="@{/admin/analytics}" th:object="${boLoc}" aria-label="Chọn kỳ phân tích">
