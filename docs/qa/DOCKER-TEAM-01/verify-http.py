@@ -55,7 +55,7 @@ def signup(request, mail, label):
     email = f"docker-qa-{label}-{secrets.token_hex(6)}@example.test"
     password = secrets.token_urlsafe(24)
     request("/register", 302, page=text(request, "/register"),
-            form={"hoTen": "Docker QA", "email": email, "matKhau": password})
+            form={"hoTen": "Docker QA", "email": email, "matKhau": password, "xacNhanMatKhau": password})
     for _ in range(30):
         messages = json.loads(mail("/api/v1/messages"))["messages"] or []
         message = next((m for m in messages if any(r["Address"] == email for r in m["To"])), None)

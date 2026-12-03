@@ -1,0 +1,1 @@
+﻿PASS Python syntax and password confirmation in HTTP and browser registration fixtures

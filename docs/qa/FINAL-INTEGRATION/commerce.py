@@ -89,6 +89,7 @@ with sync_playwright() as pw:
     guest.locator("[name=hoTen]").fill("Fixture")
     guest.locator("[name=email]").fill(email)
     guest.locator("#matKhau").fill(password)
+    guest.locator("#xacNhanMatKhau").fill(password)
     guest.locator("form:has(#matKhau) button[type=submit]").click()
     expect(guest.locator("#otp")).to_be_visible()
     mail = "http://127.0.0.1:18326/api/v1/"
