@@ -73,7 +73,6 @@ public class HoTroChung_Service {
         long admin = phien.getMaNguoiDung();
         String dieuKien = switch (loc) {
             case TAT_CA -> "1=1";
-            case DANG_MO -> "c.trang_thai <> 'DA_XU_LY'";
             case MOI -> "c.trang_thai = 'MOI'";
             case DA_TRA_LOI -> "c.trang_thai = 'DA_TRA_LOI'";
             case DA_XU_LY -> "c.trang_thai = 'DA_XU_LY'";
@@ -275,7 +274,7 @@ public class HoTroChung_Service {
         public String nhan() { return nhan; }
     }
     public enum Loc {
-        TAT_CA("Tất cả"), DANG_MO("Đang mở"), MOI("Mới"), DA_TRA_LOI("Đã trả lời"), DA_XU_LY("Đã xử lý");
+        TAT_CA("Tất cả"), MOI("Mới"), DA_TRA_LOI("Đã trả lời"), DA_XU_LY("Đã xử lý");
 
         private final String nhan;
         Loc(String nhan) { this.nhan = nhan; }

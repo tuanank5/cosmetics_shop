@@ -71,15 +71,17 @@ async function main() {
     step = 'admin support filter and room';
     await admin.goto('/admin/live-support');
     const filter = admin.locator('.support-filter');
-    assert.equal(await filter.getByLabel('Trạng thái').inputValue(), 'DANG_MO');
-    await filter.getByLabel('Trạng thái').selectOption({ label: 'Tất cả' });
+    const status = filter.getByLabel('Trạng thái');
+    assert.equal(await status.inputValue(), 'TAT_CA');
+    assert.equal(await status.locator('option', { hasText: 'Đang mở' }).count(), 0);
+    await status.selectOption({ label: 'Mới' });
     await filter.getByRole('button', { name: 'Lọc' }).click();
-    await admin.waitForURL(url => url.pathname === '/admin/live-support' && url.searchParams.get('loc') === 'TAT_CA');
+    await admin.waitForURL(url => url.pathname === '/admin/live-support' && url.searchParams.get('loc') === 'MOI');
     await admin.locator('.support-rooms a').first().click();
-    await admin.waitForURL(url => url.pathname.startsWith('/admin/live-support/') && url.searchParams.get('loc') === 'TAT_CA');
+    await admin.waitForURL(url => url.pathname.startsWith('/admin/live-support/') && url.searchParams.get('loc') === 'MOI');
     await admin.locator('.support-compose').getByRole('button', { name: 'Gửi tin' }).waitFor();
     await admin.setViewportSize({ width: 1280, height: 880 });
-    console.log('[ACCOUNT WebKit] PASS support inbox spacing at 1440px and 390px, all-status filter and chat selection');
+    console.log('[ACCOUNT WebKit] PASS support inbox spacing, all-status default and new-chat filter');
     async function change(reason) {
       await admin.goto('/admin/users?q=' + encodeURIComponent(customer));
       const details = admin.locator('details').filter({ has: admin.locator('form[action$="/status"]') });
@@ -130,6 +132,18 @@ async function main() {
     assert.equal(auditBack.searchParams.get('page'), '0');
     assert.equal(auditBack.hash, `#audit-${auditId}`);
     console.log('[ACCOUNT WebKit] PASS audit breadcrumb preserves filter, page and row');
+    step = 'clear admin list filters';
+    const clear = admin.getByRole('link', { name: 'Xóa bộ lọc', exact: true });
+    await clear.click();
+    await admin.waitForURL(baseURL + '/admin/audit');
+    assert.equal(await clear.count(), 0);
+    await admin.goto('/admin/audit?sort=newest&page=0');
+    assert.equal(await clear.count(), 0);
+    await admin.goto('/admin/reviews?status=DA_AN&stars=1');
+    await clear.click();
+    await admin.waitForURL(baseURL + '/admin/reviews');
+    assert.equal(await clear.count(), 0);
+    console.log('[ACCOUNT WebKit] PASS audit and review reset links restore unfiltered lists');
     for (const method of methods) {
       step = 'deny ' + method;
       const p = await page();

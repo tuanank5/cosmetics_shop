@@ -32,7 +32,7 @@ class AdminHoTroChung_Controller {
 
     @GetMapping({"/admin/live-support", "/admin/live-support/{maCuoc}"})
     String trangAdmin(@AuthenticationPrincipal PhienNguoiDung phien, @PathVariable(required = false) UUID maCuoc,
-                      @RequestParam(defaultValue = "DANG_MO") Loc loc, @RequestParam(defaultValue = "0") int trang,
+                      @RequestParam(defaultValue = "TAT_CA") Loc loc, @RequestParam(defaultValue = "0") int trang,
                       Model model) {
         model.addAttribute("inbox", hoTroChung.inbox(phien, loc, trang));
         if (maCuoc != null) model.addAttribute("phong", hoTroChung.phong(phien, maCuoc));
@@ -45,7 +45,7 @@ class AdminHoTroChung_Controller {
 
     @GetMapping("/live-support/api/admin/inbox")
     ResponseEntity<Inbox> inbox(@AuthenticationPrincipal PhienNguoiDung phien,
-            @RequestParam(defaultValue = "DANG_MO") Loc loc, @RequestParam(defaultValue = "0") int trang) {
+            @RequestParam(defaultValue = "TAT_CA") Loc loc, @RequestParam(defaultValue = "0") int trang) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(hoTroChung.inbox(phien, loc, trang));
     }
 

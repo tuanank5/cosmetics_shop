@@ -76,6 +76,7 @@ class AdminDanhGiaPagesTest {
             .andExpect(content().string(containsString("<option value=\"CHO_DUYET\" selected=\"selected\">Chờ duyệt</option>")))
             .andExpect(content().string(containsString("<option value=\"4\" selected=\"selected\">4 sao</option>")))
             .andExpect(content().string(containsString("<option value=\"30\" selected=\"selected\">Serum</option>")))
+            .andExpect(content().string(containsString("href=\"/admin/reviews\">Xóa bộ lọc</a>")))
             .andExpect(content().string(containsString("21–40 trong tổng 42 đánh giá")))
             .andExpect(content().string(not(containsString("id=\"review-notice\""))))
             .andExpect(content().string(containsString("Thấm &lt;i&gt;")))
@@ -155,6 +156,7 @@ class AdminDanhGiaPagesTest {
         mvc.perform(get("/admin/reviews").with(user("admin").roles("ADMIN")).param("status", "'; db.drop()").param("stars", "9"))
             .andExpect(status().isOk())
             .andExpect(content().string(containsString("Tạm thời chưa tải được đánh giá")))
+            .andExpect(content().string(not(containsString("Xóa bộ lọc"))))
             .andExpect(content().string(not(containsString("Phân trang duyệt đánh giá"))))
             .andExpect(content().string(not(containsString("Không có đánh giá phù hợp."))));
         verify(sauMua).danhSachDanhGiaAdmin(BoLocDanhGia.TAT_CA, 0);

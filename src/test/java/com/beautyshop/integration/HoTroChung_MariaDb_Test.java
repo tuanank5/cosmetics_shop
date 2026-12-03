@@ -86,14 +86,15 @@ class HoTroChung_MariaDb_Test {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.phong[*].maCuoc").value(hasItems(moi, daTraLoi.toString(), daXuLy.toString())));
         mvc.perform(get(inbox).with(user(admin)))
-            .andExpect(jsonPath("$.phong[*].maCuoc").value(hasItems(moi, daTraLoi.toString())))
-            .andExpect(jsonPath("$.phong[*].maCuoc").value(not(hasItem(daXuLy.toString()))));
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(hasItems(moi, daTraLoi.toString(), daXuLy.toString())));
         mvc.perform(get(inbox).with(user(admin)).param("loc", "MOI"))
             .andExpect(jsonPath("$.phong[*].maCuoc").value(hasItem(moi)))
-            .andExpect(jsonPath("$.phong[*].maCuoc").value(not(hasItem(daTraLoi.toString()))));
-        mvc.perform(get("/admin/live-support").with(user(admin)).param("loc", "TAT_CA"))
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(not(hasItem(daTraLoi.toString()))))
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(not(hasItem(daXuLy.toString()))));
+        mvc.perform(get("/admin/live-support").with(user(admin)))
             .andExpect(status().isOk())
             .andExpect(content().string(containsString("value=\"TAT_CA\" selected=\"selected\">Tất cả")))
+            .andExpect(content().string(not(containsString("Đang mở"))))
             .andExpect(content().string(containsString("loc=TAT_CA")))
             .andExpect(content().string(containsString("/admin/live-support/" + daXuLy)));
     }
@@ -216,7 +217,7 @@ class HoTroChung_MariaDb_Test {
     }
 
     private long chuaDoc(PhienNguoiDung admin, UUID phong) {
-        return hoTro.inbox(admin, HoTroChung_Service.Loc.DANG_MO, 0).phong().stream()
+        return hoTro.inbox(admin, HoTroChung_Service.Loc.TAT_CA, 0).phong().stream()
             .filter(row -> row.maCuoc().equals(phong.toString())).findFirst().orElseThrow().chuaDoc();
     }
 
