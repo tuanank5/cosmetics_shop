@@ -35,8 +35,32 @@ async function main() {
     async function change(reason) {
       await admin.goto('/admin/users?q=' + encodeURIComponent(customer));
       const details = admin.locator('details').filter({ has: admin.locator('form[action$="/status"]') });
+      if (reason === 'DA_XU_LY_RUI_RO') {
+        await admin.locator('main [data-admin-entry]').click();
+        const trail = admin.getByRole('navigation', { name: 'Đường dẫn' });
+        assert.equal(await trail.locator('[aria-current="page"]').textContent(), 'Chi tiết tài khoản');
+        await trail.getByRole('link', { name: 'Quản lý tài khoản' }).click();
+        const back = new URL(admin.url());
+        assert.equal(back.pathname, '/admin/users');
+        assert.equal(back.searchParams.get('q'), customer);
+        assert.equal(back.searchParams.get('page'), '0');
+        assert.match(back.hash, /^#admin-row-\d+$/);
+      }
       await details.locator('summary').click();
       const form = details.locator('form');
+      if (reason === 'DA_XU_LY_RUI_RO') {
+        for (const width of [390, 1440]) {
+          await admin.setViewportSize({ width, height: 880 });
+          const summary = await details.locator('summary').boundingBox();
+          const label = await form.getByText('Lý do', { exact: true }).boundingBox();
+          const select = await form.locator('select').boundingBox();
+          const submit = await form.getByRole('button', { name: 'Xác nhận' }).boundingBox();
+          assert.ok(label.y - summary.y - summary.height >= 11);
+          assert.ok(select.y - label.y - label.height >= 7);
+          assert.ok(submit.y - select.y - select.height >= 11);
+        }
+        console.log('[ACCOUNT WebKit] PASS account breadcrumb and unlock spacing at 390px and 1440px');
+      }
       await form.locator('select').selectOption(reason);
       await Promise.all([admin.waitForNavigation(), form.evaluate(f => f.requestSubmit())]);
       assert.equal(new URL(admin.url()).searchParams.get('q'), customer);
@@ -44,6 +68,20 @@ async function main() {
     }
     step = 'lock';
     await change('BAO_VE_TAI_KHOAN');
+    step = 'audit breadcrumb';
+    await admin.goto('/admin/audit?q=ACCOUNT_LOCK&page=0');
+    const entry = admin.locator('main [data-scroll-entry]').first();
+    const auditId = await entry.textContent();
+    await entry.click();
+    const auditTrail = admin.getByRole('navigation', { name: 'Đường dẫn' });
+    assert.equal(await auditTrail.locator('[aria-current="page"]').textContent(), `Sự kiện #${auditId}`);
+    await auditTrail.getByRole('link', { name: 'Nhật ký quản trị' }).click();
+    const auditBack = new URL(admin.url());
+    assert.equal(auditBack.pathname, '/admin/audit');
+    assert.equal(auditBack.searchParams.get('q'), 'ACCOUNT_LOCK');
+    assert.equal(auditBack.searchParams.get('page'), '0');
+    assert.equal(auditBack.hash, `#audit-${auditId}`);
+    console.log('[ACCOUNT WebKit] PASS audit breadcrumb preserves filter, page and row');
     for (const method of methods) {
       step = 'deny ' + method;
       const p = await page();

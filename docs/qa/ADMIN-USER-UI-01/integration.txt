@@ -1,0 +1,7 @@
+﻿[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.51 s -- in com.beautyshop.controller.admin.AdminBaoMatTaiKhoanPagesTest
+[ACCOUNT WebKit] PASS audit breadcrumb preserves filter, page and row
+[ACCOUNT WebKit] PASS account breadcrumb and unlock spacing at 390px and 1440px
+[ACCOUNT WebKit] PASS password, Google OIDC fixture, GitHub fixture, stale sessions and fresh login
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 51.63 s -- in com.beautyshop.integration.OAuth2Callback_MariaDb_Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

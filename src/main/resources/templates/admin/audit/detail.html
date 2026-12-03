@@ -3,7 +3,9 @@
 <head th:replace="~{fragments/head :: head('Nhật ký quản trị · BeautyShop')}"></head>
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content admin-workspace">
-    <a class="back-link text-link" th:href="@{${back}}">Quay lại nhật ký</a>
+    <nav th:replace="~{fragments/ui :: breadcrumbTrail(|Sự kiện #${row.id}|, ~{:: .crumb-parent}, false)}">
+        <li class="crumb-parent"><a th:href="@{${back}}">Nhật ký quản trị</a></li>
+    </nav>
     <h1 th:text="|Sự kiện #${row.id}|"></h1>
     <dl class="admin-panel admin-facts">
         <div><dt>Hành động</dt><dd th:text="${row.action ?: 'Chưa ghi nhận'}"></dd></div>
