@@ -1,0 +1,85 @@
+name: Business integration QA
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: commerce
+            suites: DonHangCOD_MariaDb_Test,PhieuGiamGia_MariaDb_Test,Momo_MariaDb_Test,BusinessPlus_MariaDb_Test,Analytics_MariaDb_Test,XacThuc_MariaDb_Test,XacThucDaPhuongThuc_MariaDb_Test,NhapCatalog_MariaDb_Test
+          - scope: export
+            suites: AdminExcel_MariaDb_Test
+          - scope: knowledge
+            suites: KienThucMariaDbTest,KienThucBulkMariaDbTest,KienThucHaiAdminMariaDbTest,ShoppingAdvisorMariaDbTest,DongBoTuDongMariaDbTest,KnowledgeImportCliMariaDbTest,VectorMariaDbTest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+          MARIADB_DATABASE: qa_data_ai02_ci
+        ports:
+          - 127.0.0.1:3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+      mongo:
+        image: mongo:7
+        ports:
+          - 127.0.0.1:27017:27017
+    env:
+      QA_SUITES: ${{ matrix.suites }}
+      DB_URL: jdbc:mariadb://127.0.0.1:3306/qa_data_ai02_ci
+      DB_USER: root
+      DB_PASSWORD: ""
+      MONGODB_TEST_URI: mongodb://127.0.0.1:27017/qa_master_ci
+      MONGODB_URI: mongodb://127.0.0.1:27017/qa_master_ci
+      AI_ENABLED: "false"
+      OPENAI_API_KEY: ""
+      P01_MARIADB_TEST: "true"
+      IMPORT08_MARIADB_TEST: "true"
+      QA_KNOWLEDGE: "true"
+      QA_KNOWLEDGE_BULK: "true"
+      QA_SHOPPING_ADVISOR: "true"
+      QA_VECTOR_NATIVE: "false"
+      REDIS_PORT: "1"
+      MAIL_PORT: "1"
+      ACCOUNT_MAIL_ENABLED: "false"
+      NOTIFY_SENDING_ENABLED: "false"
+      APP_PROMO_EMAIL_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run isolated business suites
+        shell: bash
+        run: |
+          mkdir -p docs/qa/BEAUTYSHOP-MASTER-UPGRADE/runtime/java-tmp
+          started=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)
+          printf 'started_utc=%s\n' "$started" > docs/qa/BEAUTYSHOP-MASTER-UPGRADE/ci-environment.txt
+          set +e
+          mvn -B -ntp '-DargLine=-Xmx768m -Djava.io.tmpdir=docs/qa/BEAUTYSHOP-MASTER-UPGRADE/runtime/java-tmp' \
+            -Dspring.test.context.cache.maxSize=3 \
+            "-Dtest=$QA_SUITES" \
+            test > docs/qa/BEAUTYSHOP-MASTER-UPGRADE/ci-test.log 2>&1
+          result=$?
+          python3 docs/qa/BEAUTYSHOP-MASTER-UPGRADE/test-inventory.py ci
+          exit "$result"
+      - name: Publish result manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: business-qa-${{ matrix.scope }}
+          path: docs/qa/BEAUTYSHOP-MASTER-UPGRADE/ci-results.json

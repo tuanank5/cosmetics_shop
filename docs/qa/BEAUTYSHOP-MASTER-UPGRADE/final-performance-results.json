@@ -1,0 +1,36 @@
+{
+  "phase": "final-performance",
+  "build": "PASS",
+  "totals": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 2
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.DocView_MariaDb_Test",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")"
+      ],
+      "cases": [
+        {
+          "name": "doCotSoTruyVanVaHtmlCuaNhungDuongDoc",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "gioKhachDocNhieuSkuTrongMotTruyVan",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

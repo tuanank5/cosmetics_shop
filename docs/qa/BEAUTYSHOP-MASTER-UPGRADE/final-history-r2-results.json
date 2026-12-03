@@ -1,0 +1,86 @@
+{
+  "phase": "final-history-r2",
+  "build": "PASS",
+  "totals": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 12
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named=\"AI_HISTORY_IT\",matches=\"true\")"
+      ],
+      "cases": [
+        {
+          "name": "listCursorSurvivesInsertAndDelete",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "boundsCursorAndExpiry",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "concurrentReplayAndDeletion",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "ownerGuardProviderAndCsrf",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "crashAfterSlotAndRecover",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "webKitHistory",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "topologyFlywayAndJpa",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "permissionRotationAndDisabledWriter",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "ledgerConfigurationFailsClosedBeforeNamespaceWrites",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "validationAccessAndOutputBoundaries",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "repairDerivedMetadataAndReportLateDeletion",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "stalledPublisherCannotResurrectDeletedConversation",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

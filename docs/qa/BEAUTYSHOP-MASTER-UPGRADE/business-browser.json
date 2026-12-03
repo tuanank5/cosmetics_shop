@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "browser": "isolated Chrome",
+  "pages": [
+    {
+      "page": "admin-orders",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "admin-orders",
+      "width": 768,
+      "overflow": -15
+    },
+    {
+      "page": "admin-orders",
+      "width": 1440,
+      "overflow": -15
+    },
+    {
+      "page": "admin-products",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "admin-products",
+      "width": 768,
+      "overflow": -15
+    },
+    {
+      "page": "admin-products",
+      "width": 1440,
+      "overflow": -15
+    },
+    {
+      "page": "admin-analytics",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "admin-analytics",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "page": "admin-analytics",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "page": "sku-update",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "page": "sku-update",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "page": "sku-update",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "page": "admin-order-detail",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "admin-order-detail",
+      "width": 768,
+      "overflow": -15
+    },
+    {
+      "page": "admin-order-detail",
+      "width": 1440,
+      "overflow": -15
+    },
+    {
+      "page": "customer-order",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "customer-order",
+      "width": 768,
+      "overflow": -15
+    },
+    {
+      "page": "customer-order",
+      "width": 1440,
+      "overflow": -15
+    },
+    {
+      "page": "products",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "products",
+      "width": 768,
+      "overflow": -15
+    },
+    {
+      "page": "products",
+      "width": 1440,
+      "overflow": -15
+    },
+    {
+      "page": "product-detail",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "product-detail",
+      "width": 768,
+      "overflow": -15
+    },
+    {
+      "page": "product-detail",
+      "width": 1440,
+      "overflow": -15
+    },
+    {
+      "page": "cart",
+      "width": 390,
+      "overflow": -15
+    },
+    {
+      "page": "cart",
+      "width": 768,
+      "overflow": -15
+    },
+    {
+      "page": "cart",
+      "width": 1440,
+      "overflow": -15
+    }
+  ],
+  "actions": [
+    "admin login",
+    "preview and confirm SKU",
+    "update shipment",
+    "customer login and read own shipment"
+  ]
+}

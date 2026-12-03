@@ -20,13 +20,46 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest(properties={"app.ai.enabled=false","app.ai.index-initial-delay=3600000"})
+@SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT,properties={"app.ai.enabled=false","app.ai.index-initial-delay=3600000"})
 @AutoConfigureMockMvc(print=org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint.NONE)
 @EnabledIfEnvironmentVariable(named="P01_MARIADB_TEST",matches="true")
 class BusinessPlus_MariaDb_Test extends DoiTraFixture {
     @Autowired CapNhatSkuExcel_Service update;
     @Autowired VanChuyen_Service shipping;
     private static final String ROOT="/admin/catalog/products/update";
+
+    @org.springframework.boot.test.web.server.LocalServerPort int port;
+
+    @Test
+    @EnabledIfEnvironmentVariable(named="MASTER_UI_BROWSER",matches="true")
+    void browserAdminAndCustomer() throws Exception {
+        var admin=taiKhoan("ADMIN"); var customer=taiKhoan("CUSTOMER"); var sku=taoSku();
+        long order=taoDon(customer.id(),"CONFIRMED",1);
+        themMuc(order,sku.id());
+        jdbc.sql("UPDATE lan_thanh_toan SET trang_thai='UNPAID' WHERE ma_don_hang=?").param(order).update();
+        for(String state:List.of("PACKING","SHIPPING")) {
+            mvc.perform(post("/admin/orders/"+order+"/status").session(admin.session()).with(csrf()).param("status",state))
+                .andExpect(flash().attributeExists("message"));
+        }
+        String code=jdbc.sql("SELECT ma_hien_thi FROM san_pham WHERE ma_san_pham=?").param(sku.sanPham()).query(String.class).single();
+        var qa=java.nio.file.Path.of("docs/qa/BEAUTYSHOP-MASTER-UPGRADE");
+        java.nio.file.Files.createDirectories(qa.resolve("runtime"));
+        var input=java.nio.file.Files.createTempFile(qa.resolve("runtime"),"update-",".xlsx");
+        java.nio.file.Files.write(input,edit(as(admin,()->update.template(code)),b->b.getSheet("UPDATE_SKU").getRow(1).getCell(3).setCellValue(123456)));
+        var builder=new ProcessBuilder("node",qa.resolve("analytics-browser.mjs").toString(),"http://127.0.0.1:"+port);
+        var env=builder.environment();
+        for(var actor:List.of(admin,customer)){
+            env.put(actor==admin?"MASTER_UI_ADMIN":"MASTER_UI_BUYER",jdbc.sql("SELECT email FROM nguoi_dung WHERE ma_nguoi_dung=?").param(actor.id()).query(String.class).single());
+        }
+        env.put("MASTER_UI_PASSWORD",password); env.put("MASTER_UI_PRODUCT",sku.slug());
+        env.put("MASTER_UI_ORDER",Long.toString(order)); env.put("MASTER_UI_FILE",input.toAbsolutePath().toString());
+        var proc=builder.redirectErrorStream(true).redirectOutput(qa.resolve("runtime/business-browser.log").toFile()).start();
+        try {
+            assertThat(proc.waitFor(150,TimeUnit.SECONDS)).isTrue();
+            assertThat(proc.exitValue()).isZero();
+        } finally {if(proc.isAlive())proc.destroyForcibly();}
+        assertThat(price(sku.id())).isEqualTo(123456);
+    }
 
     @Test void updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory() throws Exception {
         var admin=taiKhoan("ADMIN");var buyer=taiKhoan("CUSTOMER");var sku=taoSku();

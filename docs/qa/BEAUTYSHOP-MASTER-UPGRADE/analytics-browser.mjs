@@ -56,8 +56,53 @@ async function connect(url) {
   return {cdp,evaluate,navigate};
 }
 const checks=[];
+async function businessUi(tab) {
+  const env=process.env, pages=[];
+  const login=async(email)=>{
+    await tab.navigate('/login');
+    await tab.evaluate('document.querySelector("#username").value='+JSON.stringify(email)+';document.querySelector("#password").value='+JSON.stringify(env.MASTER_UI_PASSWORD)+';document.querySelector("#username").form.requestSubmit()');
+    await until(()=>tab.evaluate('location.pathname!=="/login" && document.readyState==="complete"'),'login');
+  };
+  const verifyPage=async(path,label)=>{
+    await tab.navigate(path);
+    assert.equal(await tab.evaluate('!!document.querySelector("main h1") && !document.title.includes("500")'),true,label);
+    for(const width of [390,768,1440]){
+      await tab.cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+      const overflow=await tab.evaluate('document.documentElement.scrollWidth-innerWidth');
+      assert.ok(overflow<=1,label+' overflow '+width+'px: '+overflow);
+      pages.push({page:label,width,overflow});
+    }
+  };
+  await login(env.MASTER_UI_ADMIN);
+  await verifyPage('/admin/orders','admin-orders');
+  await verifyPage('/admin/catalog/products','admin-products');
+  await verifyPage('/admin/analytics','admin-analytics');
+  await verifyPage('/admin/catalog/products/update','sku-update');
+  const {root}=await tab.cdp('DOM.getDocument');
+  const {nodeId}=await tab.cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'#update-file'});
+  await tab.cdp('DOM.setFileInputFiles',{nodeId,files:[env.MASTER_UI_FILE]});
+  await tab.evaluate('document.querySelector("#update-file").form.requestSubmit()');
+  await until(()=>tab.evaluate('!!document.querySelector("#update-preview")'),'preview');
+  await tab.evaluate('document.querySelector("form[action$=confirm]").requestSubmit()');
+  await until(()=>tab.evaluate('document.body.textContent.includes("Đã ghi nhận lô cập nhật")'),'confirm');
+  await verifyPage('/admin/orders/'+env.MASTER_UI_ORDER,'admin-order-detail');
+  await tab.evaluate('document.querySelector("[name=maVanDon]").value="QA-0001";document.querySelector("[name=donViVanChuyen]").value="QA";document.querySelector("[name=maVanDon]").form.requestSubmit()');
+  await until(()=>tab.evaluate('document.querySelector("#shipment-title")?.parentElement.textContent.includes("QA-0001")'),'shipment');
+  await tab.evaluate('document.querySelector("form[action$=logout]").requestSubmit()');
+  await until(()=>tab.evaluate('!location.pathname.startsWith("/admin")'),'logout');
+  await login(env.MASTER_UI_BUYER);
+  await verifyPage('/orders/'+env.MASTER_UI_ORDER,'customer-order');
+  assert.equal(await tab.evaluate('document.querySelector("#shipment-title").parentElement.textContent.includes("QA-0001")'),true);
+  await verifyPage('/products','products');
+  await verifyPage('/products/'+env.MASTER_UI_PRODUCT,'product-detail');
+  await verifyPage('/cart','cart');
+  await writeFile(join(qa,'business-browser.json'),JSON.stringify({status:'PASS',browser:'isolated Chrome',pages,actions:['admin login','preview and confirm SKU','update shipment','customer login and read own shipment']},null,2));
+}
 try {
   let {port,tab}=await launch();
+  if(process.env.MASTER_UI_ADMIN) {
+    await businessUi(tab);
+  } else {
   await tab.navigate('/products');
   assert.equal(await tab.evaluate('!!document.querySelector(".analytics-notice")'),true);
   await tab.evaluate('document.querySelector(".analytics-notice a").click()');
@@ -109,4 +154,5 @@ try {
   assert.equal(await tab.evaluate('document.querySelector("#analytics").textContent.includes("Lựa chọn hiện tại là đồng ý.")'),true);
   checks.push('direct success hides form; refresh and browser restart retain choice');
   await writeFile(join(qa,'analytics-browser.json'),JSON.stringify({status:'PASS',browser:'isolated headless Chrome',widths,checks},null,2));
+  }
 } finally {sockets.forEach(s=>s.close());chrome?.kill();}

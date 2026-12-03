@@ -2,7 +2,11 @@
   {
     "id": 1,
     "business": "Đăng ký, đăng nhập",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 28,
+      "mapped_cases_passed": 27
+    },
     "flow": {
       "controller_routes": [
         "/register",
@@ -15,10 +19,17 @@
       "repositories": [
         "NguoiDung"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/TaiKhoan_Controller.java",
+        "src/main/java/com/beautyshop/security/Security_Config.java"
+      ],
       "database": [
         "nguoi_dung"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/auth/login.html",
+        "src/main/resources/templates/auth/register.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR01;BCrypt;CSRF;session fixation",
@@ -34,6 +45,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 9,
             "failures": 0,
             "errors": 0,
@@ -64,6 +96,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -72,6 +111,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 12
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 12,
             "failures": 0,
             "errors": 0,
@@ -102,27 +162,44 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "XacThucMigration_MariaDb_Test :: baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "SMTP/OTP thật cần Redis và relay QA",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "SMTP/OTP thật cần Redis và relay QA",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/TaiKhoan_Controller.java",
       "src/main/java/com/beautyshop/model/NguoiDung.java",
       "src/main/java/com/beautyshop/repository/NguoiDung_Repository.java",
       "src/main/java/com/beautyshop/security/NguoiDungDetails_Service.java",
+      "src/main/java/com/beautyshop/security/Security_Config.java",
       "src/main/java/com/beautyshop/service/EmailVerification_Service.java",
-      "src/main/java/com/beautyshop/service/NguoiDung_Service.java"
+      "src/main/java/com/beautyshop/service/NguoiDung_Service.java",
+      "src/main/resources/templates/auth/login.html",
+      "src/main/resources/templates/auth/register.html"
     ],
     "priority": "P0"
   },
   {
     "id": 2,
     "business": "OAuth, xác minh email",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 26,
+      "mapped_cases_passed": 22
+    },
     "flow": {
       "controller_routes": [
         "/oauth2",
@@ -135,11 +212,17 @@
       "repositories": [
         "DanhTinhOAuth"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/BaoMatTaiKhoan_Controller.java",
+        "src/main/java/com/beautyshop/security/OAuth2LoginSuccess_Handler.java"
+      ],
       "database": [
         "danh_tinh_oauth",
         "nguoi_dung"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/auth/security.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "AUTH-D1–D3;state;nonce;không gộp theo email",
@@ -159,6 +242,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 9
+          },
+          {
+            "phase": "final-catalog-auth",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 2
+          },
+          {
+            "phase": "final-default",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
           }
         ]
       },
@@ -167,6 +264,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 9,
             "failures": 0,
             "errors": 0,
@@ -197,6 +315,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -209,26 +334,45 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "OAuth2Callback_MariaDb_Test :: callbackDenMuonVaThuHoiPhien(String)",
+      "OAuth2Callback_MariaDb_Test :: callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)",
+      "OAuth2Callback_MariaDb_Test :: webKitKhoaMoBaPhuongThuc",
+      "OAuth2Callback_MariaDb_Test :: webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Google/GitHub thật BLOCKED_EXTERNAL",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Google/GitHub thật BLOCKED_EXTERNAL",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/BaoMatTaiKhoan_Controller.java",
       "src/main/java/com/beautyshop/model/DanhTinhOAuth.java",
       "src/main/java/com/beautyshop/repository/DanhTinhOAuth_Repository.java",
+      "src/main/java/com/beautyshop/security/OAuth2LoginSuccess_Handler.java",
       "src/main/java/com/beautyshop/service/DanhTinhOAuth_Service.java",
-      "src/main/java/com/beautyshop/service/EmailVerification_Service.java"
+      "src/main/java/com/beautyshop/service/EmailVerification_Service.java",
+      "src/main/resources/templates/auth/security.html"
     ],
     "priority": "P0"
   },
   {
     "id": 3,
     "business": "Tài khoản, địa chỉ, mật khẩu",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 45,
+      "mapped_cases_passed": 43
+    },
     "flow": {
       "controller_routes": [
         "/account",
@@ -244,12 +388,19 @@
         "DiaChiNguoiDung",
         "YeuCauDatLaiMatKhau"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/DiaChiNguoiDung_Controller.java",
+        "src/main/java/com/beautyshop/controller/DatLaiMatKhau_Controller.java"
+      ],
       "database": [
         "nguoi_dung",
         "dia_chi_nguoi_dung",
         "yeu_cau_dat_lai_mat_khau"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/auth/addresses.html",
+        "src/main/resources/templates/auth/reset-password.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR18;10 địa chỉ;token 15 phút một lần;thu hồi phiên",
@@ -267,6 +418,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 9,
             "failures": 0,
             "errors": 0,
@@ -297,6 +469,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -305,6 +484,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 12
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 12,
             "failures": 0,
             "errors": 0,
@@ -335,6 +535,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -343,6 +550,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 5,
             "failures": 0,
             "errors": 0,
@@ -373,15 +587,40 @@
             "failures": 0,
             "errors": 0,
             "skipped": 13
+          },
+          {
+            "phase": "final-data-r2",
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-data-r3",
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "ThuTaiKhoan_MariaDb_Test :: rollbackTheoTungDiemVaRetry(String)",
+      "XacThucMigration_MariaDb_Test :: baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "SMTP production tắt",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "SMTP production tắt",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DatLaiMatKhau_Controller.java",
       "src/main/java/com/beautyshop/controller/DiaChiNguoiDung_Controller.java",
       "src/main/java/com/beautyshop/dto/DiaChiNguoiDung_Form.java",
       "src/main/java/com/beautyshop/dto/MatKhauMoi_Form.java",
@@ -394,14 +633,20 @@
       "src/main/java/com/beautyshop/security/NguoiDungDetails_Service.java",
       "src/main/java/com/beautyshop/service/DiaChiNguoiDung_Service.java",
       "src/main/java/com/beautyshop/service/MatKhau_Service.java",
-      "src/main/java/com/beautyshop/service/NguoiDung_Service.java"
+      "src/main/java/com/beautyshop/service/NguoiDung_Service.java",
+      "src/main/resources/templates/auth/addresses.html",
+      "src/main/resources/templates/auth/reset-password.html"
     ],
     "priority": "P0"
   },
   {
     "id": 4,
     "business": "Catalog, danh mục, thương hiệu",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 39,
+      "mapped_cases_passed": 37
+    },
     "flow": {
       "controller_routes": [
         "/products",
@@ -415,12 +660,19 @@
         "CuaHang",
         "DanhMucSanPhamThuongHieu"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/CuaHang_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminDanhMucSanPhamThuongHieu_Controller.java"
+      ],
       "database": [
         "san_pham",
         "danh_muc",
         "thuong_hieu"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/product/list.html",
+        "src/main/resources/templates/admin/catalog/list.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR20;BR21;khóa khi còn nghĩa vụ",
@@ -437,6 +689,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 4
+          },
+          {
+            "phase": "final-default",
             "tests": 4,
             "failures": 0,
             "errors": 0,
@@ -467,6 +726,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 2
+          },
+          {
+            "phase": "final-catalog-auth",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 2
           }
         ]
       },
@@ -475,6 +748,20 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 3
+          },
+          {
+            "phase": "final-catalog-auth",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 3,
             "failures": 0,
             "errors": 0,
@@ -491,6 +778,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -503,28 +797,45 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "CatalogDonHang_MariaDb_Test :: checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)",
+      "CatalogDonHang_MariaDb_Test :: trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Tải production NOT RUN",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Tải production NOT RUN",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/CuaHang_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminDanhMucSanPhamThuongHieu_Controller.java",
       "src/main/java/com/beautyshop/dto/DanhMucSanPhamThuongHieu_Form.java",
       "src/main/java/com/beautyshop/repository/CuaHang_Repository.java",
       "src/main/java/com/beautyshop/repository/DanhMucSanPhamThuongHieu_Repository.java",
       "src/main/java/com/beautyshop/service/CuaHang_Service.java",
-      "src/main/java/com/beautyshop/service/DanhMucSanPhamThuongHieu_Service.java"
+      "src/main/java/com/beautyshop/service/DanhMucSanPhamThuongHieu_Service.java",
+      "src/main/resources/templates/admin/catalog/list.html",
+      "src/main/resources/templates/product/list.html"
     ],
     "priority": "P0"
   },
   {
     "id": 5,
     "business": "Sản phẩm, SKU",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 29,
+      "mapped_cases_passed": 28
+    },
     "flow": {
       "controller_routes": [
         "/admin/catalog/products"
@@ -537,16 +848,24 @@
         "BienTheSanPham",
         "SanPham"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/admin/AdminBienTheSanPham_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminCapNhatSku_Controller.java"
+      ],
       "database": [
         "bien_the_san_pham",
         "san_pham"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/admin/variant/list.html",
+        "src/main/resources/templates/admin/catalog/update.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR03;SKU ổn định;không xóa nghĩa vụ",
     "existing_tests": [
       "src/test/java/com/beautyshop/integration/BienTheSanPham_MariaDb_Test.java",
+      "src/test/java/com/beautyshop/integration/BusinessPlus_MariaDb_Test.java",
       "src/test/java/com/beautyshop/service/CheckoutIntegrityTest.java"
     ],
     "test_evidence": [
@@ -559,6 +878,81 @@
             "failures": 0,
             "errors": 0,
             "skipped": 8
+          },
+          {
+            "phase": "final-catalog-auth",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 8
+          }
+        ]
+      },
+      {
+        "test": "BusinessPlus_MariaDb_Test",
+        "runs": [
+          {
+            "phase": "final-ci-commerce",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 5
+          },
+          {
+            "phase": "final-services-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-services",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ui",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 4,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -571,15 +965,26 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "BienTheSanPham_MariaDb_Test :: haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)"
+    ],
     "reproduced_defects": [],
-    "unproven_risks": "Export mới;UPDATE Excel cần chế độ riêng",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "unproven_risks": "UPDATE SKU có phiên bản và preview đã chạy trên QA",
+    "resolution": "UPDATE SKU có phiên bản và preview đã chạy trên QA",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/admin/AdminBienTheSanPham_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminCapNhatSku_Controller.java",
       "src/main/java/com/beautyshop/dto/BienTheSanPham_Form.java",
       "src/main/java/com/beautyshop/dto/DanhMucSanPhamThuongHieu_Form.java",
       "src/main/java/com/beautyshop/model/BienTheSanPham.java",
@@ -588,14 +993,20 @@
       "src/main/java/com/beautyshop/repository/DanhMucSanPhamThuongHieu_Repository.java",
       "src/main/java/com/beautyshop/repository/SanPham_Repository.java",
       "src/main/java/com/beautyshop/service/BienTheSanPham_Service.java",
-      "src/main/java/com/beautyshop/service/DanhMucSanPhamThuongHieu_Service.java"
+      "src/main/java/com/beautyshop/service/DanhMucSanPhamThuongHieu_Service.java",
+      "src/main/resources/templates/admin/catalog/update.html",
+      "src/main/resources/templates/admin/variant/list.html"
     ],
     "priority": "P0"
   },
   {
     "id": 6,
     "business": "Ảnh sản phẩm",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 9,
+      "mapped_cases_passed": 8
+    },
     "flow": {
       "controller_routes": [
         "/admin/catalog",
@@ -608,12 +1019,19 @@
       "repositories": [
         "AnhSanPham"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/AnhSanPham_Controller.java",
+        "src/main/java/com/beautyshop/controller/ThuVienAnhSanPham_Controller.java"
+      ],
       "database": [
         "anh_san_pham",
         "san_pham",
         "bien_the_san_pham"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/admin/catalog/form.html",
+        "src/main/resources/templates/product/detail.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "MIME;UUID;giới hạn;path traversal",
@@ -632,6 +1050,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -644,6 +1069,27 @@
             "failures": 0,
             "errors": 0,
             "skipped": 4
+          },
+          {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 4
+          },
+          {
+            "phase": "final-services-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-services",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -656,14 +1102,23 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "ThuVienAnhSanPham_MariaDb_Test :: trinhDuyet1440Va390"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Quyền sử dụng nguồn ảnh chưa xác minh lại",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Quyền sử dụng nguồn ảnh chưa xác minh lại",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/AnhSanPham_Controller.java",
       "src/main/java/com/beautyshop/controller/ThuVienAnhSanPham_Controller.java",
@@ -671,14 +1126,20 @@
       "src/main/java/com/beautyshop/model/AnhSanPham.java",
       "src/main/java/com/beautyshop/repository/AnhSanPham_Repository.java",
       "src/main/java/com/beautyshop/service/AnhCatalogUpload.java",
-      "src/main/java/com/beautyshop/service/ThuVienAnhSanPham_Service.java"
+      "src/main/java/com/beautyshop/service/ThuVienAnhSanPham_Service.java",
+      "src/main/resources/templates/admin/catalog/form.html",
+      "src/main/resources/templates/product/detail.html"
     ],
     "priority": "P0"
   },
   {
     "id": 7,
     "business": "Giỏ Guest/Customer",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 44,
+      "mapped_cases_passed": 43
+    },
     "flow": {
       "controller_routes": [
         "/cart"
@@ -689,12 +1150,17 @@
       "repositories": [
         "GioHang"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/GioHang_Controller.java"
+      ],
       "database": [
         "gio_hang",
         "chi_tiet_gio_hang",
         "ghi_nhan_gop_gio_hang"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/cart/index.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR02;merge đúng một lần;giá hiện tại",
@@ -713,6 +1179,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -721,6 +1194,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -765,25 +1259,39 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Retention biên nhận gộp theo quyết định hiện hành",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Retention biên nhận gộp theo quyết định hiện hành",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
       "src/main/java/com/beautyshop/repository/GioHang_Repository.java",
-      "src/main/java/com/beautyshop/service/GioHang_Service.java"
+      "src/main/java/com/beautyshop/service/GioHang_Service.java",
+      "src/main/resources/templates/cart/index.html"
     ],
     "priority": "P0"
   },
   {
     "id": 8,
     "business": "Checkout, báo giá",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 61,
+      "mapped_cases_passed": 60
+    },
     "flow": {
       "controller_routes": [
         "/checkout"
@@ -796,11 +1304,16 @@
         "DonHang",
         "GioHang"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/Checkout_Controller.java"
+      ],
       "database": [
         "don_hang",
         "chi_tiet_don_hang"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/order/checkout.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR05;snapshot;server tính;quote đổi cần xác nhận",
@@ -819,6 +1332,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 32,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -827,6 +1347,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -871,15 +1412,25 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Không tin giá client",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Không tin giá client",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/Checkout_Controller.java",
       "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
       "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
       "src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java",
@@ -889,14 +1440,19 @@
       "src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java",
       "src/main/java/com/beautyshop/service/DonHang_Service.java",
       "src/main/java/com/beautyshop/service/GioHang_Service.java",
-      "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java"
+      "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java",
+      "src/main/resources/templates/order/checkout.html"
     ],
     "priority": "P0"
   },
   {
     "id": 9,
     "business": "Voucher",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 25,
+      "mapped_cases_passed": 24
+    },
     "flow": {
       "controller_routes": [
         "/admin/vouchers",
@@ -908,11 +1464,18 @@
       "repositories": [
         "PhieuGiamGia"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/admin/AdminPhieuGiamGia_Controller.java",
+        "src/main/java/com/beautyshop/controller/Checkout_Controller.java"
+      ],
       "database": [
         "phieu_giam_gia",
         "tam_giu_phieu_giam_gia"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/admin/voucher/list.html",
+        "src/main/resources/templates/order/checkout.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR11;hai slot;quota HELD+USED;VOUCHER-1–3",
@@ -926,6 +1489,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -972,6 +1556,27 @@
             "skipped": 10
           },
           {
+            "phase": "final-ci-commerce",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 10
+          },
+          {
             "phase": "phase1-r2",
             "tests": 10,
             "failures": 0,
@@ -988,21 +1593,31 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Giữ chính sách đã duyệt",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Giữ chính sách đã duyệt",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/Checkout_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminPhieuGiamGia_Controller.java",
       "src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java",
       "src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java",
-      "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java"
+      "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java",
+      "src/main/resources/templates/admin/voucher/list.html",
+      "src/main/resources/templates/order/checkout.html"
     ],
     "priority": "P0"
   },
   {
     "id": 10,
     "business": "Đơn COD",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 17,
+      "mapped_cases_passed": 16
+    },
     "flow": {
       "controller_routes": [
         "/orders",
@@ -1014,13 +1629,20 @@
       "repositories": [
         "DonHang"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminDonHang_Controller.java"
+      ],
       "database": [
         "don_hang",
         "chi_tiet_don_hang",
         "lan_thanh_toan",
         "ghi_nhan_tru_kho_cod"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/order/detail.html",
+        "src/main/resources/templates/order/customer-detail.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR07;transaction;trừ tồn một lần",
@@ -1034,6 +1656,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -1078,26 +1721,42 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Provider thật không áp dụng COD",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Provider thật không áp dụng COD",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminDonHang_Controller.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
-      "src/main/java/com/beautyshop/service/DonHang_Service.java"
+      "src/main/java/com/beautyshop/service/DonHang_Service.java",
+      "src/main/resources/templates/order/customer-detail.html",
+      "src/main/resources/templates/order/detail.html"
     ],
     "priority": "P0"
   },
   {
     "id": 11,
     "business": "MoMo",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 14,
+      "mapped_cases_passed": 14
+    },
     "flow": {
       "controller_routes": [
         "/payment/momo"
@@ -1109,11 +1768,17 @@
       "repositories": [
         "ThanhToanMomo"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/Momo_Controller.java"
+      ],
       "database": [
         "lan_thanh_toan",
         "tam_giu_ton_kho"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/order/momo-mock.html",
+        "src/main/resources/templates/order/momo-return.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR06–10;HMAC;return không PAID;đối soát",
@@ -1129,6 +1794,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -1154,6 +1826,27 @@
             "skipped": 9
           },
           {
+            "phase": "final-ci-commerce",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
             "phase": "phase2",
             "tests": 9,
             "failures": 0,
@@ -1167,6 +1860,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -1192,6 +1892,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase2",
             "tests": 3,
             "failures": 0,
@@ -1201,21 +1908,28 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [],
     "reproduced_defects": [],
     "unproven_risks": "SANDBOX/LIVE BLOCKED_EXTERNAL",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "SANDBOX/LIVE BLOCKED_EXTERNAL",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/Momo_Controller.java",
       "src/main/java/com/beautyshop/repository/ThanhToanMomo_Repository.java",
       "src/main/java/com/beautyshop/service/Momo_Facade.java",
-      "src/main/java/com/beautyshop/service/ThanhToanMomo_Service.java"
+      "src/main/java/com/beautyshop/service/ThanhToanMomo_Service.java",
+      "src/main/resources/templates/order/momo-mock.html",
+      "src/main/resources/templates/order/momo-return.html"
     ],
     "priority": "P0"
   },
   {
     "id": 12,
     "business": "Tồn kho",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 27,
+      "mapped_cases_passed": 25
+    },
     "flow": {
       "controller_routes": [
         "/admin/catalog/products/*/variants"
@@ -1228,12 +1942,17 @@
         "TonKho",
         "BienTheSanPham"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/admin/AdminBienTheSanPham_Controller.java"
+      ],
       "database": [
         "bien_the_san_pham",
         "tam_giu_ton_kho",
         "ghi_nhan_tru_kho_cod"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/admin/variant/list.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR03–04;khóa SKU;available=on_hand-reserved",
@@ -1252,6 +1971,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 8
+          },
+          {
+            "phase": "final-catalog-auth",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 8
           }
         ]
       },
@@ -1260,6 +1993,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -1304,28 +2058,44 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "BienTheSanPham_MariaDb_Test :: haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)",
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Chỉ quản lý SKU;không FEFO",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Chỉ quản lý SKU;không FEFO",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/admin/AdminBienTheSanPham_Controller.java",
       "src/main/java/com/beautyshop/dto/BienTheSanPham_Form.java",
       "src/main/java/com/beautyshop/model/BienTheSanPham.java",
       "src/main/java/com/beautyshop/repository/BienTheSanPham_Repository.java",
       "src/main/java/com/beautyshop/repository/TonKho_Repository.java",
       "src/main/java/com/beautyshop/service/BienTheSanPham_Service.java",
-      "src/main/java/com/beautyshop/service/TonKho_Service.java"
+      "src/main/java/com/beautyshop/service/TonKho_Service.java",
+      "src/main/resources/templates/admin/variant/list.html"
     ],
     "priority": "P0"
   },
   {
     "id": 13,
     "business": "Hủy đơn",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 31,
+      "mapped_cases_passed": 30
+    },
     "flow": {
       "controller_routes": [
         "/orders/*/cancel"
@@ -1338,12 +2108,17 @@
         "DonHang",
         "ThanhToanMomo"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/DonHang_Controller.java"
+      ],
       "database": [
         "don_hang",
         "tam_giu_ton_kho",
         "tam_giu_phieu_giam_gia"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/order/customer-detail.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR13–14;trước PACKING;release một lần",
@@ -1367,6 +2142,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase2",
             "tests": 1,
             "failures": 0,
@@ -1380,6 +2162,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -1426,6 +2229,27 @@
             "skipped": 9
           },
           {
+            "phase": "final-ci-commerce",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
             "phase": "phase2",
             "tests": 9,
             "failures": 0,
@@ -1443,6 +2267,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1451,6 +2282,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -1476,6 +2314,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase2",
             "tests": 3,
             "failures": 0,
@@ -1485,24 +2330,31 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Không thay nghĩa vụ refund",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Không thay nghĩa vụ refund",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
       "src/main/java/com/beautyshop/repository/ThanhToanMomo_Repository.java",
       "src/main/java/com/beautyshop/service/DonHang_Service.java",
-      "src/main/java/com/beautyshop/service/ThanhToanMomo_Service.java"
+      "src/main/java/com/beautyshop/service/ThanhToanMomo_Service.java",
+      "src/main/resources/templates/order/customer-detail.html"
     ],
     "priority": "P0"
   },
   {
     "id": 14,
     "business": "Mua lại",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 20,
+      "mapped_cases_passed": 19
+    },
     "flow": {
       "controller_routes": [
         "/orders/*/reorder"
@@ -1513,12 +2365,18 @@
       "repositories": [
         "GioHang"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/DonHang_Controller.java"
+      ],
       "database": [
         "gio_hang",
         "chi_tiet_gio_hang",
         "don_hang"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/order/customer-detail.html",
+        "src/main/resources/templates/cart/index.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR02;idempotency;không sửa đơn gốc",
@@ -1532,6 +2390,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -1576,53 +2455,163 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Không tự checkout",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Không tự checkout",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
       "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
       "src/main/java/com/beautyshop/repository/GioHang_Repository.java",
-      "src/main/java/com/beautyshop/service/GioHang_Service.java"
+      "src/main/java/com/beautyshop/service/GioHang_Service.java",
+      "src/main/resources/templates/cart/index.html",
+      "src/main/resources/templates/order/customer-detail.html"
     ],
     "priority": "P0"
   },
   {
     "id": 15,
     "business": "Vận chuyển",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 23,
+      "mapped_cases_passed": 22
+    },
     "flow": {
       "controller_routes": [
-        "/admin/orders/*"
+        "/admin/orders/*",
+        "/orders/*"
       ],
       "services": [
-        "DonHang"
+        "DonHang",
+        "VanChuyen"
       ],
       "repositories": [
-        "DonHang"
+        "DonHang",
+        "VanChuyen"
+      ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/admin/AdminDonHang_Controller.java",
+        "src/main/java/com/beautyshop/controller/DonHang_Controller.java"
       ],
       "database": [
         "van_chuyen",
-        "don_hang"
+        "don_hang",
+        "lich_su_van_chuyen"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/fragments/shipping.html",
+        "src/main/resources/templates/order/detail.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR15;thủ công;25k/miễn 500k sau giảm",
     "existing_tests": [
+      "src/test/java/com/beautyshop/integration/BusinessPlus_MariaDb_Test.java",
       "src/test/java/com/beautyshop/integration/DonHangCOD_MariaDb_Test.java",
       "src/test/java/com/beautyshop/shipping/ShippingFeePolicyTest.java"
     ],
     "test_evidence": [
       {
+        "test": "BusinessPlus_MariaDb_Test",
+        "runs": [
+          {
+            "phase": "final-ci-commerce",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 5
+          },
+          {
+            "phase": "final-services-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-services",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ui",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 4,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      {
         "test": "DonHangCOD_MariaDb_Test",
         "runs": [
           {
             "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 13,
             "failures": 0,
             "errors": 0,
@@ -1667,26 +2656,45 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "DonHangCOD_MariaDb_Test :: xacNhanLaiGiaVaBaoToanDonGoc(int)"
+    ],
     "reproduced_defects": [],
-    "unproven_risks": "Thiếu tracking/carrier/ETA/lịch sử giao thất bại",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "unproven_risks": "Theo dõi thủ công; tích hợp hãng ngoài chưa được xác nhận",
+    "resolution": "Theo dõi thủ công; tích hợp hãng ngoài chưa được xác nhận",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminDonHang_Controller.java",
+      "src/main/java/com/beautyshop/dto/VanChuyen_Form.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
-      "src/main/java/com/beautyshop/service/DonHang_Service.java"
+      "src/main/java/com/beautyshop/repository/VanChuyen_Repository.java",
+      "src/main/java/com/beautyshop/service/DonHang_Service.java",
+      "src/main/java/com/beautyshop/service/VanChuyen_Service.java",
+      "src/main/resources/templates/fragments/shipping.html",
+      "src/main/resources/templates/order/detail.html"
     ],
     "priority": "P1"
   },
   {
     "id": 16,
     "business": "Đánh giá",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 32,
+      "mapped_cases_passed": 29
+    },
     "flow": {
       "controller_routes": [
         "/orders/*",
@@ -1699,17 +2707,26 @@
         "MongoDanhGia_Store",
         "DanhGia_Store"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminSauMua_Controller.java"
+      ],
       "database": [
         "Mongo:danh_gia;SQL:chi_tiet_don_hang",
         "don_hang"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/order/review.html",
+        "src/main/resources/templates/admin/user/reviews.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR16;DELIVERED;1/item;moderation",
     "existing_tests": [
       "src/test/java/com/beautyshop/integration/SauMua_MariaDb_Test.java",
       "src/test/java/com/beautyshop/integration/SauMua_MongoDanhGia_Test.java",
+      "src/test/java/com/beautyshop/repository/MongoDanhGiaStoreNghiTest.java",
+      "src/test/java/com/beautyshop/repository/MongoDanhGia_Store_Test.java",
       "src/test/java/com/beautyshop/repository/ReviewBsonCompatibilityTest.java",
       "src/test/java/com/beautyshop/service/SauMuaDanhGiaServiceTest.java",
       "src/test/java/com/beautyshop/controller/admin/AdminDanhGiaPagesTest.java"
@@ -1728,6 +2745,79 @@
             "failures": 0,
             "errors": 0,
             "skipped": 6
+          },
+          {
+            "phase": "final-data-r2",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-data-r3",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 6
+          }
+        ]
+      },
+      {
+        "test": "MongoDanhGiaStoreNghiTest",
+        "runs": [
+          {
+            "phase": "baseline",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      {
+        "test": "MongoDanhGia_Store_Test",
+        "runs": [
+          {
+            "phase": "baseline",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
+            "phase": "final-data-r2",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-data-r3",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
           }
         ]
       },
@@ -1736,6 +2826,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -1752,6 +2849,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1760,6 +2864,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 5,
             "failures": 0,
             "errors": 0,
@@ -1796,22 +2907,33 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "MongoDanhGia_Store_Test :: khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+      "MongoDanhGia_Store_Test :: taoMauSaoLuu",
+      "ReviewBsonCompatibilityTest :: documentRoundTripAcrossPackageVersions"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Nội dung đọc từ MongoDB, SQL legacy không dùng",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Nội dung đọc từ MongoDB, SQL legacy không dùng",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminSauMua_Controller.java",
       "src/main/java/com/beautyshop/repository/DanhGia_Store.java",
       "src/main/java/com/beautyshop/repository/MongoDanhGia_Store.java",
-      "src/main/java/com/beautyshop/service/SauMua_Service.java"
+      "src/main/java/com/beautyshop/service/SauMua_Service.java",
+      "src/main/resources/templates/admin/user/reviews.html",
+      "src/main/resources/templates/order/review.html"
     ],
     "priority": "P1"
   },
   {
     "id": 17,
     "business": "Wishlist",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 18,
+      "mapped_cases_passed": 18
+    },
     "flow": {
       "controller_routes": [
         "/account/wishlist"
@@ -1822,10 +2944,15 @@
       "repositories": [
         "YeuThich"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/SauMua_Controller.java"
+      ],
       "database": [
         "san_pham_yeu_thich"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/auth/wishlist.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR18;Customer sở hữu",
@@ -1849,6 +2976,27 @@
             "failures": 0,
             "errors": 0,
             "skipped": 6
+          },
+          {
+            "phase": "final-data-r2",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-data-r3",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 6
           }
         ]
       },
@@ -1857,6 +3005,20 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 3
+          },
+          {
+            "phase": "final-catalog-auth",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 3,
             "failures": 0,
             "errors": 0,
@@ -1873,25 +3035,37 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [],
     "reproduced_defects": [],
     "unproven_risks": "Không lộ danh sách khách khác",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Không lộ danh sách khách khác",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
       "src/main/java/com/beautyshop/repository/YeuThich_Repository.java",
-      "src/main/java/com/beautyshop/service/SauMua_Service.java"
+      "src/main/java/com/beautyshop/service/SauMua_Service.java",
+      "src/main/resources/templates/auth/wishlist.html"
     ],
     "priority": "P1"
   },
   {
     "id": 18,
     "business": "Đổi trả, kiểm định",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 30,
+      "mapped_cases_passed": 29
+    },
     "flow": {
       "controller_routes": [
         "/account/returns",
@@ -1904,6 +3078,10 @@
       "repositories": [
         "DoiTra"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminSauMua_Controller.java"
+      ],
       "database": [
         "yeu_cau_doi_tra",
         "chi_tiet_doi_tra",
@@ -1911,7 +3089,10 @@
         "dong_nhan_doi_tra",
         "nhap_kho_doi_tra"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/return/form.html",
+        "src/main/resources/templates/return/detail.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR17;7 ngày;từng kiện;nhập đủ bán một lần",
@@ -1932,6 +3113,27 @@
             "failures": 0,
             "errors": 0,
             "skipped": 12
+          },
+          {
+            "phase": "final-default",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 12
+          },
+          {
+            "phase": "final-services-r2",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-services",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           },
           {
             "phase": "phase2",
@@ -1955,6 +3157,27 @@
             "failures": 0,
             "errors": 0,
             "skipped": 6
+          },
+          {
+            "phase": "final-data-r2",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-data-r3",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 6
           }
         ]
       },
@@ -1963,6 +3186,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -1979,27 +3209,43 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "KiemDinhDoiTra_MariaDb_Test :: giuChungTuHaiSlotVaAttempt(String)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Kiểm kiện vật lý NOT RUN",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Kiểm kiện vật lý NOT RUN",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminSauMua_Controller.java",
       "src/main/java/com/beautyshop/dto/DoiTra_Form.java",
       "src/main/java/com/beautyshop/repository/DoiTra_Repository.java",
       "src/main/java/com/beautyshop/service/KiemDinhDoiTra_Service.java",
-      "src/main/java/com/beautyshop/service/SauMua_Service.java"
+      "src/main/java/com/beautyshop/service/SauMua_Service.java",
+      "src/main/resources/templates/return/detail.html",
+      "src/main/resources/templates/return/form.html"
     ],
     "priority": "P0"
   },
   {
     "id": 19,
     "business": "Hoàn tiền",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 25,
+      "mapped_cases_passed": 22
+    },
     "flow": {
       "controller_routes": [
         "/orders/*/refunds",
@@ -2011,11 +3257,17 @@
       "repositories": [
         "HoanTien"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/HoanTien_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminHoanTien_Controller.java"
+      ],
       "database": [
         "so_hoan_tien",
         "lan_thanh_toan"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/order/refunds.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "REFUND-3/13/14;chứng từ độc lập;PENDING khi chưa rõ",
@@ -2036,6 +3288,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 2
+          },
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 2
           }
         ]
       },
@@ -2044,6 +3303,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 16
+          },
+          {
+            "phase": "final-default",
             "tests": 16,
             "failures": 0,
             "errors": 0,
@@ -2069,6 +3335,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase2",
             "tests": 3,
             "failures": 0,
@@ -2082,6 +3355,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 3,
             "failures": 0,
             "errors": 0,
@@ -2107,6 +3387,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase2",
             "tests": 1,
             "failures": 0,
@@ -2116,22 +3403,32 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "HoanTienMigration_MariaDb_Test :: freshTuV1VaValidate",
+      "HoanTienMigration_MariaDb_Test :: nangV11CoAttemptVaV12CoYeuCauCho",
+      "HoanTien_MariaDb_Test :: webKitRefundSsr"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Xác minh COD production tắt;chứng từ thật BLOCKED_EXTERNAL",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Xác minh COD production tắt;chứng từ thật BLOCKED_EXTERNAL",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/HoanTien_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminHoanTien_Controller.java",
       "src/main/java/com/beautyshop/dto/HoanTien_Form.java",
       "src/main/java/com/beautyshop/repository/HoanTien_Repository.java",
-      "src/main/java/com/beautyshop/service/HoanTien_Service.java"
+      "src/main/java/com/beautyshop/service/HoanTien_Service.java",
+      "src/main/resources/templates/order/refunds.html"
     ],
     "priority": "P0"
   },
   {
     "id": 20,
     "business": "Chat hỗ trợ",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 5,
+      "mapped_cases_passed": 5
+    },
     "flow": {
       "controller_routes": [
         "/live-support/api",
@@ -2144,11 +3441,18 @@
       "repositories": [
         "HoTroChung"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/HoTroChung_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminHoTroChung_Controller.java"
+      ],
       "database": [
         "cuoc_ho_tro_chung",
         "tin_nhan_ho_tro_chung"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/support/live.html",
+        "src/main/resources/templates/support/room.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR18;ownership;giới hạn nội dung/tần suất",
@@ -2166,6 +3470,27 @@
             "failures": 0,
             "errors": 0,
             "skipped": 4
+          },
+          {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 4
+          },
+          {
+            "phase": "final-services-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-services",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -2178,27 +3503,41 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [],
     "reproduced_defects": [],
     "unproven_risks": "Kiểm tải websocket production NOT RUN",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Kiểm tải websocket production NOT RUN",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/config/HoTroSocket_Config.java",
       "src/main/java/com/beautyshop/controller/HoTroChung_Controller.java",
       "src/main/java/com/beautyshop/controller/HoTro_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminHoTroChung_Controller.java",
       "src/main/java/com/beautyshop/service/HoTroChung_Service.java",
-      "src/main/java/com/beautyshop/service/HoTro_Service.java"
+      "src/main/java/com/beautyshop/service/HoTro_Service.java",
+      "src/main/resources/templates/support/live.html",
+      "src/main/resources/templates/support/room.html"
     ],
     "priority": "P1"
   },
   {
     "id": 21,
     "business": "AI Chatbot, RAG",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 51,
+      "mapped_cases_passed": 47
+    },
     "flow": {
       "controller_routes": [
         "/chat"
@@ -2211,12 +3550,19 @@
         "TriThuc",
         "ChiMucVector"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/TuVan_Controller.java",
+        "src/main/java/com/beautyshop/controller/LichSuTuVan_Controller.java"
+      ],
       "database": [
         "chi_muc_tu_van_json",
         "chi_muc_tu_van",
         "dong_bo_tri_thuc;Mongo:lich_su_tu_van"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/chat/index.html",
+        "src/main/resources/templates/chat/history.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR19;APPROVED;giá/tồn hiện tại;không hành động;D10 không đưa lịch sử vào prompt",
@@ -2225,7 +3571,9 @@
       "src/test/java/com/beautyshop/ai/OpenAiRagTest.java",
       "src/test/java/com/beautyshop/ai/OpenAiShoppingAdvisorTest.java",
       "src/test/java/com/beautyshop/ai/OpenAiWebsiteTest.java",
+      "src/test/java/com/beautyshop/integration/LichSuTuVan_Mongo_Test.java",
       "src/test/java/com/beautyshop/integration/TuVanRag_MariaDb_Test.java",
+      "src/test/java/com/beautyshop/service/LichSuTuVanTest.java",
       "src/test/java/com/beautyshop/service/ShoppingAdvisorMariaDbTest.java",
       "src/test/java/com/beautyshop/service/TuVanSemanticTest.java"
     ],
@@ -2239,6 +3587,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -2247,6 +3602,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 2,
             "failures": 0,
             "errors": 0,
@@ -2286,6 +3648,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase3-r2",
             "tests": 1,
             "failures": 0,
@@ -2317,6 +3686,46 @@
             "failures": 0,
             "errors": 0,
             "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          }
+        ]
+      },
+      {
+        "test": "LichSuTuVan_Mongo_Test",
+        "runs": [
+          {
+            "phase": "baseline",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-default",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 13
+          },
+          {
+            "phase": "final-history-r2",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-history",
+            "tests": 11,
+            "failures": 1,
+            "errors": 1,
+            "skipped": 0
           }
         ]
       },
@@ -2325,6 +3734,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 6
+          },
+          {
+            "phase": "final-default",
             "tests": 6,
             "failures": 0,
             "errors": 0,
@@ -2354,10 +3770,50 @@
         ]
       },
       {
+        "test": "LichSuTuVanTest",
+        "runs": [
+          {
+            "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      {
         "test": "ShoppingAdvisorMariaDbTest",
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-knowledge",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 1,
+            "failures": 0,
+            "errors": 1,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -2397,6 +3853,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 23,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase3-r2",
             "tests": 23,
             "failures": 0,
@@ -2420,24 +3883,36 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "LichSuTuVan_Mongo_Test :: restoreDeletedAndExpired",
+      "OpenAi04WebsiteTest :: catalogEvidenceAndCartRenderThroughChat",
+      "OpenAiWebsiteTest :: reindexAndAnswerThroughWebsite",
+      "TuVanRag_MariaDb_Test :: webKitReindexAdmin"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "LIVE_NOT_TESTED;không tự bật key/ngân sách",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "LIVE_NOT_TESTED;không tự bật key/ngân sách",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/LichSuTuVan_Controller.java",
       "src/main/java/com/beautyshop/controller/TuVan_Controller.java",
       "src/main/java/com/beautyshop/dto/TuVan_Form.java",
       "src/main/java/com/beautyshop/repository/TriThuc_Repository.java",
       "src/main/java/com/beautyshop/service/ChiMucVector_Repository.java",
       "src/main/java/com/beautyshop/service/DongBoTriThuc_Worker.java",
-      "src/main/java/com/beautyshop/service/TuVan_Service.java"
+      "src/main/java/com/beautyshop/service/TuVan_Service.java",
+      "src/main/resources/templates/chat/history.html",
+      "src/main/resources/templates/chat/index.html"
     ],
     "priority": "P1"
   },
   {
     "id": 22,
     "business": "Quản lý kiến thức AI",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 46,
+      "mapped_cases_passed": 46
+    },
     "flow": {
       "controller_routes": [
         "/admin/ai/knowledge"
@@ -2448,11 +3923,16 @@
       "repositories": [
         "ChiMucVector"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/admin/AdminKienThuc_Controller.java"
+      ],
       "database": [
         "kien_thuc_san_pham",
         "dong_bo_tri_thuc"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/admin/chat/knowledge.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "CSV UTF8/RFC4180;DRAFT;duyệt nguồn;không tự APPROVED",
@@ -2470,6 +3950,27 @@
       {
         "test": "KnowledgeImportCliMariaDbTest",
         "runs": [
+          {
+            "phase": "final-ci-knowledge",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
           {
             "phase": "phase3-r2",
             "tests": 1,
@@ -2498,6 +3999,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-knowledge",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -2537,6 +4059,27 @@
             "skipped": 19
           },
           {
+            "phase": "final-ci-knowledge",
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 19
+          },
+          {
             "phase": "phase3-r2",
             "tests": 19,
             "failures": 0,
@@ -2564,6 +4107,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 21,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 21,
             "failures": 0,
             "errors": 0,
@@ -2603,6 +4153,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase3-r2",
             "tests": 1,
             "failures": 0,
@@ -2630,6 +4187,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-knowledge",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 1,
             "failures": 0,
             "errors": 0,
@@ -2669,6 +4247,27 @@
             "skipped": 1
           },
           {
+            "phase": "final-ci-knowledge",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
             "phase": "phase3-r2",
             "tests": 1,
             "failures": 0,
@@ -2702,6 +4301,27 @@
             "skipped": 1
           },
           {
+            "phase": "final-ci-knowledge",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
             "phase": "phase3-r2",
             "tests": 1,
             "failures": 0,
@@ -2725,20 +4345,26 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [],
     "reproduced_defects": [],
     "unproven_risks": "CLI đã có trong phase 3;nguồn chuyên sâu cần Admin đối chiếu",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "CLI đã có trong phase 3;nguồn chuyên sâu cần Admin đối chiếu",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/admin/AdminKienThuc_Controller.java",
       "src/main/java/com/beautyshop/service/ChiMucVector_Repository.java",
-      "src/main/java/com/beautyshop/service/KienThucSanPham_Service.java"
+      "src/main/java/com/beautyshop/service/KienThucSanPham_Service.java",
+      "src/main/resources/templates/admin/chat/knowledge.html"
     ],
     "priority": "P1"
   },
   {
     "id": 23,
     "business": "Analytics",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 26,
+      "mapped_cases_passed": 26
+    },
     "flow": {
       "controller_routes": [
         "/analytics/privacy",
@@ -2750,11 +4376,18 @@
       "repositories": [
         "Analytics"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/analytics/Analytics_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminAnalytics_Controller.java"
+      ],
       "database": [
         "lua_chon_phan_tich",
         "su_kien_phan_tich"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/shop/analytics-privacy.html",
+        "src/main/resources/templates/admin/analytics.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "opt-in;30 ngày;không PII;rút xóa sự kiện;CSRF",
@@ -2768,6 +4401,13 @@
       {
         "test": "AnalyticsConsentPagesTest",
         "runs": [
+          {
+            "phase": "final-default",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
           {
             "phase": "phase4-r2",
             "tests": 16,
@@ -2803,6 +4443,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 2,
             "failures": 0,
             "errors": 0,
@@ -2849,6 +4496,27 @@
             "skipped": 5
           },
           {
+            "phase": "final-ci-commerce",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 7
+          },
+          {
             "phase": "phase4-r2",
             "tests": 7,
             "failures": 1,
@@ -2889,6 +4557,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase4-r2",
             "tests": 1,
             "failures": 0,
@@ -2919,12 +4594,12 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [],
     "reproduced_defects": [
       "Analytics form/redirect reproduced and fixed in phase 4"
     ],
     "unproven_risks": "Lỗi form/redirect đầu vào đã sửa ở phase 4;full-site UAT NOT RUN",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Lỗi form/redirect đầu vào đã sửa ở phase 4;full-site UAT NOT RUN",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/analytics/Analytics_Adapter.java",
       "src/main/java/com/beautyshop/analytics/Analytics_Controller.java",
@@ -2932,14 +4607,21 @@
       "src/main/java/com/beautyshop/analytics/Analytics_ReturnPath.java",
       "src/main/java/com/beautyshop/analytics/Analytics_Service.java",
       "src/main/java/com/beautyshop/analytics/Analytics_View_Advice.java",
-      "src/main/java/com/beautyshop/analytics/Analytics_Web_Config.java"
+      "src/main/java/com/beautyshop/analytics/Analytics_Web_Config.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminAnalytics_Controller.java",
+      "src/main/resources/templates/admin/analytics.html",
+      "src/main/resources/templates/shop/analytics-privacy.html"
     ],
     "priority": "P0"
   },
   {
     "id": 24,
     "business": "Marketing, thông báo",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 21,
+      "mapped_cases_passed": 16
+    },
     "flow": {
       "controller_routes": [
         "/account/notifications",
@@ -2952,12 +4634,19 @@
       "repositories": [
         "ThongBaoKhuyenMai"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/ThongBaoKhuyenMai_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminThongBaoKhuyenMai_Controller.java"
+      ],
       "database": [
         "chien_dich_thong_bao",
         "thong_bao_nguoi_dung",
         "thu_quang_cao"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/notification/inbox.html",
+        "src/main/resources/templates/notification/compose.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "consent email;unsubscribe;quota;UNKNOWN không retry mù",
@@ -2972,6 +4661,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 8
+          },
+          {
+            "phase": "final-default",
             "tests": 8,
             "failures": 0,
             "errors": 0,
@@ -3004,6 +4700,13 @@
             "skipped": 8
           },
           {
+            "phase": "final-default",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 8
+          },
+          {
             "phase": "phase6-r2",
             "tests": 8,
             "failures": 0,
@@ -3030,6 +4733,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase6-r2",
             "tests": 5,
             "failures": 0,
@@ -3046,24 +4756,37 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "KhuyenMaiEmail_MariaDb_Test :: backupCanAllowlistVaCsrf",
+      "KhuyenMaiEmail_MariaDb_Test :: doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "KhuyenMaiEmail_MariaDb_Test :: haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "KhuyenMaiEmail_MariaDb_Test :: nangCapV16KhongBatConsentCu",
+      "ThongBaoKhuyenMai_MariaDb_Test :: webKitSoanGuiVaDocHaiTabKhongJs"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Không gửi hàng loạt thật;relay mock không xác nhận Gmail",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Không gửi hàng loạt thật;relay mock không xác nhận Gmail",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/ThongBaoKhuyenMai_Advice.java",
       "src/main/java/com/beautyshop/controller/ThongBaoKhuyenMai_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminThongBaoKhuyenMai_Controller.java",
       "src/main/java/com/beautyshop/dto/ThongBaoKhuyenMai_Form.java",
       "src/main/java/com/beautyshop/repository/ThongBaoKhuyenMai_Repository.java",
       "src/main/java/com/beautyshop/service/ThongBaoKhuyenMai_Service.java",
-      "src/main/java/com/beautyshop/service/ThuQuangCao_Service.java"
+      "src/main/java/com/beautyshop/service/ThuQuangCao_Service.java",
+      "src/main/resources/templates/notification/compose.html",
+      "src/main/resources/templates/notification/inbox.html"
     ],
     "priority": "P1"
   },
   {
     "id": 25,
     "business": "Dashboard quản trị",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 11,
+      "mapped_cases_passed": 11
+    },
     "flow": {
       "controller_routes": [
         "/admin/dashboard"
@@ -3074,12 +4797,17 @@
       "repositories": [
         "ThongKe"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/admin/AdminTongQuan_Controller.java"
+      ],
       "database": [
         "don_hang",
         "lan_thanh_toan",
         "so_hoan_tien"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/admin/dashboard.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "phân biệt giá trị đặt/thực thu/hoàn thực/thu ròng",
@@ -3094,6 +4822,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 2
+          },
+          {
+            "phase": "final-default",
             "tests": 2,
             "failures": 0,
             "errors": 0,
@@ -3138,6 +4873,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -3146,6 +4888,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 5,
             "failures": 0,
             "errors": 0,
@@ -3182,47 +4931,66 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [],
     "reproduced_defects": [],
     "unproven_risks": "Mock không cộng vào thực thu",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Mock không cộng vào thực thu",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/admin/AdminTongQuan_Controller.java",
       "src/main/java/com/beautyshop/repository/ThongKe_Repository.java",
-      "src/main/java/com/beautyshop/service/ThongKe_Service.java"
+      "src/main/java/com/beautyshop/service/ThongKe_Service.java",
+      "src/main/resources/templates/admin/dashboard.html"
     ],
     "priority": "P0"
   },
   {
     "id": 26,
     "business": "Import, Export Excel",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 20,
+      "mapped_cases_passed": 19
+    },
     "flow": {
       "controller_routes": [
         "/admin/catalog/products/import",
         "/admin/exports"
       ],
       "services": [
+        "CapNhatSkuExcel",
         "NhapCatalog",
         "CatalogXlsx_Reader",
         "XuatExcel",
         "BaoCaoExcel"
       ],
       "repositories": [
+        "CapNhatSku",
         "BienNhanNhapCatalog",
         "BaoCaoExcel"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/admin/AdminNhapCatalog_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminCapNhatSku_Controller.java",
+        "src/main/java/com/beautyshop/controller/admin/AdminExport_Controller.java"
+      ],
       "database": [
+        "bien_nhan_cap_nhat_sku",
         "bien_nhan_nhap_catalog",
         "san_pham",
         "bien_the_san_pham",
         "nhat_ky_quan_tri"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/admin/catalog/import.html",
+        "src/main/resources/templates/admin/catalog/update.html",
+        "src/main/resources/templates/fragments/export.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "CREATE riêng;preview;15 phút;transaction;rollback;export ADMIN/cap/audit",
     "existing_tests": [
       "src/test/java/com/beautyshop/integration/AdminExcel_MariaDb_Test.java",
+      "src/test/java/com/beautyshop/integration/BusinessPlus_MariaDb_Test.java",
       "src/test/java/com/beautyshop/integration/NhapCatalog_MariaDb_Test.java",
       "src/test/java/com/beautyshop/service/BaoCaoExcelWriterTest.java",
       "src/test/java/com/beautyshop/service/CatalogXlsx_ReaderTest.java",
@@ -3232,6 +5000,27 @@
       {
         "test": "AdminExcel_MariaDb_Test",
         "runs": [
+          {
+            "phase": "final-ci-export",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 4,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 4
+          },
           {
             "phase": "phase5-r2",
             "tests": 4,
@@ -3277,10 +5066,92 @@
         ]
       },
       {
+        "test": "BusinessPlus_MariaDb_Test",
+        "runs": [
+          {
+            "phase": "final-ci-commerce",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 5
+          },
+          {
+            "phase": "final-services-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-services",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ui",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 4,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      {
         "test": "NhapCatalog_MariaDb_Test",
         "runs": [
           {
             "phase": "baseline",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 5
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "final-default",
             "tests": 5,
             "failures": 0,
             "errors": 0,
@@ -3305,6 +5176,13 @@
       {
         "test": "BaoCaoExcelWriterTest",
         "runs": [
+          {
+            "phase": "final-default",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
           {
             "phase": "phase5-r2",
             "tests": 2,
@@ -3346,6 +5224,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase6-r2",
             "tests": 3,
             "failures": 0,
@@ -3370,29 +5255,50 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "NhapCatalog_MariaDb_Test :: smokeTrinhDuyet1440Va390"
+    ],
     "reproduced_defects": [],
-    "unproven_risks": "Export 13 module đã có phase 5;UPDATE đang thực hiện",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "unproven_risks": "Đã kiểm 13 export và UPDATE SKU; nội dung cha ngoài hợp đồng UPDATE SKU",
+    "resolution": "Đã kiểm 13 export và UPDATE SKU; nội dung cha ngoài hợp đồng UPDATE SKU",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/admin/AdminCapNhatSku_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminExport_Controller.java",
+      "src/main/java/com/beautyshop/controller/admin/AdminNhapCatalog_Controller.java",
       "src/main/java/com/beautyshop/dto/NhapCatalog_Dto.java",
       "src/main/java/com/beautyshop/repository/BaoCaoExcel_Repository.java",
       "src/main/java/com/beautyshop/repository/BienNhanNhapCatalog_Repository.java",
+      "src/main/java/com/beautyshop/repository/CapNhatSku_Repository.java",
       "src/main/java/com/beautyshop/service/BaoCaoExcel_Writer.java",
+      "src/main/java/com/beautyshop/service/CapNhatSkuExcel_Service.java",
       "src/main/java/com/beautyshop/service/CatalogXlsx_Reader.java",
       "src/main/java/com/beautyshop/service/NhapCatalog_Service.java",
-      "src/main/java/com/beautyshop/service/XuatExcel_Service.java"
+      "src/main/java/com/beautyshop/service/XuatExcel_Service.java",
+      "src/main/resources/templates/admin/catalog/import.html",
+      "src/main/resources/templates/admin/catalog/update.html",
+      "src/main/resources/templates/fragments/export.html"
     ],
     "priority": "P0"
   },
   {
     "id": 27,
     "business": "Phân quyền, bảo mật",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 32,
+      "mapped_cases_passed": 31
+    },
     "flow": {
       "controller_routes": [
         "/admin/**",
@@ -3407,12 +5313,18 @@
         "NguoiDung",
         "DonHang"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/security/Security_Config.java"
+      ],
       "database": [
         "nguoi_dung",
         "dia_chi_nguoi_dung",
         "don_hang"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/error/403.html",
+        "src/main/resources/templates/auth/login.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "BR18;backend role/ownership;CSRF chỉ trừ IPN",
@@ -3436,6 +5348,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase2",
             "tests": 1,
             "failures": 0,
@@ -3449,6 +5368,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 9,
             "failures": 0,
             "errors": 0,
@@ -3479,6 +5419,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 1
+          },
+          {
+            "phase": "final-default",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -3487,6 +5434,27 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 12
+          },
+          {
+            "phase": "final-ci-commerce",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-ci-local",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 12,
             "failures": 0,
             "errors": 0,
@@ -3517,6 +5485,13 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -3525,6 +5500,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 5,
             "failures": 0,
             "errors": 0,
@@ -3561,10 +5543,12 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [
+      "XacThucMigration_MariaDb_Test :: baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)"
+    ],
     "reproduced_defects": [],
     "unproven_risks": "Không suy ra an toàn tuyệt đối từ độ phủ test",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "resolution": "Không suy ra an toàn tuyệt đối từ độ phủ test",
     "files_to_review_or_edit": [
       "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
       "src/main/java/com/beautyshop/dto/MatKhauMoi_Form.java",
@@ -3573,17 +5557,24 @@
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
       "src/main/java/com/beautyshop/repository/NguoiDung_Repository.java",
       "src/main/java/com/beautyshop/security/NguoiDungDetails_Service.java",
+      "src/main/java/com/beautyshop/security/Security_Config.java",
       "src/main/java/com/beautyshop/service/DonHang_Service.java",
       "src/main/java/com/beautyshop/service/MatKhau_Service.java",
       "src/main/java/com/beautyshop/service/NguoiDung_Service.java",
-      "src/main/java/com/beautyshop/service/QuyenDonHang_Service.java"
+      "src/main/java/com/beautyshop/service/QuyenDonHang_Service.java",
+      "src/main/resources/templates/auth/login.html",
+      "src/main/resources/templates/error/403.html"
     ],
     "priority": "P0"
   },
   {
     "id": 28,
     "business": "UI, responsive, accessibility",
-    "completion": "CODE_REVIEWED; only executed tests establish PASS",
+    "completion": {
+      "review": "CODE_REVIEWED",
+      "mapped_cases": 84,
+      "mapped_cases_passed": 84
+    },
     "flow": {
       "controller_routes": [
         "Customer/Admin templates"
@@ -3594,10 +5585,19 @@
       "repositories": [
         "không áp dụng"
       ],
+      "controllers": [
+        "src/main/java/com/beautyshop/controller/GiaoDien_Advice.java",
+        "src/main/java/com/beautyshop/controller/ThongTinCuaHang_Controller.java"
+      ],
       "database": [
         "không áp dụng"
       ],
-      "ui": "src/main/resources/templates",
+      "ui": [
+        "src/main/resources/templates/fragments/header.html",
+        "src/main/resources/templates/fragments/footer.html",
+        "src/main/resources/templates/shop/info.html",
+        "src/main/resources/templates/shop/faq.html"
+      ],
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "Premium Luxury;focus;validation;responsive",
@@ -3613,6 +5613,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 71,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 71,
             "failures": 0,
             "errors": 0,
@@ -3659,6 +5666,13 @@
             "skipped": 0
           },
           {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase4-r2",
             "tests": 4,
             "failures": 0,
@@ -3699,6 +5713,27 @@
             "skipped": 4
           },
           {
+            "phase": "final-default",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 4
+          },
+          {
+            "phase": "final-services-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-services",
+            "tests": 4,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
             "phase": "phase6-r2",
             "tests": 4,
             "failures": 0,
@@ -3719,6 +5754,13 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "final-default",
             "tests": 5,
             "failures": 0,
             "errors": 0,
@@ -3755,12 +5797,17 @@
         ]
       }
     ],
-    "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
+    "cases_without_passing_run": [],
     "reproduced_defects": [],
-    "unproven_risks": "Visual UAT 390/768/1440 cần browser;chính sách chưa duyệt giữ DRAFT",
-    "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
+    "unproven_risks": "Chrome 390/768/1440 đã kiểm trên các trang trong business-browser.json và analytics-browser.json; UAT toàn bộ trang chưa chạy;chính sách chưa duyệt giữ DRAFT",
+    "resolution": "Chrome 390/768/1440 đã kiểm trên các trang trong business-browser.json và analytics-browser.json; UAT toàn bộ trang chưa chạy;chính sách chưa duyệt giữ DRAFT",
     "files_to_review_or_edit": [
-      "src/main/java/com/beautyshop/controller/GiaoDien_Advice.java"
+      "src/main/java/com/beautyshop/controller/GiaoDien_Advice.java",
+      "src/main/java/com/beautyshop/controller/ThongTinCuaHang_Controller.java",
+      "src/main/resources/templates/fragments/footer.html",
+      "src/main/resources/templates/fragments/header.html",
+      "src/main/resources/templates/shop/faq.html",
+      "src/main/resources/templates/shop/info.html"
     ],
     "priority": "P1"
   }

@@ -1,0 +1,195 @@
+{
+  "phase": "final-data-r2",
+  "build": "PASS",
+  "totals": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 28
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P01_MARIADB_TEST\", matches = \"true\")",
+        "@EnabledIfEnvironmentVariable(named = \"P23_MONGO_TEST\", matches = \"true\")",
+        "@EnabledIfEnvironmentVariable(named = \"MONGODB_TEST_URI\", matches = \"mongodb://127[.]0[.]0[.]1:[0-9]+/qa_master_[a-z0-9_]+(?:[?].*)?\")"
+      ],
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "timTaiChoTheoChuVaChongThanhCongGiaKhiSkuDaTat",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "yeuThichYeuCauDangNhapIdempotentVaChiThayGioCuaMinh",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "danhGiaDaGiaoChiChuMucVaChiCongKhaiSauDuyet",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "adminChiMoDonKhopVaQuayLaiDungBoLoc",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"P23_MONGO_TEST\", matches = \"true\")",
+        "@EnabledIfEnvironmentVariable(named = \"MONGODB_TEST_URI\", matches = \"mongodb://127[.]0[.]0[.]1:[0-9]+/qa_master_[a-z0-9_]+(?:[?].*)?\")",
+        "@EnabledIfSystemProperty(named = \"data01.backup\", matches = \"true\")",
+        "@EnabledIfEnvironmentVariable(named = \"DATA_01_MONGOD\", matches = \".+\")"
+      ],
+      "cases": [
+        {
+          "name": "phanTrangAdminVaCongKhaiMoiNhatTruoc",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "findAndModifyTheoPhienBanVaTrangThaiLocAdmin",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "indexSaiChanGhiVaKhongSuaDuLieu",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "khiTrungThoiDiemThiSapTheoIdVaDemDungBoLocQuaCacTrang",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "aggregationTrungBinhPhanBoNhieuSanPhamVaToanCuaHang",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiNguoiGhiCungMucChiMotLanThanhCong",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "indexDuocTaoVaKhoaDuyNhatChanTrungDongDon",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gates": [
+        "@EnabledIfEnvironmentVariable(named = \"ACCOUNT_OUTBOX_DB_URL\", matches = \"jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/qa_master_[a-z0-9_]+\")"
+      ],
+      "cases": [
+        {
+          "name": "chanThayDoiQuanTriVienDuoiKhoa",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "replayDongThoiVaThuHoiQuyenAdmin",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rollbackTheoTungDiemVaRetry(String)[1]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rollbackTheoTungDiemVaRetry(String)[2]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "rollbackTheoTungDiemVaRetry(String)[3]",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "leaseNguoiNhanVaKetQuaGui",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "workerChiThayEventSauCommitVaGiuThuTu",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "haiAdminVaRollback",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "workerHetLeaseTruocKhiGhiKetQua",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "thuLaiDungLichVaDungSauBonLan",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "sauSmtpMatKetNoiKhiGhiSent",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "khoaAdminTrongKhiGhi",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "workerCuTraVeSauKhiPollerDaThuHoiLease",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "phanBietKhongDoiVaFormCuSauKhoaMo",
+          "status": "PASS",
+          "reason": ""
+        },
+        {
+          "name": "hetLeaseKhongGuiLai",
+          "status": "PASS",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

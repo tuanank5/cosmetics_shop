@@ -255,4 +255,4 @@ Form tạo và sửa mã hiển thị giao các nhóm sản phẩm, danh mục v
 
 ## BEAUTYSHOP-MASTER-UPGRADE · 03/12/2026
 
-Đang thực hiện trên `audit/beautyshop-master-upgrade`, trực tiếp trong repository chính. Phase 1–2 kiểm chứng core/payment/refund trên QA; Phase 3 thêm CLI kiến thức DRAFT và kiểm RAG mock; Phase 4 sửa consent và chạy Chrome 390/768/1440px; Phase 5 thêm export Excel quản trị có bộ lọc, audit và kiểm nội dung trên MariaDB/MongoDB. Không push/merge, không ghi demo hoặc làm Backup/Restore. Phase 6–7 tiếp tục theo [báo cáo master và kết quả từng lượt](reviews/BEAUTYSHOP-MASTER-UPGRADE.md). Các cổng provider/chứng từ thật không được tính thành PASS từ fixture.
+Trên nhánh `audit/beautyshop-master-upgrade`, các phase đã kiểm chứng COD, kho, voucher, MoMo mock, đổi trả và hoàn tiền trên QA. Đã bổ sung CLI kiến thức DRAFT, sửa consent, triển khai 13 export quản trị, cập nhật SKU bằng Excel có phiên bản và lịch sử vận chuyển thủ công. Regression có MariaDB, MongoDB, SMTP loopback, Chrome và WebKit. Trạng thái từng lượt, phần phụ thuộc provider và phạm vi chưa nghiệm thu được ghi trong [báo cáo master](reviews/BEAUTYSHOP-MASTER-UPGRADE.md).

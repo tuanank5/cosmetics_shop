@@ -93,4 +93,35 @@ MoMo SANDBOX/LIVE: BLOCKED_EXTERNAL khi chưa có merchant và IPN HTTPS đượ
 
 Mọi bằng chứng nằm trong `docs/qa/BEAUTYSHOP-MASTER-UPGRADE/`. `run-phase.ps1` chỉ tạo schema mới theo allowlist `qa_master_*` hoặc `qa_data_ai02_*`, không DROP hoặc ghi demo; không nhập cấu hình demo. Truyền `QA_DB_USER`/`QA_DB_PASSWORD` qua môi trường khi cần. `test-inventory.py <phase>` xuất từng case từ Surefire cùng gate trong source. `business-matrix.py` cập nhật liên kết kết quả vào ma trận.
 
-Báo cáo này được cập nhật và commit cùng mỗi phase; kết quả chưa chạy không được coi là PASS.
+## Phase 7 — FINAL-QA và nghiệm thu
+
+| Lượt kiểm chứng | PASS | FAIL | ERROR | SKIPPED |
+|---|---:|---:|---:|---:|
+| Maven test mặc định cuối | 389 | 0 | 0 | 276 |
+| Outbox tài khoản, review SQL/MongoDB (`final-data-r3`) | 28 | 0 | 0 | 0 |
+| Lịch sử tư vấn, WebKit online/offline và khởi động lại MongoDB (`final-history-r2`) | 12 | 0 | 0 | 0 |
+| SKU UPDATE và vận chuyển qua Chrome (`final-ui`) | 5 | 0 | 0 | 0 |
+| Chat hỗ trợ, ảnh, cửa hàng, đổi trả và vận chuyển (`final-services-r2`) | 19 | 0 | 0 | 3 |
+| Catalog, 20 yêu cầu cấp SKU song song, OAuth callback mock, audit, wishlist, FAQ và lỗi HTTP (`final-catalog-auth`) | 38 | 0 | 0 | 3 |
+| Đếm truy vấn các đường đọc (`final-performance`) | 2 | 0 | 0 | 0 |
+| Tập CI commerce / export / knowledge trên ba schema riêng | 68 / 4 / 25 | 0 | 0 | 3 / 0 / 0 |
+
+Các lượt có ca trùng nhau. File JSON mang tên từng lượt ghi class, method, kết quả và điều kiện chạy. Lệnh đóng gói `mvn -DskipTests package` đạt sau regression. [Regression mặc định](../qa/BEAUTYSHOP-MASTER-UPGRADE/final-default-results.json) · [Đóng gói](../qa/BEAUTYSHOP-MASTER-UPGRADE/final-package.txt) · [Đối chiếu từng ca SKIPPED với các lượt riêng](../qa/BEAUTYSHOP-MASTER-UPGRADE/skip-coverage.json).
+
+Trong 264 mục SKIPPED ở baseline, 227 có kết quả PASS ở lượt opt-in của task. Với 276 mục SKIPPED ở hồi quy cuối, 239 có PASS ở lượt riêng. 37 mục còn lại chưa có PASS đối chiếu trong đợt này, gồm các fixture migration/schema chuyên biệt, một số browser/provider và các ca ngoài phạm vi Backup/Restore. Với phương thức tham số hóa, chỉ ghi nhận khi mọi invocation được chạy trong lượt đối chiếu đều đạt. Mỗi mục giữ nguyên lý do JUnit và danh sách lượt chứng minh.
+
+**UI và phân quyền.** Chrome kiểm 9 trang nghiệp vụ tại 390, 768 và 1440 px, đăng nhập Admin và Customer bằng form thật, tải tệp UPDATE vào preview, ghi lô SKU, cập nhật vận đơn và đọc lại từ tài khoản sở hữu. Cả 27 phép đo đạt điều kiện không tràn ngang. Bằng chứng consent độc lập bao gồm hai tab, đóng/mở trình duyệt, trạng thái sau lưu và bàn phím. WebKit kiểm 10 đích footer trên mobile khi tắt JavaScript, tìm FAQ, chuyển tới đăng nhập, luồng kiểm định và lịch sử AI khi MongoDB ngừng hoạt động. Kết quả IDOR, CSRF và export theo từng vai trò nằm trong các suite phase 1–6. Chưa nghiệm thu đầy đủ bằng trình đọc màn hình hoặc thiết bị vật lý. [Các trang và viewport](../qa/BEAUTYSHOP-MASTER-UPGRADE/business-browser.json) · [WebKit](../qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json).
+
+**Hiệu năng.** Trong MariaDB riêng, giỏ Guest dùng một SELECT ở cả fixture một SKU và bảy SKU. Test đo thêm projection/SQL trên địa chỉ, checkout, catalog, PDP, tài khoản và SKU. EXPLAIN cho lịch sử vận chuyển theo đơn thực sự chọn `ix_lich_su_van_chuyen` với access type `ref`. Phép tra UUID biên nhận vắng trả về `Impossible WHERE noticed after reading const tables`. Giới hạn 10.000 dòng export đã được thử ở 10.001 đơn. Các phép đo này áp dụng cho dữ liệu QA. [Kiểm thử truy vấn](../qa/BEAUTYSHOP-MASTER-UPGRADE/final-performance-results.json) · [EXPLAIN](../qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-explain.tsv).
+
+**Các lần chạy thất bại đã xử lý.** Maven Windows từ chối đối số temp có dấu ngoặc kép lồng nhau trước khi chạy test. Runner hiện dùng đường dẫn temp tương đối trong repo. Test lịch sử AI còn cố định danh sách migration năm V26 và runner thiếu module WebKit. Đã kiểm toàn bộ danh sách migration phân phối với Flyway history, giữ assertion Hibernate validate và chạy lại cả recovery. Script footer cũ tìm `summary` cùng iframe đã được thay bằng liên kết trực tiếp và bản đồ nạp theo yêu cầu. Đã cập nhật kiểm thử điều hướng bàn phím trên các đích thực. Khi gom tất cả suite CI vào một DB, dữ liệu COD làm sai tổng kỳ của fixture Excel và chiếm SKU của CSV fixture. CI hiện cấp database độc lập cho ba nhóm nghiệp vụ. Các lượt thất bại được giữ trong thư mục QA.
+
+**CI và triển khai.** Workflow pull request/manual đã được parse YAML và ba danh sách suite đã chạy local trên MariaDB 12.2.2. GitHub Actions với MariaDB 11.4 và MongoDB 7 còn **NOT RUN**. Redis thật, deliverability email thật, tải production, toàn bộ thiết bị/trình duyệt và WCAG toàn site còn **NOT RUN**. OpenAI live, MoMo sandbox/live, xác minh thực chi COD và phê duyệt chính sách phụ thuộc bên ngoài. V34 mới chỉ áp dụng trên schema QA. Chạy đối chiếu quyền MariaDB ban đầu đã đưa hash xác thực vào đầu ra công cụ cục bộ; báo cáo và artifact bàn giao không lưu giá trị đó.
+
+### Chạy lại từ root
+
+1. Dùng Java 21, Maven, MariaDB local và MongoDB loopback. Chạy `powershell -NoProfile -File docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-build.ps1` để kiểm mặc định và đóng gói. Các cờ opt-in mặc định phải để trống trong phiên chạy này.
+2. Với từng lượt tích hợp, lấy chuỗi class/method từ dòng `tests=` của file `<lượt>-environment.txt` và chạy `isolated-phase.ps1 -Phase <tên-mới> -Tests '<chuỗi>'`. Runner tạo datadir và schema mới. Với knowledge dùng `-Schema qa_data_ai02_<hậu_tố_mới>`; các cờ knowledge/vector nằm trong workflow. Với review bật `P23_MONGO_TEST=true`. SMTP marketing dùng profile QA và relay loopback.
+3. Để nghiệm thu giao diện, bật `MASTER_UI_BROWSER=true` cho `BusinessPlus_MariaDb_Test` hoặc `MASTER_ANALYTICS_BROWSER=true` cho `Analytics_MariaDb_Test`. Chrome và Node chạy với profile mới. Với WebKit, trỏ `BASE_PLAYWRIGHT` tới module có WebKit đã cài, dùng browser script chỉ định ở từng suite. Để chạy lịch sử tư vấn, đặt `AI_HISTORY_IT=true` và cho `mongod.exe` vào PATH; danh sách method ở `final-history-r2-environment.txt`.
+4. Đăng nhập Admin trong môi trường nghiệm thu, áp bộ lọc ở từng màn hình trong Phase 5, mở hai file “Xuất Excel” và “Xuất tất cả”, đối chiếu mã dạng text, giờ VN và tổng từng sheet. Customer truy cập trực tiếp cùng URL phải bị từ chối. Đối chiếu UPDATE và vận chuyển theo [hợp đồng nghiệp vụ](../deployment/sku-update-and-shipping.md).
+5. Chạy `python docs/qa/BEAUTYSHOP-MASTER-UPGRADE/skip-coverage.py` và `python docs/qa/BEAUTYSHOP-MASTER-UPGRADE/business-matrix.py` sau khi có kết quả mới. Giữ riêng PASS mặc định, PASS opt-in, SKIPPED và hạng mục chưa chạy.

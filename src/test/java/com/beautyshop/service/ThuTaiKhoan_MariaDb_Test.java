@@ -25,7 +25,7 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest(properties = {"spring.datasource.url=${ACCOUNT_OUTBOX_DB_URL}", "app.account.mail-enabled=false"})
-@EnabledIfEnvironmentVariable(named = "ACCOUNT_OUTBOX_DB_URL", matches = "jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/account_outbox_fixture")
+@EnabledIfEnvironmentVariable(named = "ACCOUNT_OUTBOX_DB_URL", matches = "jdbc:mariadb://127[.]0[.]0[.]1:[0-9]+/(?:qa_master_[a-z0-9_]+|account_outbox_fixture)")
 class ThuTaiKhoan_MariaDb_Test {
     @Autowired JdbcClient jdbc;
     @Autowired NguoiDung_Service users;
