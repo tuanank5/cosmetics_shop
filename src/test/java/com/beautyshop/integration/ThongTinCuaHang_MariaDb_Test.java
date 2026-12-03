@@ -37,6 +37,11 @@ class ThongTinCuaHang_MariaDb_Test {
 
     @Test
     void shippingLienHeNoIndexVaKhongCoThaoTacGhi() throws Exception {
+        mvc.perform(get("/shop"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("X-Robots-Tag", "noindex, nofollow"))
+            .andExpect(content().string(containsString("<h1>Giới thiệu</h1>")))
+            .andExpect(content().string(not(containsString("Bản xem trước, chờ duyệt nội dung công bố."))));
         mvc.perform(get("/shop/shipping"))
             .andExpect(status().isOk())
             .andExpect(header().string("Cache-Control", "no-store"))

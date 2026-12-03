@@ -49,8 +49,11 @@ public class ThongTinCuaHang_Controller {
         response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
     }
 
-    @GetMapping("/{trang}")
-    public String docTrang(@PathVariable String trang, Model model) {
+    @GetMapping({"", "/{trang}"})
+    public String docTrang(@PathVariable(required = false) String trang, Model model) {
+        if (trang == null) {
+            trang = "about";
+        }
         String tieuDe = TRANG.get(trang);
         if (tieuDe == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
