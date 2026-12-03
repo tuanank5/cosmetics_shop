@@ -24,6 +24,17 @@ async function verify() {
             const second = randomUUID();
             await password.fill(first);
             await confirmation.fill(second);
+            const toggles = form.locator('[data-password-toggle]');
+            assert.equal(await toggles.count(), 2);
+            await toggles.first().click();
+            assert.equal(await password.getAttribute('type'), 'text');
+            assert.equal(await confirmation.getAttribute('type'), 'text');
+            assert.deepEqual(await toggles.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-pressed'))), ['true', 'true']);
+            await toggles.last().click();
+            assert.equal(await password.getAttribute('type'), 'password');
+            assert.equal(await confirmation.getAttribute('type'), 'password');
+            assert.deepEqual(await toggles.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-pressed'))), ['false', 'false']);
+            assert.ok(await password.inputValue() === first && await confirmation.inputValue() === second);
             const post = page.waitForResponse(response => response.url() === `${base}/register`
                 && response.request().method() === 'POST');
             await form.getByRole('button', { name: 'Gửi mã xác minh qua email' }).click();
@@ -35,8 +46,19 @@ async function verify() {
             assert.equal(await confirmation.getAttribute('aria-invalid'), 'true');
             assert.equal(await password.inputValue(), '');
             assert.equal(await confirmation.inputValue(), '');
+
+            assert.equal((await page.goto(`${base}/login`)).status(), 200);
+            const loginToggle = page.locator('form[action="/login"] [data-password-toggle]');
+            const loginPassword = page.locator('#password');
+            assert.equal(await loginToggle.count(), 1);
+            assert.equal(await loginToggle.getAttribute('aria-controls'), 'password');
+            await loginToggle.click();
+            assert.equal(await loginPassword.getAttribute('type'), 'text');
+            await loginToggle.click();
+            assert.equal(await loginPassword.getAttribute('type'), 'password');
+            assert.equal(page.url(), `${base}/login`);
             await page.close();
-            console.log(`PASS ${width}px: required confirmation, mismatch rejected, password fields cleared`);
+            console.log(`PASS ${width}px: synchronized registration toggles, mismatch rejected, independent login toggle`);
         }
     } finally {
         await browser.close();

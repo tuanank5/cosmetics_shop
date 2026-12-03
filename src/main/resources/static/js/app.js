@@ -340,13 +340,21 @@
   document.querySelectorAll('[data-password-toggle]').forEach((button) => {
     const input = document.getElementById(button.dataset.passwordToggle);
     if (!input) return;
+    const group = button.closest('[data-password-toggle-group]');
+    const toggles = group?.querySelectorAll('[data-password-toggle]') ?? [button];
+    const targets = Array.from(toggles, toggle => ({
+      toggle, field: document.getElementById(toggle.dataset.passwordToggle),
+    })).filter(({ field }) => field);
+    button.setAttribute('aria-controls', targets.map(({ field }) => field.id).join(' '));
     button.hidden = false;
     button.addEventListener('click', () => {
       const show = input.type === 'password';
-      const { selectionStart, selectionEnd, selectionDirection } = input;
-      input.type = show ? 'text' : 'password';
-      input.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
-      button.setAttribute('aria-pressed', String(show));
+      targets.forEach(({ toggle, field }) => {
+        const { selectionStart, selectionEnd, selectionDirection } = field;
+        field.type = show ? 'text' : 'password';
+        field.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+        toggle.setAttribute('aria-pressed', String(show));
+      });
     });
   });
 
