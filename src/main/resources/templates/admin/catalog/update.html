@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Cập nhật SKU từ Excel · BeautyShop')}"></head>
+<body><div th:replace="~{fragments/header :: siteHeader}"></div>
+<main id="main" tabindex="-1" class="page-content admin-workspace">
+  <nav aria-label="Điều hướng"><a th:href="@{/admin/catalog/products}">Sản phẩm</a> · <a th:href="@{/admin/catalog/products/import}">Tạo sản phẩm bằng Excel</a></nav>
+  <h1>Cập nhật SKU từ Excel</h1>
+  <p>Chỉ cập nhật biến thể đã có. Tải mẫu hiện tại, giữ mã SP, SKU và phiên bản. Tối đa 300 SKU mỗi lô; mọi dòng được ghi cùng lúc sau xác nhận.</p>
+  <div th:replace="~{fragments/ui :: notices(${message},${error})}"></div>
+  <form method="get" th:action="@{/admin/catalog/products/update/template}" class="admin-inline">
+    <label for="update-product">Mã SP (để trống nếu toàn bộ tối đa 300 SKU)</label><input id="update-product" name="productCode" maxlength="40">
+    <button class="btn btn--secondary">Tải mẫu UPDATE</button>
+  </form>
+  <form method="post" enctype="multipart/form-data" th:action="@{/admin/catalog/products/update/preview}" class="admin-panel">
+    <label for="update-file">Tệp UPDATE XLSX, tối đa 2 MiB</label><input id="update-file" name="file" type="file" accept=".xlsx" required>
+    <button class="btn btn--primary">Xem trước thay đổi</button>
+  </form>
+  <section th:if="${preview != null}" aria-labelledby="update-preview">
+    <h2 id="update-preview">Đối chiếu trước khi ghi</h2>
+    <p role="alert" th:each="error : ${preview.errors}" th:text="${error}"></p>
+    <div class="admin-table-scroll" tabindex="0" role="region" aria-label="Bảng thay đổi SKU">
+      <table class="admin-table"><thead><tr><th scope="col">Mã SP · SKU</th><th scope="col">Tên cũ → mới</th><th scope="col">Giá cũ → mới</th><th scope="col">Tồn cũ → mới</th><th scope="col">Đang bán cũ → mới</th><th scope="col">Thay đổi</th></tr></thead>
+        <tbody><tr th:each="row : ${preview.rows}"><th scope="row" th:text="|${row.before.code} · ${row.before.sku}|"></th><td th:text="|${row.before.name} → ${row.name}|"></td><td th:text="|${row.before.price} → ${row.price} ₫|"></td><td th:text="|${row.before.onHand} → ${row.onHand}|"></td><td th:text="|${row.before.active} → ${row.active}|"></td><td th:text="${row.changed() ? 'Có thay đổi' : 'Giữ nguyên'}"></td></tr></tbody>
+      </table>
+    </div>
+    <form th:if="${preview.valid()}" method="post" th:action="@{/admin/catalog/products/update/confirm}">
+      <input type="hidden" name="id" th:value="${preview.id}"><button class="btn btn--primary">Xác nhận toàn bộ lô cập nhật</button>
+    </form>
+  </section>
+</main><div th:replace="~{fragments/footer :: siteFooter}"></div></body></html>

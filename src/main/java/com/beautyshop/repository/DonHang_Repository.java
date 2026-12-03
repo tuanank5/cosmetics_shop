@@ -267,6 +267,13 @@ public class DonHang_Repository {
             """).param(maDon).update();
     }
 
+    public void ghiMocVanChuyen(long order,long actor,String status) {
+        jdbc.sql("""
+            INSERT INTO lich_su_van_chuyen(ma_don_hang,ma_admin,trang_thai,ma_van_don,don_vi_van_chuyen)
+            SELECT ma_don_hang,?,?,ma_van_don,don_vi_van_chuyen FROM van_chuyen WHERE ma_don_hang=?
+            """).params(actor,status,order).update();
+    }
+
     public Optional<VanChuyen> timVanChuyen(long maDon) {
         return jdbc.sql("""
             SELECT trang_thai, ngay_gui_hang, ngay_giao_thanh_cong

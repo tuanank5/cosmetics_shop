@@ -347,6 +347,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -725,6 +739,20 @@
             "failures": 0,
             "errors": 14,
             "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -817,6 +845,20 @@
             "failures": 0,
             "errors": 14,
             "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -901,6 +943,20 @@
             "tests": 14,
             "failures": 0,
             "errors": 14,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
             "skipped": 0
           }
         ]
@@ -995,6 +1051,20 @@
             "tests": 14,
             "failures": 0,
             "errors": 14,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
             "skipped": 0
           }
         ]
@@ -1208,6 +1278,20 @@
             "failures": 0,
             "errors": 14,
             "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1313,6 +1397,20 @@
             "tests": 14,
             "failures": 0,
             "errors": 14,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
             "skipped": 0
           }
         ]
@@ -1452,6 +1550,20 @@
             "failures": 0,
             "errors": 14,
             "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -1528,6 +1640,20 @@
             "tests": 14,
             "failures": 0,
             "errors": 14,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
             "skipped": 0
           }
         ]
@@ -2850,6 +2976,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 8
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -2862,6 +3002,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 8
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -2870,6 +3024,20 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
             "tests": 5,
             "failures": 0,
             "errors": 0,
@@ -3091,6 +3259,20 @@
             "failures": 1,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -3103,6 +3285,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 5
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },
@@ -3144,6 +3340,20 @@
         "runs": [
           {
             "phase": "baseline",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase6-r4",
             "tests": 3,
             "failures": 0,
             "errors": 0,
@@ -3487,6 +3697,20 @@
             "failures": 0,
             "errors": 0,
             "skipped": 4
+          },
+          {
+            "phase": "phase6-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "phase": "phase6-r4",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
           }
         ]
       },

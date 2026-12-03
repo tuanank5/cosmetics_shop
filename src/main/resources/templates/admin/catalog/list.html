@@ -16,6 +16,7 @@
         </div>
         <div class="admin-inline">
             <a class="btn btn--secondary" th:if="${product}" th:href="@{/admin/catalog/products/import}">Nhập Excel</a>
+            <a class="btn btn--secondary" th:if="${product}" th:href="@{/admin/catalog/products/update}">Cập nhật SKU bằng Excel</a>
             <a class="btn btn--primary" th:href="@{${listSource.vao('/admin/catalog/' + section + '/new')}}" th:text="|Thêm ${#strings.toLowerCase(label)}|">Thêm mới</a>
         </div>
     </header>

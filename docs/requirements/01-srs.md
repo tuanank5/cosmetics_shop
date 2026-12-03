@@ -74,4 +74,6 @@ Merchant Sandbox, endpoint HTTPS công khai phù hợp IPN, host free-tier thự
 
 ## Phần bổ sung ADMIN-PLUS
 
+**BEAUTYSHOP-MASTER-UPGRADE · owner yêu cầu 03/12/2026.** Export XLSX Admin theo bộ lọc hoặc toàn bộ, có audit/cap, phân biệt giá trị đặt và dòng tiền; CLI kiến thức chỉ lưu DRAFT. UPDATE Excel là chế độ riêng cho SKU đã tồn tại với mã SP/SKU ổn định, phiên bản, preview và rollback cả lô. Vận chuyển thủ công có tracking, đơn vị, bàn giao, ngày dự kiến và lịch sử có actor; không tự kết nối hãng vận chuyển. [Hợp đồng export](../deployment/admin-excel-export.md) · [UPDATE/vận chuyển](../deployment/sku-update-and-shipping.md).
+
 Customer quản lý đồng ý nhận email trong tài khoản và hủy qua liên kết riêng. Admin soạn, xem trước, xác nhận kênh website/email và theo dõi trạng thái SMTP theo chiến dịch. Admin được phân công tạo và kiểm tra archive tại trang sao lưu. Khôi phục chạy ngoại tuyến trên đích độc lập. [Quyết định ADMIN-PLUS](../DECISIONS.md#admin-plus--30112026)

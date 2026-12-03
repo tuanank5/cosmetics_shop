@@ -240,3 +240,5 @@ Owner xác nhận ngày 03/12/2026 rằng website dùng Asia/Ho_Chi_Minh cho cá
 ## BEAUTYSHOP-MASTER-UPGRADE · 03/12/2026
 
 Theo prompt master audit của owner: mở rộng kiểm chứng và chức năng trong repository hiện tại, commit theo phase, không push/merge; Backup/Restore hoàn toàn loại trừ. CLI nhập kiến thức chỉ dùng quyền operator DB và mã Admin hoạt động, preview mặc định, `--apply` lưu DRAFT qua validation hiện hành. Không suy trạng thái APPROVED từ CSV `verified`, không tự gọi AI live, không đổi chính sách giá/voucher/hoàn tiền. [Báo cáo và bằng chứng](reviews/BEAUTYSHOP-MASTER-UPGRADE.md).
+
+Hợp đồng UPDATE triển khai theo phạm vi owner giao: mẫu `UPDATE_SKU` riêng, mã SP/SKU và phiên bản cố định, chỉ đổi tên biến thể/giá/tồn/trạng thái, không UPSERT hoặc sửa snapshot. Biên nhận cùng transaction chống xác nhận lặp. Vận chuyển vẫn thủ công, bổ sung metadata và lịch sử trong V34; không đổi phí hoặc tự xác nhận từ provider. Chính sách cửa hàng chưa được duyệt vẫn DRAFT/preview theo cấu hình hiện hành, không chuyển thành chính thức.

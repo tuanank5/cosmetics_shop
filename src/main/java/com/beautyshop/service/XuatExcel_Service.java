@@ -49,7 +49,7 @@ public class XuatExcel_Service {
         if(!MODULES.contains(module))throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         if(!slots.tryAcquire())throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"Đang có báo cáo khác được tạo. Hãy thử lại sau.");
         try {
-            var actor=SuKienQuanTri_Service.phienAdmin();
+            var actor=audit.phienAdminHieuLuc();
             var event=audit.batDau(SuKienQuanTri_Service.HanhDong.REPORT_EXPORT,"REPORT_"+module.toUpperCase(Locale.ROOT),actor.getMaNguoiDung());
             var meta=new LinkedHashMap<String,String>();
             meta.put("Phạm vi",all?"Toàn bộ dữ liệu được cấp quyền":"Toàn bộ kết quả khớp bộ lọc, không giới hạn ở trang đang xem");

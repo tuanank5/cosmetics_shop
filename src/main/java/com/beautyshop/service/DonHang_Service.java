@@ -232,6 +232,8 @@ public class DonHang_Service {
             throw new IllegalStateException("Không thể xác nhận hoàn tất giao hàng.");
         }
         donHangRepository.doiTrangThai(maDon, trangThaiMoi);
+        if(trangThaiMoi==OrderStatus.SHIPPING || trangThaiMoi==OrderStatus.DELIVERED)
+            donHangRepository.ghiMocVanChuyen(maDon,suKien.actor(),trangThaiMoi.name());
         audit.thanhCong(suKien, maDon, don.trangThai(), trangThaiMoi);
     }
 

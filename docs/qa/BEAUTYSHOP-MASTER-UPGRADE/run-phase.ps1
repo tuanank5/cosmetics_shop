@@ -33,7 +33,7 @@ $env:MONGODB_TEST_URI = "mongodb://127.0.0.1:27017/${Schema}?serverSelectionTime
 $env:MONGODB_URI = $env:MONGODB_TEST_URI
 $env:APP_UPLOADS_SKU_DIR = Join-Path $qa "$Phase-uploads"
 $env:MAVEN_OPTS = '-Xmx512m'
-@("schema=$Schema","MariaDB=127.0.0.1:$Port",'AI=MOCK/OFF; live key not passed',"tests=$Tests") | Set-Content -Encoding UTF8 (Join-Path $qa "$Phase-environment.txt")
+@("schema=$Schema","MariaDB=127.0.0.1:$Port",'AI=MOCK/OFF; live key not passed',"tests=$Tests",("started_utc="+[DateTimeOffset]::UtcNow.ToString('o'))) | Set-Content -Encoding UTF8 (Join-Path $qa "$Phase-environment.txt")
 $ErrorActionPreference = 'Continue'
 & mvn -B -ntp '-DargLine=-Xmx768m' '-Dspring.test.context.cache.maxSize=3' "-Dtest=$Tests" test *> (Join-Path $qa "$Phase-test.log")
 $result = $LASTEXITCODE

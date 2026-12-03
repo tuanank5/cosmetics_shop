@@ -2,6 +2,10 @@
 
 Đây là sơ đồ ERD cho migration `V1__khoi_tao_co_so_du_lieu.sql`. Không dùng ERD v4 tiếng Anh làm nguồn tham chiếu nữa.
 
+### Bổ sung MASTER-UPGRADE · V34
+
+`bien_nhan_cap_nhat_sku` dùng UUID làm PK, FK Admin, hash payload, số dòng và thời điểm UTC để chống ghi lặp lô UPDATE. `van_chuyen` bổ sung mã vận đơn, đơn vị, bàn giao UTC, ngày dự kiến (DATE), ghi chú giao thất bại và phiên bản. `lich_su_van_chuyen` tham chiếu đơn/Admin, giữ mốc trạng thái và metadata vận chuyển, có index `(ma_don_hang, ma_moc)`. Không backfill lịch sử giả cho đơn cũ. [Hợp đồng vận hành](../deployment/sku-update-and-shipping.md).
+
 ```mermaid
 erDiagram
   nguoi_dung {

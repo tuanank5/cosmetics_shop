@@ -71,6 +71,20 @@ Số liệu fixture: 23 đơn tổng 2.760.000đ, giá snapshot tổng 2.300.000
 
 Giữ định nghĩa báo cáo dòng tiền đã duyệt trong DECISIONS/REFUND. Yêu cầu không cộng đơn hủy vào doanh thu được thực hiện ở sheet doanh thu bán; sheet dòng tiền riêng vẫn thể hiện tiền thật đã xác minh ở đơn hủy để đối soát, không gán lại thành doanh thu. Không đổi chính sách dashboard cũ, không tính PENDING refund là thực chi và không tự xác nhận chứng từ.
 
+## Phase 6 — BUSINESS-PLUS
+
+Đã triển khai UPDATE SKU riêng tại `/admin/catalog/products/update`: mẫu có mã SP/SKU và phiên bản, preview 15 phút, đối chiếu cũ/mới, giới hạn 300 SKU/2 MiB, chống công thức/macro/external references, khóa theo SKU, kiểm lại dữ liệu và biên nhận chống ghi lặp. Dùng service SKU hiện hành để giữ BR21/giữ hàng/audit. Chỉ đổi tên biến thể/giá/tồn/trạng thái; nội dung cha/ảnh/lô tiếp tục qua form hiện hành. Không đổi CREATE thành UPSERT. [Hợp đồng](../deployment/sku-update-and-shipping.md).
+
+Đã thêm vận chuyển thủ công: mã vận đơn, đơn vị, bàn giao UTC (nhập/hiển thị VN), ngày giao dự kiến, ghi chú giao thất bại, phiên bản và lịch sử có actor. Chỉ cập nhật khi SHIPPING; replay cùng payload không ghi lịch sử thêm. Bắt đầu/hoàn tất giao ghi mốc cùng transaction hiện hành, không đổi tiền/kho/phí. Customer đọc đúng đơn của mình.
+
+`phase6-r4`: **48 PASS, 0 FAIL, 0 ERROR, 3 SKIPPED** từ 51 ca. [Từng ca](../qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json). Đã kiểm preview không ghi, cập nhật thành công, replay sau tồn thay đổi không ghi đè, mẫu cũ và preview cũ bị chặn, rollback giữa hai SKU khi xuất hiện nghĩa vụ mới, hai thread xác nhận chung lô chỉ một biên nhận, không thêm SKU hoặc đổi giá snapshot đơn, quyền/CSRF, shipping theo giờ VN, form cũ/future date bị từ chối, idempotency, lịch sử và IDOR. Regression COD, import CREATE và cả 13 export cùng đạt. Ba SKIPPED là browser của import/notification/shop.
+
+Bốn ca marketing được chọn (loại trừ hoàn toàn các method Backup/Restore của suite hỗn hợp) chạy SMTP loopback với profile QA: đối tượng/consent, giới hạn, lỗi xác thực, retry và mất phản hồi/UNKNOWN, xác nhận gửi và hộp thư đúng chủ. `ThuTaiKhoanSmtpTest` cũng đạt. Không bật gửi hàng loạt thật, không coi ACCEPTED_BY_SMTP là Gmail đã nhận. Suite marketing được mở gate cho schema QA mới; không dùng schema account_app hiện hữu.
+
+Trang thông tin đã có route/controller, nguồn FAQ, footer và cơ chế policies-approved/preview. Regression HTTP của shop đạt trong phạm vi test; giữ DRAFT/ẩn theo cấu hình khi chưa owner duyệt. Không tự công bố chính sách mới. Ghi nhận rủi ro cần đo thêm: worker email hiện gửi SMTP trong transaction (timeout 5s); chưa chứng minh gây lỗi production nên không đổi semantics consent/retry trong đợt này.
+
+Database: **chỉ thêm V34**, không sửa V1–V33, không áp dụng demo. Thêm `bien_nhan_cap_nhat_sku`, metadata/version cho `van_chuyen`, `lich_su_van_chuyen` với FK actor/đơn và index. Tất cả lượt kiểm chứng dùng database mới trong process QA riêng, Flyway + JPA validate. Các lỗi compile/test mới ở lượt đầu đã sửa; JSON báo cáo được chỉnh để compilation failure ghi 0 test, không lấy nhầm Surefire cũ.
+
 ## Phụ thuộc bên ngoài
 
 MoMo SANDBOX/LIVE: BLOCKED_EXTERNAL khi chưa có merchant và IPN HTTPS được xác minh. OpenAI LIVE_NOT_TESTED; không dùng key hay ngân sách live. Kiến thức CSV không tự được APPROVED, nguồn và SKU phải đối chiếu. Hoàn COD thực chi giữ tắt khi chưa có nguồn chứng từ đủ điều kiện. Email thật, OAuth thật và chính sách cửa hàng chưa duyệt không được tuyên bố đã nghiệm thu.
