@@ -23,6 +23,23 @@ async function main() {
     const admin = await page();
     const customer = process.env.ACCOUNT_FIXTURE_CUSTOMER;
     await login(admin, 'password', process.env.ACCOUNT_FIXTURE_ADMIN);
+    step = 'admin navigation icons';
+    await admin.goto('/admin/dashboard');
+    for (const [width, selector] of [[1440, '.admin-sidebar'], [390, '.admin-menu']]) {
+      await admin.setViewportSize({ width, height: 880 });
+      const container = admin.locator(selector);
+      if (width === 390) await container.locator('summary').click();
+      const links = container.locator('.admin-nav > a');
+      assert.ok(await links.count() > 0);
+      const missing = await links.evaluateAll(items => items.filter(link => {
+        const icon = link.querySelector(':scope > svg[aria-hidden="true"]');
+        return icon?.getBoundingClientRect().width !== 20 || icon.getBoundingClientRect().height !== 20;
+      }).map(link => link.pathname));
+      assert.deepEqual(missing, []);
+      assert.equal(await container.locator('.admin-nav > a[aria-current="page"]').innerText(), 'Tổng quan');
+    }
+    await admin.setViewportSize({ width: 1280, height: 880 });
+    console.log('[ACCOUNT WebKit] PASS admin sidebar and mobile menu icons at 1440px and 390px');
     const methods = ['password', 'google', 'github'];
     const sessions = [];
     for (const method of methods) {
