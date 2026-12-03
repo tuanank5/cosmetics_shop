@@ -29,6 +29,16 @@ Mở [BeautyShop](http://localhost:8081) và [Mailpit](http://localhost:8025). M
 
 Nếu cổng đang dùng, đổi `TEAM_APP_PORT` hoặc `TEAM_MAILPIT_PORT` trong `.env.team` rồi chạy lại lệnh khởi động và dùng các URL mới. Docker lấy URL đăng nhập và origin của chat hỗ trợ từ cổng web đã chọn.
 
+## Đăng nhập Google và GitHub
+
+Khai báo cặp `GOOGLE_CLIENT_ID` và `GOOGLE_CLIENT_SECRET` hoặc `GITHUB_CLIENT_ID` và `GITHUB_CLIENT_SECRET` trong `.env.team`. Trang đăng nhập hiện nút tương ứng khi cấu hình đủ cặp của nhà cung cấp. Đăng ký callback theo cổng web đang dùng. Với cổng mặc định, URL là `http://localhost:8081/login/oauth2/code/google` và `http://localhost:8081/login/oauth2/code/github`.
+
+Sau khi lưu `.env.team`, tạo lại container web để áp dụng cấu hình mới.
+
+```powershell
+docker compose --env-file .env.team -f compose.team.yml up -d --no-deps --wait app
+```
+
 ## Dữ liệu và tài khoản demo
 
 Chọn một chế độ seed sau khi stack healthy. Nếu lần đầu chọn `catalog`, có thể chọn `full` sau. Seed dùng mã và dữ liệu nguồn của repo.
