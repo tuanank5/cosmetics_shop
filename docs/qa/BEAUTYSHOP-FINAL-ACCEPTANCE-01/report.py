@@ -133,7 +133,7 @@ Các số cuối suite không suy ra mọi READY hiện có vector; kiểm vecto
 
 ## UPDATE SKU và vận chuyển
 
-MariaDB và Chrome kiểm preview không ghi, hash/version, đổi tồn sau preview, mẫu cũ, rollback khi SKU thứ hai có nghĩa vụ mới, hai xác nhận đồng thời chỉ một biên nhận, retry sau biến động tồn không ghi đè, mã SP/SKU cố định, không thêm SKU/UPSERT, snapshot đơn giữ nguyên, chặn ngừng SKU theo BR21, công thức/file sai, role và CSRF. Test hai thread hiện dùng cùng Admin/session; hai phiên Admin với preview độc lập được kiểm bằng cơ chế hash + khóa SKU nhưng chưa có browser load test cho hai người thao tác thực.
+MariaDB và Chrome kiểm preview không ghi, hash/version, đổi tồn sau preview, mẫu cũ, rollback khi SKU thứ hai có nghĩa vụ mới, hai xác nhận đồng thời chỉ một biên nhận, retry sau biến động tồn không ghi đè, mã SP/SKU cố định, không thêm SKU/UPSERT, snapshot đơn giữ nguyên, chặn ngừng SKU theo BR21, công thức/file sai, role và CSRF. Test `twoIndependentAdminsCannotOverwriteEachOthersSkuPreview` dùng hai Admin/preview độc lập chạy đồng thời: đúng một người ghi, người kia nhận 409, giá và actor trong biên nhận khớp người thắng. Chưa đo tải browser nhiều người ngoài fixture này.
 
 Vận chuyển chỉ cập nhật khi SHIPPING; mã vận đơn, hãng, bàn giao, ETA và ghi chú thất bại được lưu. Payload lặp không thêm history/audit; version cũ/future bị chặn; DELIVERED chặn sửa. Lịch sử bắt đầu/cập nhật/hoàn tất là 3 mốc cùng actor, tiền không đổi, Customer khác 404. Nhập 01/12 23:30 VN lưu UTC 16:30; ngày lịch không dịch múi giờ. Giao vẫn thủ công, không gọi hãng vận chuyển thật.
 

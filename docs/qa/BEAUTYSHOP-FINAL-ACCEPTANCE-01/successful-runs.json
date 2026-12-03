@@ -1,5 +1,5 @@
 {
-  "unique_passing_surefire_identities": 615,
+  "unique_passing_surefire_identities": 646,
   "runs": [
     {
       "phase": "auth-upgrade",
@@ -93,8 +93,32 @@
       "PASS": 1
     },
     {
+      "phase": "postmerge-commerce",
+      "PASS": 31,
+      "SKIPPED": 3
+    },
+    {
+      "phase": "postmerge-default-r2",
+      "PASS": 401,
+      "SKIPPED": 286
+    },
+    {
+      "phase": "postmerge-export",
+      "PASS": 21
+    },
+    {
       "phase": "rag-browser-r2",
       "PASS": 6
+    },
+    {
+      "phase": "release-default",
+      "PASS": 401,
+      "SKIPPED": 287
+    },
+    {
+      "phase": "sku-two-admins",
+      "PASS": 5,
+      "SKIPPED": 1
     },
     {
       "phase": "v34",

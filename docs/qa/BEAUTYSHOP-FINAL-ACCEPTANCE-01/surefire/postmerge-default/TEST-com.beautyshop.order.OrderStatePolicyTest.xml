@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.order.OrderStatePolicyTest" tests="2" failures="0" errors="0" skipped="0" time="0.001"><testcase name="blockInvalidProgress" classname="com.beautyshop.order.OrderStatePolicyTest" time="0.001" /><testcase name="allowNormalProgress" classname="com.beautyshop.order.OrderStatePolicyTest" time="0.0" /></testsuite>

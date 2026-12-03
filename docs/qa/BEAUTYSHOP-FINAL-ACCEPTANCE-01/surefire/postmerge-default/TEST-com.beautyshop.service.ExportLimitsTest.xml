@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.ExportLimitsTest" tests="2" failures="0" errors="0" skipped="0" time="2.45"><testcase name="tenThousandRowsAcceptedAndOversizeOutputCleansSpillFiles" classname="com.beautyshop.service.ExportLimitsTest" time="2.231" /><testcase name="twoExportsProceedThirdIsRejectedAndSlotsRecoverAfterFailure" classname="com.beautyshop.service.ExportLimitsTest" time="0.219" /></testsuite>

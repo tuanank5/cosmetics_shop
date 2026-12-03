@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.controller.admin.AdminDonHangPagesTest" tests="2" failures="0" errors="0" skipped="0" time="0.638"><testcase name="xacNhanHopLeChuyenVeChiTietKemThongBaoThanhCong" classname="com.beautyshop.controller.admin.AdminDonHangPagesTest" time="0.017" /><testcase name="trangThaiSaiVaCustomerBiChanTruocKhiGoiService" classname="com.beautyshop.controller.admin.AdminDonHangPagesTest" time="0.011" /></testsuite>

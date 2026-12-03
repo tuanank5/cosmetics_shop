@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.inventory.InventoryRulesTest" tests="2" failures="0" errors="0" skipped="0" time="0.001"><testcase name="availableSubtractsReserved" classname="com.beautyshop.inventory.InventoryRulesTest" time="0.0" /><testcase name="reservedCannotExceedOnHand" classname="com.beautyshop.inventory.InventoryRulesTest" time="0.001" /></testsuite>
