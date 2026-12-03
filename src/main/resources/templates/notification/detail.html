@@ -4,7 +4,10 @@
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" class="page-content" tabindex="-1">
-    <a class="text-link" th:href="@{/account/notifications}">Về hộp thông báo</a>
+    <nav th:replace="~{fragments/ui :: breadcrumb('Chi tiết', ~{:: .crumb-parent})}">
+        <li class="crumb-parent"><a th:href="@{/account}">Tài khoản</a></li>
+        <li class="crumb-parent"><a th:href="@{/account/notifications}">Thông báo</a></li>
+    </nav>
     <article class="card">
         <h1 th:text="${thongBao.tieuDe}"></h1>
         <p th:text="${thongBao.noiDung}"></p>
