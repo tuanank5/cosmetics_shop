@@ -3,32 +3,32 @@
 <head th:replace="~{fragments/head :: head('Hỗ trợ khách hàng · BeautyShop')}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
-<main id="main" class="page-content" tabindex="-1">
+<main id="main" class="page-content" th:classappend="${adminSupport ? 'admin-workspace support-page--admin' : ''}" tabindex="-1">
   <h1>Hỗ trợ khách hàng</h1>
   <div class="support-layout" th:classappend="${adminSupport ? 'support-layout--admin' : ''}">
-    <aside th:if="${adminSupport}" class="card">
+    <aside th:if="${adminSupport}" class="card support-inbox">
       <h2>Hộp thư đổi hàng</h2>
-      <form method="get" th:action="@{/admin/support}">
+      <form class="support-filter" method="get" th:action="@{/admin/support}">
         <label for="support-search">Mã hồ sơ</label>
         <input id="support-search" name="q" th:value="${q}" maxlength="80">
-        <button type="submit" class="btn">Tìm</button>
+        <button type="submit" class="btn btn--secondary">Tìm</button>
       </form>
       <p th:if="${#lists.isEmpty(inbox)}">Chưa có cuộc hỗ trợ.</p>
-      <ul>
+      <ul class="support-rooms" role="list" th:unless="${#lists.isEmpty(inbox)}">
         <li th:each="room : ${inbox}">
           <a th:href="@{/admin/support/{id}(id=${room.id})}" th:text="|${room.ma} · ${room.ten}|" th:attr="aria-current=${phong == room.id ? 'page' : null}"></a>
           <p th:text="|${room.trangThai} · ${room.chuaDoc} chưa đọc|"></p>
         </li>
       </ul>
     </aside>
-    <section th:if="${phong != null}" class="card" data-support-room th:attr="data-socket=@{/support-socket},data-id=${phong},data-read=@{/support/{id}/read(id=${phong})},data-admin=${adminSupport}">
+    <section th:if="${phong != null}" class="card support-room" data-support-room th:attr="data-socket=@{/support-socket},data-id=${phong},data-read=@{/support/{id}/read(id=${phong})},data-admin=${adminSupport}">
       <h2 th:text="|Hồ sơ ${hoSo}|"></h2>
       <p><a th:href="@{__${adminSupport ? '/admin/returns' : '/account/returns'}__/{id}(id=${phong})}">Xem hồ sơ đổi hàng</a></p>
       <p role="status" data-support-status>Đang kết nối…</p>
       <button type="button" class="btn" data-support-older hidden>Xem tin cũ</button>
       <ol class="support-feed" role="log" tabindex="0" aria-label="Tin nhắn hỗ trợ"></ol>
       <p data-support-empty>Chưa có tin nhắn.</p>
-      <form method="post" th:action="@{/support/{id}/messages(id=${phong})}" data-support-form>
+      <form class="support-compose" method="post" th:action="@{/support/{id}/messages(id=${phong})}" data-support-form>
         <label for="support-text">Tin nhắn</label>
         <textarea id="support-text" name="text" maxlength="1000" rows="3" required></textarea>
         <input type="hidden" name="requestId">
@@ -39,6 +39,7 @@
         <button type="submit" class="btn btn--secondary">Đánh dấu đã xử lý</button>
       </form>
     </section>
+    <p th:if="${adminSupport and phong == null}" class="card support-empty-room">Chọn hồ sơ để xem cuộc hỗ trợ.</p>
   </div>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>

@@ -49,6 +49,37 @@ async function main() {
       assert.equal(new URL(p.url()).pathname, '/account');
       sessions.push(p);
     }
+    step = 'admin support layouts';
+    await sessions[0].goto('/account/live-support');
+    await sessions[0].getByRole('button', { name: 'Bắt đầu chat với Admin' }).click();
+    await sessions[0].locator('[data-live-room]').waitFor();
+    for (const width of [1440, 390]) {
+      await admin.setViewportSize({ width, height: 880 });
+      for (const [path, label] of [['/admin/live-support', 'Trạng thái'], ['/admin/support', 'Mã hồ sơ']]) {
+        step = `admin support layout ${path} at ${width}px`;
+        assert.equal((await admin.goto(path)).status(), 200);
+        const inbox = await admin.locator('.support-inbox').boundingBox();
+        const placeholder = await admin.locator('.support-empty-room').boundingBox();
+        const form = admin.locator('.support-filter');
+        const field = await form.getByLabel(label).boundingBox();
+        const button = await form.getByRole('button').boundingBox();
+        assert.ok(button.x - field.x - field.width >= 11);
+        if (width === 390) assert.ok(placeholder.y - inbox.y - inbox.height >= 15);
+        else assert.ok(placeholder.x - inbox.x - inbox.width >= 15);
+      }
+    }
+    step = 'admin support filter and room';
+    await admin.goto('/admin/live-support');
+    const filter = admin.locator('.support-filter');
+    assert.equal(await filter.getByLabel('Trạng thái').inputValue(), 'DANG_MO');
+    await filter.getByLabel('Trạng thái').selectOption({ label: 'Tất cả' });
+    await filter.getByRole('button', { name: 'Lọc' }).click();
+    await admin.waitForURL(url => url.pathname === '/admin/live-support' && url.searchParams.get('loc') === 'TAT_CA');
+    await admin.locator('.support-rooms a').first().click();
+    await admin.waitForURL(url => url.pathname.startsWith('/admin/live-support/') && url.searchParams.get('loc') === 'TAT_CA');
+    await admin.locator('.support-compose').getByRole('button', { name: 'Gửi tin' }).waitFor();
+    await admin.setViewportSize({ width: 1280, height: 880 });
+    console.log('[ACCOUNT WebKit] PASS support inbox spacing at 1440px and 390px, all-status filter and chat selection');
     async function change(reason) {
       await admin.goto('/admin/users?q=' + encodeURIComponent(customer));
       const details = admin.locator('details').filter({ has: admin.locator('form[action$="/status"]') });
@@ -120,7 +151,7 @@ async function main() {
     }
     console.log('[ACCOUNT WebKit] PASS password, Google OIDC fixture, GitHub fixture, stale sessions and fresh login');
   } catch (err) {
-    console.error('ACCOUNT WebKit failed at ' + step + ' (' + err.name + ')');
+    console.error('ACCOUNT WebKit failed at ' + step + ' (' + err.name + ') ' + (err.stack?.match(/browser\.cjs:\d+:\d+/)?.[0] ?? ''));
     process.exitCode = 1;
   } finally { await browser.close(); }
 }
