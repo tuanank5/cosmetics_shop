@@ -1,0 +1,5 @@
+﻿schema=qa_master_pr53_20261203
+test_schema=qa_master_pr53_20261203
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=BusinessPlus_MariaDb_Test,Analytics_MariaDb_Test

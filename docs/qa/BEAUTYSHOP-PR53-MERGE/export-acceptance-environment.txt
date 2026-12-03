@@ -1,0 +1,5 @@
+﻿schema=qa_master_accept_20261203_101828
+test_schema=qa_master_accept_20261203_101828
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=ExportAcceptance_MariaDb_Test,ExportLimitsTest

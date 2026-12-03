@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.controller.admin.AdminAnalyticsTest" tests="1" failures="0" errors="0" skipped="0" time="0.065"><testcase name="baoCaoHienLoiKhiKhoPhanTichKhongSanSang" classname="com.beautyshop.controller.admin.AdminAnalyticsTest" time="0.063" /></testsuite>

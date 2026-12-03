@@ -1,0 +1,93 @@
+{
+  "commerce": {
+    "phase": "commerce",
+    "build": "PASS",
+    "totals": {
+      "PASS": 86,
+      "SKIPPED": 2
+    },
+    "incomplete_suites": []
+  },
+  "default": {
+    "phase": "default",
+    "build": "PASS",
+    "totals": {
+      "PASS": 401,
+      "SKIPPED": 287
+    },
+    "incomplete_suites": []
+  },
+  "export-acceptance": {
+    "phase": "export-acceptance",
+    "build": "PASS",
+    "totals": {
+      "PASS": 21
+    },
+    "incomplete_suites": []
+  },
+  "export": {
+    "phase": "export",
+    "build": "PASS",
+    "totals": {
+      "PASS": 4
+    },
+    "incomplete_suites": []
+  },
+  "final-default": {
+    "phase": "final-default",
+    "build": "PASS",
+    "totals": {
+      "PASS": 402,
+      "SKIPPED": 287
+    },
+    "incomplete_suites": []
+  },
+  "final-export-r2": {
+    "phase": "final-export-r2",
+    "build": "PASS",
+    "totals": {
+      "PASS": 21
+    },
+    "incomplete_suites": []
+  },
+  "final-export": {
+    "phase": "final-export",
+    "build": "FAIL",
+    "totals": {},
+    "incomplete_suites": []
+  },
+  "knowledge": {
+    "phase": "knowledge",
+    "build": "PASS",
+    "totals": {
+      "PASS": 25
+    },
+    "incomplete_suites": []
+  },
+  "migration-consent-sku-r2": {
+    "phase": "migration-consent-sku-r2",
+    "build": "PASS",
+    "totals": {
+      "PASS": 13
+    },
+    "incomplete_suites": []
+  },
+  "precision-red": {
+    "phase": "precision-red",
+    "build": "FAIL",
+    "totals": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "incomplete_suites": []
+  },
+  "precision-red-value": {
+    "phase": "precision-red-value",
+    "build": "FAIL",
+    "totals": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "incomplete_suites": []
+  }
+}

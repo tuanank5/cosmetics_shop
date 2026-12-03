@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.ai.OpenAiRagTest" tests="2" failures="0" errors="0" skipped="0" time="2.742"><testcase name="responsesAndEmbeddingUseLoopbackOnly" classname="com.beautyshop.ai.OpenAiRagTest" time="2.483" /><testcase name="configurationHonorsSwitchAndKey" classname="com.beautyshop.ai.OpenAiRagTest" time="0.257" /></testsuite>

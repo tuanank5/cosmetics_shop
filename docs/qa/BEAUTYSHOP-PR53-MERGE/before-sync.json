@@ -1,0 +1,32 @@
+{
+  "branch": "audit/beautyshop-master-upgrade",
+  "head": "edb85d0910274e37261df1ad076ed417c2012209",
+  "local_main": "afe42dbb82068830741a66c0fbb64e4567a4bbff",
+  "status": [
+    "?? .qa-ai-knowledge-bulk-02-bounded-pom.xml",
+    "?? .qa-ai-knowledge-bulk-02-pom.xml",
+    "?? .qa-ai-knowledge-bulk-02-post-merge-20261202180035-pom.xml",
+    "?? .v17-checkout/",
+    "?? docs/prompts/NangCap/",
+    "?? docs/qa/AI-KNOWLEDGE-UX-01/full-tests-initial-java-home.txt",
+    "?? docs/qa/AI-KNOWLEDGE-UX-01/full-tests.txt",
+    "?? docs/qa/AI-KNOWLEDGE-UX-01/package-tests.txt",
+    "?? docs/qa/AI-KNOWLEDGE-UX-01/static-checks.txt",
+    "?? docs/qa/AI-KNOWLEDGE-UX-02/js-tests.txt",
+    "?? docs/qa/AI-KNOWLEDGE-UX-02/maven-package.txt",
+    "?? docs/qa/AI-KNOWLEDGE-UX-02/maven-test.txt",
+    "?? docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/",
+    "?? docs/qa/BEAUTYSHOP-FINAL-INTEGRATION/",
+    "?? docs/qa/BEAUTYSHOP-PR53-MERGE/",
+    "?? docs/qa/BEAUTYSHOP-SYNC-MAIN/",
+    "?? docs/qa/OPENAI-06/verification.txt",
+    "?? docs/qa/SYNC-GITHUB-MAIN/",
+    "?? docs/reviews/BEAUTYSHOP-FINAL-INTEGRATION-02-tich-hop.md",
+    "?? docs/reviews/BEAUTYSHOP-FINAL-INTEGRATION-dong-bo-main.md",
+    "?? docs/reviews/BEAUTYSHOP-PR53-MERGE-REPORT.md",
+    "?? docs/reviews/BEAUTYSHOP-SYNC-MAIN-dong-bo-main.md",
+    "?? docs/reviews/SYNC-GITHUB-MAIN-dong-bo-local.md",
+    "?? docs/ui/screenshots/BEAUTYSHOP-PR53-MERGE/",
+    "?? docs/ui/screenshots/SYNC-GITHUB-MAIN/"
+  ]
+}

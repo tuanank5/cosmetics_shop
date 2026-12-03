@@ -1,0 +1,10 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.03 s -- in com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.867 s -- in com.beautyshop.service.DongBoTuDongMariaDbTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.264 s -- in com.beautyshop.service.KienThucBulkMariaDbTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.beautyshop.service.KienThucHaiAdminMariaDbTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.941 s -- in com.beautyshop.service.KienThucMariaDbTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.077 s -- in com.beautyshop.service.ShoppingAdvisorMariaDbTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.503 s -- in com.beautyshop.service.VectorMariaDbTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  25.162 s

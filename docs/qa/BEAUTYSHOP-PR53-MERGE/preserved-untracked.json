@@ -1,0 +1,516 @@
+{
+  "count": 102,
+  "all_match": true,
+  "files": [
+    {
+      "path": ".qa-ai-knowledge-bulk-02-bounded-pom.xml",
+      "kind": "file",
+      "sha256": "0a4985c7a79755b7d8fa2f4e446d8114a6cd9d71e03a5ed53c8b740f76b77f20"
+    },
+    {
+      "path": ".qa-ai-knowledge-bulk-02-pom.xml",
+      "kind": "file",
+      "sha256": "0a4985c7a79755b7d8fa2f4e446d8114a6cd9d71e03a5ed53c8b740f76b77f20"
+    },
+    {
+      "path": ".qa-ai-knowledge-bulk-02-post-merge-20261202180035-pom.xml",
+      "kind": "file",
+      "sha256": "0a4985c7a79755b7d8fa2f4e446d8114a6cd9d71e03a5ed53c8b740f76b77f20"
+    },
+    {
+      "path": ".v17-checkout/",
+      "kind": "directory",
+      "sha256": null
+    },
+    {
+      "path": "docs/prompts/NangCap/01-RETURN-doi-tra-bang-chung-ton-kho.md",
+      "kind": "file",
+      "sha256": "7fb4a196f5e5b72fd4d3b3f667d5f50a3a310e8b7dde9ca6b3c5d208e85d4d1f"
+    },
+    {
+      "path": "docs/prompts/NangCap/02-REFUND-so-tien-hoan-doanh-thu.md",
+      "kind": "file",
+      "sha256": "e34f7030548b0addd73992f32c0a980da9e9e658b3decf654b58ecfa53f1c737"
+    },
+    {
+      "path": "docs/prompts/NangCap/03-REORDER-mua-lai-gia-hien-tai.md",
+      "kind": "file",
+      "sha256": "0656e32e74e5cc09d67ee9c3658b819586ec10b62c6c7cfe438834dba502a4d7"
+    },
+    {
+      "path": "docs/prompts/NangCap/04-AI-gpt-6-luna-semantic-vector.md",
+      "kind": "file",
+      "sha256": "40729d3994753067f091b708863e9e16fb94b3b9c7e4ee79cba5e699b28bc46a"
+    },
+    {
+      "path": "docs/prompts/NangCap/05-AI-CHATBOX-the-san-pham-ui.md",
+      "kind": "file",
+      "sha256": "c3cc2169aab8b7bdbf1907c99df97955e1368ee1867edca4f89cf5802f149ad5"
+    },
+    {
+      "path": "docs/prompts/NangCap/06-SHOP-chinh-sach-footer-lien-he.md",
+      "kind": "file",
+      "sha256": "6e13f1e071805a4d75f6c32a88ef7ec51e3dac0b25be1e299323b01a3da8e4b8"
+    },
+    {
+      "path": "docs/prompts/NangCap/07-STAFF-CHAT-realtime-khach-admin.md",
+      "kind": "file",
+      "sha256": "c76b9e9baa665a8390f36dee38b505d612dd5170df6b4476f7bd3471a895e993"
+    },
+    {
+      "path": "docs/prompts/NangCap/08-ADMIN-UX-account-oauth-backup-menu.md",
+      "kind": "file",
+      "sha256": "48f1879cb6a7bdeef8fbfeb95a0d935b1a4c004746507d8bb1d83c4e958a0a97"
+    },
+    {
+      "path": "docs/prompts/NangCap/09-INTEGRATION-regression-bao-cao.md",
+      "kind": "file",
+      "sha256": "e7fcd9a9630b82d740c9ed32aa4645553ccfdbf78610de1ead5d72863705071a"
+    },
+    {
+      "path": "docs/prompts/NangCap/README.md",
+      "kind": "file",
+      "sha256": "909d916b37f304234bfeeb0b5d36be3e233fa7a473f96b55c79c297088c21d56"
+    },
+    {
+      "path": "docs/qa/AI-KNOWLEDGE-UX-01/full-tests-initial-java-home.txt",
+      "kind": "file",
+      "sha256": "0fa6d4d599a4f41e1c0d0933686e0e203fbf76765cf40c9c8cbbcf30a8e657b6"
+    },
+    {
+      "path": "docs/qa/AI-KNOWLEDGE-UX-01/full-tests.txt",
+      "kind": "file",
+      "sha256": "bc60e2775e96bfd648767a9b14ff29172ad6d227038cc70fc33bd74e6c23f5eb"
+    },
+    {
+      "path": "docs/qa/AI-KNOWLEDGE-UX-01/package-tests.txt",
+      "kind": "file",
+      "sha256": "2f12a82f034c4a2fd987e8f104a5648086544856392c80313ad57281f7506f36"
+    },
+    {
+      "path": "docs/qa/AI-KNOWLEDGE-UX-01/static-checks.txt",
+      "kind": "file",
+      "sha256": "16d07e2f7f0839537f000b3a78e4240670125d3a370d0e8134996d3a8966378e"
+    },
+    {
+      "path": "docs/qa/AI-KNOWLEDGE-UX-02/js-tests.txt",
+      "kind": "file",
+      "sha256": "d23367d1b63798c0c322fd5727f64afa780a50e1779b979291b931ac77e87efc"
+    },
+    {
+      "path": "docs/qa/AI-KNOWLEDGE-UX-02/maven-package.txt",
+      "kind": "file",
+      "sha256": "edcfd422fd64cce0d4ea231fb9a0c0378504c079fc045f155e358f89336e798f"
+    },
+    {
+      "path": "docs/qa/AI-KNOWLEDGE-UX-02/maven-test.txt",
+      "kind": "file",
+      "sha256": "1586cbf142060a2a42571fa8933be9b7623c264dbc1258df33727d832ceeb83e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/baseline-flyway.txt",
+      "kind": "file",
+      "sha256": "64f0af5bf520ec43757d3afde35491b1097853790d7a055803d80a6dce00a956"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/baseline-package.txt",
+      "kind": "file",
+      "sha256": "f7574322e233feb8509d7ce4695a90ea39f818bb69f31d0d1369f2a2da4f78d1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/baseline-test.txt",
+      "kind": "file",
+      "sha256": "9534d6b7f7c63ab83cb293829ba4c1843a52082b6b932da1313e35e297e8e44d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/browser-final.cjs",
+      "kind": "file",
+      "sha256": "c59ce458ca39e280ecc221ed093eb7888e86f78f8c2ecbdcd9eacf83fa77d860"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/browser-pr-47.json",
+      "kind": "file",
+      "sha256": "c3aecf5933d3e9730ab2bcaf6eed20aa5fe5214566f1cb7266643537830a16c7"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/check-untracked.py",
+      "kind": "file",
+      "sha256": "444275f40e022f2165e23fa821791a9bfc696c1fff1a1b9f4941eba65fd794da"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/github-inventory.json",
+      "kind": "file",
+      "sha256": "fde63040aedd4599033d427faa47432893af305034a5ffaf9f56044554f587e7"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/merge-verified.ps1",
+      "kind": "file",
+      "sha256": "71b5bac0a6d9f9b817d20b1981960b01eb90d49bef405a23f178400b9033b526"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-138-integration.txt",
+      "kind": "file",
+      "sha256": "acf2c03e7da1e529265c4528d3a6a8972e8a27b3d141d066f28306d08922619a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-139-integration.txt",
+      "kind": "file",
+      "sha256": "a8adce9de4f7c924f2960b3d27131e0bafcadeb9e16a1db5d1f118de79ce7c7e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-140-integration.txt",
+      "kind": "file",
+      "sha256": "43dd6b8e6b1044e53efa19b98a4fd47738d0dc837bc37f7c60c2969aa4e0872e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-38-integration.txt",
+      "kind": "file",
+      "sha256": "f07d11596b1e64965dfdbd4a54adb97bd1d333cffb2286c0a1abb916f078855c"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-38-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-38-test.txt",
+      "kind": "file",
+      "sha256": "29ec695a7f3241477f5847ff4750b0d6281116a7c59676906ee96496afd5284a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-39-integration.txt",
+      "kind": "file",
+      "sha256": "dbdba60fb00141ee46e3e50c18f59f05b0229f7b8dfa18fc2cbfc60d05aabf6f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-39-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-39-test.txt",
+      "kind": "file",
+      "sha256": "3fe8945b593225207d55fa358c7d95e89faadff65e163d52fd2e0c30f93e4986"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-40-fixture-error.txt",
+      "kind": "file",
+      "sha256": "8869eb2af3f1456f8edc3bf942e70329e61703e2676f2a3da48ef684678d0f7d"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-40-integration.txt",
+      "kind": "file",
+      "sha256": "4c94b9fe2954f321c3501bf8b6b5a8dc4dfcd388682d4f8b431bb87e75606c18"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-40-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-40-test.txt",
+      "kind": "file",
+      "sha256": "f81543e10520a5e204e75c2618be09223676cc4a1acae3c14a717c67f25d6b04"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-41-integration.txt",
+      "kind": "file",
+      "sha256": "f6dd88823ee3dcffffe7b7d05bff80632168038c004e1b6cfb0328cadf2fba79"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-41-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-41-test.txt",
+      "kind": "file",
+      "sha256": "0b7ee9fda2bf922fa1319e956e1c1cd153ff14e6cb5a6db9dfb5ff4d383f2b34"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-42-integration.txt",
+      "kind": "file",
+      "sha256": "83aaa7fc01b4ded8058b0a0c2e1c004c67bc9d1a66ffbce0dcdd1791a4f9aed2"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-42-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-42-test.txt",
+      "kind": "file",
+      "sha256": "d19b535d343785c2c9c7517e74e2c04a300c86acb2c099987402304805815688"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-43-integration.txt",
+      "kind": "file",
+      "sha256": "98693438a5e8edaa90335a6f87d86474d1fd65abd6c4bc6c3df1c2be0a72c9cc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-43-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-43-test.txt",
+      "kind": "file",
+      "sha256": "29672eeac4a7558fece19573f5f80f776710a49399c65c67803fe7a8df478a2a"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-45-integration.txt",
+      "kind": "file",
+      "sha256": "306106e9e0bef2ee936b5cb4293df53cc6d830b0e9b5106c8a37fffead501b80"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-45-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-45-test.txt",
+      "kind": "file",
+      "sha256": "0fd53abec44c57431edbe5c50b08970e6af586792728762da3925c25539c5dcc"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-46-flyway-history.txt",
+      "kind": "file",
+      "sha256": "90a199a2282ed4dd8eff35c08511079f97e670d117a7dfa7faad8336fe59b126"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-46-merge-preview.json",
+      "kind": "file",
+      "sha256": "87684f36c8b6fdf53eb4b269a6663d06c61ac6367ee2849f16bb76a7c38cd803"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-47-compose-failure.txt",
+      "kind": "file",
+      "sha256": "2de3de3f7e3e1f1337db77abd3d9910d91b727b2d8bd873f13a9fe318dd1b754"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-47-integration.txt",
+      "kind": "file",
+      "sha256": "8f93b02e42597260b4f0e5f9c272f34f1a8f684d89aabdc3b0e5472a4939f866"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-47-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-47-test.txt",
+      "kind": "file",
+      "sha256": "9e9d6a3874afd13dd07c2c67b9039c7c7b97f09d4f1a95321d5856bba27e7fad"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-48-integration.txt",
+      "kind": "file",
+      "sha256": "15c3df751d08f861de9e0f3cfb9dee8a694b8896b6ed909d7433a27a2562eec8"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-48-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-48-test.txt",
+      "kind": "file",
+      "sha256": "75745fe17ad1be37dbdb1ebedf16260eb07f188922414377626067c132f12f6e"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/pr-migration-blobs.txt",
+      "kind": "file",
+      "sha256": "098fe20af128d9d7a35638b40a774aff687d0d235ddc3faccfa5558ea446c701"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/prepare-pr.ps1",
+      "kind": "file",
+      "sha256": "ab7a50ce2e493ca155f4ab2614ec08dad85b6d1e92a99bf2dfc2252bf0918158"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/sequence.ps1",
+      "kind": "file",
+      "sha256": "03c7786fb345329541b4f0c8b3b98db0b957d0837d542cd8fb3d45369d6b2155"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/untracked.json",
+      "kind": "file",
+      "sha256": "5bfc20dba67dc0db6cdf58574795628686be963aff221c6a17d28c2a4eae14d3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/upgrade-before.json",
+      "kind": "file",
+      "sha256": "895993d8586121e1eb081bd8b88f734da135d491de902adff7ac08c2df22f3ce"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/upgrade-browser.ps1",
+      "kind": "file",
+      "sha256": "e16693c80a8076c23568a8c6ae312798b4de7709ec9324bf67a8cd22813fabbd"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION-02/verify.ps1",
+      "kind": "file",
+      "sha256": "b1dc70a185321957962e1a4d748cf03d01d69af63fa2c2ae6371969c2d17f002"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-FINAL-INTEGRATION/github-inventory.json",
+      "kind": "file",
+      "sha256": "4ff1598b6ee3d6c44cea463bb02f2052cc51f8c8ba40e1d125c3a680c671e0d1"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/build-result.json",
+      "kind": "file",
+      "sha256": "28a5c0669ab8cde806d3c02d28067c62d34d3f309b6f1248d354b5918298a643"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/finish_report.py",
+      "kind": "file",
+      "sha256": "ca3bce50197ddb1ddf95773bc1cb184a9e690a0e884a3fccbd43a0dae50b9875"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/git-pull.txt",
+      "kind": "file",
+      "sha256": "ba8ee9bb94c1b4ea687b4f8980766214cce713ef0343d5660c6bd8b59d691190"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/git-status-after.txt",
+      "kind": "file",
+      "sha256": "91af9e18947818cf78e216e03f577a3a7371566742ab59408f05c1d2ee8d3416"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/github-verification.json",
+      "kind": "file",
+      "sha256": "6a7c31fcc3f697e82483e083f6b8e6387cc8a621d86b0069f1f424068cbc0893"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/local-remote-differences.json",
+      "kind": "file",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/maven-package.txt",
+      "kind": "file",
+      "sha256": "9b60b356f15ab36b4346339fcfbd60e00de90a9897038ca1e546e5a005081b8f"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/maven-test.txt",
+      "kind": "file",
+      "sha256": "3d11620257e42ffa102485b32ed4cdb2ca895989554a716eb329b2a7a0afc6d3"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/maven-version.txt",
+      "kind": "file",
+      "sha256": "837f865f4f46e20b64ae0963351e83d9db621969b2e77315eec9291908682608"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/merged-history.txt",
+      "kind": "file",
+      "sha256": "65ab1d96c8a0dfa7f7b689bdf128113e6468e137b2161399cbc0e2b8c7723fd9"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/preservation.json",
+      "kind": "file",
+      "sha256": "5b8d36d93d312591c1ee2c7d48c0383808592834c0a057f5ab94379a7a229d56"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/safe_sync.py",
+      "kind": "file",
+      "sha256": "21d2b392f1f20609d722c87e30c46c3738dac76af856e9979af1c1321f01a043"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/untracked-after.txt",
+      "kind": "file",
+      "sha256": "566734ecf0e3b2562d790ae844c3207c55c9b81b92208ab64f6bbe47d4b079cf"
+    },
+    {
+      "path": "docs/qa/BEAUTYSHOP-SYNC-MAIN/verify-build.ps1",
+      "kind": "file",
+      "sha256": "04b30b1f39cc05f2898dffa34b0a63eed5689904b83bcd4e6af2ff477709267f"
+    },
+    {
+      "path": "docs/qa/OPENAI-06/verification.txt",
+      "kind": "file",
+      "sha256": "67432506f653268750bab0fae3be708bac274c403a39462e52d78e4615e00237"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/browser.json",
+      "kind": "file",
+      "sha256": "17de00d1c1daa81a66e1d9ce29c2505435b9d077667ce28cf86381a1c2a87652"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/dependencies.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/integration-db.txt",
+      "kind": "file",
+      "sha256": "460879bb24d6c02aa0a326c260b90425f0a1657d90dd717d85586818aeef8524"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/jdk-maven.txt",
+      "kind": "file",
+      "sha256": "837f865f4f46e20b64ae0963351e83d9db621969b2e77315eec9291908682608"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/maven-package.txt",
+      "kind": "file",
+      "sha256": "ad8dbf79f80995781a6030831071d74239b15a3bf3a49862ac4d1e3f566d481f"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/maven-test.txt",
+      "kind": "file",
+      "sha256": "4c11e7ff0cd2c4aad75e446f680688e006f8815d74d59a853a03bfb929947544"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/package-assets.txt",
+      "kind": "file",
+      "sha256": "2f34a95f33b26070e5d6358996d3a5f361d9a049babc29dc03fcc16f46e1e57d"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/upgrade.txt",
+      "kind": "file",
+      "sha256": "f9f7bf8e2b4aaa23ddf6cc27667e8df1f5d795edd17e993308178ce71af2e44e"
+    },
+    {
+      "path": "docs/qa/SYNC-GITHUB-MAIN/vector.txt",
+      "kind": "file",
+      "sha256": "3ca36d024b01bf63045f336867c33548399cbe50204c00b4be0fa21a1b456a14"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP-FINAL-INTEGRATION-02-tich-hop.md",
+      "kind": "file",
+      "sha256": "c975f1c08c87846758fb22beab1cdd889ed34d65d3adad2dd1fd3fc12f94269c"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP-FINAL-INTEGRATION-dong-bo-main.md",
+      "kind": "file",
+      "sha256": "05fda9f4665a0a3ad29e4276d660651b58bddc118c45f4198f4a154648f39bed"
+    },
+    {
+      "path": "docs/reviews/BEAUTYSHOP-SYNC-MAIN-dong-bo-main.md",
+      "kind": "file",
+      "sha256": "b56a0226c6d99c91f901c4dcd20f91ffb4316a981198df04b5644e1d8791f19b"
+    },
+    {
+      "path": "docs/reviews/SYNC-GITHUB-MAIN-dong-bo-local.md",
+      "kind": "file",
+      "sha256": "18499b86f73026e6e706e0e2f4ca95b6cf8f0c78556b7135c36be243b49e188b"
+    },
+    {
+      "path": "docs/ui/screenshots/SYNC-GITHUB-MAIN/admin.webp",
+      "kind": "file",
+      "sha256": "fa1f5f5472940cf7c08589c8ac651837fffe9a720ae61e8c9f8f867eb780ec59"
+    },
+    {
+      "path": "docs/ui/screenshots/SYNC-GITHUB-MAIN/assistant-integrated.webp",
+      "kind": "file",
+      "sha256": "d31a6b7c9bd22ae532d7953c7709c7bed722d0cae585dc8362cf184c7df63226"
+    },
+    {
+      "path": "docs/ui/screenshots/SYNC-GITHUB-MAIN/customer.webp",
+      "kind": "file",
+      "sha256": "cb763f18ba74a71e0b28f9aea6fddc673ed6ea5ce82d321eec4f4def87936aad"
+    }
+  ]
+}

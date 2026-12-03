@@ -1,0 +1,3918 @@
+{
+  "note": "Exact class+invocation identities. Parameter containers require all expected indices. XML and older Surefire-derived JSON are distinguished by extension; no JSON is presented as raw XML. Legacy full old/new/old BSON remains BLOCKED regardless of current-only PASS.",
+  "counts": {
+    "PASS": 283,
+    "NO_PASS_MATCH": 4
+  },
+  "cases": [
+    {
+      "class": "com.beautyshop.ai.OpenAi04WebsiteTest",
+      "invocation": "catalogEvidenceAndCartRenderThroughChat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/openai04-r2/TEST-com.beautyshop.ai.OpenAi04WebsiteTest.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.ai.OpenAiWebsiteTest",
+      "invocation": "reindexAndAnswerThroughWebsite",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/openai-http-r2/TEST-com.beautyshop.ai.OpenAiWebsiteTest.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "invocation": "browserConsentResponsiveAndRestart",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "invocation": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "invocation": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "invocation": "consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "invocation": "gioiHanSpamVaXoaKhiHetHan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "invocation": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "invocation": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.analytics.Analytics_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test",
+      "invocation": "currentAndHistoricalV34HaveDifferentFlywayChecksums",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/collation/TEST-com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/v34/TEST-com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test",
+      "invocation": "freshAndV33UpgradePreserveExistingBusinessDataAndHistory",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/collation/TEST-com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/v34/TEST-com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest",
+      "invocation": "previewImportRepeatAndRejectWithoutApproval",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.bootstrap.KnowledgeImportCliMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "invocation": "nangCapV19CapMaSanPhamCuVaGiuSku",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "invocation": "nangCapV17GiuMaVoucherDonHangVaLichSu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "invocation": "nangCapV18GiuDuongDanAnhBienThe",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "invocation": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[3]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[4]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[5]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[6]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[7]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[8]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[9]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[10]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[11]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[12]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[13]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[14]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[15]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[16]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[17]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "invocation": "tuChoiChecksumKhongKhopTruocKhiChayBanMoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "invocation": "tuChoiSchemaCuKhongCoLichSu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-before/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+      "invocation": "blocksEmptyMismatchBeforeHistoryCreation",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+      "invocation": "recognizesRealFailedMigrationAndPreservesPartialDdl",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+      "invocation": "usesExistingParentAtV16AndVerifiesCompletedV17",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AdminExcel_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-export-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AdminExcel_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-export-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AdminExcel_MariaDb_Test",
+      "invocation": "everyModuleDownloadsRealWorkbookWithFiltersAuditAndReconciledTotals",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-export-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AdminExcel_MariaDb_Test",
+      "invocation": "exportsRequireAdminAndRejectInvalidFiltersAndModules",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-original/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export/TEST-com.beautyshop.integration.AdminExcel_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-export-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+      "invocation": "locNgayTheoGioVietNamVaGiuKhoangNgayKhiQuayLai",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+      "invocation": "phanTrangOnDinhVaGiuBoLocQuaPost",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AdminOrderList_MariaDb_Test",
+      "invocation": "locHieuLucVaDemCungMotTapDon",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+      "invocation": "trinhDuyetThucUploadXemTruocVaResponsive",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-images-auth/TEST-com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+      "invocation": "kiemTraNoiDungKichThuocVaQuyenGhi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+      "invocation": "taoThayXoaAnhVaHienThiTheoBienThe",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+      "invocation": "loiLuuDatabaseDonAnhMoiVaGiuAnhCu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "invocation": "commitRollbackVaKetQuaRieng",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "invocation": "adminKhongDuocPhanCong",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "invocation": "batchBoundaryBaoLuuReplayVaRollback",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "invocation": "dryRunKhongTinhHoSoChuaCoNguonDuyet",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "invocation": "luuLaiDanhMucKhongSinhSuccess",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Audit_MariaDb_Test",
+      "invocation": "rangBuocCorrelationActionVaBaoLuuDonChoDoiSoat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BanSaoFixture_MariaDb_Test",
+      "invocation": "dumpVaPhucHoiSqlBsonIndexVaAnhSangDichRieng",
+      "default": "SKIPPED",
+      "separate_execution": "NO_PASS_MATCH",
+      "proof": [],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "rollbackCheckoutHoanCaTonVaDauGhiNhan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "customerKhongDuocQuanTriSku",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "giuChotVaTraHangCoIdempotencyVaKhongTuGiaiPhongKhiHetHan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "crudSkuVaAnhKiemTraQuyenSoHuuBienTheVaTonDangGiu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+          ]
+        },
+        {
+          "name": "haiDonCanhTranhMotSkuVaRetryKhongCapLanHai(String)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "maDaBiChiemVaSanPhamThieuMaDuocXuLyAnToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "checkoutDaDocSkuVanDungSoTonMoiNhatSauKhiKhoa",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BienTheSanPham_MariaDb_Test",
+      "invocation": "haiMuoiYeuCauDongThoiCapLienTiepTheoCungSanPham",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/sku-two-admins/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ui-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/sku-two-admins/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ui-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "invocation": "twoIndependentAdminsCannotOverwriteEachOthersSkuPreview",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/sku-two-admins/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "invocation": "browserAdminAndCustomer",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ui-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "invocation": "updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/sku-two-admins/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ui-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "invocation": "shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/sku-two-admins/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/migration-consent-sku-r2/TEST-com.beautyshop.integration.BusinessPlus_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ui-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+      "invocation": "kiemTraToanBoSkuVaCacDuongLuuTrangThai",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+      "invocation": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[3]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[4]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[5]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[6]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[7]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "trangThaiDonQuyetDinhCoDuocNgungSku(OrderStatus)[8]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+      "invocation": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[3]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[4]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[5]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[6]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[7]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[8]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[9]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[10]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[11]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[12]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[13]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[14]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[15]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        },
+        {
+          "name": "checkoutVaNgungHoatDongTuanTu(PhamVi, String, boolean)[16]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.CatalogDonHang_MariaDb_Test",
+      "invocation": "donKetThucVanChanNeuTonThanhToanHoacDoiTraConTreo",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.CatalogDonHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+      "invocation": "locTiengVietSapXepTheoSkuVaPhanTrang",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.CuaHang_MariaDb_Test",
+      "invocation": "chonSkuDocGiaTonVaAnhHienHanh",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+      "invocation": "mucChuaCoSanPhamVanGiuBanGhiVaGanTrangThaiLap",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+      "invocation": "catalogCrudUsesV1ConstraintsAndPreservesProducts",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DanhMucSanPhamThuongHieu_MariaDb_Test",
+      "invocation": "trangThaiChaChiDoiVisibilityVaGiuSkuFkCungSnapshotDon",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DocView_MariaDb_Test",
+      "invocation": "doCotSoTruyVanVaHtmlCuaNhungDuongDoc",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-performance-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DocView_MariaDb_Test",
+      "invocation": "gioKhachDocNhieuSkuTrongMotTruyVan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-performance-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "haiPostMuaLaiCungYeuCauChiGhiMotLan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "xacNhanLaiGiaVaBaoToanDonGoc(int)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "xacNhanLaiGiaVaBaoToanDonGoc(int)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+          ]
+        },
+        {
+          "name": "xacNhanLaiGiaVaBaoToanDonGoc(int)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "checkoutHetHangGiuNguyenMucKhacVaAdminHuyHoanTonMotLan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "haiCustomerTranhSkuVaRollbackKhoVoucherVaGio",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "formMuaLaiChiApDungChoDonVaPhienDaCap",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "locDonCustomerCungPredicateChoCountVaTrang",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "checkoutHuyVaGiaoCodEndToEnd",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "voucherConMotLuotChiChoMotDonKhiHaiSkuKhacNhau",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "rollbackRetryVaHaiYeuCauTranhDonViCuoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "skuMoiVaDemoGiuMaQuaGioVaDatCod",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "bangLichSuThanhToanGiuQuyenHienThiVaLienKetHoanTien",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "khoaTrangThaiSanPhamDenKhiGhiGioHoanTat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.DonHangCOD_MariaDb_Test",
+      "invocation": "quotaKhachVaRollbackHaiSlot",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.DonHangCOD_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "invocation": "freeTextEmailFilterMustNotLeakIntoWorkbookMetadata",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "invocation": "knowledgeDefaultKeepsDraftScopeAndAllIncludesApproved",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "invocation": "cashflowKeepsActualReceiptAndRefundDatesSeparateFromOperationalRevenue",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "invocation": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[3]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[4]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[5]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[6]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[7]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[8]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[9]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[10]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[11]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[12]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "filteredAndAllExportsRespectScopeAcrossTwoCustomers(String)[13]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-before/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-r3/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.ExportAcceptance_MariaDb_Test",
+      "invocation": "analyticsWorkbookMatchesDateGroupsAndRetentionWithoutConsentIdentifiers",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-final/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/export-reconciled/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-export/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/export-acceptance/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/final-export-r2/TEST-com.beautyshop.integration.ExportAcceptance_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+      "invocation": "inBangDiemTop5",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/popular/TEST-com.beautyshop.integration.GoiYPhoBienDemoReport_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.GoiYSanPham_MariaDb_Test",
+      "invocation": "demBanDanhGiaYeuThichDungDieuKien",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "soTienThangThuVaThangHoanDocLap",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "webKitRefundSsr",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-refund-final/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-refund-notify/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "haiAdminKhacKhoaMotAttemptVaKhoaDungLaiChoDonKhac",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "codChuaThuHuyDongThoiVaPaidThieuMocThuBiChan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "mariaDbChanVuotTranSaiAttemptVaHaiNghiaVu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "momoDenMuonCallbackLapVaGiuNguyenHangVaVoucherDangHeld",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiCungChungTuChiMotYeuCauThanhCong",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "rollbackGiuLedgerVaAuditNguyenTu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "haiHoSoChiTaoYeuCauKhiDuVaBaoGomPhiThucTra",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "cungAdminXacMinhCoChungTuVaReplayChiGhiAuditMotLan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "cungKhoaDongThoiTraCungMaVaThuLaiKhiMatPhanHoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "xacMinhCodRollbackCungAuditVaChanPhienAdminCu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "thuLaiGiuPendingKhiNguonLoiMockHoacChungTuKhongKhop",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+      "invocation": "codDaThuChoDoiSoatReplayVaKiemQuyenCsrf",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+      "invocation": "freshTuV1VaValidate",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+      "invocation": "nangV11CoAttemptVaV12CoYeuCauCho",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/migrations-after/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+      "invocation": "guiLapGioiHanTanSuatVaKhoaGuiSauKhiDong",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.HoTroChung_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+      "invocation": "locTatCaGomCaCuocDaXuLyTrongHtmlVaApi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.HoTroChung_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+      "invocation": "lichSuPhanTrangVaCursorKhongDuocDungChoPhongKhac",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.HoTroChung_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+      "invocation": "haiAdminGuiDongThoiVaLuuDanhTinhChiChoAdmin",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.HoTroChung_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HoTroChung_MariaDb_Test",
+      "invocation": "khachCoMotPhongVaKhongTheTruyCapPhongKhacHayApiAdmin",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.HoTroChung_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.HttpLoi_MariaDb_Test",
+      "invocation": "httpThucGiuStatusSoHuuRoleCsrfVaErrorDispatch",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "nangCapV16KhongBatConsentCu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "chienDichVoucherChiGuiNhomDaChon",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "backupCanAllowlistVaCsrf",
+      "default": "SKIPPED",
+      "separate_execution": "NO_PASS_MATCH",
+      "proof": [],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "xacNhanGuiThuVaHopThuTheoChu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "hanMucVaTuChoiXacThucSmtp",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "invocation": "retryHanMucVaMatPhanHoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "nhieuDotReplayVaChungTuNghiaVu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "webKitKiemDinhVaXemTheoChu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "traDuChiDoiChieuKhongNhapKho",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "bienBayNgayVaHoSoCu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "giuChungTuHaiSlotVaAttempt(String)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "giuChungTuHaiSlotVaAttempt(String)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+          ]
+        },
+        {
+          "name": "giuChungTuHaiSlotVaAttempt(String)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "haiAdminVaRollbackGiuaHaiDong",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "kienSaiChuaNhanVaHaiPostCungMa",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "doiHangMoiChiChinhKhoBangLenhRieng",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "hopThuDoiHangTimLocXacNhanDaDocVaKhongGuiTrung",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test",
+      "invocation": "bangChungRiengTuCoGioiHanVaKiemNoiDung",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "listCursorSurvivesInsertAndDelete",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "boundsCursorAndExpiry",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "concurrentReplayAndDeletion",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "ownerGuardProviderAndCsrf",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "crashAfterSlotAndRecover",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "webKitHistory",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "topologyFlywayAndJpa",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "permissionRotationAndDisabledWriter",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "ledgerConfigurationFailsClosedBeforeNamespaceWrites",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "validationAccessAndOutputBoundaries",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "restoreDeletedAndExpired",
+      "default": "SKIPPED",
+      "separate_execution": "NO_PASS_MATCH",
+      "proof": [],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "repairDerivedMetadataAndReportLateDeletion",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+      "invocation": "stalledPublisherCannotResurrectDeletedConversation",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-history-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+      "invocation": "capMaQuaNgayRollbackVaNhieuKetNoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/collation/TEST-com.beautyshop.integration.MaNghiepVu_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "callbackDongThoiVaAttemptCuSauKhiDaChot",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "haiRetrySauFailedChiTaoMotLanMoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "ipnKySaiSaiSoTienVaReplayKhongTruTonHaiLan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "rollbackSauKhiGiuSlotDau",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "retryTransportGiuMaCuRetrySauTuChoiCoMaMoiVaDoiSoat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "giuQuotaKhachVaChoDoiSoatKhoanDaThu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "doiSoatHaiSlotDenGatewayVaRangBuocSql",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "huyVaCallbackChayDuaKhongTraQuaLuot",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.Momo_MariaDb_Test",
+      "invocation": "chiGiaiPhongKhiCongXacNhanHetHanVaDanhDauThanhCongMuon",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.Momo_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+      "invocation": "trangChinhVanChayKhiMongoTat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/mongo-off/TEST-com.beautyshop.integration.MongoTat_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "invocation": "motSanPhamMotSkuChiGhiSauXacNhanVaMuaCod",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "invocation": "xungDotSauPreviewRollbackCaSpSkuBienNhanVaJob",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "invocation": "loMuoiSanPhamMuoiLamSkuVaHaiLanXacNhanCungLuc",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "invocation": "smokeTrinhDuyet1440Va390",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-images-auth/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "invocation": "loiDongDanhMucThuongHieuRefVaCsrfChanXacNhan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "webKitKhoaMoBaPhuongThuc",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-images-auth/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "callbackDenMuonVaThuHoiPhien(String)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "callbackDenMuonVaThuHoiPhien(String)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+          ]
+        },
+        {
+          "name": "callbackDenMuonVaThuHoiPhien(String)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "oauthChuaCoMatKhauCanCallbackDungDanhTinhVaOtpDeThietLap",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+          ]
+        },
+        {
+          "name": "callbackLienKetGiuPhienVaChiGhiSauXacNhanPost(String)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "googleOidcKiemChuKyNonceVaEmailDaXacMinh",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "baCachLoginCungIdVaMoiPhienGopGioDungMotLan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "callbackDoiCodeKiemStateVaDangNhapBangUserId",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-images-auth/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "invocation": "haiPhienGoDongThoiVanConMotDuongDangNhap",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "chonRongKhongMoRongVaLuuKhongGuiThongBao",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "maCuCungDinhDangDuocGiuVaBoQuaKhiCapMa",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "kiemTraThoiGianDieuKienDonVaTranGiam",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "adminCrudGiuMaVaKhoaQuyenGhi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "endpointPhamViChiDocVaKiemTraDauVao",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "goiYHaiSlotToiUuSauPhiShipVaGiuRiengTu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "capMaTheoNgayVietNamVaRollbackKhongMatSo",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "maTranPhamViVaCheckout",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "taoDongThoiVaGuiLaiCungMotForm",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.PhieuGiamGia_MariaDb_Test",
+      "invocation": "luuPhamViQuotaVaAuditChiGhiKhiThayDoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/commerce/TEST-com.beautyshop.integration.PhieuGiamGia_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "invocation": "timTaiChoTheoChuVaChongThanhCongGiaKhiSkuDaTat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "invocation": "yeuThichYeuCauDangNhapIdempotentVaChiThayGioCuaMinh",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "invocation": "danhGiaDaGiaoChiChuMucVaChiCongKhaiSauDuyet",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.SauMua_MongoDanhGia_Test",
+      "invocation": "adminChiMoDonKhopVaQuayLaiDungBoLoc",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "webKitSoanGuiVaDocHaiTabKhongJs",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-refund-final/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-refund-notify/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "chanDichNgoaiVaCustomerKhongDuocSoan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "toanBoCustomerRollbackVaGuiLai",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "thayDoiNguoiNhanVaQuyenDocHaiTab",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "chanSanPhamNgungBanTruocKhiGui",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+      "invocation": "luaChonTuCatalogVaCacTrangTaiKhoan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+      "invocation": "trangDashboardRenderTrenMariaDb",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongKe_MariaDb_Test",
+      "invocation": "doanhThuTheoNgayVietNamLoaiDonHuyVaCustomerBiChan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r3-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+      "invocation": "webKitDiTuFooterDenChinTrangVaTimBangBanPhim",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+      "invocation": "shippingLienHeNoIndexVaKhongCoThaoTacGhi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+      "invocation": "faqVaChatDocCungBanCapNhatChiTuNguonHopLe",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test",
+      "invocation": "faqGioiHanDauVaoVaEscapeTuKhoa",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/postmerge-commerce/TEST-com.beautyshop.integration.ThongTinCuaHang_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase6-r4-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+      "invocation": "trinhDuyet1440Va390",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-images-auth/TEST-com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+      "invocation": "roleCsrfVaAnhSkuChiTacDongLenBienThe",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+      "invocation": "themMotHaiBaAnhDoiThuTuAnhChinhThayVaXoa",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+      "invocation": "chanAnhThuTuSaiMimeQuaLonVaDonTepKhiRollback",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "invocation": "duongDanTuVanCuDaGo",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "invocation": "webKitFaqVaTrangThaiChuaKiem",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-refund-final/TEST-com.beautyshop.integration.TuVanFaq_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-refund-notify/TEST-com.beautyshop.integration.TuVanFaq_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "invocation": "faqTimTiengVietLocNguonVaEscapeHtml",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "invocation": "csrfGioiHanKyTuVaTanSuat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+      "invocation": "faqMauVeBienTheDungCungNoiDungTrongMariaDbVaTrangTuVan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "invocation": "ragCoNguonGiaTonMoiVaFallbackKhiModelSaiHoacLoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "invocation": "haiWorkerQuaHanVaYeuCauThuBaDungFaq",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "invocation": "webKitReindexAdmin",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/browser-refund-final/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "invocation": "customerKhongDuocNapChiMuc",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "invocation": "cauHoiChuaDuLieuCaNhanKhongGoiEmbeddingHayChat",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+      "invocation": "phanBietIndexQueryChatVaAuditKhiRollback",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.WishlistBadge_MariaDb_Test",
+      "invocation": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.WishlistBadge_MariaDb_Test",
+      "invocation": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.WishlistBadge_MariaDb_Test",
+      "invocation": "badgeDemSanPhamDuyNhatTheoChuSauMoiThaoTacVaKhiTaiLai",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-catalog-auth-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "haiRequestGopCungSnapshotKhongCongHaiLan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "gioiHanMuoiDiaChiTuMayChuVanChoPhepSua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "hoSoVaDiaChiChiChoPhepChuTaiKhoan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "haiThietBiCungTaiKhoanMoiSnapshotGopMotLanVaCoNoticeRieng",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "luuDiaChiSongSongChiCoMotMacDinh",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "gioGuestGopMotLanVaKiemTraTonLai",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "customerVaAdminDangNhapDungQuyenVaLogoutCoCsrf",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "dangKyBcryptEmailDuyNhatVaKhongNhanVaiTroTuClient",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "noticeCheckoutChiDungMotLanQuaHaiTabVaChiTietTonDuong",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "rollbackGopKhongPhatNoticeVaThuLaiCungSnapshot",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "adminTimPhanTrangKhoaMoVaThuHoiPhienCu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThuc_MariaDb_Test",
+      "invocation": "serviceChiChoPhepChuDon",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "adminGuiLinkKhachTuDatTokenChiMotLanVaPhienCuBiThuHoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "goCanPhuongThucConLaiVaHaiProviderDungCungNguoiDung",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "taiKhoanChiCoOAuthDaXacMinhEmailVanCanQuyenTaiProvider",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "doiMatKhauTuChoiTrungVaChoThuLaiCungPhien",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "haiCustomerTranhCungDanhTinhChiGhiNhanChoMotChu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "smtpThatBaiKhongDoiHashVaHetHanLink",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "guestThayCungPhanHoiVaPostCanCsrf",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "oauthGiuaCacLanDangNhapNhanDungIdVaKhongGhiDeEmail",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test",
+      "invocation": "capLinkMoiVoHieuLinkCuVaChiChoDungTrongMuoiLamPhut",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/commerce/TEST-com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-commerce-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase1-r2-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+      "invocation": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/auth-upgrade/TEST-com.beautyshop.integration.XacThucMigration_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/auth-upgrade/TEST-com.beautyshop.integration.XacThucMigration_MariaDb_Test.xml"
+          ]
+        },
+        {
+          "name": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/auth-upgrade/TEST-com.beautyshop.integration.XacThucMigration_MariaDb_Test.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "phanTrangAdminVaCongKhaiMoiNhatTruoc",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "taoMauSaoLuu",
+      "default": "SKIPPED",
+      "separate_execution": "NO_PASS_MATCH",
+      "proof": [],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "findAndModifyTheoPhienBanVaTrangThaiLocAdmin",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "indexSaiChanGhiVaKhongSuaDuLieu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "khiTrungThoiDiemThiSapTheoIdVaDemDungBoLocQuaCacTrang",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "aggregationTrungBinhPhanBoNhieuSanPhamVaToanCuaHang",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "haiNguoiGhiCungMucChiMotLanThanhCong",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "indexDuocTaoVaKhoaDuyNhatChanTrungDongDon",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "invocation": "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/mongo-recovery-r2/TEST-com.beautyshop.repository.MongoDanhGia_Store_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+      "invocation": "documentRoundTripAcrossPackageVersions",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/bson-current-only/TEST-com.beautyshop.repository.ReviewBsonCompatibilityTest.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+      "invocation": "archiveKhongCapQuyenOauthChoAdmin",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/oauth-schema/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+      "invocation": "dangNhapVaChuyenPhuongThucTrenSchemaMoi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/oauth-schema/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.DongBoTuDongMariaDbTest",
+      "invocation": "schedulerFindsCommittedProductWithoutAdminReindex",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.DongBoTuDongMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.DongBoTuDongMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "downstreamFailureRollsBackSupersedeNewApprovalAuditAndQueue",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "rejectsManyAndKeepsPreviousApprovedEvidence",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "finalConfirmationChecksSnapshotAgainAndCannotUseAnotherSession",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "invalidSecondFieldRollsBackAllAndWritesFailedAudit",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "approvalAndRejectionNeedExplicitConfirmationAndTokenCannotReplay",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "allStatusFilterUsesContiguousDraftFormIndexesAndRejectsTamperedInput",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "rendersOneDraftAndBlockedReasonWithSeparateVerificationAction",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "guestMustSignIn",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "oneQueueEntryPerProductEvenAcrossTwoCallsInSameTransaction",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "filtersGroupsAndPaginatesWithoutMultiplyingFieldsBySku",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "requiresPerFieldAttestationBeforeConfirmation",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "concurrentReviewersWithSameBaselineHaveExactlyOneWinner",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "customerCannotReadOrBulkWrite",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "replacesOnlyTheApprovedEvidenceForChosenField",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "queuesEachChangedProductExactlyOnceInOneBatch",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "adminStillNeedsCsrfAndLegacyRouteCannotBypassReview",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "approvesMultipleFieldsQueuesOnceAndAuditsEachField",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "competingDraftsDuplicateIdsAndReplayCannotDoubleApproveOrQueue",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucBulkMariaDbTest",
+      "invocation": "duplicateCsvOnlyCreatesOneDraftAndNeverApprovesOrQueues",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucBulkMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucHaiAdminMariaDbTest",
+      "invocation": "haiAdminKhacNhauXacNhanDongThoiChiMotNguoiThangVaAuditDungActor",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucHaiAdminMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucHaiAdminMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.KienThucMariaDbTest",
+      "invocation": "committedCatalogAndModeratedImport",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.KienThucMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.KienThucMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ShoppingAdvisorMariaDbTest",
+      "invocation": "approvedCatalogAndLivePrices",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.ShoppingAdvisorMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.ShoppingAdvisorMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "chanThayDoiQuanTriVienDuoiKhoa",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "replayDongThoiVaThuHoiQuyenAdmin",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "rollbackTheoTungDiemVaRetry(String)",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": [
+        {
+          "name": "rollbackTheoTungDiemVaRetry(String)[1]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+          ]
+        },
+        {
+          "name": "rollbackTheoTungDiemVaRetry(String)[2]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+          ]
+        },
+        {
+          "name": "rollbackTheoTungDiemVaRetry(String)[3]",
+          "proof": [
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+            "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "leaseNguoiNhanVaKetQuaGui",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "workerChiThayEventSauCommitVaGiuThuTu",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "haiAdminVaRollback",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "workerHetLeaseTruocKhiGhiKetQua",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "thuLaiDungLichVaDungSauBonLan",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "sauSmtpMatKetNoiKhiGhiSent",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "khoaAdminTrongKhiGhi",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "workerCuTraVeSauKhiPollerDaThuHoiLease",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "phanBietKhongDoiVaFormCuSauKhoaMo",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.ThuTaiKhoan_MariaDb_Test",
+      "invocation": "hetLeaseKhongGuiLai",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r2-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-data-r3-results.json"
+      ],
+      "parameter_invocations": []
+    },
+    {
+      "class": "com.beautyshop.service.VectorMariaDbTest",
+      "invocation": "fixture",
+      "default": "SKIPPED",
+      "separate_execution": "PASS",
+      "proof": [
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/consent-vector-final/TEST-com.beautyshop.service.VectorMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/knowledge/TEST-com.beautyshop.service.VectorMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-PR53-MERGE/surefire/knowledge/TEST-com.beautyshop.service.VectorMariaDbTest.xml",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/final-ci-knowledge-results.json",
+        "docs/qa/BEAUTYSHOP-MASTER-UPGRADE/phase3-r3-results.json"
+      ],
+      "parameter_invocations": []
+    }
+  ]
+}

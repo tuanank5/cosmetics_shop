@@ -1,0 +1,28 @@
+{
+  "phase": "precision-red-value",
+  "build": "FAIL",
+  "totals": {
+    "FAIL": 1,
+    "PASS": 2
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.service.BaoCaoExcelWriterTest",
+      "cases": [
+        {
+          "name": "largeTotalsKeepEveryDongInsteadOfRoundingThroughDouble",
+          "status": "FAIL"
+        },
+        {
+          "name": "typedCellsPreventFormulaInjectionAndKeepCodesAndVietnamTime",
+          "status": "PASS"
+        },
+        {
+          "name": "rowLimitIsExplicitInsteadOfReturningPartialWorkbook",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

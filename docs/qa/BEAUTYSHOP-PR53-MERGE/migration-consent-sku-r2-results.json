@@ -1,0 +1,72 @@
+{
+  "phase": "migration-consent-sku-r2",
+  "build": "PASS",
+  "totals": {
+    "PASS": 13
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.analytics.Analytics_MariaDb_Test",
+      "cases": [
+        {
+          "name": "browserConsentResponsiveAndRestart",
+          "status": "PASS"
+        },
+        {
+          "name": "endpointChiNhanMoTienIchKhongNhanIdHoacDuLieuNhayCam",
+          "status": "PASS"
+        },
+        {
+          "name": "guestDongYTuChoiRutLaiVaKhongGhiCauTimKiem",
+          "status": "PASS"
+        },
+        {
+          "name": "consentExpiredOrWithdrawnInAnotherTabNeedsNewChoice",
+          "status": "PASS"
+        },
+        {
+          "name": "gioiHanSpamVaXoaKhiHetHan",
+          "status": "PASS"
+        },
+        {
+          "name": "momoChiDemThanhToanDaXacNhanVaKhopTien",
+          "status": "PASS"
+        },
+        {
+          "name": "checkoutCodXacMinhChuVaTrangThaiDonChongTrungVaDashboard",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.BusinessPlus_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "twoIndependentAdminsCannotOverwriteEachOthersSkuPreview",
+          "status": "PASS"
+        },
+        {
+          "name": "browserAdminAndCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "updatePreviewCommitReplayStaleAndBatchRollbackKeepHistory",
+          "status": "PASS"
+        },
+        {
+          "name": "shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

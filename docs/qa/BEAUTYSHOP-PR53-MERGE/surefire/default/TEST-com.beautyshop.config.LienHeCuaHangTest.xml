@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.config.LienHeCuaHangTest" tests="3" failures="0" errors="0" skipped="0" time="0.011"><testcase name="chiChapNhanLienKetDiaDiemGoogleMapsQuaHttps" classname="com.beautyshop.config.LienHeCuaHangTest" time="0.002" /><testcase name="hienThiCacKenhDuocCauHinhHopLe" classname="com.beautyshop.config.LienHeCuaHangTest" time="0.003" /><testcase name="anKenhTrongSaiGiaoThucVaTrangMangXaHoiChung" classname="com.beautyshop.config.LienHeCuaHangTest" time="0.001" /></testsuite>

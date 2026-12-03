@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.LichSuTuVanTest" tests="3" failures="0" errors="0" skipped="0" time="0.414"><testcase name="filterBothSidesAndExcludeAdmin" classname="com.beautyshop.service.LichSuTuVanTest" time="0.003" /><testcase name="defaultsDisableSavingAndCleanupWithoutMongoOrSql" classname="com.beautyshop.service.LichSuTuVanTest" time="0.015" /><testcase name="slowStoreDoesNotExhaustChatThreads" classname="com.beautyshop.service.LichSuTuVanTest" time="0.275" /></testsuite>

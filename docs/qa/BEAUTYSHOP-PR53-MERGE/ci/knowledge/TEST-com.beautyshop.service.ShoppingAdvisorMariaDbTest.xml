@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.ShoppingAdvisorMariaDbTest" tests="1" failures="0" errors="0" skipped="0" time="1.986"><testcase name="approvedCatalogAndLivePrices" classname="com.beautyshop.service.ShoppingAdvisorMariaDbTest" time="0.956" /></testsuite>

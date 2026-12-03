@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.KienThucMariaDbTest" tests="1" failures="0" errors="0" skipped="0" time="1.964"><testcase name="committedCatalogAndModeratedImport" classname="com.beautyshop.service.KienThucMariaDbTest" time="0.817" /></testsuite>

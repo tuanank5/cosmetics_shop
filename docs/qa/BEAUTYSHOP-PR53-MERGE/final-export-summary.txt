@@ -1,0 +1,2 @@
+[INFO] BUILD FAILURE
+[INFO] Total time:  2.164 s

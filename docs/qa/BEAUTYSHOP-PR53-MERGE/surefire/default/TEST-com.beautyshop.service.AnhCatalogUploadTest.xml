@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.AnhCatalogUploadTest" tests="2" failures="0" errors="0" skipped="0" time="0.152"><testcase name="tuChoiGiaDangHongKichThuocVaTenTep" classname="com.beautyshop.service.AnhCatalogUploadTest" time="0.131" /><testcase name="docPngVaJpegTheoNoiDung" classname="com.beautyshop.service.AnhCatalogUploadTest" time="0.018" /></testsuite>
