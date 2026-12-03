@@ -75,7 +75,17 @@ public class BaoCaoExcel_Writer {
                         if(value==null)continue;
                         switch(column.kieu()) {
                             case TEXT -> put(cell,value.toString(),textStyle);
-                            case SO,VND -> {cell.setCellValue(new BigDecimal(value.toString()).doubleValue());if(column.kieu()==Kieu.VND)cell.setCellStyle(moneyStyle);}
+                            case SO,VND -> {
+                                var decimal=new BigDecimal(value.toString());var numeric=decimal.doubleValue();
+                                // Excel keeps only 15 significant digits; preserve larger totals exactly as text.
+                                if(decimal.stripTrailingZeros().precision()>15||!Double.isFinite(numeric)
+                                    ||decimal.compareTo(BigDecimal.valueOf(numeric))!=0) {
+                                    var exact=decimal.toPlainString();if(exact.length()>32767)throw tooLarge();
+                                    cell.setCellValue(exact);cell.setCellStyle(textStyle);
+                                } else {
+                                    cell.setCellValue(numeric);if(column.kieu()==Kieu.VND)cell.setCellStyle(moneyStyle);
+                                }
+                            }
                             case NGAY -> {cell.setCellValue(value instanceof LocalDate d?d:LocalDate.parse(value.toString()));cell.setCellStyle(dateStyle);}
                             case UTC,DIA_PHUONG -> {
                                 var time=value instanceof java.sql.Timestamp t?t.toLocalDateTime():value instanceof LocalDateTime t?t:

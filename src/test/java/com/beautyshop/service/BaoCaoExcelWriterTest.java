@@ -12,6 +12,26 @@ import static com.beautyshop.service.BaoCaoExcel_Writer.*;
 
 class BaoCaoExcelWriterTest {
     private final BaoCaoExcel_Writer writer=new BaoCaoExcel_Writer();
+    @Test void largeTotalsKeepEveryDongInsteadOfRoundingThroughDouble() throws Exception {
+        var totals=List.of("999999999999999", "10000000000000001", "-10000000000000001");
+        var rows=totals.stream().map(value->Map.<String,Object>of("total",new BigDecimal(value))).toList();
+        byte[] bytes=writer.write("Totals",Map.of(),List.of(new Bang("Totals",List.of(money("total","VND")),rows)));
+        try(var book=new XSSFWorkbook(new ByteArrayInputStream(bytes))) {
+            var sheet=book.getSheet("Totals");
+            assertThat(sheet.getRow(1).getCell(0).getCellType()).isEqualTo(CellType.NUMERIC);
+            assertThat(BigDecimal.valueOf(sheet.getRow(1).getCell(0).getNumericCellValue()))
+                .isEqualByComparingTo(totals.get(0));
+            for(int row=2;row<=3;row++) {
+                var cell=sheet.getRow(row).getCell(0);
+                var actual=cell.getCellType()==CellType.NUMERIC
+                    ?BigDecimal.valueOf(cell.getNumericCellValue()):new BigDecimal(cell.getStringCellValue());
+                assertThat(actual).isEqualByComparingTo(totals.get(row-1));
+                assertThat(cell.getCellType()).isEqualTo(CellType.STRING);
+                assertThat(cell.getStringCellValue()).isEqualTo(totals.get(row-1));
+                assertThat(cell.getCellStyle().getDataFormatString()).isEqualTo("@");
+            }
+        }
+    }
     @Test void typedCellsPreventFormulaInjectionAndKeepCodesAndVietnamTime() throws Exception {
         var rows=new ArrayList<Map<String,Object>>();
         for(String text:List.of("0000123","=HYPERLINK(\"https://evil.invalid\")"," +1","@SUM(A1:A2)","-2","\t=1"))
