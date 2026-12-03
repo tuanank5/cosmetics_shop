@@ -36,6 +36,12 @@
 .reference-page h1 { margin: 0 0 .32em; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.1; }
 .reference-hero { margin-block-end: clamp(20px, 2.2vw, 34px); }
 .reference-hero > p:last-child { margin-bottom: 0; }
+.shop-info-page { display: grid; gap: clamp(20px, 2.2vw, 34px); }
+.shop-info-page > .reference-hero,
+.shop-info-page > .reference-hero h1,
+.shop-info-links { margin: 0; }
+.shop-buying-steps { margin: 0 0 1em; padding-inline-start: 0; list-style-position: inside; }
+.shop-contact-list { margin: 0; padding-inline-start: 0; list-style: none; }
 .reference-kicker {
     display: flex;
     align-items: center;

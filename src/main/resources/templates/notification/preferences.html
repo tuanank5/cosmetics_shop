@@ -1,5 +1,10 @@
 <!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/head :: head('Cài đặt thông báo')}"></head>
-<body><div th:replace="~{fragments/header :: siteHeader}"></div><main class="page-content" id="main"><h1>Cài đặt thông báo</h1>
+<body><div th:replace="~{fragments/header :: siteHeader}"></div><main class="page-content" id="main">
+<nav th:replace="~{fragments/ui :: breadcrumb('Cài đặt thông báo', ~{:: .crumb-parent})}">
+    <li class="crumb-parent"><a th:href="@{/account}">Tài khoản</a></li>
+    <li class="crumb-parent"><a th:href="@{/account/notifications}">Thông báo</a></li>
+</nav>
+<h1>Cài đặt thông báo</h1>
 <p th:if="${message}" role="status" th:text="${message}"></p>
 <form class="login-card" method="post" th:action="@{/account/notification-preferences}">
 <label><input type="checkbox" name="dongY" value="true" th:checked="${pref['dong_y'] == true}"> Nhận email khuyến mãi</label>

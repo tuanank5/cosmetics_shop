@@ -3,13 +3,12 @@
 <head th:replace="~{fragments/head :: head(${tieuDe + ' · BeautyShop'})}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
-<main id="main" tabindex="-1" class="page-content reference-page">
+<main id="main" tabindex="-1" class="page-content reference-page shop-info-page">
     <header class="reference-hero">
         <nav th:replace="~{fragments/ui :: breadcrumb(${tieuDe}, ~{:: .shop-crumb})}">
             <li class="shop-crumb"><a th:href="@{/products}">Cửa hàng</a></li>
         </nav>
         <h1 th:text="${tieuDe}"></h1>
-        <p th:unless="${uiShopApproved}">Bản xem trước, chờ duyệt nội dung công bố.</p>
     </header>
     <article class="card" th:switch="${trang}">
         <th:block th:case="'about'">
@@ -18,7 +17,7 @@
         </th:block>
         <th:block th:case="'contact'">
             <p th:if="${lienHeCuaHang.dienThoai == null and lienHeCuaHang.email == null}">Chưa cấu hình kênh liên hệ cho bản xem trước.</p>
-            <ul th:if="${lienHeCuaHang.dienThoai != null or lienHeCuaHang.email != null}">
+            <ul class="shop-contact-list" role="list" th:if="${lienHeCuaHang.dienThoai != null or lienHeCuaHang.email != null}">
                 <li th:if="${lienHeCuaHang.dienThoai}">
                     <a th:href="${lienHeCuaHang.goiDien()}" th:text="${lienHeCuaHang.dienThoai}"></a>
                 </li>
@@ -28,7 +27,7 @@
             </ul>
         </th:block>
         <th:block th:case="'buying'">
-            <ol>
+            <ol class="shop-buying-steps">
                 <li>Mở sản phẩm, chọn biến thể và thêm vào giỏ.</li>
                 <li>Đăng nhập, kiểm tra giỏ và chọn địa chỉ giao hàng.</li>
                 <li>Chọn phương thức thanh toán, kiểm tra tổng tiền rồi đặt hàng.</li>
@@ -73,7 +72,7 @@
             <a class="text-link" th:href="@{/orders}">Theo dõi đơn hàng</a>
         </th:block>
     </article>
-    <p><a class="text-link" th:href="@{/shop/faq}">Tra cứu câu hỏi thường gặp</a> · <a class="text-link" th:href="@{/shop/contact}">Liên hệ BeautyShop</a></p>
+    <p class="shop-info-links"><a class="text-link" th:href="@{/shop/faq}">Tra cứu câu hỏi thường gặp</a> · <a class="text-link" th:href="@{/shop/contact}">Liên hệ BeautyShop</a></p>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
 </body>

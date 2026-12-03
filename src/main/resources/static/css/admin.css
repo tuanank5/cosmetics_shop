@@ -105,6 +105,7 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .admin-panel { padding: clamp(14px, 2vw, 23px); min-width: 0; }
 .admin-user-filter, .admin-list-filter { display: grid; align-items: end; gap: var(--space-4); }
 .admin-list-filter { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.admin-audit-filter .admin-filter-actions { grid-column: 1 / -1; }
 .admin-user-filter label, .admin-list-filter label { display: grid; gap: var(--space-2); min-width: 0; }
 @media (min-width: 950px) {
     .admin-user-filter { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(8rem, .55fr)) auto; }
@@ -171,6 +172,8 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 .admin-button { min-width: 44px; min-height: 44px; padding: .375rem .6rem; font-size: .8125rem; white-space: nowrap; }
 .admin-toggle-status { min-inline-size: 8.5rem; }
 .admin-toggle-account { min-inline-size: 5.25rem; }
+.admin-account-status > form { display: grid; justify-items: start; gap: var(--space-3); margin-block-start: var(--space-3); }
+.admin-account-status label { display: grid; gap: var(--space-2); }
 .admin-user-detail__head .admin-subtitle { margin: 0; }
 .admin-user-detail__facts {
     display: grid;

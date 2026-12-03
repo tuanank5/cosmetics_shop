@@ -4,7 +4,7 @@
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content admin-workspace">
     <h1>Nhật ký quản trị</h1>
-    <form method="get" th:action="@{/admin/audit}" class="admin-panel admin-list-filter">
+    <form method="get" th:action="@{/admin/audit}" class="admin-panel admin-list-filter admin-audit-filter">
         <label>Hành động hoặc ID<input name="q" type="search" maxlength="80" th:value="${loc['q']}"></label>
         <label>ID người thực hiện<input name="actor" type="number" min="1" th:value="${loc['actor']}"></label>
         <label>Loại đối tượng<input name="type" maxlength="30" th:value="${loc['type']}"></label>
@@ -14,7 +14,11 @@
         <label>Ngày (UTC)<input type="date" name="date" th:value="${loc['date']}"></label>
         <label>Sắp xếp<select name="sort"><option value="newest">Mới nhất</option>
             <option value="oldest" th:selected="${loc['sort'] == 'oldest'}">Cũ nhất</option></select></label>
-        <button class="btn btn--primary">Lọc nhật ký</button>
+        <div class="catalog-actions admin-filter-actions">
+            <button type="submit" class="btn btn--primary">Lọc nhật ký</button>
+            <a class="btn btn--secondary" th:href="@{/admin/audit}"
+               th:if="${loc['q'] != null or loc['actor'] != null or loc['type'] != null or loc['result'] != null or loc['date'] != null or loc['sort'] == 'oldest'}">Xóa bộ lọc</a>
+        </div>
     </form>
     <p data-scroll-list-start="audit" tabindex="-1" th:text="${pager.moTa('sự kiện')}"></p>
     <div class="admin-table-scroll"><table class="admin-table"><thead><tr>

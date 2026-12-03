@@ -20,6 +20,8 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -68,6 +70,33 @@ class HoTroChung_MariaDb_Test {
         mvc.perform(post(API + "/rooms/" + phong + "/messages").with(user(khachA)).with(csrf().useInvalidToken())
                 .param("requestId", UUID.randomUUID().toString()).param("text", "CSRF"))
             .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void locTatCaGomCaCuocDaXuLyTrongHtmlVaApi() throws Exception {
+        var admin = taiKhoan("ADMIN");
+        String moi = moPhong(taiKhoan("CUSTOMER")).toString();
+        UUID daTraLoi = moPhong(taiKhoan("CUSTOMER"));
+        hoTro.gui(admin, daTraLoi, UUID.randomUUID(), "Đã phản hồi");
+        UUID daXuLy = moPhong(taiKhoan("CUSTOMER"));
+        hoTro.doiTrangThai(admin, daXuLy, true);
+
+        String inbox = API + "/admin/inbox";
+        mvc.perform(get(inbox).with(user(admin)).param("loc", "TAT_CA"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(hasItems(moi, daTraLoi.toString(), daXuLy.toString())));
+        mvc.perform(get(inbox).with(user(admin)))
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(hasItems(moi, daTraLoi.toString(), daXuLy.toString())));
+        mvc.perform(get(inbox).with(user(admin)).param("loc", "MOI"))
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(hasItem(moi)))
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(not(hasItem(daTraLoi.toString()))))
+            .andExpect(jsonPath("$.phong[*].maCuoc").value(not(hasItem(daXuLy.toString()))));
+        mvc.perform(get("/admin/live-support").with(user(admin)))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("value=\"TAT_CA\" selected=\"selected\">Tất cả")))
+            .andExpect(content().string(not(containsString("Đang mở"))))
+            .andExpect(content().string(containsString("loc=TAT_CA")))
+            .andExpect(content().string(containsString("/admin/live-support/" + daXuLy)));
     }
 
     @Test
@@ -188,7 +217,7 @@ class HoTroChung_MariaDb_Test {
     }
 
     private long chuaDoc(PhienNguoiDung admin, UUID phong) {
-        return hoTro.inbox(admin, HoTroChung_Service.Loc.DANG_MO, 0).phong().stream()
+        return hoTro.inbox(admin, HoTroChung_Service.Loc.TAT_CA, 0).phong().stream()
             .filter(row -> row.maCuoc().equals(phong.toString())).findFirst().orElseThrow().chuaDoc();
     }
 

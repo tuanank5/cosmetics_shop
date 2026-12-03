@@ -3,9 +3,9 @@
 <head th:replace="~{fragments/head :: head('Hỗ trợ khách hàng · BeautyShop')}"></head>
 <body>
 <div th:replace="~{fragments/header :: siteHeader}"></div>
-<main id="main" class="page-content" tabindex="-1">
+<main id="main" class="page-content" th:classappend="${adminSupport ? 'admin-workspace support-page--admin' : ''}" tabindex="-1">
   <h1>Hỗ trợ khách hàng</h1>
-  <div class="support-layout" th:classappend="${adminSupport ? (phong != null ? 'support-layout--admin support-layout--open' : 'support-layout--admin') : ''}">
+  <div class="support-layout support-exchange" th:classappend="${adminSupport ? (phong != null ? 'support-layout--admin support-layout--open' : 'support-layout--admin') : ''}">
     <aside th:if="${adminSupport}" class="card support-inbox">
       <h2>Hộp thư đổi hàng</h2>
       <form class="support-search" method="get" th:action="@{/admin/support}">
@@ -23,7 +23,7 @@
         </div>
       </form>
       <p th:if="${#lists.isEmpty(inbox)}">Không có hồ sơ phù hợp.</p>
-      <ul class="support-rooms">
+      <ul class="support-rooms" role="list" th:unless="${#lists.isEmpty(inbox)}">
         <li th:each="room : ${inbox}">
           <a th:href="@{/admin/support/{id}(id=${room.id},q=${q},loc=${loc})}"
              th:attr="aria-current=${phong == room.id ? 'page' : null}"
@@ -41,7 +41,7 @@
       <h2>Chọn một hồ sơ</h2>
       <p>Mở hồ sơ trong hộp thư để xem tin nhắn và phản hồi khách hàng.</p>
     </section>
-    <section th:if="${phong != null}" class="card" data-support-room th:attr="data-socket=@{/support-socket},data-id=${phong},data-read=@{/support/{id}/read(id=${phong})},data-admin=${adminSupport}">
+    <section th:if="${phong != null}" class="card support-room" data-support-room th:attr="data-socket=@{/support-socket},data-id=${phong},data-read=@{/support/{id}/read(id=${phong})},data-admin=${adminSupport}">
       <a class="btn btn--secondary support-back" th:if="${adminSupport}" th:href="@{/admin/support(q=${q},loc=${loc})}">Về hộp thư</a>
       <h2 th:text="${cuocDangMo != null ? cuocDangMo.ten : 'Hỗ trợ đổi hàng'}"></h2>
       <dl class="support-room-info">
@@ -55,7 +55,7 @@
       <button type="button" class="btn" data-support-older hidden>Xem tin cũ</button>
       <ol class="support-feed" role="log" tabindex="0" aria-label="Tin nhắn hỗ trợ"></ol>
       <p data-support-empty>Chưa có tin nhắn.</p>
-      <form method="post" th:action="@{/support/{id}/messages(id=${phong})}" data-support-form data-async-submit>
+      <form class="support-compose" method="post" th:action="@{/support/{id}/messages(id=${phong})}" data-support-form data-async-submit>
         <label for="support-text">Tin nhắn</label>
         <textarea id="support-text" name="text" maxlength="1000" rows="3" required></textarea>
         <input type="hidden" name="requestId">

@@ -27,6 +27,8 @@
             </select>
         </label>
         <button type="submit" class="btn btn--secondary">Lọc</button>
+        <a class="btn btn--secondary" th:href="@{/admin/reviews}"
+           th:if="${locTrangThai != 'TAT_CA' or locSao != null or locSanPham != null}">Xóa bộ lọc</a>
     </form>
     <div id="review-notice" class="admin-review-notice" th:if="${message != null or error != null}">
         <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
