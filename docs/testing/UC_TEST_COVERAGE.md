@@ -1,0 +1,23 @@
+# Đối chiếu 9 Use Case của đề chấm
+
+Cột UC dùng mã do giảng viên đưa trong đề. Cột báo cáo trỏ đến mã UC-xxx trong [ma trận truy vết đồ án](../report/MA_TRAN_TRUY_VET.md). Mức kiểm thử và số lượt thực chạy xem [TEST_SUMMARY.md](TEST_SUMMARY.md). Tra cứu tên phương thức trong [TEST_INVENTORY.md](TEST_INVENTORY.md) và từng request trong [TEST_CASES.md](TEST_CASES.md).
+
+| UC đề chấm | UC báo cáo | Service, domain, repository | MockMvc và tích hợp | Newman | Ca lỗi và phần còn mở |
+| --- | --- | --- | --- | --- | --- |
+| UC001 Đặt hàng | UC-016–018 | CheckoutIntegrityTest, ShippingFeePolicyTest, InventoryRulesTest | CheckoutPagesTest, DonHangCOD_MariaDb_Test, PhieuGiamGia_MariaDb_Test | Báo giá, voucher sai/hết hạn, tạo COD, gửi lại báo giá | Thiếu địa chỉ, giỏ rỗng, SKU thiếu kho, tranh SKU/lượt, rollback hai slot. Newman chạy tuần tự. |
+| UC002 Hủy đơn | UC-021 | DonHangTransitionsTest, OrderStatePolicyTest | DonHangPagesTest, DonHangCOD_MariaDb_Test, Momo_MariaDb_Test | Customer hủy, gửi lại, đọc trạng thái, Customer thứ hai hủy thay | 403 thiếu CSRF, 404 khác chủ, cấm khi PACKING, hoàn tồn/lượt một lần, hủy chạy đua callback ở JUnit. |
+| UC003 Xác nhận đơn | UC-031 | DonHangTransitionsTest, OrderStatePolicyTest | AdminDonHangPagesTest, AdminOrderList_MariaDb_Test, DonHangCOD_MariaDb_Test | Enum sai, xác nhận đơn đã hủy, CONFIRMED rồi PACKING/SHIPPING/DELIVERED | Sai vai trò, sai chuyển tiếp, flash HTTP 302. Phần chạy đua bao phủ ở các flow cập nhật liên quan, chưa có ca hai Admin cùng xác nhận một đơn chuyên biệt. |
+| UC004 Thanh toán | UC-017–019, UC-031 | CheckoutIntegrityTest, MomoSignatureTest, MomoReconciliationJobTest | MomoHttpContractTest, Momo_MariaDb_Test, DonHangCOD_MariaDb_Test | COD trước/sau ghi nhận thu tiền, thanh toán MoMo mock | IPN sai chữ ký/số tiền, replay, retry, IPN đồng thời và đến muộn ở JUnit với mock. Sandbox và thanh toán thật chưa chạy. |
+| UC005 Tìm sản phẩm | UC-001–002 | CuaHangTimKiemThanhPhanTest, CuaHangNoiBatRepositoryTest | CuaHang_MariaDb_Test | Có kết quả, không khớp, sai kiểu page, slug thiếu, chi tiết SKU | Search tiếng Việt, phân trang, giá/tồn SKU. Newman chỉ có catalog fixture nhỏ, chưa đo hiệu năng catalog lớn. |
+| UC006 Thêm sản phẩm vào giỏ | UC-015, UC-004 cho merge | GioHangRepositoryTest, MuaLaiTest | GioHangPagesTest, DonHangCOD_MariaDb_Test | Thiếu CSRF, thêm hợp lệ, vượt tồn, giữ số lượng | Giỏ Guest dùng session, Customer dùng DB, hai yêu cầu gộp giỏ, khóa SKU và rollback ở JUnit. |
+| UC007 Cập nhật khuyến mãi | UC-034–035 | CheckoutIntegrityTest, AdminServiceMethodSecurityTest | AdminPhieuGiamGiaPagesTest, PhieuGiamGia_MariaDb_Test | Customer 403, Admin đọc trước, nhập âm rồi sửa hợp lệ, đọc lại | Điều kiện thời gian, quota, trùng request, tạo đồng thời, validation. “Khuyến mãi” ở đây là voucher. Gửi chiến dịch/email là luồng riêng. |
+| UC008 Xem lịch sử đơn | UC-020 | CheckoutIntegrityTest, BoLocDonKhachTest | DonHangPagesTest, DonHangCOD_MariaDb_Test, AdminOrderList_MariaDb_Test | Guest 302, tải lịch sử sau khi đặt, Customer thứ hai thấy lịch sử rỗng, đọc khác chủ 404 | Quyền sở hữu và bộ lọc phân trang. Newman tập trung lịch sử của khách. |
+| UC009 Thống kê doanh thu | UC-031 và FR-014, dashboard | ThongKeServiceTest (Service + JDBC/H2) | AdminDashboardPagesTest, ThongKe_MariaDb_Test | Dashboard, khoảng đảo, số tiền thực thu qua COD và MoMo mock | Ngày sai định dạng, trên 366 ngày, ngày tương lai, Customer bị chặn, loại đơn đã hủy/chưa thu, ranh giới giờ Việt Nam. Chưa đo tải. |
+
+## Độ phủ nổi bật và khoảng trống
+
+- Chín UC đều có bằng chứng kiểm thử ở lớp Java. `CuaHang_Controller` và `PhieuGiamGia_Service` có kiểm thử thông qua Spring/MariaDB. `CuaHang_Controller` chưa có lớp `@WebMvcTest` chuyên biệt, dù route của nó đã có `CuaHang_MariaDb_Test`.
+- `QuyenDonHang_Service` được đi qua trong tích hợp và HTTP. Test unit mới cố lập lỗi từ bước kiểm quyền để kiểm tra `DonHang_Service` dừng trước khi đọc hoặc ghi đơn. Ca này chỉ kiểm chứng thứ tự gọi.
+- Hai controller đơn hàng nay có lớp MockMvc riêng. Tồn kho, tổng tiền và hiệu lực rollback được kiểm chứng trong tích hợp với database thật. Test unit và MockMvc tập trung nhánh và hợp đồng HTTP.
+- Một số kiểm thử hỗ trợ hiện chỉ kiểm render chính hoặc wiring, chẳng hạn AdminAnalyticsTest. Các luật ngoài chín UC như OAuth với nhà cung cấp thật, gửi mail, WebSocket, MongoDB, AI và thao tác lưu trữ cần fixture chuyên biệt. Test Inventory ghi trạng thái theo từng phương thức.
+- Giỏ và checkout không có API công khai trả `cartId`. ID này được quản lý nội bộ theo phiên/khách. Các bước HTTP lưu những ID cần cho các request kế tiếp từ form HTML và Location.

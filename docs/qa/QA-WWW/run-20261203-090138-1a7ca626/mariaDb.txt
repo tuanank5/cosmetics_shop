@@ -1,0 +1,7 @@
+﻿[ERROR] Tests run: 3, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 7.975 s <<< FAILURE! -- in com.beautyshop.integration.AdminOrderList_MariaDb_Test
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.027 s <<< FAILURE! -- in com.beautyshop.integration.CuaHang_MariaDb_Test
+[ERROR] Tests run: 14, Failures: 0, Errors: 14, Skipped: 0, Time elapsed: 4.556 s <<< FAILURE! -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[ERROR] Tests run: 9, Failures: 0, Errors: 9, Skipped: 0, Time elapsed: 3.427 s <<< FAILURE! -- in com.beautyshop.integration.Momo_MariaDb_Test
+[ERROR] Tests run: 10, Failures: 0, Errors: 10, Skipped: 0, Time elapsed: 0.102 s <<< FAILURE! -- in com.beautyshop.integration.PhieuGiamGia_MariaDb_Test
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.027 s <<< FAILURE! -- in com.beautyshop.integration.ThongKe_MariaDb_Test
+[ERROR] Tests run: 40, Failures: 0, Errors: 40, Skipped: 0
