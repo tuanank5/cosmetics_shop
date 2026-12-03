@@ -114,7 +114,7 @@ Trong 264 mục SKIPPED ở baseline, 227 có kết quả PASS ở lượt opt-i
 
 **Hiệu năng.** Trong MariaDB riêng, giỏ Guest dùng một SELECT ở cả fixture một SKU và bảy SKU. Test đo thêm projection/SQL trên địa chỉ, checkout, catalog, PDP, tài khoản và SKU. EXPLAIN cho lịch sử vận chuyển theo đơn thực sự chọn `ix_lich_su_van_chuyen` với access type `ref`. Phép tra UUID biên nhận vắng trả về `Impossible WHERE noticed after reading const tables`. Giới hạn 10.000 dòng export đã được thử ở 10.001 đơn. Các phép đo này áp dụng cho dữ liệu QA. [Kiểm thử truy vấn](../qa/BEAUTYSHOP-MASTER-UPGRADE/final-performance-results.json) · [EXPLAIN](../qa/BEAUTYSHOP-MASTER-UPGRADE/final-services-r2-explain.tsv).
 
-**Các lần chạy thất bại đã xử lý.** Maven Windows từ chối đối số temp có dấu ngoặc kép lồng nhau trước khi chạy test. Runner hiện dùng đường dẫn temp tương đối trong repo. Test lịch sử AI còn cố định danh sách migration năm V26 và runner thiếu module WebKit. Đã kiểm toàn bộ danh sách migration phân phối với Flyway history, giữ assertion Hibernate validate và chạy lại cả recovery. Script footer cũ tìm `summary` cùng iframe đã được thay bằng liên kết trực tiếp và bản đồ nạp theo yêu cầu. Đã cập nhật kiểm thử điều hướng bàn phím trên các đích thực. Khi gom tất cả suite CI vào một DB, dữ liệu COD làm sai tổng kỳ của fixture Excel và chiếm SKU của CSV fixture. CI hiện cấp database độc lập cho ba nhóm nghiệp vụ. Các lượt thất bại được giữ trong thư mục QA.
+**Các lần chạy thất bại đã xử lý.** Maven Windows từ chối đối số temp có dấu ngoặc kép lồng nhau trước khi chạy test. Runner hiện dùng đường dẫn temp tương đối trong repo. Test lịch sử AI còn cố định danh sách migration tại V26 và runner thiếu module WebKit. Đã kiểm toàn bộ danh sách migration phân phối với Flyway history, giữ assertion Hibernate validate và chạy lại cả recovery. Script footer cũ tìm `summary` cùng iframe đã được thay bằng liên kết trực tiếp và bản đồ nạp theo yêu cầu. Đã cập nhật kiểm thử điều hướng bàn phím trên các đích thực. Khi gom tất cả suite CI vào một DB, dữ liệu COD làm sai tổng kỳ của fixture Excel và chiếm SKU của CSV fixture. CI hiện cấp database độc lập cho ba nhóm nghiệp vụ. Các lượt thất bại được giữ trong thư mục QA.
 
 **CI và triển khai.** Workflow pull request/manual đã được parse YAML và ba danh sách suite đã chạy local trên MariaDB 12.2.2. GitHub Actions với MariaDB 11.4 và MongoDB 7 còn **NOT RUN**. Redis thật, deliverability email thật, tải production, toàn bộ thiết bị/trình duyệt và WCAG toàn site còn **NOT RUN**. OpenAI live, MoMo sandbox/live, xác minh thực chi COD và phê duyệt chính sách phụ thuộc bên ngoài. V34 mới chỉ áp dụng trên schema QA. Chạy đối chiếu quyền MariaDB ban đầu đã đưa hash xác thực vào đầu ra công cụ cục bộ; báo cáo và artifact bàn giao không lưu giá trị đó.
 
@@ -125,3 +125,19 @@ Trong 264 mục SKIPPED ở baseline, 227 có kết quả PASS ở lượt opt-i
 3. Để nghiệm thu giao diện, bật `MASTER_UI_BROWSER=true` cho `BusinessPlus_MariaDb_Test` hoặc `MASTER_ANALYTICS_BROWSER=true` cho `Analytics_MariaDb_Test`. Chrome và Node chạy với profile mới. Với WebKit, trỏ `BASE_PLAYWRIGHT` tới module có WebKit đã cài, dùng browser script chỉ định ở từng suite. Để chạy lịch sử tư vấn, đặt `AI_HISTORY_IT=true` và cho `mongod.exe` vào PATH; danh sách method ở `final-history-r2-environment.txt`.
 4. Đăng nhập Admin trong môi trường nghiệm thu, áp bộ lọc ở từng màn hình trong Phase 5, mở hai file “Xuất Excel” và “Xuất tất cả”, đối chiếu mã dạng text, giờ VN và tổng từng sheet. Customer truy cập trực tiếp cùng URL phải bị từ chối. Đối chiếu UPDATE và vận chuyển theo [hợp đồng nghiệp vụ](../deployment/sku-update-and-shipping.md).
 5. Chạy `python docs/qa/BEAUTYSHOP-MASTER-UPGRADE/skip-coverage.py` và `python docs/qa/BEAUTYSHOP-MASTER-UPGRADE/business-matrix.py` sau khi có kết quả mới. Giữ riêng PASS mặc định, PASS opt-in, SKIPPED và hạng mục chưa chạy.
+
+### Git bàn giao
+
+SHA sau triển khai và kiểm thử phase 7 là `463df11d7ba4313f0fb89e00528e0c18afce0732`. Commit kế tiếp chỉ ghi nhận danh sách file và thông tin bàn giao. [Danh sách toàn bộ file thay đổi so với HEAD đầu vào](../qa/BEAUTYSHOP-MASTER-UPGRADE/changed-files.txt).
+
+```text
+4d32844 docs(audit): map 28 business flows and verify core MariaDB transactions
+9531ba8 test(payment): verify mock IPN, returns and refund evidence in isolated MariaDB
+fe90b30 feat(ai): add validated draft-only CSV import CLI and isolate RAG fixtures
+3ec99f6 fix(analytics): persist clear consent UX and validate internal return paths
+345a280 feat(admin): add audited filtered XLSX exports across business modules
+eff3d0e feat(business): add versioned SKU update batches and manual shipment history
+463df11 test(qa): verify integrated business flows, browser journeys and isolated CI suites
+```
+
+Đã đối chiếu 22 mục untracked đầu vào và kiểm diff migration chỉ có V34. Nhánh được giữ local theo yêu cầu.
