@@ -7,7 +7,7 @@ Nghiệm thu ngày 03/12/2026, trên `audit/beautyshop-master-upgrade`, trong ro
 - SHA đầu vào: `f7cf44aaff0c3056e320a5486b60876cca34abff`.
 - Main lúc bắt đầu: `afe42dbb82068830741a66c0fbb64e4567a4bbff`; main đồng bộ trong task: `d972defa8ef86702cb054bab4e6ad13423daf1d0` (PR #52).
 - Merge main an toàn trong repository: `301b9b8`. Không có conflict; giữ các chỉnh sửa giao diện và test WWW của upstream. Không tạo worktree/bản sao source, clone, reset, clean hoặc force push.
-- SHA cuối mã nguồn được đối chiếu: `4255850de236247128dd1f937e3f82228a52256f`. SHA snapshot khi dựng báo cáo: `4255850de236247128dd1f937e3f82228a52256f`. SHA bàn giao/CI của HEAD PR được chốt ở `docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/runtime/handoff.json` và phần bàn giao; các commit sau mã nguồn chỉ cập nhật tài liệu/bằng chứng khi đúng như manifest Git.
+- SHA cuối mã nguồn được đối chiếu: `4255850de236247128dd1f937e3f82228a52256f`. SHA snapshot khi dựng báo cáo: `de5f1f3ffc6567df9a1c68a0dc50b5232356863a`. SHA bàn giao/CI của HEAD PR được chốt ở `docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/runtime/handoff.json` và phần bàn giao; các commit sau mã nguồn chỉ cập nhật tài liệu/bằng chứng khi đúng như manifest Git.
 - Đã đọc README, SRS, BR, ERD, DECISIONS, thiết kế order/payment/inventory, toàn bộ báo cáo master, business-matrix/skip-coverage JSON và ba hợp đồng deployment. Đối chiếu đủ 28 nhóm và mọi đường dẫn trong ma trận: `business-matrix-crosscheck.json`, không thiếu file.
 - Bảy phase đã có commit: `4d32844`, `9531ba8`, `fe90b30`, `3ec99f6`, `345a280`, `eff3d0e`, `463df11`; `f7cf44a` là bàn giao. File workspace rule đã có trong AGENTS.md, không thêm trùng.
 
@@ -23,7 +23,7 @@ Nghiệm thu ngày 03/12/2026, trên `audit/beautyshop-master-upgrade`, trong ro
 | 06 AI/RAG | PASS QA mock; LIVE NOT RUN | CSV preview/DRAFT, idempotency, APPROVED, hash, worker, giá/tồn hiện hành, guard. |
 | 07 SKU/vận chuyển | PASS QA | Preview, stale/concurrency, rollback, replay, snapshot/BR21, IDOR và giờ VN; Chrome thật. |
 | 08 Bảo mật | PASS phạm vi scan; giới hạn transcript cũ | Không phát hiện credential thật trong tracked/new blobs/artifact được scan; không truy vấn hoặc in lại hash xác thực. |
-| 09 CI/PR | PENDING_CI | Cập nhật theo CI và HEAD PR ở cuối báo cáo; chưa cho phép auto merge. |
+| 09 CI/PR | PASS | PR #53; CI SHA `de5f1f3ffc6567df9a1c68a0dc50b5232356863a`. Không auto merge. |
 
 Gate 03 không dùng để khẳng định binary package cũ đã đạt. Kiểm đó cần artifact legacy ngoài phiên, không có thay đổi namespace/model review trong mã chạy của PR này; giữ là giới hạn không chặn việc review code hiện tại. Nếu quy trình phát hành yêu cầu rollback sang binary đó, bước rollback vẫn BLOCKED. Không thay điều kiện skip hoặc assertion nghiệp vụ để giấu ca chưa chạy.
 
@@ -201,18 +201,39 @@ Vận chuyển chỉ cập nhật khi SHIPPING; mã vận đơn, hãng, bàn gia
 
 Scanner chỉ xuất loại/vị trí/số lượng, không xuất giá trị. Đã quét tracked files, blob của commit mới và artifact master/final theo pattern MariaDB native password verifier, BCrypt, API token/private key và so khớp kín password DB trong môi trường. `security-scan.json` ghi số thực và giới hạn. Log mới được bỏ dòng password, authorization, cookie, CSRF; XML public bỏ properties và output. Không truy vấn mysql.user, SHOW GRANTS hoặc in lại hash cũ.
 
-Theo báo cáo master, thông tin từng xuất hiện là **password verifier/hash xác thực MariaDB**, không phải mật khẩu rõ. Không tìm thấy giá trị phù hợp trong Git/artifact được scan. Không có quyền xác minh toàn bộ transcript công cụ cũ nên không kết luận đã thu hồi mọi bản sao. Nếu transcript từng được chia sẻ cho bên không tin cậy, coi là nguy cơ dò password ngoại tuyến; owner giới hạn truy cập bản ghi và lên lịch đổi credential/quyền của tài khoản liên quan. Không tự đổi password DB đang chạy.
+Theo báo cáo master, thông tin từng xuất hiện là **password verifier/hash xác thực MariaDB**, không phải mật khẩu rõ. Không tìm thấy giá trị phù hợp trong Git/artifact được scan. Mức độ tạm đánh giá **MEDIUM** cho verifier trong transcript cục bộ; nâng **HIGH** nếu transcript công khai hoặc tài khoản có quyền cao. Không có quyền xác minh toàn bộ transcript công cụ cũ nên không kết luận đã thu hồi mọi bản sao. Nếu transcript từng được chia sẻ cho bên không tin cậy, coi là nguy cơ dò password ngoại tuyến; owner giới hạn truy cập bản ghi và lên lịch đổi credential/quyền của tài khoản liên quan. Không tự đổi password DB đang chạy.
 
 ## CI, PR và bàn giao
 
 Workflow business có 5 job/schema độc lập: commerce, export gốc, export acceptance, V34, knowledge; MariaDB 11.4/MongoDB 7, JDK 21. Full fetch để test đọc đúng blob TIME cũ. Xuất JSON và XML đã loại properties/output. CI mặc định và Docker team stack được giữ. Local dùng MariaDB 12.2.2/MongoDB 6.0; kết quả local không thay thế kết quả Actions khác version.
 
-CI/URL PR sẽ được cập nhật sau khi các lượt hậu merge đạt. **Chưa tự merge.** Các trạng thái sẵn sàng độc lập:
+PR Draft [#53](https://github.com/tuanank5/cosmetics_shop/pull/53), base main; mergeable, autoMergeRequest=null. GitHub connector tạo PR bị 403; CLI đã tạo thành công sau kiểm trùng. CI trên SHA `de5f1f3ffc6567df9a1c68a0dc50b5232356863a`: PASS. Các commit bàn giao sau đó chỉ cập nhật tài liệu/bằng chứng; kết quả CI đúng HEAD cuối được lưu riêng trong runtime/handoff.json và [checks của PR](https://github.com/tuanank5/cosmetics_shop/pull/53/checks). **Chưa tự merge.** Các trạng thái sẵn sàng độc lập:
 
-- READY_TO_MERGE: PENDING_CI; code và test khả thi trong scope đã có bằng chứng, cần CI HEAD PR PASS. Giới hạn legacy BSON ở trên không xác nhận khả năng rollback binary cũ.
+- READY_TO_MERGE: **ĐẠT về kỹ thuật trong scope PR**; code và các gate khả thi PASS, không có migration blocker trên tuyến fresh/V33. PR giữ Draft để owner xem nghiệm thu; không tự merge. Giới hạn legacy BSON ở trên không xác nhận khả năng rollback binary cũ.
 - READY_FOR_DEMO: **CHƯA ĐẠT cho phiên bản mới**, vì demo chưa migrate V34/chưa chạy hành trình trên demo sau upgrade; QA không thay thế demo.
 - READY_FOR_LIVE: **CHƯA ĐẠT**, provider thật, IPN HTTPS, chứng từ/kênh vận hành thật chưa được nghiệm thu. Không tuyên bố LIVE_READY.
 
 Lệnh chạy lại từ root: `powershell -NoProfile -File docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/run.ps1 -Phase <tên> -Isolated -Tests '<classes>' [-Extra <flags.ps1>]`; schema/process mới, không dùng demo. `remaining.ps1`, `browser-batch.ps1`, `browser-retry.ps1`, `postmerge.ps1` ghi chính xác phạm vi mỗi lượt; đọc các lượt lỗi như bằng chứng trước sửa, không chạy lại toàn batch cũ để làm deployment. `reconcile.py` dựng đối chiếu 37 ca từ XML đã trích; `report.py` dựng bảng nghiệm thu.
 
+## Vấn đề còn lại và giới hạn phát hành
+
+1. BSON legacy: thiếu binary cũ cho old-write/old-read; current new-roundtrip PASS. Không có thay đổi namespace/model review trong runtime PR, nên không coi thiếu kiểm rollback binary cũ là lỗi mới của scope này. Nếu cần cam kết rollback đó, vẫn BLOCKED cho tới khi có artifact và chạy đủ ba phase.
+2. Demo chưa áp dụng V34/chưa UAT bản mới. Không đánh đồng QA hoặc Docker CI với demo đang vận hành.
+3. MoMo sandbox/live, OpenAI live, OAuth/email thật, hãng vận chuyển thật và chứng từ thực chi còn chưa nghiệm thu; không sử dụng ngân sách live trong task.
+4. Fixture TIME V34 và các schema checksum lệch/failed được cách ly theo bảng tương thích; không có quyền chuyển đổi/deploy chúng trong task này.
+5. Sự cố password verifier trong transcript cũ cần owner quản lý quyền truy cập/rotation nếu từng chia sẻ; không có bằng chứng trong Git/artifact được scan, không tự đổi password.
+6. Chưa có chứng nhận trình đọc màn hình/WCAG toàn site, thử tải production hay thiết bị vật lý; giới hạn cap/concurrency chỉ là những ca QA được mô tả.
+
 Các đầu ra bắt buộc: `docs/reviews/BEAUTYSHOP-FINAL-ACCEPTANCE-01.md`, `docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/`, `docs/ui/screenshots/BEAUTYSHOP-FINAL-ACCEPTANCE-01/`. Runtime/log cục bộ bị Git ignore, không có secret được chủ động đưa vào báo cáo.
+
+### GitHub Actions đã đối chiếu
+
+| Workflow / event | Kết quả | Run |
+|---|---|---|
+| Maven CI / pull_request | success | [run 47023543221](https://github.com/tuanank5/cosmetics_shop/actions/runs/47023543221) |
+| Business integration QA / pull_request | success | [run 47023543385](https://github.com/tuanank5/cosmetics_shop/actions/runs/47023543385) |
+| Docker team stack / pull_request | success | [run 47023543212](https://github.com/tuanank5/cosmetics_shop/actions/runs/47023543212) |
+| Maven CI / push | success | [run 47023455145](https://github.com/tuanank5/cosmetics_shop/actions/runs/47023455145) |
+| Docker team stack / push | success | [run 47023455057](https://github.com/tuanank5/cosmetics_shop/actions/runs/47023455057) |
+
+Business matrix trên MariaDB 11.4/MongoDB 7: commerce 69 PASS/3 SKIPPED, export 4 PASS, export acceptance 21 PASS, V34 2 PASS, knowledge 25 PASS. Tổng 121 PASS/3 SKIPPED; 19 XML suite đã tải về `ci/de5f1f3/`. Không cộng trùng với các lượt local.

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.DongBoTuDongMariaDbTest" tests="1" failures="0" errors="0" skipped="0" time="2.867"><testcase name="schedulerFindsCommittedProductWithoutAdminReindex" classname="com.beautyshop.service.DongBoTuDongMariaDbTest" time="0.433" /></testsuite>

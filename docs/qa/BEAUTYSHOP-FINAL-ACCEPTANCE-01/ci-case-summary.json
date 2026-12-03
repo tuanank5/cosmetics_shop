@@ -1,0 +1,38 @@
+[
+  {
+    "artifact": "business-qa-migration-v34",
+    "build": "PASS",
+    "totals": {
+      "PASS": 2
+    }
+  },
+  {
+    "artifact": "business-qa-knowledge",
+    "build": "PASS",
+    "totals": {
+      "PASS": 25
+    }
+  },
+  {
+    "artifact": "business-qa-export-acceptance",
+    "build": "PASS",
+    "totals": {
+      "PASS": 21
+    }
+  },
+  {
+    "artifact": "business-qa-export",
+    "build": "PASS",
+    "totals": {
+      "PASS": 4
+    }
+  },
+  {
+    "artifact": "business-qa-commerce",
+    "build": "PASS",
+    "totals": {
+      "SKIPPED": 3,
+      "PASS": 69
+    }
+  }
+]
