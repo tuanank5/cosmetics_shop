@@ -3,7 +3,10 @@
 <head th:replace="~{fragments/head :: head('Cập nhật SKU từ Excel · BeautyShop')}"></head>
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content admin-workspace">
-  <nav aria-label="Điều hướng"><a th:href="@{/admin/catalog/products}">Sản phẩm</a> · <a th:href="@{/admin/catalog/products/import}">Tạo sản phẩm bằng Excel</a></nav>
+  <nav th:replace="~{fragments/ui :: breadcrumbTrail('Cập nhật SKU từ Excel', ~{:: .crumb-parent}, false)}">
+    <li class="crumb-parent"><a th:href="@{/admin/catalog/products}">Sản phẩm</a></li>
+    <li class="crumb-parent"><a th:href="@{/admin/catalog/products/import}">Tạo sản phẩm bằng Excel</a></li>
+  </nav>
   <h1>Cập nhật SKU từ Excel</h1>
   <p>Chỉ cập nhật biến thể đã có. Tải mẫu hiện tại, giữ mã SP, SKU và phiên bản. Tối đa 300 SKU mỗi lô; mọi dòng được ghi cùng lúc sau xác nhận.</p>
   <div th:replace="~{fragments/ui :: notices(${message},${error})}"></div>
