@@ -1,0 +1,3 @@
+$env:MASTER_ANALYTICS_BROWSER='true'
+$env:MASTER_UI_BROWSER='true'
+$env:IMPORT08_MARIADB_TEST='true'

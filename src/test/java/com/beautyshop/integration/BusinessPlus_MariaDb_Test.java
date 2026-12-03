@@ -112,10 +112,37 @@ class BusinessPlus_MariaDb_Test extends DoiTraFixture {
         mvc.perform(post(ROOT+"/confirm").session(admin.session()).param("id",concurrent.id().toString())).andExpect(status().isForbidden());
     }
 
+    @Test void twoIndependentAdminsCannotOverwriteEachOthersSkuPreview() throws Exception {
+        var first=taiKhoan("ADMIN");var second=taiKhoan("ADMIN");var sku=taoSku();
+        String code=jdbc.sql("SELECT ma_hien_thi FROM san_pham WHERE ma_san_pham=?").param(sku.sanPham()).query(String.class).single();
+        var a=preview(first,edit(as(first,()->update.template(code)),b->b.getSheet("UPDATE_SKU").getRow(1).getCell(3).setCellValue(130000)));
+        var b=preview(second,edit(as(second,()->update.template(code)),w->w.getSheet("UPDATE_SKU").getRow(1).getCell(3).setCellValue(140000)));
+        assertThat(a.errors()).isEmpty();assertThat(b.errors()).isEmpty();
+        var start=new CountDownLatch(1);
+        try(var pool=Executors.newFixedThreadPool(2)) {
+            var one=pool.submit(()->{start.await();return applyOrConflict(first,a);});
+            var two=pool.submit(()->{start.await();return applyOrConflict(second,b);});start.countDown();
+            boolean firstWon=one.get(15,TimeUnit.SECONDS),secondWon=two.get(15,TimeUnit.SECONDS);
+            assertThat(firstWon ^ secondWon).isTrue();
+            assertThat(price(sku.id())).isEqualTo(firstWon?130000:140000);
+            assertThat(jdbc.sql("SELECT ma_admin FROM bien_nhan_cap_nhat_sku WHERE ma_bien_nhan IN (?,?)")
+                .params(a.id().toString(),b.id().toString()).query(Long.class).list()).containsExactly(firstWon?first.id():second.id());
+        }
+    }
+    private boolean applyOrConflict(TaiKhoan actor,CapNhatSkuExcel_Service.Preview snapshot)throws Exception {
+        try {assertThat(as(actor,()->update.apply(snapshot))).isOne();return true;}
+        catch(org.springframework.web.server.ResponseStatusException conflict) {
+            assertThat(conflict.getStatusCode().value()).isEqualTo(409);return false;
+        }
+    }
+
     @Test void shippingIsManualOwnedVersionedAndKeepsMoneyAndHistory() throws Exception {
         var admin=taiKhoan("ADMIN");var buyer=taiKhoan("CUSTOMER");var other=taiKhoan("CUSTOMER");
         long order=taoDon(buyer.id(),"CONFIRMED",1);
         jdbc.sql("UPDATE lan_thanh_toan SET trang_thai='UNPAID' WHERE ma_don_hang=?").param(order).update();
+        mvc.perform(post("/admin/orders/"+order+"/shipment").session(admin.session()).with(csrf()).param("phienBan","0").param("maVanDon","BEFORE-SHIPPING"))
+            .andExpect(flash().attributeExists("error"));
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM lich_su_van_chuyen WHERE ma_don_hang=?").param(order).query(Long.class).single()).isZero();
         for(String state:List.of("PACKING","SHIPPING"))mvc.perform(post("/admin/orders/"+order+"/status").session(admin.session()).with(csrf()).param("status",state)).andExpect(flash().attributeExists("message"));
         String path="/admin/orders/"+order+"/shipment";
         for(int i=0;i<2;i++)mvc.perform(post(path).session(admin.session()).with(csrf()).param("phienBan","0").param("maVanDon","000-MASTER-01")
@@ -129,7 +156,8 @@ class BusinessPlus_MariaDb_Test extends DoiTraFixture {
             .andExpect(flash().attributeExists("error"));
         mvc.perform(post(path).session(buyer.session()).with(csrf())).andExpect(status().isForbidden());
         mvc.perform(post(path).session(admin.session())).andExpect(status().isForbidden());
-        mvc.perform(get("/orders/"+order).session(buyer.session())).andExpect(status().isOk()).andExpect(content().string(containsString("000-MASTER-01")));
+        mvc.perform(get("/orders/"+order).session(buyer.session())).andExpect(status().isOk()).andExpect(content().string(containsString("000-MASTER-01")))
+            .andExpect(content().string(containsString("01/12/2026 23:30")));
         mvc.perform(get("/orders/"+order).session(other.session())).andExpect(status().isNotFound());
         mvc.perform(get("/admin/orders/"+order).session(admin.session())).andExpect(status().isOk()).andExpect(content().string(containsString("Cập nhật vận chuyển thủ công")));
         mvc.perform(post("/admin/orders/"+order+"/status").session(admin.session()).with(csrf()).param("status","DELIVERED"))

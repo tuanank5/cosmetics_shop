@@ -27,6 +27,7 @@ class DonHangPagesTest {
     @MockitoBean DonHang_Service donHang;
     @MockitoBean SauMua_Service sauMua;
     @MockitoBean GioHang_Service gioHang;
+    @MockitoBean com.beautyshop.service.VanChuyen_Service vanChuyen;
     @MockitoBean PhienMuaLai phienMuaLai;
     @MockitoBean LoginSuccess_Handler loginSuccess;
     @MockitoBean NguoiDung_Repository nguoiDung;
