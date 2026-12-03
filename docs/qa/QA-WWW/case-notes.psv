@@ -1,0 +1,23 @@
+UC|Điều kiện đầu vào|Các bước|Kết quả mong đợi|Lớp::Phương thức
+UC001|SKU có tồn, giá giỏ cũ 1 đồng, giá SKU thật 245.000 đồng|Báo giá rồi gọi đặt COD cho hai đơn vị của một SKU và voucher|465.000 đồng, tạo giao dịch COD, trừ tồn hai đơn vị, xóa mục giỏ|CheckoutIntegrityTest::quoteDoesNotConsumeVoucherAndSubmissionUsesCurrentSkuPrice
+UC001|Hai Customer cùng giữ SKU có tồn giới hạn|Gọi checkout đồng thời, đọc lại đơn, giỏ, voucher và tồn|Chỉ giao dịch thắng ghi đơn, giao dịch thua rollback|DonHangCOD_MariaDb_Test::haiCustomerTranhSkuVaRollbackKhoVoucherVaGio
+UC001|Hai giỏ có SKU khác nhau, voucher còn một lượt|Hai checkout tranh lượt|Chỉ một đơn sử dụng voucher, luồng thua giữ dữ liệu nhất quán|DonHangCOD_MariaDb_Test::voucherConMotLuotChiChoMotDonKhiHaiSkuKhacNhau
+UC002|Service kiểm tra sở hữu trả 404|Gọi hủy đơn qua Service|Giữ 404, chưa đọc hoặc ghi đơn và chưa trả tồn/voucher|DonHangTransitionsTest::donKhongThuocKhachBiChanTruocKhiDocHoacGhiDon
+UC002|Đơn COD đã CANCELLED|Gửi lại hủy|Đọc khóa đơn, không ghi trạng thái hay trả tồn/voucher lần hai|DonHangTransitionsTest::guiLaiHuyDonCodDaHuyKhongHoanTonHoacVoucherLanHai
+UC002|Đơn COD PACKING và UNPAID|Gọi hủy|Service từ chối và không thay đổi tồn, voucher hoặc trạng thái|DonHangTransitionsTest::donDangDongGoiKhongTheHuyDuChuaThuTien
+UC002|Request CUSTOMER thiếu CSRF|POST cancel|403 và Service chưa được gọi|DonHangPagesTest::huyThieuCsrfBiTuChoiTruocKhiGoiService
+UC002|Service từ chối hủy do đang đóng gói|POST cancel với CUSTOMER và CSRF|302 về chi tiết có flash lỗi|DonHangPagesTest::huyDonDangDongGoiChuyenVeChiTietKemThongBaoLoi
+UC003|Đơn đã CANCELLED|Admin yêu cầu CONFIRMED|Không chuyển trạng thái, không ghi audit thành công|DonHangTransitionsTest::adminKhongTheXacNhanDonDaHuy
+UC003|ADMIN gửi giá trị CONFIRMED với CSRF|POST admin order status|302 về chi tiết kèm flash thành công, Service nhận đúng enum|AdminDonHangPagesTest::xacNhanHopLeChuyenVeChiTietKemThongBaoThanhCong
+UC003|ADMIN gửi enum UNKNOWN hoặc CUSTOMER gửi CONFIRMED|Hai POST có CSRF|400 với enum sai và 403 với vai trò sai, chưa gọi Service|AdminDonHangPagesTest::trangThaiSaiVaCustomerBiChanTruocKhiGoiService
+UC004|Đơn online giữ tồn, adapter MoMo mock|Gửi IPN sai chữ ký, sai số tiền, IPN hợp lệ rồi replay|Bản tin sai bị từ chối, callback hợp lệ chốt tồn một lần|Momo_MariaDb_Test::ipnKySaiSaiSoTienVaReplayKhongTruTonHaiLan
+UC004|Attempt hiện hành và cũ cho cùng đơn|Gửi callback đồng thời và callback attempt cũ|Trạng thái tiền và tồn khớp sau callback, không chốt lặp|Momo_MariaDb_Test::callbackDongThoiVaAttemptCuSauKhiDaChot
+UC005|Catalog MariaDB có SKU có giá khác nhau|Tìm tiếng Việt, sắp xếp theo giá SKU và sang trang|Kết quả đúng tập và thứ tự tìm kiếm|CuaHang_MariaDb_Test::locTiengVietSapXepTheoSkuVaPhanTrang
+UC006|SKU có trạng thái có thể thay đổi|Chạy song song ghi giỏ và thay đổi khả dụng|Khóa ngăn trạng thái SKU đổi giữa kiểm tra và ghi giỏ|DonHangCOD_MariaDb_Test::khoaTrangThaiSanPhamDenKhiGhiGioHoanTat
+UC007|Admin với form hợp lệ, Customer bị giới hạn|Tạo, sửa, thử quyền ghi và xóa voucher|Mã giữ nguyên, validation và quyền được thực thi|PhieuGiamGia_MariaDb_Test::adminCrudGiuMaVaKhoaQuyenGhi
+UC007|Các yêu cầu tạo voucher và request ID lặp|Tạo đồng thời, gửi lại cùng form|Không cấp mã trùng hoặc tạo bản ghi lặp|PhieuGiamGia_MariaDb_Test::taoDongThoiVaGuiLaiCungMotForm
+UC008|Guest và ADMIN truy cập lịch sử Customer|GET /orders theo từng vai trò|Guest chuyển đến login, ADMIN nhận 403|DonHangPagesTest::lichSuYeuCauDangNhapVaChiDanhChoCustomer
+UC008|Service trả 404 do đơn ngoài phạm vi|GET chi tiết và POST hủy với phiên CUSTOMER|Cả hai request trả 404|DonHangPagesTest::donKhongThuocKhachTra404ChoCaDocVaHuy
+UC008|Customer có đơn theo nhiều ngày, trạng thái|Lọc danh sách rồi đọc số mục và trang|Count dùng cùng điều kiện với dữ liệu trang|DonHangCOD_MariaDb_Test::locDonCustomerCungPredicateChoCountVaTrang
+UC009|Đơn trả tiền đúng/sai kỳ, chưa thu và đã hủy|Chạy thống kê với mốc ngày Việt Nam, kiểm quyền Customer|Đối chiếu doanh thu hợp lệ trong kỳ, Customer nhận 403|ThongKe_MariaDb_Test::doanhThuTheoNgayVietNamLoaiDonHuyVaCustomerBiChan
+UC009|Khoảng ngày sai, ngày tương lai hoặc dài quá mức|Gọi xacDinhKy với từng biểu mẫu|Có thông báo lỗi, sử dụng kỳ mặc định|ThongKeServiceTest::boLocSaiTraVeKyMacDinhKemLoi

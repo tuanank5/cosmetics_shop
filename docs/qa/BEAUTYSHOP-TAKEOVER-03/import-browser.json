@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "browser": "Edge",
+  "widths": [
+    1440,
+    768,
+    390
+  ],
+  "checks": [
+    "Catalog entry point",
+    "XLSX template download",
+    "Multipart preview of 1 product/2 variants",
+    "Whole-batch confirm",
+    "System SKU codes",
+    "CSV export",
+    "Duplicate upload returns original receipt"
+  ]
+}

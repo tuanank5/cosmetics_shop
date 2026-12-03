@@ -55,7 +55,7 @@ class Analytics_Web_Config implements WebMvcConfigurer {
             } else if (tuyen == Tuyen.checkout && "POST".equals(request.getMethod())
                 && "/checkout/quote".equals(request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE))
                 && Boolean.TRUE.equals(duLieu.get("baoGiaHopLe")) && duLieu.get("form") instanceof Checkout_Form form
-                && (coNoiDung(form.getVoucher()) || coNoiDung(form.getShip()))) {
+                && coNoiDung(form.getVoucher())) {
                 tin.add(new TinHieu(Loai.voucher_selected, Tuyen.checkout));
             }
         }

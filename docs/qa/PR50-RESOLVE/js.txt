@@ -1,0 +1,13 @@
+﻿✔ SSR enables the confirmed order and script hides the no-JavaScript control (2.495ms)
+✔ address is quoted immediately and voucher changes are debounced (7.1097ms)
+✔ a slower quote cannot overwrite newer totals, including when its transport ignores abort (2.7936ms)
+✔ a field error associates feedback and keeps the typed voucher (1.6051ms)
+✔ timeout requires an explicit quote retry and never posts an order (2.3582ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.1086

@@ -59,20 +59,44 @@ public class HoTro_Service {
     }
 
     public List<Phong> inbox(PhienNguoiDung phien, String q) {
+        return inbox(phien, q, "all", null);
+    }
+
+    public List<Phong> inbox(PhienNguoiDung phien, String q, String loc, Long dangMo) {
         kiemPhien(phien, false);
         if (!nhanVien(phien)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         return jdbc.sql("""
-            SELECT h.ma_yeu_cau, COALESCE(y.ma_hien_thi,CAST(h.ma_yeu_cau AS CHAR)), u.ho_ten, h.da_xu_ly,
-                (SELECT COUNT(*) FROM tin_ho_tro t WHERE t.ma_yeu_cau=h.ma_yeu_cau AND NOT t.tu_nhan_vien
-                 AND t.ma_tin>COALESCE(d.ma_tin_cuoi,0)),
-                (SELECT t.tu_nhan_vien FROM tin_ho_tro t WHERE t.ma_yeu_cau=h.ma_yeu_cau ORDER BY t.ma_tin DESC LIMIT 1)
-            FROM cuoc_ho_tro h JOIN yeu_cau_doi_tra y ON y.ma_yeu_cau_doi_tra=h.ma_yeu_cau
-            JOIN nguoi_dung u ON u.ma_nguoi_dung=y.ma_nguoi_dung
-            LEFT JOIN doc_tin_ho_tro d ON d.ma_yeu_cau=h.ma_yeu_cau AND d.ma_nguoi_doc=?
-            WHERE LOCATE(?,COALESCE(y.ma_hien_thi,CAST(h.ma_yeu_cau AS CHAR)))>0 OR ?=''
-            ORDER BY h.da_xu_ly,h.cap_nhat DESC LIMIT 100
-            """).params(phien.getMaNguoiDung(), q, q)
-            .query((rs,n) -> new Phong(rs.getLong(1),rs.getString(2),rs.getString(3),rs.getBoolean(4),rs.getLong(5),rs.getBoolean(6))).list();
+            SELECT * FROM (
+                SELECT y.ma_yeu_cau_doi_tra AS id,
+                    COALESCE(y.ma_hien_thi,CAST(y.ma_yeu_cau_doi_tra AS CHAR)) AS ma, u.ho_ten,
+                    COALESCE(h.da_xu_ly,FALSE) AS da_xu_ly, h.ma_yeu_cau IS NOT NULL AS da_tao,
+                    h.cap_nhat, t.noi_dung, t.tu_nhan_vien,
+                    (SELECT COUNT(*) FROM tin_ho_tro x WHERE x.ma_yeu_cau=h.ma_yeu_cau
+                     AND NOT x.tu_nhan_vien AND x.ma_tin>COALESCE(d.ma_tin_cuoi,0)) AS chua_doc
+                FROM yeu_cau_doi_tra y JOIN nguoi_dung u ON u.ma_nguoi_dung=y.ma_nguoi_dung
+                LEFT JOIN cuoc_ho_tro h ON h.ma_yeu_cau=y.ma_yeu_cau_doi_tra
+                LEFT JOIN doc_tin_ho_tro d ON d.ma_yeu_cau=h.ma_yeu_cau AND d.ma_nguoi_doc=:admin
+                LEFT JOIN tin_ho_tro t ON t.ma_tin=(
+                    SELECT MAX(x.ma_tin) FROM tin_ho_tro x WHERE x.ma_yeu_cau=h.ma_yeu_cau)
+                WHERE y.loai_yeu_cau='DOI_HANG'
+            ) p
+            WHERE id=:dangMo OR (
+                (LOCATE(LOWER(:q),LOWER(ma))>0 OR LOCATE(LOWER(:q),LOWER(ho_ten))>0 OR :q='')
+                AND CASE :loc
+                    WHEN 'unread' THEN chua_doc>0
+                    WHEN 'waiting' THEN NOT da_xu_ly AND tu_nhan_vien=FALSE
+                    WHEN 'resolved' THEN da_xu_ly
+                    ELSE TRUE END
+            )
+            ORDER BY COALESCE(id=:dangMo,FALSE) DESC, da_tao DESC, da_xu_ly,
+                     (tu_nhan_vien=FALSE) DESC, cap_nhat DESC, id DESC LIMIT 100
+            """).param("admin",phien.getMaNguoiDung()).param("q",q).param("loc",loc).param("dangMo",dangMo)
+            .query((rs,n) -> {
+                var capNhat = rs.getObject(6,LocalDateTime.class);
+                return new Phong(rs.getLong(1),rs.getString(2),rs.getString(3),rs.getBoolean(4),
+                    rs.getLong(9),rs.getBoolean(8),rs.getBoolean(5),rs.getString(7),
+                    capNhat == null ? null : VIET_NAM.format(capNhat.toInstant(ZoneOffset.UTC)));
+            }).list();
     }
 
     public List<Tin> doc(PhienNguoiDung phien, long id, long after, long before) {
@@ -129,7 +153,7 @@ public class HoTro_Service {
         if (!nhanVien(phien)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         hoSoDaKiemPhien(phien,id);
         var event = audit.batDau(SuKienQuanTri_Service.HanhDong.SUPPORT_RESOLVE,"SUPPORT",id);
-        if (jdbc.sql("UPDATE cuoc_ho_tro SET da_xu_ly=TRUE WHERE ma_yeu_cau=? AND NOT da_xu_ly").param(id).update()>0)
+        if (jdbc.sql("UPDATE cuoc_ho_tro SET da_xu_ly=TRUE,cap_nhat=UTC_TIMESTAMP(6) WHERE ma_yeu_cau=? AND NOT da_xu_ly").param(id).update()>0)
             audit.thanhCong(event,id,false,true);
     }
 
@@ -145,8 +169,11 @@ public class HoTro_Service {
         });
     }
 
-    public record Phong(long id,String ma,String ten,boolean daXuLy,long chuaDoc,boolean daTraLoi) {
+    public record Phong(long id,String ma,String ten,boolean daXuLy,long chuaDoc,boolean daTraLoi,
+                        boolean daTao,String tinCuoi,String capNhat) {
         public String getTrangThai() {
+            if (!daTao) return "Chưa mở hội thoại";
+            if (tinCuoi == null) return "Chưa có tin nhắn";
             return daXuLy ? "Đã xử lý" : chuaDoc > 0 ? "Mới" : daTraLoi ? "Đã trả lời" : "Chờ phản hồi";
         }
     }

@@ -17,6 +17,7 @@
   <link rel="stylesheet" th:href="@{/css/assistant.css}">
   <script defer th:src="@{/js/assistant.js}"></script>
   <link rel="stylesheet" th:href="@{/css/contact.css}">
+  <link rel="stylesheet" th:if="${#strings.contains(uiPath ?: '', '/returns/')}" th:href="@{/css/return-detail.css}">
   <link rel="stylesheet" th:if="${#strings.contains(uiPath ?: '', '/support') or #strings.contains(uiPath ?: '', '/live-support')}" th:href="@{/css/support.css}">
   <script defer th:src="@{/js/app.js}"></script>
   <script defer th:unless="${#strings.startsWith(uiPath ?: '', '/admin')}" th:src="@{/js/product-card-3d.js}"></script>

@@ -27,6 +27,32 @@ Dùng `mvn test` và `mvn -DskipTests package` để kiểm thử và đóng gó
 
 Thiết lập `AUTH_PUBLIC_URL` khớp URL website để tạo link đặt lại mật khẩu. Profile dev mặc định dùng `http://localhost:8080`. Các môi trường triển khai dùng URL HTTPS đã cấu hình. `MAIL_FROM` có thể đặt riêng, mặc định dùng `MAIL_USERNAME`. Redis phục vụ OTP và giới hạn tần suất, MariaDB lưu hash token đặt lại mật khẩu. Xem cách thử từng luồng và chuẩn bị migration ở [hướng dẫn AUTH-02](docs/reviews/AUTH-02-nghiem-thu-xac-thuc.md).
 
+### Chạy bộ kiểm thử đồ án WWW trên Windows
+
+Cài Java 21, Maven, MariaDB Server cho Windows và Node.js/npm. Đảm bảo `java.exe`, `mvn.cmd`, `node.exe` và
+`npm.cmd` có trong PATH. Từ repository chạy lệnh sau.
+
+```powershell
+.\scripts\test-all.ps1
+```
+
+Script chạy Maven mặc định, đóng gói, chạy các lớp tích hợp trọng tâm trên MariaDB rồi chạy collection bằng Newman.
+Nó tạo instance MariaDB trên loopback với hai schema mới và khởi động ứng dụng từ JAR trên cổng tạm. Fixture chứa
+hai tài khoản CUSTOMER và một ADMIN, bật MoMo mock và tắt gửi thư. Khi kết thúc, script dừng tiến trình của fixture
+và dọn dữ liệu MariaDB vừa tạo. Kết quả mới nằm trong `docs/qa/QA-WWW/run-*/`. Newman và công cụ kiểm schema được
+tải vào `target/` ở lần đầu. Dùng `-MariaBin 'C:\Program Files\MariaDB 12.2\bin'` nếu script không tìm thấy
+MariaDB, hoặc `-FixtureOnly` để lặp nhanh phần HTTP.
+
+Để xem trong Postman, chạy `.\scripts\test-all.ps1 -ManualPostman` và chọn mật khẩu QA ở prompt. Import
+[collection](postman/CosmeticsShop.postman_collection.json) và [environment](postman/CosmeticsShop.local.postman_environment.json).
+Đặt `baseUrl` theo cổng script in ra và đặt `qaFixture=true`. Nhập mật khẩu tạm vào ba biến mật khẩu trong
+environment cục bộ. Tắt **Automatically follow redirects**, xóa cookie của host QA trước Run và chạy đủ mọi folder
+theo thứ tự. Muốn chạy lại từ dữ liệu đầu, dừng fixture ở cửa sổ PowerShell rồi mở fixture mới.
+
+[Kết quả chạy](docs/testing/TEST_SUMMARY.md) · [Kịch bản Java và HTTP](docs/testing/TEST_CASES.md) ·
+[Đối chiếu 9 Use Case](docs/testing/UC_TEST_COVERAGE.md) · [Hợp đồng endpoint](docs/testing/API_INVENTORY.md) ·
+[Giải thích khi bảo vệ](docs/testing/TEST_EXPLANATION.md) · [Phân tích lỗi](docs/testing/TEST_FAILURES.md).
+
 ## Trạng thái
 
 - **P00:** ba trang giao diện nền trả HTTP 200 trong lần chạy thử. Xác nhận hiển thị ở 375, 768 và 1440 px còn mở.

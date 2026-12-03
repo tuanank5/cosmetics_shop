@@ -5,41 +5,67 @@
 <div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" class="page-content" th:classappend="${adminSupport ? 'admin-workspace support-page--admin' : ''}" tabindex="-1">
   <h1>Hỗ trợ khách hàng</h1>
-  <div class="support-layout" th:classappend="${adminSupport ? 'support-layout--admin' : ''}">
+  <div class="support-layout support-exchange" th:classappend="${adminSupport ? (phong != null ? 'support-layout--admin support-layout--open' : 'support-layout--admin') : ''}">
     <aside th:if="${adminSupport}" class="card support-inbox">
       <h2>Hộp thư đổi hàng</h2>
-      <form class="support-filter" method="get" th:action="@{/admin/support}">
-        <label for="support-search">Mã hồ sơ</label>
-        <input id="support-search" name="q" th:value="${q}" maxlength="80">
-        <button type="submit" class="btn btn--secondary">Tìm</button>
+      <form class="support-search" method="get" th:action="@{/admin/support}">
+        <label for="support-search">Tên khách hàng hoặc mã hồ sơ</label>
+        <input id="support-search" type="search" name="q" th:value="${q}" maxlength="80">
+        <label for="support-filter">Trạng thái</label>
+        <div class="support-search-controls">
+          <select id="support-filter" name="loc">
+            <option value="all" th:selected="${loc == 'all'}">Tất cả</option>
+            <option value="unread" th:selected="${loc == 'unread'}">Chưa đọc</option>
+            <option value="waiting" th:selected="${loc == 'waiting'}">Chờ phản hồi</option>
+            <option value="resolved" th:selected="${loc == 'resolved'}">Đã xử lý</option>
+          </select>
+          <button type="submit" class="btn btn--secondary">Tìm</button>
+        </div>
       </form>
-      <p th:if="${#lists.isEmpty(inbox)}">Chưa có cuộc hỗ trợ.</p>
+      <p th:if="${#lists.isEmpty(inbox)}">Không có hồ sơ phù hợp.</p>
       <ul class="support-rooms" role="list" th:unless="${#lists.isEmpty(inbox)}">
         <li th:each="room : ${inbox}">
-          <a th:href="@{/admin/support/{id}(id=${room.id})}" th:text="|${room.ma} · ${room.ten}|" th:attr="aria-current=${phong == room.id ? 'page' : null}"></a>
-          <p th:text="|${room.trangThai} · ${room.chuaDoc} chưa đọc|"></p>
+          <a th:href="@{/admin/support/{id}(id=${room.id},q=${q},loc=${loc})}"
+             th:attr="aria-current=${phong == room.id ? 'page' : null}"
+             th:classappend="${room.chuaDoc > 0 ? 'support-unread' : ''}">
+            <span class="support-room-line"><strong th:text="${room.ten}"></strong><span th:text="${room.ma}"></span></span>
+            <span class="support-room-line"><span class="badge" th:text="${room.trangThai}"></span>
+              <span th:if="${room.chuaDoc > 0}" th:text="|${room.chuaDoc} chưa đọc|"></span></span>
+            <span class="support-room-preview" th:if="${room.tinCuoi != null}" th:text="${room.tinCuoi}"></span>
+            <time th:if="${room.capNhat != null}" th:text="${room.capNhat}"></time>
+          </a>
         </li>
       </ul>
     </aside>
+    <section th:if="${adminSupport and phong == null}" class="card support-placeholder">
+      <h2>Chọn một hồ sơ</h2>
+      <p>Mở hồ sơ trong hộp thư để xem tin nhắn và phản hồi khách hàng.</p>
+    </section>
     <section th:if="${phong != null}" class="card support-room" data-support-room th:attr="data-socket=@{/support-socket},data-id=${phong},data-read=@{/support/{id}/read(id=${phong})},data-admin=${adminSupport}">
-      <h2 th:text="|Hồ sơ ${hoSo}|"></h2>
+      <a class="btn btn--secondary support-back" th:if="${adminSupport}" th:href="@{/admin/support(q=${q},loc=${loc})}">Về hộp thư</a>
+      <h2 th:text="${cuocDangMo != null ? cuocDangMo.ten : 'Hỗ trợ đổi hàng'}"></h2>
+      <dl class="support-room-info">
+        <dt>Hồ sơ</dt><dd th:text="${hoSo}"></dd>
+        <th:block th:if="${cuocDangMo != null}">
+          <dt>Trạng thái</dt><dd><span class="badge" th:text="${cuocDangMo.trangThai}"></span></dd>
+        </th:block>
+      </dl>
       <p><a th:href="@{__${adminSupport ? '/admin/returns' : '/account/returns'}__/{id}(id=${phong})}">Xem hồ sơ đổi hàng</a></p>
       <p role="status" data-support-status>Đang kết nối…</p>
       <button type="button" class="btn" data-support-older hidden>Xem tin cũ</button>
       <ol class="support-feed" role="log" tabindex="0" aria-label="Tin nhắn hỗ trợ"></ol>
       <p data-support-empty>Chưa có tin nhắn.</p>
-      <form class="support-compose" method="post" th:action="@{/support/{id}/messages(id=${phong})}" data-support-form>
+      <form class="support-compose" method="post" th:action="@{/support/{id}/messages(id=${phong})}" data-support-form data-async-submit>
         <label for="support-text">Tin nhắn</label>
         <textarea id="support-text" name="text" maxlength="1000" rows="3" required></textarea>
         <input type="hidden" name="requestId">
         <button type="submit" class="btn btn--primary">Gửi tin</button>
       </form>
       <p role="alert" data-support-error></p>
-      <form th:if="${adminSupport}" method="post" th:action="@{/admin/support/{id}/resolve(id=${phong})}">
+      <form th:if="${cuocDangMo != null and cuocDangMo.daTao and !cuocDangMo.daXuLy}" method="post" th:action="@{/admin/support/{id}/resolve(id=${phong})}">
         <button type="submit" class="btn btn--secondary">Đánh dấu đã xử lý</button>
       </form>
     </section>
-    <p th:if="${adminSupport and phong == null}" class="card support-empty-room">Chọn hồ sơ để xem cuộc hỗ trợ.</p>
   </div>
 </main>
 <div th:replace="~{fragments/footer :: siteFooter}"></div>

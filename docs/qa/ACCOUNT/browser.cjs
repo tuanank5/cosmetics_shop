@@ -55,16 +55,20 @@ async function main() {
     await sessions[0].locator('[data-live-room]').waitFor();
     for (const width of [1440, 390]) {
       await admin.setViewportSize({ width, height: 880 });
-      for (const [path, label] of [['/admin/live-support', 'Trạng thái'], ['/admin/support', 'Mã hồ sơ']]) {
+      for (const [path, filterSelector, placeholderSelector] of [
+        ['/admin/live-support', '.support-filter', '.support-empty-room'],
+        ['/admin/support', '.support-search', '.support-placeholder']
+      ]) {
         step = `admin support layout ${path} at ${width}px`;
         assert.equal((await admin.goto(path)).status(), 200);
         const inbox = await admin.locator('.support-inbox').boundingBox();
-        const placeholder = await admin.locator('.support-empty-room').boundingBox();
-        const form = admin.locator('.support-filter');
-        const field = await form.getByLabel(label).boundingBox();
+        const form = admin.locator(filterSelector);
+        const field = await form.getByLabel('Trạng thái').boundingBox();
         const button = await form.getByRole('button').boundingBox();
         assert.ok(button.x - field.x - field.width >= 11);
-        if (width === 390) assert.ok(placeholder.y - inbox.y - inbox.height >= 15);
+        const placeholder = await admin.locator(placeholderSelector).boundingBox();
+        if (width === 390 && path === '/admin/support') assert.equal(placeholder, null);
+        else if (width === 390) assert.ok(placeholder.y - inbox.y - inbox.height >= 15);
         else assert.ok(placeholder.x - inbox.x - inbox.width >= 15);
       }
     }

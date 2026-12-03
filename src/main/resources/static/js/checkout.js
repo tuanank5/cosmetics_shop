@@ -13,8 +13,7 @@
   const status = document.querySelector('[data-quote-status]');
   const retry = document.querySelector('[data-quote-retry]');
   const errors = form.querySelector('[data-quote-errors]');
-  const ship = form.elements.ship;
-  const fields = [address, voucher, ship];
+  const fields = [address, voucher];
   let region = document.querySelector('[data-quote-region]');
   let version = 0;
   let timer;
@@ -25,8 +24,7 @@
     return region.dataset.quoteValid === 'true'
       && order.elements.addressId.value === address.value
       && order.elements.voucherMode.value === mode.value
-      && (mode.value !== 'MANUAL' || (order.elements.ship.value === ship.value.trim()
-        && order.elements.voucher.value === voucher.value.trim()));
+      && (mode.value !== 'MANUAL' || order.elements.voucher.value === voucher.value.trim());
   }
 
   function hideQuote() {
@@ -80,10 +78,12 @@
       order.elements.maBaoGia.value = nextOrder.elements.maBaoGia.value;
       order.elements.addressId.value = nextOrder.elements.addressId.value;
       order.elements.voucher.value = nextOrder.elements.voucher.value;
-      order.elements.ship.value = nextOrder.elements.ship.value;
       order.elements.voucherMode.value = nextOrder.elements.voucherMode.value;
       const options = source.querySelector('[data-voucher-options]');
-      if (options) form.querySelector('[data-voucher-options]').replaceWith(options);
+      if (options) {
+        form.querySelector('[data-voucher-options]').replaceWith(options);
+        enableVoucherOptions();
+      }
       place.disabled = !current();
       const total = region.querySelector('[data-checkout-total]');
       status.textContent = current()
@@ -138,12 +138,22 @@
     schedule(0);
   });
   mode.addEventListener('change', () => schedule(0));
-  for (const field of [ship, voucher]) {
-    field.addEventListener('input', () => {
-      mode.value = 'MANUAL';
-      schedule(350);
-    });
+  voucher.addEventListener('input', () => {
+    mode.value = 'MANUAL';
+    schedule(350);
+  });
+  function enableVoucherOptions() {
+    form.querySelectorAll('[data-select-voucher]').forEach(button => { button.hidden = false; });
   }
+  form.addEventListener('click', event => {
+    const choice = event.target.closest('[data-select-voucher]');
+    if (!choice) return;
+    voucher.value = choice.value;
+    mode.value = 'MANUAL';
+    voucher.focus();
+    schedule(0);
+  });
+  enableVoucherOptions();
   retry.addEventListener('click', () => {
     schedule(0);
     status.focus();

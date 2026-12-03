@@ -1,0 +1,11 @@
+﻿{
+    "started":  "2026-12-03T09:08:42.1846949+07:00",
+    "finished":  "2026-12-03T09:12:33.9908239+07:00",
+    "phases":  {
+                   "baseline":  "PASS",
+                   "package":  "PASS",
+                   "mariaDb":  "PASS",
+                   "collection":  "PASS",
+                   "newman":  "FAIL"
+               }
+}

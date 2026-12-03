@@ -1,0 +1,3922 @@
+{
+  "info": {
+    "name": "CosmeticsShop · QA WWW",
+    "description": "Chạy toàn bộ theo thứ tự trên fixture riêng từ scripts/test-all.ps1. Tắt Automatically follow redirects nếu dùng Postman UI. Xóa cookie JSESSIONID cho host QA trước một lần Run mới.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "csrf",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qaReady",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "variantId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "addressId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quoteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "confirmedOrderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "momoOrderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "momoRequestId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "voucherId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const origin = pm.variables.get('baseUrl') || '';",
+          "const isFixture = pm.environment.get('qaFixture') === 'true' && /^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]{4,5}$/.test(origin);",
+          "const first = pm.info.requestName === 'UC005 · Tìm đúng serum QA';",
+          "if (first) [\"csrf\",\"qaReady\",\"productId\",\"variantId\",\"userId\",\"addressId\",\"quoteId\",\"orderId\",\"confirmedOrderId\",\"momoOrderId\",\"momoRequestId\",\"voucherId\"].forEach(key => pm.collectionVariables.unset(key));",
+          "if (!isFixture || (!first && pm.collectionVariables.get('qaReady') !== 'true')) {",
+          "    console.warn('Chỉ chạy Collection trên fixture QA và bắt đầu từ request đầu tiên.');",
+          "    pm.execution.setNextRequest(null);",
+          "    pm.execution.skipRequest();",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Guest và UC005 tìm sản phẩm",
+      "item": [
+        {
+          "name": "UC005 · Tìm đúng serum QA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/products?q=QA-WWW-Serum",
+            "description": "Fixture riêng phải xuất hiện trong kết quả tìm kiếm."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"QA-WWW-Serum\"));",
+                  "const ready = pm.response.code === 200 && body.includes('/products/qa-www-serum');",
+                  "pm.test('Đúng fixture QA riêng', () => pm.expect(ready).to.equal(true));",
+                  "pm.collectionVariables.set('qaReady', ready ? 'true' : '');",
+                  "if (!ready) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC005 · Không có sản phẩm khớp",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/products?q=qa-www-no-catalog-match",
+            "description": "Kiểm tra từ khóa không khớp và trạng thái rỗng."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"qa-www-no-catalog-match\"));",
+                  "pm.test(\"Dữ liệu không xuất hiện\", () => pm.expect(body).not.to.include(\"/products/qa-www-serum\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC005 · Phân trang sai kiểu",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/products?page=abc",
+            "description": "Spring MVC không thể bind page sang int."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC005 · Slug không tồn tại",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/products/qa-www-no-catalog-match",
+            "description": "Chi tiết sản phẩm không tồn tại."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC005 · Chi tiết SKU",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/products/qa-www-serum",
+            "description": "Đọc mã sản phẩm, SKU thật và CSRF từ form trang chi tiết."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"QA-WWW-Serum\"));",
+                  "pm.test(\"Lưu variantId\", () => {",
+                  "    const match = body.match(new RegExp(\"type=\\\"hidden\\\"\\\\s+name=\\\"variant\\\"\\\\s+value=\\\"(\\\\d+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('variantId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu productId\", () => {",
+                  "    const match = body.match(new RegExp(\"/account/wishlist/(\\\\d+)/source\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('productId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC008 · Khách chưa đăng nhập bị chuyển tới login",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "description": "Lịch sử đơn yêu cầu đăng nhập."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/login$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC006 · Thêm giỏ thiếu CSRF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/cart/items",
+            "description": "Giỏ Guest cũng yêu cầu CSRF.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "variant",
+                  "value": "{{variantId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"variantId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · CUSTOMER, giỏ hàng và hai đơn COD",
+      "item": [
+        {
+          "name": "Mở form đăng nhập CUSTOMER",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "description": "Lấy CSRF của phiên sẽ đăng nhập."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"name=\\\"username\\\"\"));",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Đăng nhập CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "description": "Form Login tạo hoặc đổi JSESSIONID. Cookie jar giữ phiên.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "{{customerEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{customerPassword}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"customerEmail\",\"customerPassword\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/orders(?:\\\\?continue)?$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC008 · Lịch sử đơn ban đầu",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "description": "Customer sở hữu phiên truy cập được trang lịch sử."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"customer-orders\"));",
+                  "pm.test(\"Dữ liệu không xuất hiện\", () => pm.expect(body).not.to.include(\"customer-order-status\"));",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC007 · Customer bị chặn ở trang voucher",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/vouchers",
+            "description": "Role CUSTOMER không có quyền quản trị voucher."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Giỏ rỗng không thể đặt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Không có báo giá hợp lệ cho giỏ rỗng.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"checkout-page\"));",
+                  "pm.test('Không có mã báo giá hợp lệ', () => pm.expect(body).not.to.match(/name=\"maBaoGia\"\\s+value=\"[a-f0-9-]+\"/i));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC006 · Thêm SKU vào giỏ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/cart/items",
+            "description": "Thêm SKU tìm thấy từ catalog.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "variant",
+                  "value": "{{variantId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"variantId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/cart$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC006 · Giỏ hiển thị sản phẩm vừa thêm",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/cart",
+            "description": "Đọc lại giỏ và thông báo thành công."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Đã thêm biến thể sản phẩm vào giỏ hàng.\"));",
+                  "pm.test('Khớp tên sản phẩm', () => pm.expect(body).to.include('QA-WWW-Serum'));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC006 · Số lượng vượt tồn",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/cart/items/{{variantId}}/quantity",
+            "description": "Server chuyển hướng kèm flash lỗi khi vượt tồn.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "9999",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"variantId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/cart$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC006 · Xem lỗi vượt tồn",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/cart",
+            "description": "Giỏ vẫn chứa SKU sau khi cập nhật thất bại."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"vượt quá số hàng còn bán được\"));",
+                  "pm.test('Số lượng vẫn bằng 1', () => pm.expect(body).to.match(/name=\"quantity\"[^>]*value=\"1\"/));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Nạp địa chỉ và báo giá",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Đọc địa chỉ mặc định và báo giá hiện hành."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"checkout-order\"));",
+                  "pm.test(\"Lưu addressId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"addressId\\\"\\\\s+value=\\\"(\\\\d+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('addressId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu quoteId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"maBaoGia\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('quoteId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Voucher sai",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout/quote",
+            "description": "Form báo lỗi voucher trên HTML.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "addressId",
+                  "value": "{{addressId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "voucherMode",
+                  "value": "MANUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "voucher",
+                  "value": "QA-WWW-INVALID",
+                  "type": "text"
+                },
+                {
+                  "key": "ship",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"addressId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Mã giảm giá không hợp lệ.\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Voucher hết hạn",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout/quote",
+            "description": "Voucher có thật nhưng thời gian hiệu lực đã kết thúc.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "addressId",
+                  "value": "{{addressId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "voucherMode",
+                  "value": "MANUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "voucher",
+                  "value": "QA-WWW-EXPIRED",
+                  "type": "text"
+                },
+                {
+                  "key": "ship",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"addressId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"hết hạn\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Báo giá COD hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout/quote",
+            "description": "Tổng tiền lấy từ server. Đọc lại mã báo giá một lần.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "addressId",
+                  "value": "{{addressId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "voucherMode",
+                  "value": "NONE",
+                  "type": "text"
+                },
+                {
+                  "key": "voucher",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ship",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"addressId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"checkout-order\"));",
+                  "pm.test(\"Lưu quoteId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"maBaoGia\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('quoteId', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Đặt COD để hủy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Lưu ID đơn được tạo từ Location.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "addressId",
+                  "value": "{{addressId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "maBaoGia",
+                  "value": "{{quoteId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "type": "text"
+                },
+                {
+                  "key": "voucherMode",
+                  "value": "NONE",
+                  "type": "text"
+                },
+                {
+                  "key": "voucher",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ship",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"addressId\",\"quoteId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/orders/\\\\d+$\"))));",
+                  "pm.test(\"Lưu orderId\", () => {",
+                  "    const match = location.match(new RegExp(\"^/orders/(\\\\d+)$\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('orderId', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Gửi lại cùng báo giá",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Mã báo giá đã được tiêu thụ và giỏ không sinh đơn thứ hai.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "addressId",
+                  "value": "{{addressId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "maBaoGia",
+                  "value": "{{quoteId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "type": "text"
+                },
+                {
+                  "key": "voucherMode",
+                  "value": "NONE",
+                  "type": "text"
+                },
+                {
+                  "key": "voucher",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ship",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"addressId\",\"quoteId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Vui lòng xem và xác nhận báo giá mới.\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC004 · COD ở trạng thái chưa thu",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/{{orderId}}",
+            "description": "Xem phương thức và trạng thái đơn ngay sau khi tạo."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"orderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Thanh toán khi nhận hàng (COD)\"));",
+                  "pm.test('Chờ xác nhận', () => pm.expect(body).to.include('Đơn hàng đang chờ BeautyShop xác nhận.'));",
+                  "pm.test('COD chưa thu tiền', () => pm.expect(body).to.include('Chưa thu tiền'));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC002 · Customer hủy đơn COD",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
+            "description": "Đơn chưa đóng gói có thể hủy.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"orderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/orders/{{orderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC002 · Đọc lại đơn đã hủy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/{{orderId}}",
+            "description": "Xác minh trạng thái sau thao tác hủy."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"orderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Đơn đã hủy. Các sản phẩm trong đơn sẽ không được giao.\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC002 · Gửi lại yêu cầu hủy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
+            "description": "Hủy lại cùng đơn theo hợp đồng PRG.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"orderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/orders/{{orderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC006 · Thêm SKU cho đơn xác nhận",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/cart/items",
+            "description": "Chuẩn bị đơn COD thứ hai.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "variant",
+                  "value": "{{variantId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"variantId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/cart$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Báo giá đơn COD thứ hai",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Đọc báo giá mới cho đơn thứ hai."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"checkout-order\"));",
+                  "pm.test(\"Lưu quoteId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"maBaoGia\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('quoteId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu addressId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"addressId\\\"\\\\s+value=\\\"(\\\\d+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('addressId', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC001 · Đặt COD để xác nhận",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Lưu ID đơn sẽ do Admin xác nhận.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "addressId",
+                  "value": "{{addressId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "maBaoGia",
+                  "value": "{{quoteId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "type": "text"
+                },
+                {
+                  "key": "voucherMode",
+                  "value": "NONE",
+                  "type": "text"
+                },
+                {
+                  "key": "voucher",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ship",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"addressId\",\"quoteId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/orders/\\\\d+$\"))));",
+                  "pm.test(\"Lưu confirmedOrderId\", () => {",
+                  "    const match = location.match(new RegExp(\"^/orders/(\\\\d+)$\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('confirmedOrderId', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC008 · Lịch sử có đơn vừa tạo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "description": "Danh sách của chủ đơn chứa cả hai đơn."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"customer-orders\"));",
+                  "pm.test('Có hai đơn vừa tạo', () => ['orderId', 'confirmedOrderId'].forEach(key => pm.expect(body).to.include('id=\"customer-order-' + pm.collectionVariables.get(key) + '\"')));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · UC004 thanh toán MoMo mô phỏng",
+      "item": [
+        {
+          "name": "Thêm SKU trước khi đặt MoMo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/cart/items",
+            "description": "Chuẩn bị giỏ cho thanh toán mô phỏng.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "variant",
+                  "value": "{{variantId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"variantId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/cart$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Báo giá riêng cho đơn MoMo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Dùng mã báo giá của phiên đang chạy."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"checkout-order\"));",
+                  "pm.test(\"Lưu quoteId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"maBaoGia\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('quoteId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu addressId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"addressId\\\"\\\\s+value=\\\"(\\\\d+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('addressId', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC004 · Đặt đơn MoMo mock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/checkout",
+            "description": "Chuyển tới adapter mô phỏng nội bộ.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "addressId",
+                  "value": "{{addressId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "maBaoGia",
+                  "value": "{{quoteId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "payment",
+                  "value": "MOMO",
+                  "type": "text"
+                },
+                {
+                  "key": "voucherMode",
+                  "value": "NONE",
+                  "type": "text"
+                },
+                {
+                  "key": "voucher",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ship",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"addressId\",\"quoteId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/payment/momo/mock/\\\\d+$\"))));",
+                  "pm.test(\"Lưu momoOrderId\", () => {",
+                  "    const match = location.match(new RegExp(\"^/payment/momo/mock/(\\\\d+)$\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('momoOrderId', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC004 · Đọc form giao dịch mock",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/payment/momo/mock/{{momoOrderId}}",
+            "description": "Lấy requestId thật từ form thanh toán mock."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"momoOrderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Mô phỏng thành công\"));",
+                  "pm.test(\"Lưu momoRequestId\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"requestId\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('momoRequestId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC004 · Xác nhận thanh toán mock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/payment/momo/mock/{{momoOrderId}}",
+            "description": "Adapter tự ký kết quả mock và xử lý đơn.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "requestId",
+                  "value": "{{momoRequestId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "result",
+                  "value": "0",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"momoOrderId\",\"csrf\",\"momoRequestId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/orders/{{momoOrderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC004 · MoMo đã chuyển sang chờ xác nhận",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/{{momoOrderId}}",
+            "description": "Xác minh đơn đã rời trạng thái chờ thanh toán."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"momoOrderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Đơn hàng đang chờ BeautyShop xác nhận.\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC004 · IPN JSON sai cú pháp",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payment/momo/ipn",
+            "description": "Bộ đọc IPN từ chối JSON sai cú pháp.",
+            "body": {
+              "mode": "raw",
+              "raw": "{",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test('Không có nội dung phản hồi', () => pm.expect(body).to.equal(''));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC004 · IPN thiếu dữ liệu giao dịch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payment/momo/ipn",
+            "description": "JSON đúng cú pháp nhưng thiếu dữ liệu để xác thực IPN.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test('JSON báo lỗi xác thực', () => pm.expect(pm.response.json().status).to.equal(401));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Đăng xuất CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/logout",
+            "description": "Hủy phiên trước khi đổi vai trò.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/\\\\?logout$\"))));",
+                  "pm.collectionVariables.unset('csrf');"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · UC002 và UC008 kiểm tra đơn của khách khác",
+      "item": [
+        {
+          "name": "Mở form đăng nhập CUSTOMER thứ hai",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "description": "Lấy CSRF của phiên sẽ đăng nhập."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"name=\\\"username\\\"\"));",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Đăng nhập CUSTOMER thứ hai",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "description": "Form Login tạo hoặc đổi JSESSIONID. Cookie jar giữ phiên.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "{{otherEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{otherPassword}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"otherEmail\",\"otherPassword\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC008 · Không thấy đơn của khách thứ nhất trong lịch sử",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "description": "Customer thứ hai dùng cùng role và phiên riêng."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"customer-orders\"));",
+                  "pm.test(\"Dữ liệu không xuất hiện\", () => pm.expect(body).not.to.include(\"customer-order-status\"));",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC008 · Đọc trực tiếp đơn khách khác nhận 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/{{orderId}}",
+            "description": "Không tiết lộ đơn của khách khác."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"orderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC002 · Hủy đơn khách khác nhận 404",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/{{confirmedOrderId}}/cancel",
+            "description": "Dùng CSRF hợp lệ để kiểm tra quyền sở hữu.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Đăng xuất CUSTOMER thứ hai",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/logout",
+            "description": "Hủy phiên trước khi đổi vai trò.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/\\\\?logout$\"))));",
+                  "pm.collectionVariables.unset('csrf');"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · ADMIN, xác nhận đơn, khuyến mãi và doanh thu",
+      "item": [
+        {
+          "name": "Mở form đăng nhập ADMIN",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "description": "Lấy CSRF của phiên sẽ đăng nhập."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"name=\\\"username\\\"\"));",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Đăng nhập ADMIN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "description": "Form Login tạo hoặc đổi JSESSIONID. Cookie jar giữ phiên.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "{{adminEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"adminEmail\",\"adminPassword\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/admin(?:/dashboard)?$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC009 · Mở dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/dashboard",
+            "description": "Xem KPI doanh thu và lấy CSRF của Admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"data-kpi=\\\"doanh-thu\\\"\"));",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Xác định ID tài khoản CUSTOMER fixture",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/users?q={{customerEmail}}",
+            "description": "Đọc ID từ link chi tiết tài khoản trong màn hình Admin."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"customerEmail\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"QA WWW Buyer\"));",
+                  "pm.test(\"Lưu userId\", () => {",
+                  "    const match = body.match(new RegExp(\"/admin/users/(\\\\d+)\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('userId', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC009 · Kỳ thống kê đảo ngược",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/dashboard?from=2025-02-04&to=2025-02-01",
+            "description": "Dashboard hiển thị lỗi và dùng kỳ dự phòng."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Ngày bắt đầu phải trước hoặc bằng ngày kết thúc\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003 · Từ chối enum không hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}/status",
+            "description": "Từ chối chuyển trạng thái với enum không tồn tại.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "UNKNOWN",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003 · Không xác nhận được đơn đã hủy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{orderId}}/status",
+            "description": "Controller chuyển hướng, phản hồi lỗi được đọc ở GET tiếp.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "CONFIRMED",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"orderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/admin/orders/{{orderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003 · Đọc lỗi xác nhận đơn đã hủy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{orderId}}",
+            "description": "Xác minh flash lỗi của thao tác bị chặn."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"orderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Không thể chuyển đơn sang trạng thái đã chọn.\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Chuyển đơn sang CONFIRMED",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}/status",
+            "description": "Thực hiện đúng thứ tự chuyển trạng thái COD. DELIVERED ghi nhận đã thu tiền.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "CONFIRMED",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/admin/orders/{{confirmedOrderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Kiểm tra CONFIRMED",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}",
+            "description": "Đọc chi tiết sau redirect và kiểm tra cập nhật."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Đã cập nhật trạng thái đơn.\"));",
+                  "pm.test(\"Đúng trạng thái đơn\", () => pm.expect(body).to.include(\"data-status=\\\"CONFIRMED\\\"\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Chuyển đơn sang PACKING",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}/status",
+            "description": "Thực hiện đúng thứ tự chuyển trạng thái COD. DELIVERED ghi nhận đã thu tiền.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "PACKING",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/admin/orders/{{confirmedOrderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Kiểm tra PACKING",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}",
+            "description": "Đọc chi tiết sau redirect và kiểm tra cập nhật."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Đã cập nhật trạng thái đơn.\"));",
+                  "pm.test(\"Đúng trạng thái đơn\", () => pm.expect(body).to.include(\"data-status=\\\"PACKING\\\"\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Chuyển đơn sang SHIPPING",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}/status",
+            "description": "Thực hiện đúng thứ tự chuyển trạng thái COD. DELIVERED ghi nhận đã thu tiền.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "SHIPPING",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/admin/orders/{{confirmedOrderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Kiểm tra SHIPPING",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}",
+            "description": "Đọc chi tiết sau redirect và kiểm tra cập nhật."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Đã cập nhật trạng thái đơn.\"));",
+                  "pm.test(\"Đúng trạng thái đơn\", () => pm.expect(body).to.include(\"data-status=\\\"SHIPPING\\\"\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Chuyển đơn sang DELIVERED",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}/status",
+            "description": "Thực hiện đúng thứ tự chuyển trạng thái COD. DELIVERED ghi nhận đã thu tiền.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "DELIVERED",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/admin/orders/{{confirmedOrderId}}$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC003/UC004 · Kiểm tra DELIVERED",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/orders/{{confirmedOrderId}}",
+            "description": "Đọc chi tiết sau redirect và kiểm tra cập nhật."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"confirmedOrderId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Đã cập nhật trạng thái đơn.\"));",
+                  "pm.test(\"Đúng trạng thái đơn\", () => pm.expect(body).to.include(\"data-status=\\\"DELIVERED\\\"\"));",
+                  "pm.test('COD đã thu tiền', () => pm.expect(body).to.include('data-status=\"PAID\"'));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC009 · Đọc dashboard sau khi thu COD",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/dashboard",
+            "description": "Xác minh KPI cập nhật sau khi giao và thu tiền."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"data-kpi=\\\"doanh-thu\\\"\"));",
+                  "pm.test('Tổng thực thu 350.000 đồng gồm một COD và một MoMo mock', () => pm.expect(body).to.match(/data-kpi=\"doanh-thu\"[\\s\\S]{0,700}350[.,]000/));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC007 · Tìm voucher chuyên dùng để sửa",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/vouchers?q=QA-WWW-EDIT",
+            "description": "Tìm theo mã cố định, ID lấy từ link edit."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"QA-WWW-EDIT\"));",
+                  "pm.test(\"Lưu voucherId\", () => {",
+                  "    const match = body.match(new RegExp(\"/admin/vouchers/(\\\\d+)/edit\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('voucherId', match[1]);",
+                  "});",
+                  "pm.test(\"Lưu csrf\", () => {",
+                  "    const match = body.match(new RegExp(\"name=\\\"_csrf\\\"\\\\s+value=\\\"([^\\\"]+)\\\"\"));",
+                  "    pm.expect(match, 'Không tìm thấy giá trị trong phản hồi').to.not.equal(null);",
+                  "    pm.collectionVariables.set('csrf', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC007 · Xem trước phạm vi voucher qua JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/vouchers/scope-preview",
+            "description": "Đọc phạm vi của một sản phẩm từ API JSON hiện có.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "sanPham",
+                  "value": "{{productId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\",\"productId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json/i));",
+                  "pm.test('Phạm vi một sản phẩm và một SKU', () => {",
+                  "    const result = pm.response.json();",
+                  "    pm.expect(result.sanPham).to.equal(1);",
+                  "    pm.expect(result.bienThe).to.equal(1);",
+                  "    pm.expect(result.danhSach).to.be.an('array').with.lengthOf(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC007 · Mở voucher cần chỉnh",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/vouchers/{{voucherId}}/edit",
+            "description": "Đọc trước giá trị giảm gốc."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"voucherId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"QA-WWW-EDIT\"));",
+                  "pm.test('Giá trị cũ là 10000', () => pm.expect(body).to.match(/name=\"giaTriGiam\"[^>]*value=\"10000\"/));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC007 · Giá trị giảm âm bị từ chối",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/vouchers/{{voucherId}}/edit",
+            "description": "Bean Validation hiển thị lỗi ngay trên form chỉnh sửa.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "slot",
+                  "value": "HANG",
+                  "type": "text"
+                },
+                {
+                  "key": "loaiGiamGia",
+                  "value": "FIXED",
+                  "type": "text"
+                },
+                {
+                  "key": "donToiThieu",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "gioiHanSuDung",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "batDauLuc",
+                  "value": "2025-01-01T00:00",
+                  "type": "text"
+                },
+                {
+                  "key": "ketThucLuc",
+                  "value": "2099-01-01T00:00",
+                  "type": "text"
+                },
+                {
+                  "key": "dangHoatDong",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "nhomKhach",
+                  "value": "ALL",
+                  "type": "text"
+                },
+                {
+                  "key": "xacNhanPhamVi",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "giaTriGiam",
+                  "value": "-1",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"voucherId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"Giá trị giảm phải lớn hơn 0.\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC007 · Lưu giá trị giảm hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/vouchers/{{voucherId}}/edit",
+            "description": "Cập nhật voucher hiện có bằng form hợp lệ.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                },
+                {
+                  "key": "slot",
+                  "value": "HANG",
+                  "type": "text"
+                },
+                {
+                  "key": "loaiGiamGia",
+                  "value": "FIXED",
+                  "type": "text"
+                },
+                {
+                  "key": "donToiThieu",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "gioiHanSuDung",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "batDauLuc",
+                  "value": "2025-01-01T00:00",
+                  "type": "text"
+                },
+                {
+                  "key": "ketThucLuc",
+                  "value": "2099-01-01T00:00",
+                  "type": "text"
+                },
+                {
+                  "key": "dangHoatDong",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "nhomKhach",
+                  "value": "ALL",
+                  "type": "text"
+                },
+                {
+                  "key": "xacNhanPhamVi",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "giaTriGiam",
+                  "value": "12000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"voucherId\",\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/admin/vouchers(?:[?#].*)?$\"))));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "UC007 · Mở lại và xác minh voucher đã lưu",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/vouchers/{{voucherId}}/edit",
+            "description": "Kiểm tra mã được giữ và giá trị giảm đã đổi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"voucherId\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html/i));",
+                  "pm.test(\"Nội dung HTML\", () => pm.expect(body).to.include(\"QA-WWW-EDIT\"));",
+                  "pm.test('Giá trị mới là 12000', () => pm.expect(body).to.match(/name=\"giaTriGiam\"[^>]*value=\"12000\"/));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "Đăng xuất ADMIN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{baseUrl}}/logout",
+            "description": "Hủy phiên trước khi đổi vai trò.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const required = [\"csrf\"];",
+                  "const missing = required.filter(key => !pm.variables.get(key));",
+                  "if (missing.length) {",
+                  "    console.warn('Thiếu biến QA: ' + missing.join(', '));",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.text();",
+                  "const location = (pm.response.headers.get('Location') || '').replace(/^https?:\\/\\/[^/]+/, '');",
+                  "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"Đích chuyển hướng\", () => pm.expect(location).to.match(new RegExp(pm.variables.replaceIn(\"^/\\\\?logout$\"))));",
+                  "pm.collectionVariables.unset('csrf');"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    }
+  ]
+}
