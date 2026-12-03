@@ -98,13 +98,13 @@ class GiaoDienPagesTest {
     }
 
     @Test
-    void footerKhachGanNhanDiaChiDemoVaChiTaoIframeKhiTuongTac() throws Exception {
+    void footerKhachHienViTriThamKhaoVaChiTaoIframeKhiTuongTac() throws Exception {
         mvc.perform(get("/"))
             .andExpect(status().isOk())
             .andExpect(content().string(containsString("/js/footer-map.js")))
             .andDo(result -> assertThat(footer(result.getResponse().getContentAsString()))
                 .containsSubsequence("footer-contact", "id=\"footer-map-title\"",
-                    "Vị trí tham khảo / địa chỉ demo",
+                    "<p>Vị trí tham khảo</p>",
                     "12 Nguyễn Văn Bảo, Gò Vấp, TP. Hồ Chí Minh, Việt Nam",
                     "query_place_id=ChIJMW9T77PedDERexVWybe4e4s", "Mở Google Maps",
                     "<template>", "<iframe", "loading=\"lazy\"", "referrerpolicy=\"no-referrer\"", "</template>")
