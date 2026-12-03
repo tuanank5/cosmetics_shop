@@ -8,6 +8,7 @@
         <h1>Quản lý mã giảm giá</h1>
         <a class="btn btn--primary" th:href="@{${listSource.vao('/admin/vouchers/new')}}">Tạo mã giảm giá</a>
     </header>
+    <div th:replace="~{fragments/export :: buttons('vouchers', 'voucher')}"></div>
     <p class="notice" role="status" th:if="${message}" th:text="${message}"></p>
     <p class="notice catalog-error" role="alert" th:if="${error}" th:text="${error}"></p>
     <form class="admin-panel admin-list-filter" th:action="@{/admin/vouchers}" method="get" role="search" aria-label="Lọc mã giảm giá">

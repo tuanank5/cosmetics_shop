@@ -13,6 +13,7 @@
     </a>
     <header class="admin-detail-head">
         <h1>Chi tiết đơn hàng</h1>
+        <div th:replace="~{fragments/export :: buttons('payments', 'thanh toán')}"></div>
         <div class="admin-inline">
             <div class="admin-order-detail__identity">
                 <strong class="admin-code" data-order-code th:text="${don.maHienThi}"></strong>

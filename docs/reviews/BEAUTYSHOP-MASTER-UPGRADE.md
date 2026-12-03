@@ -21,7 +21,7 @@ Lượt `phase1-r2`: **74 PASS, 0 FAIL, 0 ERROR, 0 SKIPPED** trên schema mới 
 
 Chạy lệnh: `run-phase.ps1 -Phase phase1-r2 -Tests DonHangCOD_MariaDb_Test,PhieuGiamGia_MariaDb_Test,CatalogDonHang_MariaDb_Test,XacThuc_MariaDb_Test,XacThucDaPhuongThuc_MariaDb_Test,AdminOrderList_MariaDb_Test,SauMua_MariaDb_Test` (chuỗi test phải được quote khi chạy PowerShell). Kết quả OAuth chỉ thuộc mock. Các phase dùng chứng từ refund sẽ dùng thêm MariaDB process riêng, không tạo view fixture vào server demo.
 
-## Các thiếu hụt được xác định từ mã nguồn
+## Các thiếu hụt được xác định ở đầu vào
 
 - Analytics: `privacyContent` luôn chèn `choices` sau khi đã chọn; POST luôn redirect về privacy. Backend hiện kiểm consent trước ghi, dùng cookie HttpOnly/SameSite=Lax, TTL 30 ngày. Cần thay UX và xác thực return path.
 - XLSX: POI và import CREATE đã có. Chưa tìm thấy export XLSX quản trị; cần cơ chế chung có audit, bộ lọc, cap và kiểu dữ liệu an toàn.
@@ -58,6 +58,18 @@ Trạng thái UI của cookie UUID được xác minh lại trong DB, nên UUID 
 `phase4-r4`: **101 PASS, 0 FAIL, 0 ERROR, 0 SKIPPED**. [Kết quả](../qa/BEAUTYSHOP-MASTER-UPGRADE/phase4-r4-results.json). Test gồm guest/customer/admin, ban đầu/đã chọn, URL nguy hiểm, cookie không hợp lệ/hết hạn, rút ở tab khác, DB/transaction lỗi, CSRF và regression giao diện. Browser plugin không có browser khả dụng; dùng Chrome headless với profile QA mới trong project. [Bằng chứng browser](../qa/BEAUTYSHOP-MASTER-UPGRADE/analytics-browser.json) kiểm 390/768/1440px không overflow, form ẩn khi đã lưu, bàn phím mở disclosure, đổi on/off/on, hai tab, refresh/chuyển trang và đóng/mở browser còn lựa chọn.
 
 Ba ảnh WebP: `docs/ui/screenshots/BEAUTYSHOP-MASTER-UPGRADE/analytics-390.webp`, `analytics-768.webp`, `analytics-1440.webp`. Đã xem ảnh 390px. Áp dụng skill accessibility cho semantic disclosure, focus và vùng status/alert. Không suy ra toàn hệ thống đạt WCAG hoặc visual UAT từ ba trang này. Các lượt thử trước ghi nhận lỗi trong script QA (mock re-stubbing, phép đo phần tử ẩn và nhập Enter), giữ kết quả riêng; không thay nghiệp vụ để làm test xanh.
+
+## Phase 5 — EXCEL-EXPORT
+
+Đã bổ sung 13 endpoint qua một controller/service/writer dùng chung. Nút xuất theo bộ lọc và xuất tất cả tại: danh sách đơn (đơn + thanh toán), chi tiết đơn (thanh toán), catalog sản phẩm (sản phẩm/SKU), danh sách SKU (tồn kho), dashboard (doanh thu + hoàn tiền), tài khoản, voucher, danh sách đổi trả, hoàn tiền của đơn, duyệt đánh giá, kiến thức AI (kiến thức + RAG) và analytics. Fragment export chỉ hiện cho Admin; HTTP và service đều kiểm quyền. [Hợp đồng sử dụng](../deployment/admin-excel-export.md).
+
+`phase5-r5`: **30 PASS, 0 FAIL, 0 ERROR, 0 SKIPPED**. [Kết quả](../qa/BEAUTYSHOP-MASTER-UPGRADE/phase5-r5-results.json). Kiểm tải và mở workbook của cả 13 endpoint trên MariaDB/MongoDB QA thật, 23 đơn khớp bộ lọc vẫn xuất đủ khi page=9, ngày Việt Nam đúng ranh giới, nút tất cả bỏ bộ lọc, SKU có số 0 đầu giữ text, snapshot giá không đổi theo giá hiện tại, tồn khả dụng 9−2=7, formula injection không thành FORMULA, review lọc sao từ MongoDB, báo cáo refund có dòng PENDING, 20 audit SUCCESS tương ứng 20 file và FAILED khi 10.001 dòng. Guest và hai Customer bị chặn mọi endpoint, bộ lọc/module sai bị từ chối.
+
+Số liệu fixture: 23 đơn tổng 2.760.000đ, giá snapshot tổng 2.300.000đ; chỉ một khoản COD 120.000đ thực thu, 120.000đ chờ hoàn và 0đ đã hoàn. Thêm MoMo MOCK PAID không tăng thực thu hoặc doanh thu vận hành xuất. File minh chứng đã mở/đối chiếu: `docs/qa/BEAUTYSHOP-MASTER-UPGRADE/export-orders-verified.xlsx` (chỉ dữ liệu tổng hợp fixture, không liên hệ khách). Lượt r4 bị ngắt trước khi chạy test, không tính PASS; lượt đầu có assertion MIME quá chặt với charset hiện hành và lỗi alias cột return mới, đã sửa theo schema thật.
+
+Đơn dùng lại predicate/sort của danh sách hiện hành, có sheet tổng hợp và chi tiết SKU; không đưa PII/secret vào projection. SXSSF cửa sổ 100 dòng, tổng 10.000 dòng/tệp, SQL đọc tối đa MAX+1, cap output 20 MB, tối đa hai tác vụ/instance. Tệp spill nằm trong project và được đóng/dọn (kiểm sau test không còn file). Audit chỉ ghi hash bộ lọc, loại và số dòng. Chưa đo tải production hoặc tốc độ file lớn trong Excel Desktop.
+
+Giữ định nghĩa báo cáo dòng tiền đã duyệt trong DECISIONS/REFUND. Yêu cầu không cộng đơn hủy vào doanh thu được thực hiện ở sheet doanh thu bán; sheet dòng tiền riêng vẫn thể hiện tiền thật đã xác minh ở đơn hủy để đối soát, không gán lại thành doanh thu. Không đổi chính sách dashboard cũ, không tính PENDING refund là thực chi và không tự xác nhận chứng từ.
 
 ## Phụ thuộc bên ngoài
 

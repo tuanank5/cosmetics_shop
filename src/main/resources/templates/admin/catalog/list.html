@@ -19,6 +19,7 @@
             <a class="btn btn--primary" th:href="@{${listSource.vao('/admin/catalog/' + section + '/new')}}" th:text="|Thêm ${#strings.toLowerCase(label)}|">Thêm mới</a>
         </div>
     </header>
+    <th:block th:if="${product}"><div th:replace="~{fragments/export :: buttons('products', 'sản phẩm và SKU')}"></div></th:block>
     <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
     <form th:replace="~{fragments/admin-table :: listFilters(|/admin/catalog/${section}|, 'Tìm theo tên hoặc đường dẫn', ${boLoc}, ${categories}, ${brands})}"></form>
     <p class="list-result-count" data-admin-list-start tabindex="-1" th:text="${pager.moTa(#strings.toLowerCase(label))}"></p>

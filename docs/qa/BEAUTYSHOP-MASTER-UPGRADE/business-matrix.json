@@ -111,7 +111,9 @@
     "unproven_risks": "SMTP/OTP thật cần Redis và relay QA",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/model/NguoiDung.java",
       "src/main/java/com/beautyshop/repository/NguoiDung_Repository.java",
+      "src/main/java/com/beautyshop/security/NguoiDungDetails_Service.java",
       "src/main/java/com/beautyshop/service/EmailVerification_Service.java",
       "src/main/java/com/beautyshop/service/NguoiDung_Service.java"
     ],
@@ -216,6 +218,7 @@
     "unproven_risks": "Google/GitHub thật BLOCKED_EXTERNAL",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/model/DanhTinhOAuth.java",
       "src/main/java/com/beautyshop/repository/DanhTinhOAuth_Repository.java",
       "src/main/java/com/beautyshop/service/DanhTinhOAuth_Service.java",
       "src/main/java/com/beautyshop/service/EmailVerification_Service.java"
@@ -365,9 +368,16 @@
     "unproven_risks": "SMTP production tắt",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DiaChiNguoiDung_Controller.java",
+      "src/main/java/com/beautyshop/dto/DiaChiNguoiDung_Form.java",
+      "src/main/java/com/beautyshop/dto/MatKhauMoi_Form.java",
+      "src/main/java/com/beautyshop/model/DiaChiNguoiDung.java",
+      "src/main/java/com/beautyshop/model/NguoiDung.java",
+      "src/main/java/com/beautyshop/model/YeuCauDatLaiMatKhau.java",
       "src/main/java/com/beautyshop/repository/DiaChiNguoiDung_Repository.java",
       "src/main/java/com/beautyshop/repository/NguoiDung_Repository.java",
       "src/main/java/com/beautyshop/repository/YeuCauDatLaiMatKhau_Repository.java",
+      "src/main/java/com/beautyshop/security/NguoiDungDetails_Service.java",
       "src/main/java/com/beautyshop/service/DiaChiNguoiDung_Service.java",
       "src/main/java/com/beautyshop/service/MatKhau_Service.java",
       "src/main/java/com/beautyshop/service/NguoiDung_Service.java"
@@ -488,6 +498,8 @@
     "unproven_risks": "Tải production NOT RUN",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/CuaHang_Controller.java",
+      "src/main/java/com/beautyshop/dto/DanhMucSanPhamThuongHieu_Form.java",
       "src/main/java/com/beautyshop/repository/CuaHang_Repository.java",
       "src/main/java/com/beautyshop/repository/DanhMucSanPhamThuongHieu_Repository.java",
       "src/main/java/com/beautyshop/service/CuaHang_Service.java",
@@ -554,7 +566,12 @@
     "unproven_risks": "Export mới;UPDATE Excel cần chế độ riêng",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/dto/BienTheSanPham_Form.java",
+      "src/main/java/com/beautyshop/dto/DanhMucSanPhamThuongHieu_Form.java",
+      "src/main/java/com/beautyshop/model/BienTheSanPham.java",
+      "src/main/java/com/beautyshop/model/SanPham.java",
       "src/main/java/com/beautyshop/repository/BienTheSanPham_Repository.java",
+      "src/main/java/com/beautyshop/repository/DanhMucSanPhamThuongHieu_Repository.java",
       "src/main/java/com/beautyshop/repository/SanPham_Repository.java",
       "src/main/java/com/beautyshop/service/BienTheSanPham_Service.java",
       "src/main/java/com/beautyshop/service/DanhMucSanPhamThuongHieu_Service.java"
@@ -634,6 +651,10 @@
     "unproven_risks": "Quyền sử dụng nguồn ảnh chưa xác minh lại",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/AnhSanPham_Controller.java",
+      "src/main/java/com/beautyshop/controller/ThuVienAnhSanPham_Controller.java",
+      "src/main/java/com/beautyshop/dto/AnhSanPham_Dto.java",
+      "src/main/java/com/beautyshop/model/AnhSanPham.java",
       "src/main/java/com/beautyshop/repository/AnhSanPham_Repository.java",
       "src/main/java/com/beautyshop/service/AnhCatalogUpload.java",
       "src/main/java/com/beautyshop/service/ThuVienAnhSanPham_Service.java"
@@ -725,6 +746,7 @@
     "unproven_risks": "Retention biên nhận gộp theo quyết định hiện hành",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
       "src/main/java/com/beautyshop/repository/GioHang_Repository.java",
       "src/main/java/com/beautyshop/service/GioHang_Service.java"
     ],
@@ -816,10 +838,15 @@
     "unproven_risks": "Không tin giá client",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
+      "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
+      "src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
       "src/main/java/com/beautyshop/repository/GioHang_Repository.java",
+      "src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java",
       "src/main/java/com/beautyshop/service/DonHang_Service.java",
+      "src/main/java/com/beautyshop/service/GioHang_Service.java",
       "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java"
     ],
     "priority": "P0"
@@ -910,6 +937,7 @@
     "unproven_risks": "Giữ chính sách đã duyệt",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/dto/PhieuGiamGia_Form.java",
       "src/main/java/com/beautyshop/repository/PhieuGiamGia_Repository.java",
       "src/main/java/com/beautyshop/service/PhieuGiamGia_Service.java"
     ],
@@ -989,6 +1017,7 @@
     "unproven_risks": "Provider thật không áp dụng COD",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
       "src/main/java/com/beautyshop/service/DonHang_Service.java"
@@ -1200,6 +1229,8 @@
     "unproven_risks": "Chỉ quản lý SKU;không FEFO",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/dto/BienTheSanPham_Form.java",
+      "src/main/java/com/beautyshop/model/BienTheSanPham.java",
       "src/main/java/com/beautyshop/repository/BienTheSanPham_Repository.java",
       "src/main/java/com/beautyshop/repository/TonKho_Repository.java",
       "src/main/java/com/beautyshop/service/BienTheSanPham_Service.java",
@@ -1361,6 +1392,7 @@
     "unproven_risks": "Không thay nghĩa vụ refund",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
       "src/main/java/com/beautyshop/repository/ThanhToanMomo_Repository.java",
@@ -1441,6 +1473,7 @@
     "unproven_risks": "Không tự checkout",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/GioHang_Controller.java",
       "src/main/java/com/beautyshop/repository/GioHang_Repository.java",
       "src/main/java/com/beautyshop/service/GioHang_Service.java"
     ],
@@ -1517,6 +1550,7 @@
     "unproven_risks": "Thiếu tracking/carrier/ETA/lịch sử giao thất bại",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
       "src/main/java/com/beautyshop/service/DonHang_Service.java"
@@ -1604,6 +1638,34 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase5-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r3",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
@@ -1613,6 +1675,7 @@
     "unproven_risks": "Nội dung đọc từ MongoDB, SQL legacy không dùng",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
       "src/main/java/com/beautyshop/repository/DanhGia_Store.java",
       "src/main/java/com/beautyshop/repository/MongoDanhGia_Store.java",
       "src/main/java/com/beautyshop/service/SauMua_Service.java"
@@ -1693,6 +1756,7 @@
     "unproven_risks": "Không lộ danh sách khách khác",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
       "src/main/java/com/beautyshop/repository/YeuThich_Repository.java",
       "src/main/java/com/beautyshop/service/SauMua_Service.java"
     ],
@@ -1798,6 +1862,8 @@
     "unproven_risks": "Kiểm kiện vật lý NOT RUN",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/SauMua_Controller.java",
+      "src/main/java/com/beautyshop/dto/DoiTra_Form.java",
       "src/main/java/com/beautyshop/repository/DoiTra_Repository.java",
       "src/main/java/com/beautyshop/service/KiemDinhDoiTra_Service.java",
       "src/main/java/com/beautyshop/service/SauMua_Service.java"
@@ -1929,6 +1995,8 @@
     "unproven_risks": "Xác minh COD production tắt;chứng từ thật BLOCKED_EXTERNAL",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/HoanTien_Controller.java",
+      "src/main/java/com/beautyshop/dto/HoanTien_Form.java",
       "src/main/java/com/beautyshop/repository/HoanTien_Repository.java",
       "src/main/java/com/beautyshop/service/HoanTien_Service.java"
     ],
@@ -1940,7 +2008,7 @@
     "completion": "CODE_REVIEWED; only executed tests establish PASS",
     "flow": {
       "controller_routes": [
-        "/live-support",
+        "/live-support/api",
         "/account/support"
       ],
       "services": [
@@ -1951,8 +2019,8 @@
         "HoTroChung"
       ],
       "database": [
-        "hoi_thoai_ho_tro",
-        "tin_nhan_ho_tro"
+        "cuoc_ho_tro_chung",
+        "tin_nhan_ho_tro_chung"
       ],
       "ui": "src/main/resources/templates",
       "security": "Security_Config + service ownership/method guards"
@@ -1993,6 +2061,9 @@
     "unproven_risks": "Kiểm tải websocket production NOT RUN",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/config/HoTroSocket_Config.java",
+      "src/main/java/com/beautyshop/controller/HoTroChung_Controller.java",
+      "src/main/java/com/beautyshop/controller/HoTro_Controller.java",
       "src/main/java/com/beautyshop/service/HoTroChung_Service.java",
       "src/main/java/com/beautyshop/service/HoTro_Service.java"
     ],
@@ -2015,8 +2086,9 @@
         "ChiMucVector"
       ],
       "database": [
-        "chi_muc_vector",
-        "hang_doi_dong_bo_tri_thuc;Mongo:lich_su_tu_van"
+        "chi_muc_tu_van_json",
+        "chi_muc_tu_van",
+        "dong_bo_tri_thuc;Mongo:lich_su_tu_van"
       ],
       "ui": "src/main/resources/templates",
       "security": "Security_Config + service ownership/method guards"
@@ -2227,7 +2299,10 @@
     "unproven_risks": "LIVE_NOT_TESTED;không tự bật key/ngân sách",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/TuVan_Controller.java",
+      "src/main/java/com/beautyshop/dto/TuVan_Form.java",
       "src/main/java/com/beautyshop/repository/TriThuc_Repository.java",
+      "src/main/java/com/beautyshop/service/ChiMucVector_Repository.java",
       "src/main/java/com/beautyshop/service/DongBoTriThuc_Worker.java",
       "src/main/java/com/beautyshop/service/TuVan_Service.java"
     ],
@@ -2249,13 +2324,14 @@
       ],
       "database": [
         "kien_thuc_san_pham",
-        "hang_doi_dong_bo_tri_thuc"
+        "dong_bo_tri_thuc"
       ],
       "ui": "src/main/resources/templates",
       "security": "Security_Config + service ownership/method guards"
     },
     "rules": "CSV UTF8/RFC4180;DRAFT;duyệt nguồn;không tự APPROVED",
     "existing_tests": [
+      "src/test/java/com/beautyshop/bootstrap/KnowledgeImportCliMariaDbTest.java",
       "src/test/java/com/beautyshop/service/DongBoTuDongMariaDbTest.java",
       "src/test/java/com/beautyshop/service/KienThucBulkMariaDbTest.java",
       "src/test/java/com/beautyshop/service/KienThucBulkRulesTest.java",
@@ -2265,6 +2341,32 @@
       "src/test/java/com/beautyshop/service/VectorMariaDbTest.java"
     ],
     "test_evidence": [
+      {
+        "test": "KnowledgeImportCliMariaDbTest",
+        "runs": [
+          {
+            "phase": "phase3-r2",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase3-r3",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase3",
+            "tests": 1,
+            "failures": 0,
+            "errors": 1,
+            "skipped": 0
+          }
+        ]
+      },
       {
         "test": "DongBoTuDongMariaDbTest",
         "runs": [
@@ -2499,9 +2601,10 @@
     ],
     "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
     "reproduced_defects": [],
-    "unproven_risks": "Thiếu CLI import;nguồn chuyên sâu cần Admin đối chiếu",
+    "unproven_risks": "CLI đã có trong phase 3;nguồn chuyên sâu cần Admin đối chiếu",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/service/ChiMucVector_Repository.java",
       "src/main/java/com/beautyshop/service/KienThucSanPham_Service.java"
     ],
     "priority": "P1"
@@ -2522,8 +2625,8 @@
         "Analytics"
       ],
       "database": [
-        "dong_y_analytics",
-        "su_kien_analytics"
+        "lua_chon_phan_tich",
+        "su_kien_phan_tich"
       ],
       "ui": "src/main/resources/templates",
       "security": "Security_Config + service ownership/method guards"
@@ -2692,11 +2795,19 @@
     ],
     "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
     "reproduced_defects": [
-      "Tái hiện bằng code:form lựa chọn luôn hiện;redirect cố định"
+      "Analytics form/redirect reproduced and fixed in phase 4"
     ],
-    "unproven_risks": "Tái hiện bằng code:form lựa chọn luôn hiện;redirect cố định",
+    "unproven_risks": "Lỗi form/redirect đầu vào đã sửa ở phase 4;full-site UAT NOT RUN",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
-    "files_to_review_or_edit": [],
+    "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/analytics/Analytics_Adapter.java",
+      "src/main/java/com/beautyshop/analytics/Analytics_Controller.java",
+      "src/main/java/com/beautyshop/analytics/Analytics_Repository.java",
+      "src/main/java/com/beautyshop/analytics/Analytics_ReturnPath.java",
+      "src/main/java/com/beautyshop/analytics/Analytics_Service.java",
+      "src/main/java/com/beautyshop/analytics/Analytics_View_Advice.java",
+      "src/main/java/com/beautyshop/analytics/Analytics_Web_Config.java"
+    ],
     "priority": "P0"
   },
   {
@@ -2772,6 +2883,9 @@
     "unproven_risks": "Không gửi hàng loạt thật;relay mock không xác nhận Gmail",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/ThongBaoKhuyenMai_Advice.java",
+      "src/main/java/com/beautyshop/controller/ThongBaoKhuyenMai_Controller.java",
+      "src/main/java/com/beautyshop/dto/ThongBaoKhuyenMai_Form.java",
       "src/main/java/com/beautyshop/repository/ThongBaoKhuyenMai_Repository.java",
       "src/main/java/com/beautyshop/service/ThongBaoKhuyenMai_Service.java",
       "src/main/java/com/beautyshop/service/ThuQuangCao_Service.java"
@@ -2816,6 +2930,34 @@
             "failures": 0,
             "errors": 0,
             "skipped": 2
+          },
+          {
+            "phase": "phase5-r2",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r3",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r5",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -2840,6 +2982,34 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase5-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r3",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
@@ -2860,30 +3030,70 @@
     "completion": "CODE_REVIEWED; only executed tests establish PASS",
     "flow": {
       "controller_routes": [
-        "/admin/catalog/products/import"
+        "/admin/catalog/products/import",
+        "/admin/exports"
       ],
       "services": [
         "NhapCatalog",
-        "CatalogXlsx_Reader"
+        "CatalogXlsx_Reader",
+        "XuatExcel",
+        "BaoCaoExcel"
       ],
       "repositories": [
-        "BienNhanNhapCatalog"
+        "BienNhanNhapCatalog",
+        "BaoCaoExcel"
       ],
       "database": [
         "bien_nhan_nhap_catalog",
         "san_pham",
-        "bien_the_san_pham"
+        "bien_the_san_pham",
+        "nhat_ky_quan_tri"
       ],
       "ui": "src/main/resources/templates",
       "security": "Security_Config + service ownership/method guards"
     },
-    "rules": "CREATE riêng;preview;15 phút;transaction;rollback",
+    "rules": "CREATE riêng;preview;15 phút;transaction;rollback;export ADMIN/cap/audit",
     "existing_tests": [
+      "src/test/java/com/beautyshop/integration/AdminExcel_MariaDb_Test.java",
       "src/test/java/com/beautyshop/integration/NhapCatalog_MariaDb_Test.java",
+      "src/test/java/com/beautyshop/service/BaoCaoExcelWriterTest.java",
       "src/test/java/com/beautyshop/service/CatalogXlsx_ReaderTest.java",
       "src/test/java/com/beautyshop/controller/admin/AdminNhapCatalogCsvTest.java"
     ],
     "test_evidence": [
+      {
+        "test": "AdminExcel_MariaDb_Test",
+        "runs": [
+          {
+            "phase": "phase5-r2",
+            "tests": 4,
+            "failures": 0,
+            "errors": 1,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r3",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r5",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5",
+            "tests": 4,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
       {
         "test": "NhapCatalog_MariaDb_Test",
         "runs": [
@@ -2893,6 +3103,39 @@
             "failures": 0,
             "errors": 0,
             "skipped": 5
+          }
+        ]
+      },
+      {
+        "test": "BaoCaoExcelWriterTest",
+        "runs": [
+          {
+            "phase": "phase5-r2",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r3",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r5",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       },
@@ -2923,12 +3166,16 @@
     ],
     "tests_not_run": "See each SKIPPED gate and current phase results; external/UAT is not inferred PASS",
     "reproduced_defects": [],
-    "unproven_risks": "Chưa có export XLSX;UPDATE chưa có contract",
+    "unproven_risks": "Export 13 module đã có phase 5;UPDATE đang thực hiện",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/dto/NhapCatalog_Dto.java",
+      "src/main/java/com/beautyshop/repository/BaoCaoExcel_Repository.java",
       "src/main/java/com/beautyshop/repository/BienNhanNhapCatalog_Repository.java",
+      "src/main/java/com/beautyshop/service/BaoCaoExcel_Writer.java",
       "src/main/java/com/beautyshop/service/CatalogXlsx_Reader.java",
-      "src/main/java/com/beautyshop/service/NhapCatalog_Service.java"
+      "src/main/java/com/beautyshop/service/NhapCatalog_Service.java",
+      "src/main/java/com/beautyshop/service/XuatExcel_Service.java"
     ],
     "priority": "P0"
   },
@@ -3072,6 +3319,34 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase5-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r3",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
@@ -3081,10 +3356,16 @@
     "unproven_risks": "Không suy ra an toàn tuyệt đối từ độ phủ test",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
     "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/DonHang_Controller.java",
+      "src/main/java/com/beautyshop/dto/MatKhauMoi_Form.java",
+      "src/main/java/com/beautyshop/model/NguoiDung.java",
       "src/main/java/com/beautyshop/repository/DonHangCatalog_Repository.java",
       "src/main/java/com/beautyshop/repository/DonHang_Repository.java",
       "src/main/java/com/beautyshop/repository/NguoiDung_Repository.java",
+      "src/main/java/com/beautyshop/security/NguoiDungDetails_Service.java",
+      "src/main/java/com/beautyshop/service/DonHang_Service.java",
       "src/main/java/com/beautyshop/service/MatKhau_Service.java",
+      "src/main/java/com/beautyshop/service/NguoiDung_Service.java",
       "src/main/java/com/beautyshop/service/QuyenDonHang_Service.java"
     ],
     "priority": "P0"
@@ -3218,6 +3499,34 @@
             "failures": 0,
             "errors": 0,
             "skipped": 0
+          },
+          {
+            "phase": "phase5-r2",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r3",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5-r5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "phase": "phase5",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
           }
         ]
       }
@@ -3226,7 +3535,9 @@
     "reproduced_defects": [],
     "unproven_risks": "Visual UAT 390/768/1440 cần browser;chính sách chưa duyệt giữ DRAFT",
     "resolution": "Preserve current rules; execute mapped tests; implement authorized gaps in phase order",
-    "files_to_review_or_edit": [],
+    "files_to_review_or_edit": [
+      "src/main/java/com/beautyshop/controller/GiaoDien_Advice.java"
+    ],
     "priority": "P1"
   }
 ]

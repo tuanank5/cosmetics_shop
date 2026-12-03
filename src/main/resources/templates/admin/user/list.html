@@ -4,6 +4,7 @@
 <body><div th:replace="~{fragments/header :: siteHeader}"></div>
 <main id="main" tabindex="-1" class="page-content admin-workspace">
     <h1>Quản lý tài khoản</h1>
+    <div th:replace="~{fragments/export :: buttons('users', 'tài khoản')}"></div>
     <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
     <form class="admin-panel admin-user-filter" th:action="@{/admin/users}" method="get" role="search" aria-label="Lọc tài khoản">
         <label>Tìm theo họ tên hoặc email

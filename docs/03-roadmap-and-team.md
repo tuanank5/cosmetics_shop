@@ -252,3 +252,7 @@ Form tạo và sửa mã hiển thị giao các nhóm sản phẩm, danh mục v
 ## AI-KNOWLEDGE-UX-01 · Đối chiếu nguồn và bộ lọc · 03/12/2026
 
 Đã bổ sung danh sách xác nhận đối chiếu nguồn hàng loạt riêng với chọn tất cả, chặn trường không đủ điều kiện, xóa kiểm chứng khi bỏ chọn và căn bộ lọc bằng grid responsive. Java 21/Maven: 370 PASS, 221 SKIPPED; JavaScript mô phỏng DOM: 12 PASS; package và kiểm tra tĩnh PASS. Visual QA 1440/768/390px còn NOT RUN vì không có browser. Cập nhật trên nhánh của Draft PR #44, không đổi trạng thái nghiệm thu nghiệp vụ hay dữ liệu demo. [Báo cáo và giới hạn](reviews/AI-KNOWLEDGE-UX-01-chon-hang-loat-bo-loc.md).
+
+## BEAUTYSHOP-MASTER-UPGRADE · 03/12/2026
+
+Đang thực hiện trên `audit/beautyshop-master-upgrade`, trực tiếp trong repository chính. Phase 1–2 kiểm chứng core/payment/refund trên QA; Phase 3 thêm CLI kiến thức DRAFT và kiểm RAG mock; Phase 4 sửa consent và chạy Chrome 390/768/1440px; Phase 5 thêm export Excel quản trị có bộ lọc, audit và kiểm nội dung trên MariaDB/MongoDB. Không push/merge, không ghi demo hoặc làm Backup/Restore. Phase 6–7 tiếp tục theo [báo cáo master và kết quả từng lượt](reviews/BEAUTYSHOP-MASTER-UPGRADE.md). Các cổng provider/chứng từ thật không được tính thành PASS từ fixture.

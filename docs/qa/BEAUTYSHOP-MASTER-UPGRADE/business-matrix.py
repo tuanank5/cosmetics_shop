@@ -25,13 +25,13 @@ Vận chuyển|/admin/orders/*|DonHang|DonHang|van_chuyen,don_hang|BR15;thủ c�
 Wishlist|/account/wishlist|SauMua|YeuThich|san_pham_yeu_thich|BR18;Customer sở hữu|SauMua,WishlistBadge|P1|Không lộ danh sách khách khác
 Đổi trả, kiểm định|/account/returns,/admin/returns|SauMua,KiemDinhDoiTra|DoiTra|yeu_cau_doi_tra,chi_tiet_doi_tra,kien_doi_tra,dong_nhan_doi_tra,nhap_kho_doi_tra|BR17;7 ngày;từng kiện;nhập đủ bán một lần|KiemDinhDoiTra,SauMua|P0|Kiểm kiện vật lý NOT RUN
 Hoàn tiền|/orders/*/refunds,/admin/orders/*/refunds|HoanTien|HoanTien|so_hoan_tien,lan_thanh_toan|REFUND-3/13/14;chứng từ độc lập;PENDING khi chưa rõ|HoanTien,NganSachHoanTien,BaoPhuHoanTien|P0|Xác minh COD production tắt;chứng từ thật BLOCKED_EXTERNAL
-Chat hỗ trợ|/live-support,/account/support|HoTroChung,HoTro|HoTroChung|hoi_thoai_ho_tro,tin_nhan_ho_tro|BR18;ownership;giới hạn nội dung/tần suất|HoTroChung|P1|Kiểm tải websocket production NOT RUN
-AI Chatbot, RAG|/chat|TuVan,DongBoTriThuc_Worker|TriThuc,ChiMucVector|chi_muc_vector,hang_doi_dong_bo_tri_thuc;Mongo:lich_su_tu_van|BR19;APPROVED;giá/tồn hiện tại;không hành động;D10 không đưa lịch sử vào prompt|TuVanSemantic,TuVanRag,OpenAi,ShoppingAdvisor|P1|LIVE_NOT_TESTED;không tự bật key/ngân sách
-Quản lý kiến thức AI|/admin/ai/knowledge|KienThucSanPham|ChiMucVector|kien_thuc_san_pham,hang_doi_dong_bo_tri_thuc|CSV UTF8/RFC4180;DRAFT;duyệt nguồn;không tự APPROVED|KienThuc,VectorMariaDb,DongBoTuDong|P1|Thiếu CLI import;nguồn chuyên sâu cần Admin đối chiếu
-Analytics|/analytics/privacy,/admin/analytics|Analytics|Analytics|dong_y_analytics,su_kien_analytics|opt-in;30 ngày;không PII;rút xóa sự kiện;CSRF|Analytics,AdminAnalytics|P0|Tái hiện bằng code:form lựa chọn luôn hiện;redirect cố định
+Chat hỗ trợ|/live-support/api,/account/support|HoTroChung,HoTro|HoTroChung|cuoc_ho_tro_chung,tin_nhan_ho_tro_chung|BR18;ownership;giới hạn nội dung/tần suất|HoTroChung|P1|Kiểm tải websocket production NOT RUN
+AI Chatbot, RAG|/chat|TuVan,DongBoTriThuc_Worker|TriThuc,ChiMucVector|chi_muc_tu_van_json,chi_muc_tu_van,dong_bo_tri_thuc;Mongo:lich_su_tu_van|BR19;APPROVED;giá/tồn hiện tại;không hành động;D10 không đưa lịch sử vào prompt|TuVanSemantic,TuVanRag,OpenAi,ShoppingAdvisor|P1|LIVE_NOT_TESTED;không tự bật key/ngân sách
+Quản lý kiến thức AI|/admin/ai/knowledge|KienThucSanPham|ChiMucVector|kien_thuc_san_pham,dong_bo_tri_thuc|CSV UTF8/RFC4180;DRAFT;duyệt nguồn;không tự APPROVED|KienThuc,KnowledgeImport,VectorMariaDb,DongBoTuDong|P1|CLI đã có trong phase 3;nguồn chuyên sâu cần Admin đối chiếu
+Analytics|/analytics/privacy,/admin/analytics|Analytics|Analytics|lua_chon_phan_tich,su_kien_phan_tich|opt-in;30 ngày;không PII;rút xóa sự kiện;CSRF|Analytics,AdminAnalytics|P0|Lỗi form/redirect đầu vào đã sửa ở phase 4;full-site UAT NOT RUN
 Marketing, thông báo|/account/notifications,/admin/notifications|ThongBaoKhuyenMai,ThuQuangCao|ThongBaoKhuyenMai|chien_dich_thong_bao,thong_bao_nguoi_dung,thu_quang_cao|consent email;unsubscribe;quota;UNKNOWN không retry mù|KhuyenMaiEmail,ThongBaoKhuyenMai,ThuTaiKhoanSmtp|P1|Không gửi hàng loạt thật;relay mock không xác nhận Gmail
 Dashboard quản trị|/admin/dashboard|ThongKe|ThongKe|don_hang,lan_thanh_toan,so_hoan_tien|phân biệt giá trị đặt/thực thu/hoàn thực/thu ròng|ThongKe,AdminDashboard|P0|Mock không cộng vào thực thu
-Import, Export Excel|/admin/catalog/products/import|NhapCatalog,CatalogXlsx_Reader|BienNhanNhapCatalog|bien_nhan_nhap_catalog,san_pham,bien_the_san_pham|CREATE riêng;preview;15 phút;transaction;rollback|NhapCatalog,CatalogXlsx,AdminNhapCatalog|P0|Chưa có export XLSX;UPDATE chưa có contract
+Import, Export Excel|/admin/catalog/products/import,/admin/exports|NhapCatalog,CatalogXlsx_Reader,XuatExcel,BaoCaoExcel|BienNhanNhapCatalog,BaoCaoExcel|bien_nhan_nhap_catalog,san_pham,bien_the_san_pham,nhat_ky_quan_tri|CREATE riêng;preview;15 phút;transaction;rollback;export ADMIN/cap/audit|NhapCatalog,CatalogXlsx,AdminNhapCatalog,AdminExcel,BaoCaoExcelWriter|P0|Export 13 module đã có phase 5;UPDATE đang thực hiện
 Phân quyền, bảo mật|/admin/**,/account/**,/orders/**|QuyenDonHang,MatKhau|NguoiDung,DonHang|nguoi_dung,dia_chi_nguoi_dung,don_hang|BR18;backend role/ownership;CSRF chỉ trừ IPN|AdminServiceMethodSecurity,XacThuc,AdminCatalogSecurity,MomoHttpContract|P0|Không suy ra an toàn tuyệt đối từ độ phủ test
 UI, responsive, accessibility|Customer/Admin templates|GiaoDien_Advice|không áp dụng|không áp dụng|Premium Luxury;focus;validation;responsive|GiaoDienPages,ThongTinCuaHang,AdminDashboard|P1|Visual UAT 390/768/1440 cần browser;chính sách chưa duyệt giữ DRAFT
 '''.strip().splitlines()
@@ -46,7 +46,7 @@ for index, line in enumerate(data, 1):
     refs = []
     for folder, stems in [('service', services), ('repository', repos)]:
         for stem in stems.split(','):
-            refs += [str(p.relative_to(root)).replace('\\','/') for p in (root/'src/main/java/com/beautyshop'/folder).glob(stem+'*.java')]
+            refs += [str(p.relative_to(root)).replace('\\','/') for p in (root/'src/main/java/com/beautyshop').rglob(stem+'*.java')]
     prefixes = tests.split(',')
     found = [p for p in (root/'src/test/java').rglob('*.java') if any(p.stem.startswith(x) for x in prefixes)]
     evidence = [dict(test=p.stem, runs=[dict(phase=r['phase'], tests=r['tests'], failures=r['failures'], errors=r['errors'], skipped=r['skipped']) for r in results.get(p.stem,[])]) for p in found]
@@ -55,7 +55,7 @@ for index, line in enumerate(data, 1):
                   database=tables.split(','), ui='src/main/resources/templates', security='Security_Config + service ownership/method guards'),
         rules=rules, existing_tests=[str(p.relative_to(root)).replace('\\','/') for p in found],
         test_evidence=evidence, tests_not_run='See each SKIPPED gate and current phase results; external/UAT is not inferred PASS',
-        reproduced_defects=[gap] if index==23 else [], unproven_risks=gap,
+        reproduced_defects=['Analytics form/redirect reproduced and fixed in phase 4'] if index==23 else [], unproven_risks=gap,
         resolution='Preserve current rules; execute mapped tests; implement authorized gaps in phase order',
         files_to_review_or_edit=sorted(set(refs)), priority=priority))
 (qa/'business-matrix.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding='utf-8')

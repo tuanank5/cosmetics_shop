@@ -9,6 +9,7 @@
         <li class="crumb-parent" th:unless="${quanTri}"><a th:href="@{/orders/{id}(id=${maDon})}">Chi tiết đơn</a></li>
     </nav>
     <h1>Yêu cầu hoàn tiền</h1>
+    <th:block th:if="${quanTri}"><div th:replace="~{fragments/export :: buttons('refunds', 'hoàn tiền')}"></div></th:block>
     <p th:text="|Đơn hàng ${trang.maDon}|"></p>
     <div th:replace="~{fragments/ui :: notices(${message}, ${error})}"></div>
     <div class="commerce-stack">

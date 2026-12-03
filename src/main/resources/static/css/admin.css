@@ -488,3 +488,5 @@ body:has(> .admin-footer) { display: flex; flex-direction: column; min-height: 1
 }
 .ai-knowledge form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .ai-knowledge input[type=file] { max-width: 100%; }
+/* Export actions keep the existing Admin controls and wrap at narrow widths. */
+.export-actions { flex-wrap: wrap; margin-block: 12px; gap: 8px; }
