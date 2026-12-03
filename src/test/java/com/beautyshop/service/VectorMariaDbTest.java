@@ -17,7 +17,7 @@ class VectorMariaDbTest {
     @Autowired ChiMucVector_Repository store;
     @Autowired TuVan_Service chat;
     @Autowired org.springframework.jdbc.core.simple.JdbcClient jdbc;
-    @Test void fixture() {
+    @Test void fixture() throws Exception {
         assertThat(chat.hoi("Đổi trả trong bao lâu?").aiKhongKhaDung()).isTrue();
         for (String q : List.of("bán chạy nhất","yêu thích nhất","đánh giá cao nhất")) {
             var answer = chat.hoi(q);
@@ -61,7 +61,13 @@ class VectorMariaDbTest {
         }
         verify(embedding, times(3)).embed(List.of("Serum"));
         assertThatThrownBy(() -> store.search(new float[4])).isInstanceOfAny(IllegalArgumentException.class, org.springframework.dao.InvalidDataAccessApiUsageException.class);
+        int vectorsBeforeClear=jdbc.sql("SELECT COUNT(*) FROM "+table).query(Integer.class).single();
+        assertThat(vectorsBeforeClear).isOne();
         store.apply(store.prepare(List.of(),embedding));
         assertThat(store.search(v)).isEmpty();
+        if("BEAUTYSHOP-FINAL-ACCEPTANCE-01".equals(System.getenv("MASTER_QA_TASK"))) {
+            java.nio.file.Files.writeString(java.nio.file.Path.of("docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/vector-provider-calls.json"),
+                "{\"scope\":\"VectorMariaDbTest\",\"mock_embedding_batch_calls\":"+mockingDetails(embedding).getInvocations().stream().filter(i->i.getMethod().getName().equals("embed")).count()+",\"live_calls\":0,\"unchanged_hash_batch_calls\":1,\"model_dimension_reembed_total\":3,\"vectors_before_clear\":"+vectorsBeforeClear+",\"vectors_after_clear\":0}");
+        }
     }
 }

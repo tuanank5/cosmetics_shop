@@ -47,13 +47,19 @@ public class XuatExcel_Service {
     @Transactional(isolation=Isolation.REPEATABLE_READ,timeout=30)
     public Tep export(String module,BoLocXuatExcel filter,boolean all) {
         if(!MODULES.contains(module))throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        if(module.equals("knowledge") && !all && filter.text("state",20).isEmpty()) {
+            var values=new LinkedHashMap<>(filter.values());values.put("state",List.of("DRAFT"));
+            filter=new BoLocXuatExcel(Collections.unmodifiableMap(values));
+        }
         if(!slots.tryAcquire())throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"Đang có báo cáo khác được tạo. Hãy thử lại sau.");
         try {
             var actor=audit.phienAdminHieuLuc();
             var event=audit.batDau(SuKienQuanTri_Service.HanhDong.REPORT_EXPORT,"REPORT_"+module.toUpperCase(Locale.ROOT),actor.getMaNguoiDung());
             var meta=new LinkedHashMap<String,String>();
             meta.put("Phạm vi",all?"Toàn bộ dữ liệu được cấp quyền":"Toàn bộ kết quả khớp bộ lọc, không giới hạn ở trang đang xem");
-            meta.put("Bộ lọc",filter.values().isEmpty()?"Không có bộ lọc; kỳ báo cáo mặc định 30 ngày nếu áp dụng":filter.values().toString());
+            // Search terms may contain an email or other private input. Describe fields and a digest only.
+            meta.put("Bộ lọc",filter.values().isEmpty()?"Không có bộ lọc; kỳ báo cáo mặc định 30 ngày nếu áp dụng":
+                "Trường lọc: "+String.join(", ",filter.values().keySet())+"; mã đối chiếu: "+ChiMucVector_Repository.hash(filter.values().toString()).substring(0,12));
             meta.put("Giới hạn","10.000 dòng dữ liệu / tệp; vượt giới hạn phải thu hẹp bộ lọc");
             meta.put("Mã audit",event.correlation().toString());
             meta.put("Thời gian","Cột UTC chuyển sang Asia/Ho_Chi_Minh. Ngày tạo tài khoản legacy giữ giờ nguồn.");

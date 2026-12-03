@@ -1,0 +1,5 @@
+﻿schema=qa_master_accept_20261203_093843
+test_schema=qa_master_accept_20261203_093843
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=HoanTien_MariaDb_Test#webKitRefundSsr,ThongBaoKhuyenMai_MariaDb_Test#webKitSoanGuiVaDocHaiTabKhongJs,TuVanFaq_MariaDb_Test#webKitFaqVaTrangThaiChuaKiem,TuVanRag_MariaDb_Test#webKitReindexAdmin

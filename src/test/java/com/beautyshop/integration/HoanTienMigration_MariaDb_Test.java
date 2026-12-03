@@ -9,11 +9,12 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 @EnabledIfEnvironmentVariable(named = "REFUND_MIGRATION_FIXTURE", matches = "true")
 class HoanTienMigration_MariaDb_Test {
     @Test
-    void freshTuV1VaValidate() {
+    void freshTuV1VaValidate() throws Exception {
         var flyway = flyway("REFUND_FRESH_URL", "latest");
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(22);
+        int pending=flyway.info().pending().length;
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(pending);
         flyway.validate();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("23");
+        MigrationManifest.assertComplete(flyway);
     }
 
     @Test
@@ -45,7 +46,9 @@ class HoanTienMigration_MariaDb_Test {
                 VALUES (UUID(),1,'MOMO_MOCK',100000,100000,'PENDING','MOCK',UUID(),UUID(),2,2,UTC_TIMESTAMP(),UTC_TIMESTAMP())
                 """);
             var moi = flyway(bien, "latest");
-            assertThat(moi.migrate().migrationsExecuted).isEqualTo(10);
+            int pending=moi.info().pending().length;
+            assertThat(moi.migrate().migrationsExecuted).isEqualTo(pending);
+            MigrationManifest.assertComplete(moi);
             moi.validate();
             assertThat(moi.migrate().migrationsExecuted).isZero();
             try (var rows = sql.executeQuery("SELECT trang_thai,ma_giao_dich_cong,so_tien FROM lan_thanh_toan")) {

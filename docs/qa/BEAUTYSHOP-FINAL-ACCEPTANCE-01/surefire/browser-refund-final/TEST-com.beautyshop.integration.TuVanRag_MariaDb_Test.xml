@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.integration.TuVanRag_MariaDb_Test" tests="1" failures="0" errors="0" skipped="0" time="2.683"><testcase name="webKitReindexAdmin" classname="com.beautyshop.integration.TuVanRag_MariaDb_Test" time="1.591" /></testsuite>

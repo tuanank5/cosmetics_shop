@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.ai.OpenAi04WebsiteTest" tests="1" failures="0" errors="0" skipped="0" time="10.313"><testcase name="catalogEvidenceAndCartRenderThroughChat" classname="com.beautyshop.ai.OpenAi04WebsiteTest" time="1.343" /></testsuite>

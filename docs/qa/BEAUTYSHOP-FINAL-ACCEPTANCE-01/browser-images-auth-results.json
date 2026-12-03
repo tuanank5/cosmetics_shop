@@ -1,0 +1,50 @@
+{
+  "phase": "browser-images-auth",
+  "build": "PASS",
+  "totals": {
+    "PASS": 5
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+      "cases": [
+        {
+          "name": "trinhDuyetThucUploadXemTruocVaResponsive",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+      "cases": [
+        {
+          "name": "smokeTrinhDuyet1440Va390",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+      "cases": [
+        {
+          "name": "webKitKhoaMoBaPhuongThuc",
+          "status": "PASS"
+        },
+        {
+          "name": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+      "cases": [
+        {
+          "name": "trinhDuyet1440Va390",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

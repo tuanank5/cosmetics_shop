@@ -1,0 +1,4 @@
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 4.159 s <<< FAILURE! -- in com.beautyshop.repository.MongoDanhGia_Store_Test
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Total time:  6.969 s

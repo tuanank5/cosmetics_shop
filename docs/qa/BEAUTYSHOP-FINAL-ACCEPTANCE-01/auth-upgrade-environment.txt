@@ -1,0 +1,5 @@
+﻿schema=qa_master_accept_20261203_092859
+test_schema=auth_02_test
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=XacThucMigration_MariaDb_Test

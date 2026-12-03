@@ -1,0 +1,14 @@
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.03 s -- in com.beautyshop.analytics.Analytics_MariaDb_Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.909 s -- in com.beautyshop.integration.BusinessPlus_MariaDb_Test
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.004 s -- in com.beautyshop.integration.CatalogDonHang_MariaDb_Test
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.65 s -- in com.beautyshop.integration.DonHangCOD_MariaDb_Test
+[WARNING] Tests run: 16, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 8.363 s -- in com.beautyshop.integration.HoanTien_MariaDb_Test
+[WARNING] Tests run: 13, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 5.882 s -- in com.beautyshop.integration.KiemDinhDoiTra_MariaDb_Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.641 s -- in com.beautyshop.integration.Momo_MariaDb_Test
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 5, Time elapsed: 0 s -- in com.beautyshop.integration.NhapCatalog_MariaDb_Test
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.535 s -- in com.beautyshop.integration.PhieuGiamGia_MariaDb_Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.593 s -- in com.beautyshop.integration.XacThucDaPhuongThuc_MariaDb_Test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.546 s -- in com.beautyshop.integration.XacThuc_MariaDb_Test
+[INFO] Tests run: 126, Failures: 0, Errors: 0, Skipped: 7
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:15 min

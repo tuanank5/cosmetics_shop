@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test" tests="2" failures="0" errors="0" skipped="0" time="7.095"><testcase name="archiveKhongCapQuyenOauthChoAdmin" classname="com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test" time="0.211" /><testcase name="dangNhapVaChuyenPhuongThucTrenSchemaMoi" classname="com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test" time="0.191" /></testsuite>

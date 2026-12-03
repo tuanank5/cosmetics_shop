@@ -1,0 +1,125 @@
+[ {
+  "script" : "V10__thu_trang_thai_tai_khoan.sql",
+  "checksum" : 1246516888,
+  "version" : "10"
+}, {
+  "script" : "V11__kiem_dinh_hang_tra.sql",
+  "checksum" : -1921380098,
+  "version" : "11"
+}, {
+  "script" : "V12__so_hoan_tien.sql",
+  "checksum" : -649184741,
+  "version" : "12"
+}, {
+  "script" : "V13__chung_tu_hoan_cod.sql",
+  "checksum" : -425203011,
+  "version" : "13"
+}, {
+  "script" : "V14__thong_bao_khuyen_mai.sql",
+  "checksum" : -1377653175,
+  "version" : "14"
+}, {
+  "script" : "V15__ma_nghiep_vu.sql",
+  "checksum" : 1961304180,
+  "version" : "15"
+}, {
+  "script" : "V16__ma_khach_hang_va_thanh_toan.sql",
+  "checksum" : -1617065937,
+  "version" : "16"
+}, {
+  "script" : "V17__kenh_khuyen_mai_va_sao_luu.sql",
+  "checksum" : 1516480124,
+  "version" : "17"
+}, {
+  "script" : "V18__ma_phieu_giam_gia_tu_dong.sql",
+  "checksum" : 813619614,
+  "version" : "18"
+}, {
+  "script" : "V19__anh_dai_dien_san_pham.sql",
+  "checksum" : -339576747,
+  "version" : "19"
+}, {
+  "script" : "V1__khoi_tao_co_so_du_lieu.sql",
+  "checksum" : -1659280632,
+  "version" : "1"
+}, {
+  "script" : "V20__ma_bien_the_tu_dong.sql",
+  "checksum" : -1411640712,
+  "version" : "20"
+}, {
+  "script" : "V21__loai_yeu_cau_doi_tra.sql",
+  "checksum" : 1136233342,
+  "version" : "21"
+}, {
+  "script" : "V23__tro_chuyen_ho_tro.sql",
+  "checksum" : -1702225566,
+  "version" : "23"
+}, {
+  "script" : "V24__chi_muc_tu_van_json.sql",
+  "checksum" : 1464606215,
+  "version" : "24"
+}, {
+  "script" : "V26__luu_tru_va_bo_oauth_legacy.sql",
+  "checksum" : 1056496926,
+  "version" : "26"
+}, {
+  "script" : "V27__kien_thuc_va_hang_doi.sql",
+  "checksum" : 1830750897,
+  "version" : "27"
+}, {
+  "script" : "V28__cho_phep_goi_y_phieu_giam_gia.sql",
+  "checksum" : -912758981,
+  "version" : "28"
+}, {
+  "script" : "V29__thu_vien_anh_san_pham.sql",
+  "checksum" : 1187491535,
+  "version" : "29"
+}, {
+  "script" : "V2__ghi_nhan_tru_kho_cod.sql",
+  "checksum" : 1666293548,
+  "version" : "2"
+}, {
+  "script" : "V30__phan_tich_truy_cap.sql",
+  "checksum" : -1478115821,
+  "version" : "30"
+}, {
+  "script" : "V32__bien_nhan_nhap_catalog.sql",
+  "checksum" : -1459851109,
+  "version" : "32"
+}, {
+  "script" : "V33__tro_chuyen_ho_tro_chung.sql",
+  "checksum" : -1220581549,
+  "version" : "33"
+}, {
+  "script" : "V34__cap_nhat_sku_va_van_chuyen.sql",
+  "checksum" : -200607138,
+  "version" : "34"
+}, {
+  "script" : "V3__ghi_nhan_gop_gio_hang.sql",
+  "checksum" : -534203273,
+  "version" : "3"
+}, {
+  "script" : "V4__them_phien_ban_xac_thuc.sql",
+  "checksum" : 1565813462,
+  "version" : "4"
+}, {
+  "script" : "V5__nap_faq_beautyshop.sql",
+  "checksum" : -487335215,
+  "version" : "5"
+}, {
+  "script" : "V6__them_danh_tinh_oauth.sql",
+  "checksum" : -413680991,
+  "version" : "6"
+}, {
+  "script" : "V7__xac_thuc_da_phuong_thuc.sql",
+  "checksum" : -1742517093,
+  "version" : "7"
+}, {
+  "script" : "V8__nhat_ky_nghiep_vu.sql",
+  "checksum" : -1065799483,
+  "version" : "8"
+}, {
+  "script" : "V9__phieu_giam_gia_hai_slot.sql",
+  "checksum" : -760843847,
+  "version" : "9"
+} ]

@@ -6,8 +6,10 @@ import {setTimeout as delay} from 'node:timers/promises';
 
 const site=process.argv[2];
 assert.equal(new URL(site).hostname,'127.0.0.1');
-const qa=resolve('docs/qa/BEAUTYSHOP-MASTER-UPGRADE');
-const screenshots=resolve('docs/ui/screenshots/BEAUTYSHOP-MASTER-UPGRADE');
+const task=process.env.MASTER_QA_TASK || 'BEAUTYSHOP-MASTER-UPGRADE';
+assert.match(task,/^[A-Z0-9-]+$/);
+const qa=resolve('docs/qa',task);
+const screenshots=resolve('docs/ui/screenshots',task);
 await mkdir(join(qa,'runtime'),{recursive:true});
 await mkdir(screenshots,{recursive:true});
 const profile=await mkdtemp(join(qa,'runtime/chrome-'));
@@ -17,12 +19,12 @@ async function until(check,label) {
 }
 let chrome;
 let sockets=[];
-async function launch() {
+async function launch(directory=profile) {
   chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',[
-    '--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'
+    '--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+directory,'about:blank'
   ],{stdio:'ignore',windowsHide:true});
   const port=await until(async()=>{
-    const p=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];
+    const p=(await readFile(join(directory,'DevToolsActivePort'),'utf8')).split('\n')[0];
     return (await fetch('http://127.0.0.1:'+p+'/json/list')).ok && p;
   },'Chrome');
   const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
@@ -122,6 +124,9 @@ try {
     assert.equal(state.overflow,false);assert.equal(state.hidden,true);assert.equal(state.status,true);
     widths.push({width,...state});
   }
+  const ax=await tab.cdp('Accessibility.getFullAXTree');
+  assert.ok(ax.nodes.some(n=>n.role?.value==='DisclosureTriangle' && n.name?.value.includes('Thay đổi lựa chọn')));
+  checks.push('accessibility tree exposes named disclosure control');
   await tab.evaluate('document.querySelector(".analytics-change summary").focus()');
   assert.equal(await tab.evaluate('document.activeElement.matches(".analytics-change summary")'),true);
   await tab.cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
@@ -153,6 +158,19 @@ try {
   await tab.navigate('/analytics/privacy');
   assert.equal(await tab.evaluate('document.querySelector("#analytics").textContent.includes("Lựa chọn hiện tại là đồng ý.")'),true);
   checks.push('direct success hides form; refresh and browser restart retain choice');
+  await tab.cdp('Browser.close').catch(()=>{});
+  await new Promise(done=>chrome.exitCode!==null?done():chrome.once('exit',done));
+  sockets.forEach(s=>s.close());sockets=[];
+  ({tab}=await launch(await mkdtemp(join(qa,'runtime/chrome-decline-'))));
+  await tab.navigate('/products');
+  assert.equal(await tab.evaluate('!!document.querySelector(".analytics-notice")'),true);
+  await tab.evaluate('document.querySelector(".analytics-notice a").click()');
+  await until(()=>tab.evaluate('location.pathname === "/analytics/privacy" && document.readyState === "complete"'),'initial decline form');
+  await tab.evaluate('document.querySelector("button[value=off]").click()');
+  await until(()=>tab.evaluate('location.pathname === "/products" && document.readyState === "complete" && !document.querySelector(".analytics-notice")'),'initial decline saved');
+  await tab.navigate('/analytics/privacy');
+  assert.equal(await tab.evaluate('document.querySelector("#analytics").textContent.includes("Lựa chọn hiện tại là từ chối.") && !document.querySelector("details.analytics-change").open'),true);
+  checks.push('first-visit refusal hides notice and persists on direct privacy navigation');
   await writeFile(join(qa,'analytics-browser.json'),JSON.stringify({status:'PASS',browser:'isolated headless Chrome',widths,checks},null,2));
   }
 } finally {sockets.forEach(s=>s.close());chrome?.kill();}

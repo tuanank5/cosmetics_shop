@@ -1,0 +1,297 @@
+[
+  {
+    "schema": "beautyshop_demo",
+    "history_compatible": false,
+    "mismatches": [
+      {
+        "version": "17",
+        "description": "kenh khuyen mai va sao luu",
+        "script": "V17__kenh_khuyen_mai_va_sao_luu.sql",
+        "checksum": "1490427686",
+        "success": "0"
+      }
+    ],
+    "latest": [
+      [
+        "17",
+        "kenh khuyen mai va sao luu",
+        "V17__kenh_khuyen_mai_va_sao_luu.sql",
+        "1490427686",
+        "0"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "beautyshop_demo_20261202",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "33",
+        "tro chuyen ho tro chung",
+        "V33__tro_chuyen_ho_tro_chung.sql",
+        "-1220581549",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "beautyshop_demo_v17",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "20",
+        "ma bien the tu dong",
+        "V20__ma_bien_the_tu_dong.sql",
+        "-1411640712",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "core01_qa_20261130_0119",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "15",
+        "ma nghiep vu",
+        "V15__ma_nghiep_vu.sql",
+        "1961304180",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "core01_qa_20261130_0121",
+    "history_compatible": false,
+    "mismatches": [
+      {
+        "version": "15",
+        "description": "ma nghiep vu",
+        "script": "V15__ma_nghiep_vu.sql",
+        "checksum": "1225323721",
+        "success": "1"
+      }
+    ],
+    "latest": [
+      [
+        "15",
+        "ma nghiep vu",
+        "V15__ma_nghiep_vu.sql",
+        "1225323721",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "core01_qa_20261130_0124",
+    "history_compatible": false,
+    "mismatches": [
+      {
+        "version": "15",
+        "description": "ma nghiep vu",
+        "script": "V15__ma_nghiep_vu.sql",
+        "checksum": "-1496234329",
+        "success": "1"
+      }
+    ],
+    "latest": [
+      [
+        "15",
+        "ma nghiep vu",
+        "V15__ma_nghiep_vu.sql",
+        "-1496234329",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "core01_qa_20261130_0124_restore",
+    "history_compatible": false,
+    "mismatches": [
+      {
+        "version": "15",
+        "description": "ma nghiep vu",
+        "script": "V15__ma_nghiep_vu.sql",
+        "checksum": "-1496234329",
+        "success": "1"
+      }
+    ],
+    "latest": [
+      [
+        "15",
+        "ma nghiep vu",
+        "V15__ma_nghiep_vu.sql",
+        "-1496234329",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "core01_qa_20261130_0130",
+    "history_compatible": false,
+    "mismatches": [
+      {
+        "version": "15",
+        "description": "ma nghiep vu",
+        "script": "V15__ma_nghiep_vu.sql",
+        "checksum": "-1496234329",
+        "success": "1"
+      }
+    ],
+    "latest": [
+      [
+        "15",
+        "ma nghiep vu",
+        "V15__ma_nghiep_vu.sql",
+        "-1496234329",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "core01_release_34b88d7de24a421a9c4218f616003c0e",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "16",
+        "ma khach hang va thanh toan",
+        "V16__ma_khach_hang_va_thanh_toan.sql",
+        "-1617065937",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_ai_knowledge_bulk_01_20261203",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "27",
+        "kien thuc va hang doi",
+        "V27__kien_thuc_va_hang_doi.sql",
+        "1830750897",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_ai_knowledge_bulk_02_20261203",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "27",
+        "kien thuc va hang doi",
+        "V27__kien_thuc_va_hang_doi.sql",
+        "1830750897",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_data_ai02_20261202",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "27",
+        "kien thuc va hang doi",
+        "V27__kien_thuc_va_hang_doi.sql",
+        "1830750897",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_data_ai02_bulk_02_20261203",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "27",
+        "kien thuc va hang doi",
+        "V27__kien_thuc_va_hang_doi.sql",
+        "1830750897",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_data_ai02_bulk_20261203",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "27",
+        "kien thuc va hang doi",
+        "V27__kien_thuc_va_hang_doi.sql",
+        "1830750897",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_data_ai02_provider_20261202",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "27",
+        "kien thuc va hang doi",
+        "V27__kien_thuc_va_hang_doi.sql",
+        "1830750897",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_data_ai02_transition_20261202",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "27",
+        "kien thuc va hang doi",
+        "V27__kien_thuc_va_hang_doi.sql",
+        "1830750897",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  },
+  {
+    "schema": "qa_master_20261203_061512",
+    "history_compatible": true,
+    "mismatches": [],
+    "latest": [
+      [
+        "33",
+        "tro chuyen ho tro chung",
+        "V33__tro_chuyen_ho_tro_chung.sql",
+        "-1220581549",
+        "1"
+      ]
+    ],
+    "runtime_or_data_validation": "NOT RUN; SELECT-only comparison, no app or migration on these schemas"
+  }
+]

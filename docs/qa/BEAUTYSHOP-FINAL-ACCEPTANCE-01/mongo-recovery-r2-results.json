@@ -1,0 +1,19 @@
+{
+  "phase": "mongo-recovery-r2",
+  "build": "PASS",
+  "totals": {
+    "PASS": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+      "cases": [
+        {
+          "name": "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

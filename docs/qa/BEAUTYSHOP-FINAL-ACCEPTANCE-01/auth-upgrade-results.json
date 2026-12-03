@@ -1,0 +1,23 @@
+{
+  "phase": "auth-upgrade",
+  "build": "PASS",
+  "totals": {
+    "PASS": 2
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+      "cases": [
+        {
+          "name": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[2]",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

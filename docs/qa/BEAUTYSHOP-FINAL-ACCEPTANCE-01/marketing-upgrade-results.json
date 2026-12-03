@@ -1,0 +1,27 @@
+{
+  "phase": "marketing-upgrade",
+  "build": "PASS",
+  "totals": {
+    "PASS": 3
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+      "cases": [
+        {
+          "name": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+          "status": "PASS"
+        },
+        {
+          "name": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapV16KhongBatConsentCu",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

@@ -42,11 +42,11 @@ class BusinessPlus_MariaDb_Test extends DoiTraFixture {
                 .andExpect(flash().attributeExists("message"));
         }
         String code=jdbc.sql("SELECT ma_hien_thi FROM san_pham WHERE ma_san_pham=?").param(sku.sanPham()).query(String.class).single();
-        var qa=java.nio.file.Path.of("docs/qa/BEAUTYSHOP-MASTER-UPGRADE");
+        var qa=java.nio.file.Path.of("docs/qa",System.getenv().getOrDefault("MASTER_QA_TASK","BEAUTYSHOP-MASTER-UPGRADE"));
         java.nio.file.Files.createDirectories(qa.resolve("runtime"));
         var input=java.nio.file.Files.createTempFile(qa.resolve("runtime"),"update-",".xlsx");
         java.nio.file.Files.write(input,edit(as(admin,()->update.template(code)),b->b.getSheet("UPDATE_SKU").getRow(1).getCell(3).setCellValue(123456)));
-        var builder=new ProcessBuilder("node",qa.resolve("analytics-browser.mjs").toString(),"http://127.0.0.1:"+port);
+        var builder=new ProcessBuilder("node","docs/qa/BEAUTYSHOP-MASTER-UPGRADE/analytics-browser.mjs","http://127.0.0.1:"+port);
         var env=builder.environment();
         for(var actor:List.of(admin,customer)){
             env.put(actor==admin?"MASTER_UI_ADMIN":"MASTER_UI_BUYER",jdbc.sql("SELECT email FROM nguoi_dung WHERE ma_nguoi_dung=?").param(actor.id()).query(String.class).single());

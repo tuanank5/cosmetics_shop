@@ -48,7 +48,7 @@ class AdminExcel_MariaDb_Test extends DoiTraFixture {
             assertThat(detail.getRow(1).getCell(column(detail,"SKU khi đặt")).getStringCellValue()).isEqualTo("000"+prefix);
             assertThat(detail.getRow(1).getCell(column(detail,"Sản phẩm khi đặt")).getStringCellValue()).isEqualTo("'=1+1");
             assertThat(summary.getRow(1).getCell(column(summary,"Ngày đặt")).getLocalDateTimeCellValue()).isEqualTo(java.time.LocalDateTime.of(2026,12,2,1,0));
-            try(var output=java.nio.file.Files.newOutputStream(java.nio.file.Path.of("docs/qa/BEAUTYSHOP-MASTER-UPGRADE/export-orders-verified.xlsx"))){book.write(output);}
+            try(var output=java.nio.file.Files.newOutputStream(java.nio.file.Path.of("docs/qa",System.getenv().getOrDefault("MASTER_QA_TASK","BEAUTYSHOP-MASTER-UPGRADE"),"export-orders-verified.xlsx"))){book.write(output);}
         }
         try(var book=download(get(url("orders")).param("q",prefix).param("from","2026-12-02").param("to","2026-12-02").session(admin.session()))) {
             assertThat(book.getSheet("Tổng hợp đơn").getLastRowNum()).isEqualTo(23);

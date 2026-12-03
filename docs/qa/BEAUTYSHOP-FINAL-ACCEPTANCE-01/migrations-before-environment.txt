@@ -1,0 +1,4 @@
+﻿schema=qa_master_accept_20261203_091937
+server=127.0.0.1:33491
+provider_live_calls=0
+tests=LocalDatabaseMigration_MariaDb_Test#nang*+tuChoiSchemaCuKhongCoLichSu,HoanTienMigration_MariaDb_Test

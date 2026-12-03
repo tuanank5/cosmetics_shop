@@ -34,7 +34,7 @@ let step = 'launch';
       assert.equal(await page.locator('form[action$="reindex"]').count(), 0);
     } else {
       step = 'reindex';
-      await Promise.all([page.waitForNavigation(), page.locator('form[action$="reindex"] button').click()]);
+      await Promise.all([page.waitForNavigation(), page.locator('form[action="/admin/ai/reindex"] button').click()]);
       body = await page.locator('main').innerText();
       assert.match(body, /Đã làm mới nguồn/);
       assert.match(body, /Phản hồi HTTP gần nhất/);

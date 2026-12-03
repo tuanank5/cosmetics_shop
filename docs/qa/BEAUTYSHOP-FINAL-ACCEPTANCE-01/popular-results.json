@@ -1,0 +1,19 @@
+{
+  "phase": "popular",
+  "build": "PASS",
+  "totals": {
+    "PASS": 1
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+      "cases": [
+        {
+          "name": "inBangDiemTop5",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

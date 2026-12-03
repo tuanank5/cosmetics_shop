@@ -15,10 +15,19 @@ jobs:
         include:
           - scope: commerce
             suites: DonHangCOD_MariaDb_Test,PhieuGiamGia_MariaDb_Test,Momo_MariaDb_Test,BusinessPlus_MariaDb_Test,Analytics_MariaDb_Test,XacThuc_MariaDb_Test,XacThucDaPhuongThuc_MariaDb_Test,NhapCatalog_MariaDb_Test
+            database: qa_master_accept_ci
           - scope: export
             suites: AdminExcel_MariaDb_Test
+            database: qa_master_accept_ci
+          - scope: export-acceptance
+            suites: ExportAcceptance_MariaDb_Test,ExportLimitsTest
+            database: qa_master_accept_ci
+          - scope: migration-v34
+            suites: FlywayV34Acceptance_MariaDb_Test
+            database: qa_master_accept_ci
           - scope: knowledge
             suites: KienThucMariaDbTest,KienThucBulkMariaDbTest,KienThucHaiAdminMariaDbTest,ShoppingAdvisorMariaDbTest,DongBoTuDongMariaDbTest,KnowledgeImportCliMariaDbTest,VectorMariaDbTest
+            database: qa_data_ai02_ci
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -26,7 +35,7 @@ jobs:
         image: mariadb:11.4
         env:
           MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
-          MARIADB_DATABASE: qa_data_ai02_ci
+          MARIADB_DATABASE: ${{ matrix.database }}
         ports:
           - 127.0.0.1:3306:3306
         options: >-
@@ -38,7 +47,7 @@ jobs:
           - 127.0.0.1:27017:27017
     env:
       QA_SUITES: ${{ matrix.suites }}
-      DB_URL: jdbc:mariadb://127.0.0.1:3306/qa_data_ai02_ci
+      DB_URL: jdbc:mariadb://127.0.0.1:3306/${{ matrix.database }}
       DB_USER: root
       DB_PASSWORD: ""
       MONGODB_TEST_URI: mongodb://127.0.0.1:27017/qa_master_ci
@@ -58,6 +67,8 @@ jobs:
       APP_PROMO_EMAIL_ENABLED: "false"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # The V34 lineage check reads the historical TIME commit.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -76,10 +87,16 @@ jobs:
             test > docs/qa/BEAUTYSHOP-MASTER-UPGRADE/ci-test.log 2>&1
           result=$?
           python3 docs/qa/BEAUTYSHOP-MASTER-UPGRADE/test-inventory.py ci
+          cp docs/qa/BEAUTYSHOP-MASTER-UPGRADE/ci-test.log docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/ci-test.log
+          printf '%s\n' "$started" > docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/ci-started.txt
+          python3 docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/results.py ci
           exit "$result"
       - name: Publish result manifest
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: business-qa-${{ matrix.scope }}
-          path: docs/qa/BEAUTYSHOP-MASTER-UPGRADE/ci-results.json
+          path: |
+            docs/qa/BEAUTYSHOP-MASTER-UPGRADE/ci-results.json
+            docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/ci-results.json
+            docs/qa/BEAUTYSHOP-FINAL-ACCEPTANCE-01/surefire/ci/

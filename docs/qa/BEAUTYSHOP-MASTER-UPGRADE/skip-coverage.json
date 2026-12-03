@@ -4820,5 +4820,678 @@
         ]
       }
     ]
+  },
+  "FINAL-ACCEPTANCE-01": {
+    "original_skipped": 276,
+    "prior_task_pass_manifest": 239,
+    "newly_closed_methods": 32,
+    "covered_with_prior_manifest": 271,
+    "excluded_backup_restore": 4,
+    "statuses": {
+      "PASS": 32,
+      "NOT RUN": 4,
+      "BLOCKED": 1
+    },
+    "cases": [
+      {
+        "suite": "com.beautyshop.ai.OpenAi04WebsiteTest",
+        "case": "catalogEvidenceAndCartRenderThroughChat",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "openai04-r2",
+            "invocations": [
+              "catalogEvidenceAndCartRenderThroughChat"
+            ],
+            "xml": "surefire/openai04-r2/TEST-com.beautyshop.ai.OpenAi04WebsiteTest.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.ai.OpenAiWebsiteTest",
+        "case": "reindexAndAnswerThroughWebsite",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "openai-http-r2",
+            "invocations": [
+              "reindexAndAnswerThroughWebsite"
+            ],
+            "xml": "surefire/openai-http-r2/TEST-com.beautyshop.ai.OpenAiWebsiteTest.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapV19CapMaSanPhamCuVaGiuSku",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapV19CapMaSanPhamCuVaGiuSku"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapV17GiuMaVoucherDonHangVaLichSu",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapV17GiuMaVoucherDonHangVaLichSu"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapV18GiuDuongDanAnhBienThe",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapV18GiuDuongDanAnhBienThe"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 17,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[1]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[2]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[3]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[4]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[5]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[6]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[7]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[8]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[9]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[10]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[11]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[12]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[13]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[14]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[15]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[16]",
+              "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[17]"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "tuChoiChecksumKhongKhopTruocKhiChayBanMoi",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "tuChoiChecksumKhongKhopTruocKhiChayBanMoi"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+        "case": "tuChoiSchemaCuKhongCoLichSu",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "tuChoiSchemaCuKhongCoLichSu"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "case": "blocksEmptyMismatchBeforeHistoryCreation",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "blocksEmptyMismatchBeforeHistoryCreation"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "case": "recognizesRealFailedMigrationAndPreservesPartialDdl",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "recognizesRealFailedMigrationAndPreservesPartialDdl"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+        "case": "usesExistingParentAtV16AndVerifiesCompletedV17",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "usesExistingParentAtV16AndVerifiesCompletedV17"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test",
+        "case": "trinhDuyetThucUploadXemTruocVaResponsive",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "trinhDuyetThucUploadXemTruocVaResponsive"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.AnhDaiDienSanPham_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.BanSaoFixture_MariaDb_Test",
+        "case": "dumpVaPhucHoiSqlBsonIndexVaAnhSangDichRieng",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.integration.GoiYPhoBienDemoReport_Test",
+        "case": "inBangDiemTop5",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "popular",
+            "invocations": [
+              "inBangDiemTop5"
+            ],
+            "xml": "surefire/popular/TEST-com.beautyshop.integration.GoiYPhoBienDemoReport_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTien_MariaDb_Test",
+        "case": "webKitRefundSsr",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitRefundSsr"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.HoanTien_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+        "case": "freshTuV1VaValidate",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "freshTuV1VaValidate"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+        "case": "nangV11CoAttemptVaV12CoYeuCauCho",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "migrations-after",
+            "invocations": [
+              "nangV11CoAttemptVaV12CoYeuCauCho"
+            ],
+            "xml": "surefire/migrations-after/TEST-com.beautyshop.integration.HoanTienMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "marketing-upgrade",
+            "invocations": [
+              "doiTraNhieuMucChiNhapPhanDuBanVaGiuNguyenThanhToan"
+            ],
+            "xml": "surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "haiYeuCauDongThoiKhongVuotSoLuongDaMua",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "marketing-upgrade",
+            "invocations": [
+              "haiYeuCauDongThoiKhongVuotSoLuongDaMua"
+            ],
+            "xml": "surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "nangCapV16KhongBatConsentCu",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "marketing-upgrade",
+            "invocations": [
+              "nangCapV16KhongBatConsentCu"
+            ],
+            "xml": "surefire/marketing-upgrade/TEST-com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.KhuyenMaiEmail_MariaDb_Test",
+        "case": "backupCanAllowlistVaCsrf",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.integration.LichSuTuVan_Mongo_Test",
+        "case": "restoreDeletedAndExpired",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+        "case": "capMaQuaNgayRollbackVaNhieuKetNoi",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "collation",
+            "invocations": [
+              "capMaQuaNgayRollbackVaNhieuKetNoi"
+            ],
+            "xml": "surefire/collation/TEST-com.beautyshop.integration.MaNghiepVu_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.MongoTat_MariaDb_Test",
+        "case": "trangChinhVanChayKhiMongoTat",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "mongo-off",
+            "invocations": [
+              "trangChinhVanChayKhiMongoTat"
+            ],
+            "xml": "surefire/mongo-off/TEST-com.beautyshop.integration.MongoTat_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.NhapCatalog_MariaDb_Test",
+        "case": "smokeTrinhDuyet1440Va390",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "smokeTrinhDuyet1440Va390"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.NhapCatalog_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+        "case": "webKitKhoaMoBaPhuongThuc",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "webKitKhoaMoBaPhuongThuc"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.OAuth2Callback_MariaDb_Test",
+        "case": "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "webkitDatLaiMatKhauVaXacThucLaiGoogleTrenHaiTab"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.OAuth2Callback_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test",
+        "case": "webKitSoanGuiVaDocHaiTabKhongJs",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitSoanGuiVaDocHaiTabKhongJs"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.ThongBaoKhuyenMai_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test",
+        "case": "trinhDuyet1440Va390",
+        "domain": "Commerce/UI P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-images-auth",
+            "invocations": [
+              "trinhDuyet1440Va390"
+            ],
+            "xml": "surefire/browser-images-auth/TEST-com.beautyshop.integration.ThuVienAnhSanPham_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanFaq_MariaDb_Test",
+        "case": "webKitFaqVaTrangThaiChuaKiem",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitFaqVaTrangThaiChuaKiem"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.TuVanFaq_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.TuVanRag_MariaDb_Test",
+        "case": "webKitReindexAdmin",
+        "domain": "AI/RAG P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "browser-refund-final",
+            "invocations": [
+              "webKitReindexAdmin"
+            ],
+            "xml": "surefire/browser-refund-final/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml"
+          },
+          {
+            "phase": "rag-browser-r2",
+            "invocations": [
+              "webKitReindexAdmin"
+            ],
+            "xml": "surefire/rag-browser-r2/TEST-com.beautyshop.integration.TuVanRag_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.integration.XacThucMigration_MariaDb_Test",
+        "case": "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 2,
+        "evidence": [
+          {
+            "phase": "auth-upgrade",
+            "invocations": [
+              "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[1]",
+              "baoToanIdLichSuVaChiChuyenDanhTinhCoBangChung(int)[2]"
+            ],
+            "xml": "surefire/auth-upgrade/TEST-com.beautyshop.integration.XacThucMigration_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+        "case": "taoMauSaoLuu",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "NOT RUN",
+        "reason": "EXCLUDED_BACKUP_RESTORE; tests retained unchanged",
+        "expected_invocations": 1,
+        "evidence": []
+      },
+      {
+        "suite": "com.beautyshop.repository.MongoDanhGia_Store_Test",
+        "case": "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "mongo-recovery-r2",
+            "invocations": [
+              "khoiDongKhiMongoTatRoiTaoIndexTruocGhiSauPhucHoi"
+            ],
+            "xml": "surefire/mongo-recovery-r2/TEST-com.beautyshop.repository.MongoDanhGia_Store_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.repository.ReviewBsonCompatibilityTest",
+        "case": "documentRoundTripAcrossPackageVersions",
+        "domain": "Mongo/review P1",
+        "priority": "P1",
+        "status": "BLOCKED",
+        "reason": "Only current new-roundtrip binary verified with synthetic legacy BSON. Historical entity-package binary required for old-write and old-read; no source copies permitted.",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "bson-current-only",
+            "invocations": [
+              "documentRoundTripAcrossPackageVersions"
+            ],
+            "xml": "surefire/bson-current-only/TEST-com.beautyshop.repository.ReviewBsonCompatibilityTest.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+        "case": "archiveKhongCapQuyenOauthChoAdmin",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "oauth-schema",
+            "invocations": [
+              "archiveKhongCapQuyenOauthChoAdmin"
+            ],
+            "xml": "surefire/oauth-schema/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml"
+          }
+        ]
+      },
+      {
+        "suite": "com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test",
+        "case": "dangNhapVaChuyenPhuongThucTrenSchemaMoi",
+        "domain": "Migration/auth P0",
+        "priority": "P0",
+        "status": "PASS",
+        "reason": "All expected invocations passed",
+        "expected_invocations": 1,
+        "evidence": [
+          {
+            "phase": "oauth-schema",
+            "invocations": [
+              "dangNhapVaChuyenPhuongThucTrenSchemaMoi"
+            ],
+            "xml": "surefire/oauth-schema/TEST-com.beautyshop.service.DanhTinhOAuthSchema_MariaDb_Test.xml"
+          }
+        ]
+      }
+    ],
+    "scope_note": "PASS counts methods/placeholders from the original default run; invocation lists are explicit. Prior 239 retained as prior-task manifests, not relabeled as new executions."
   }
 }

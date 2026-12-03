@@ -1,0 +1,49 @@
+{
+  "phase": "collation",
+  "build": "PASS",
+  "totals": {
+    "PASS": 6
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.bootstrap.FlywayV34Acceptance_MariaDb_Test",
+      "cases": [
+        {
+          "name": "currentAndHistoricalV34HaveDifferentFlywayChecksums",
+          "status": "PASS"
+        },
+        {
+          "name": "freshAndV33UpgradePreserveExistingBusinessDataAndHistory",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.bootstrap.MariaDbCollationPreflight_MariaDb_Test",
+      "cases": [
+        {
+          "name": "blocksEmptyMismatchBeforeHistoryCreation",
+          "status": "PASS"
+        },
+        {
+          "name": "recognizesRealFailedMigrationAndPreservesPartialDdl",
+          "status": "PASS"
+        },
+        {
+          "name": "usesExistingParentAtV16AndVerifiesCompletedV17",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.MaNghiepVu_MariaDb_Test",
+      "cases": [
+        {
+          "name": "capMaQuaNgayRollbackVaNhieuKetNoi",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

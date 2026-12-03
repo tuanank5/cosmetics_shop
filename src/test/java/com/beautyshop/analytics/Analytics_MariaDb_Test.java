@@ -40,7 +40,7 @@ class Analytics_MariaDb_Test {
     @EnabledIfEnvironmentVariable(named="MASTER_ANALYTICS_BROWSER",matches="true")
     void browserConsentResponsiveAndRestart() throws Exception {
         var process=new ProcessBuilder("node","docs/qa/BEAUTYSHOP-MASTER-UPGRADE/analytics-browser.mjs","http://127.0.0.1:"+port)
-            .redirectErrorStream(true).redirectOutput(java.nio.file.Path.of("docs/qa/BEAUTYSHOP-MASTER-UPGRADE/analytics-browser.log").toFile()).start();
+            .redirectErrorStream(true).redirectOutput(java.nio.file.Path.of("docs/qa",System.getenv().getOrDefault("MASTER_QA_TASK","BEAUTYSHOP-MASTER-UPGRADE"),"analytics-browser.log").toFile()).start();
         try {
             assertThat(process.waitFor(90,java.util.concurrent.TimeUnit.SECONDS)).isTrue();
             assertThat(process.exitValue()).isZero();

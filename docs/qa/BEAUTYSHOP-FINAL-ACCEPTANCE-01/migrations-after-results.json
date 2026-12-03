@@ -1,0 +1,116 @@
+{
+  "phase": "migrations-after",
+  "build": "PASS",
+  "totals": {
+    "PASS": 24
+  },
+  "suites": [
+    {
+      "name": "com.beautyshop.bootstrap.LocalDatabaseMigration_MariaDb_Test",
+      "cases": [
+        {
+          "name": "nangCapV19CapMaSanPhamCuVaGiuSku",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapV17GiuMaVoucherDonHangVaLichSu",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapV18GiuDuongDanAnhBienThe",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[6]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[7]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[8]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[9]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[10]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[11]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[12]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[13]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[14]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[15]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[16]",
+          "status": "PASS"
+        },
+        {
+          "name": "nangCapVaGiuNguoiDungTuLichSuChinhThuc(int)[17]",
+          "status": "PASS"
+        },
+        {
+          "name": "tuChoiChecksumKhongKhopTruocKhiChayBanMoi",
+          "status": "PASS"
+        },
+        {
+          "name": "tuChoiSchemaCuKhongCoLichSu",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.beautyshop.integration.HoanTienMigration_MariaDb_Test",
+      "cases": [
+        {
+          "name": "freshTuV1VaValidate",
+          "status": "PASS"
+        },
+        {
+          "name": "nangV11CoAttemptVaV12CoYeuCauCho",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "incomplete_suites": []
+}

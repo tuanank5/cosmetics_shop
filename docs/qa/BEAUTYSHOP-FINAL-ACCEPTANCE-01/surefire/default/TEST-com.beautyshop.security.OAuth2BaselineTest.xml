@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.security.OAuth2BaselineTest" tests="3" failures="0" errors="0" skipped="0" time="0.067"><testcase name="missingOrPartialCredentialsLeaveOAuthDisabled" classname="com.beautyshop.security.OAuth2BaselineTest" time="0.023" /><testcase name="placeholderDoesNotEnableProviderAndBothCanBeConfigured" classname="com.beautyshop.security.OAuth2BaselineTest" time="0.024" /><testcase name="onlyRegistersProvidersWithBothCredentials" classname="com.beautyshop.security.OAuth2BaselineTest" time="0.015" /></testsuite>

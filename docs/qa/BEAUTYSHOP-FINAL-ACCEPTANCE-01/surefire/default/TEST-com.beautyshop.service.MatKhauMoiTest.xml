@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.service.MatKhauMoiTest" tests="2" failures="0" errors="0" skipped="0" time="0.009"><testcase name="kiemXacNhanSoKyTuVaSoByteUtf8" classname="com.beautyshop.service.MatKhauMoiTest" time="0.002" /><testcase name="soSanhVoiHashHienTaiVaDatLanDauKhiChuaCoHash" classname="com.beautyshop.service.MatKhauMoiTest" time="0.007" /></testsuite>

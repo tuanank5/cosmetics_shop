@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.beautyshop.payment.MomoReconciliationJobTest" tests="1" failures="0" errors="0" skipped="0" time="0.194"><testcase name="tiepTucKhiMotDonLoiVaQuayLaiSauLoCuoi" classname="com.beautyshop.payment.MomoReconciliationJobTest" time="0.192" /></testsuite>
